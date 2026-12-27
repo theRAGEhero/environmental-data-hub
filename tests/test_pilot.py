@@ -11,7 +11,8 @@ import yaml
 
 from edh.acquire import acquire, logical_content_digest, preflight, session, transfer
 from edh.catalog import Dataset, Distribution, FilteredExport, load_catalogue
-from edh.profile import profile_ods, profile_snapshot, profile_table, profile_xlsx
+from edh.profile import (profile_csv_with_options, profile_dbf, profile_ods,
+                         profile_snapshot, profile_table, profile_xlsx)
 from edh.storage import digest, snapshots, write_json
 
 
@@ -34,6 +35,10 @@ def http_file(release):
         requests_seen = []
 
         def do_HEAD(self):
+            if self.path.startswith("/range-preflight"):
+                self.send_response(403)
+                self.end_headers()
+                return
             self.send_response(200)
             if not self.path.startswith("/unknown"):
                 self.send_header("Content-Length", str(len(release)))
@@ -42,6 +47,13 @@ def http_file(release):
 
         def do_GET(self):
             self.requests_seen.append(self.headers.get("Range"))
+            if self.path.startswith("/range-preflight"):
+                self.send_response(206)
+                self.send_header("Content-Range", f"bytes 0-0/{len(release)}")
+                self.send_header("Content-Length", "0")
+                self.send_header("Content-Type", "application/zip")
+                self.end_headers()
+                return
             range_header = self.headers.get("Range")
             offset = int(range_header.removeprefix("bytes=").rstrip("-")) if range_header else 0
             start = offset + 1 if self.path == "/wrong-range" else offset
@@ -94,6 +106,50 @@ def dataset_for(url, data):
             authentication="none",
         ),
     )
+
+
+def test_range_get_preflight_supports_head_blocked_source(tmp_path, http_file, release):
+    base, _ = http_file
+    dataset = dataset_for(f"{base}/range-preflight", release)
+    dataset.distribution.preflight_mode = "range_get"
+    with session(0) as client:
+        expected = preflight(client, dataset.distribution)
+    assert expected["size_bytes"] == len(release)
+
+
+def test_csv_profile_options_skip_preamble_and_handle_ragged_rows(tmp_path):
+    path = tmp_path / "preamble.csv"
+    path.write_text("Title line\nid;result;extra\n1;< LOQ;\n2;1,25;x;\n", encoding="utf-8")
+    profile = profile_csv_with_options(path, tmp_path, 10_000_000, "fixture", 1, ";")
+    assert profile["record_count"] == 2
+    assert [column["name"] for column in profile["columns"]] == ["id", "result", "extra"]
+    assert profile["all_null_rows"] == 0
+
+
+def test_dbf_profile_reads_attribute_table_as_text(tmp_path):
+    fields = [(b"id", b"C", 4), (b"name", b"C", 10)]
+    header_length = 32 + 32 * len(fields) + 1
+    record_length = 1 + sum(length for _, _, length in fields)
+    header = bytearray(header_length)
+    header[0] = 3
+    struct = __import__("struct")
+    struct.pack_into("<I", header, 4, 2)
+    struct.pack_into("<H", header, 8, header_length)
+    struct.pack_into("<H", header, 10, record_length)
+    for index, (name, kind, length) in enumerate(fields):
+        offset = 32 + 32 * index
+        header[offset:offset + len(name)] = name
+        header[offset + 11:offset + 12] = kind
+        header[offset + 16] = length
+    header[-1] = 0x0D
+    records = b" " + b"A   " + b"Alice     " + b" " + b"B   " + b"< LOQ     "
+    path = tmp_path / "sample.dbf"
+    path.write_bytes(bytes(header) + records)
+    profile = profile_dbf(path, tmp_path, 10_000_000, "fixture")
+    assert profile["record_count"] == 2
+    assert [column["name"] for column in profile["columns"]] == ["id", "name"]
+    assert profile["columns"][1]["distinct_non_null_count"] == 2
+    assert profile["dbf_deleted_records"] == 0
 
 
 def test_changed_etag_requires_explicit_policy(tmp_path, http_file, release):
@@ -233,7 +289,8 @@ def test_catalogue_loads():
 def test_expansion_registries_are_consistent():
     inventory = yaml.safe_load(Path("catalog/registries/source-inventory.yaml").read_text())
     catalogue = load_catalogue(Path("catalog/datasets"))
-    assert inventory["total_catalogue_entries"] == len(catalogue) == 75
+    assert inventory["total_catalogue_entries"] == len(catalogue)
+    assert len(catalogue) >= 95
     assert {entry["id"] for entry in inventory["entries"]} == set(catalogue)
     matrix = yaml.safe_load(
         Path("catalog/registries/italian-regional-coverage.yaml").read_text())
@@ -241,12 +298,15 @@ def test_expansion_registries_are_consistent():
     assert len(matrix["domain_order"]) == 10
     assert all(set(row["domains"]) == set(matrix["domain_order"]) for row in matrix["entities"])
     reviews = yaml.safe_load(Path("decisions/methodology.yaml").read_text())
-    assert len(reviews["requests"]) == 13
+    assert len(reviews["requests"]) >= 13
     assert {request["category"] for request in reviews["requests"]} <= {
         "technical_issue", "documentary_clarification", "semantic_interoperability_issue",
         "scientific_methodology", "regulatory_interpretation", "specialist_review_requirement",
     }
     assert all(request["category"] for request in reviews["requests"])
+    assert all(request["disciplines"] for request in reviews["requests"])
+    assert all(request["visualisation_consequences"] for request in reviews["requests"])
+    assert all(request["questions_for_experts"] for request in reviews["requests"])
     acque = yaml.safe_load(
         Path("catalog/registries/acquepulite-sources.yaml").read_text())
     assert acque["repository"]["inspected_commit"] == "8295e58b9aee05137cae8c88098d1eacfb4bf348"

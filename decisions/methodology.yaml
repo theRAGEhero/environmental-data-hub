@@ -17,6 +17,27 @@ requests:
   - Keep analyses release-specific until mappings are approved, which delays cross-release
     comparisons.
   required_expertise: Food residue monitoring and EFSA SSD2 reporting
+  disciplines:
+  - food_toxicology
+  - environmental_chemistry
+  representative_examples:
+  - 'EFSA Italy 2024 pesticide file: 937,309 rows and 215 columns; resVal populated
+    in 4,530 rows (4,527 VAL + 3 LOQ); resValRec populated in 156,350 rows.'
+  - The file contains qualifier fields (resType), limits of quantification and empty
+    results alongside numeric concentrations.
+  potential_interpretations:
+  - Treat only reviewed numeric results as concentrations and retain qualifiers as
+    separate attributes.
+  - Treat below-LOQ results as a censored category, not zero or absence, until a reviewed
+    mapping exists.
+  visualisation_consequences:
+  - Show non-detects and qualifiers as distinct categories/symbols rather than zero
+    or missing points.
+  - Do not draw a continuous concentration scale until qualifier semantics are reviewed.
+  questions_for_experts:
+  - How should EFSA result types (e.g., VAL vs LOQ) be represented statistically and
+    visually?
+  - What denominator and treatment of non-detects should be used for residue summaries?
 - id: food-pesticides-coverage
   status: awaiting_human_review
   category: documentary_clarification
@@ -34,6 +55,23 @@ requests:
   - Exclude the distribution until clarified, which would withhold the verified 2024
     evidence.
   required_expertise: EFSA data publication and SSD2 reporting
+  disciplines:
+  - food_toxicology
+  - environmental_statistics
+  representative_examples:
+  - The Zenodo release page describes 2011–2024 collections, but the acquired file
+    contains sampY=2024 throughout and an empty repYear.
+  potential_interpretations:
+  - Describe the snapshot using measured 2024 sampling years, not the full landing-page
+    collection range.
+  - Acquire additional historical releases separately and compare release-specific
+    sampling frames.
+  visualisation_consequences:
+  - Label the observed sampling period explicitly on every chart.
+  - Do not show a multi-year trend from this single-year snapshot.
+  questions_for_experts:
+  - What sampling-frame metadata should accompany EFSA occurrence datasets to make
+    coverage claims valid?
 - id: air-eea-coverage
   status: awaiting_human_review
   category: technical_issue
@@ -54,6 +92,24 @@ requests:
     verified.
   required_expertise: EEA air quality reporting, station coverage and source data
     flags
+  disciplines:
+  - atmospheric_science
+  - environmental_statistics
+  representative_examples:
+  - Roma NO2 pilot extract contains 312 records across 13 Parquet files; the unfiltered
+    summary reported 14 files.
+  - The matched extract includes negative raw values and multiple validity codes.
+  potential_interpretations:
+  - Use the extract as a bounded source-inspection sample, not as a complete coverage
+    denominator.
+  - Separate API filtering behaviour from station completeness and source flags.
+  visualisation_consequences:
+  - Show requested window, returned station records and missingness alongside any
+    map or time series.
+  - Do not use the summary file count as a coverage denominator.
+  questions_for_experts:
+  - What minimum station and period metadata are required before visualising EEA air
+    extracts as monitoring coverage?
 - id: soil-mosaico-status-and-coverage
   status: awaiting_human_review
   category: specialist_review_requirement
@@ -78,6 +134,26 @@ requests:
     are verified.
   required_expertise: ISPRA contaminated-site administrative procedures, territorial
     coverage and licence review
+  disciplines:
+  - soil_science
+  - environmental_law
+  representative_examples:
+  - MOSAICO layer has 17,545 remediation-procedure features; statuses include 3,905
+    Contaminato and 2,641 Potenzialmente contaminato.
+  - Layer is in EPSG:32632, has no release-date property and relies on an ISPRA site-wide
+    legal notice.
+  potential_interpretations:
+  - Treat records as administrative remediation procedures, not confirmed contaminated
+    sites.
+  - Treat status counts as reported procedure records with non-homogeneous territorial
+    coverage.
+  visualisation_consequences:
+  - Use procedure/status wording and show a territorial-coverage caveat.
+  - Do not convert status categories into a national prevalence or risk map.
+  questions_for_experts:
+  - How should Italian remediation-procedure statuses be presented without implying
+    confirmed contamination?
+  - What territorial coverage assessment is needed before comparing regions?
 - id: water-regional-classification-comparability
   status: awaiting_human_review
   category: semantic_interoperability_issue
@@ -104,6 +180,28 @@ requests:
     LIMeco with full ecological status.
   - Pool regions for national counts before verifying coverage and comparability.
   required_expertise: Italian regional WFD/LIMeco reporting and classification crosswalks
+  disciplines:
+  - aquatic_ecology
+  - hydrology
+  representative_examples:
+  - Lazio 2021–2023 files include 110 river, 14 lake, 20 coastal and 6 transitional
+    rows; labels include ND and provisional statuses.
+  - Veneto LIMeco has 5,111 river rows; Veneto groundwater quality has 291 rows; Lazio
+    groundwater has 209 rows including 13 all-null rows.
+  - Regional files mix LIMeco indicators, WFD ecological/chemical classes, groundwater
+    chemical status and different periods.
+  potential_interpretations:
+  - Keep region-, matrix- and period-specific labels until a reviewed crosswalk exists.
+  - Treat LIMeco as a nutrient/oxygen indicator rather than full ecological status.
+  visualisation_consequences:
+  - Use release/region-specific small multiples rather than one national class-colour
+    scale.
+  - Show matrix (river/lake/coastal/transitional/groundwater) and assessment period
+    explicitly.
+  questions_for_experts:
+  - Which regional status labels are semantically equivalent to WFD classes, and under
+    what conditions?
+  - How should provisional and missing (ND) classifications be visualised?
 - id: water-lombardia-qualifiers-units-and-limits
   status: awaiting_human_review
   category: semantic_interoperability_issue
@@ -122,6 +220,26 @@ requests:
   - Treat all values as comparable across parameters and units.
   required_expertise: ARPA Lombardia water-quality chemistry, analytical qualifiers
     and detection limits
+  disciplines:
+  - environmental_chemistry
+  representative_examples:
+  - 'Lombardia surface-water dataset: 226,346 rows, 31 columns, 4 exact duplicate
+    rows; measured dates 2016-01-07 to 2016-12-29.'
+  - Fields include textual/non-numeric values, sign and normalization fields, units,
+    legal limits and attention limits.
+  potential_interpretations:
+  - Preserve raw values, units and qualifier/sign fields; interpret concentrations
+    only after a reviewed parameter/unit/limit mapping.
+  - Treat non-numeric entries as potentially censored or qualified rather than discarding
+    rows.
+  visualisation_consequences:
+  - Disable cross-parameter concentration comparisons until units and qualifiers are
+    mapped.
+  - Display below-limit/qualified values as categories, and show the historical 2016
+    date prominently.
+  questions_for_experts:
+  - What do Lombardia sign, normalization and limit fields mean for censored or qualified
+    results?
 - id: air-national-eea-units-and-sentinels
   status: awaiting_human_review
   category: semantic_interoperability_issue
@@ -143,6 +261,28 @@ requests:
   - Aggregate all pollutants without confirming code identities and units.
   required_expertise: EEA air quality vocabulary, units, validity flags and sentinel
     handling
+  disciplines:
+  - atmospheric_science
+  - environmental_chemistry
+  representative_examples:
+  - 'EEA Italy January 2024 E1a extract: 1,352,057 rows, 12 columns; 88,974 negative
+    values including 87,663 -9999.'
+  - Units include ug.m-3 (1,212,713 rows) and mg.m-3 (139,344 rows); validity values
+    include 1, -1, 2, 3 and -99; verification all 1; pollutant codes numeric.
+  potential_interpretations:
+  - Treat negative/sentinel values and multiple units as source-coded values requiring
+    mapping before physical interpretation.
+  - Verify pollutant codes and validity flags before aggregation or cross-pollutant
+    comparison.
+  visualisation_consequences:
+  - Never plot -9999 as a physical concentration; visualise source flags/validity
+    alongside values.
+  - Show pollutant code/unit mapping status and avoid cross-unit aggregation in charts.
+  questions_for_experts:
+  - What are the valid physical ranges and sentinel/validity-code semantics for EEA
+    E1a pollutants and units?
+  - Which validity and verification flag combinations are suitable for maps and trend
+    visuals?
 - id: mosaic-and-piemonte-licence-scope
   status: awaiting_human_review
   category: regulatory_interpretation
@@ -162,6 +302,26 @@ requests:
   - Assume a site-wide licence applies identically to every download and GIS layer.
   - Exclude public data from local preservation while licence clarification is pending.
   required_expertise: Italian public-sector data licensing and ISPRA/ARPA reuse terms
+  disciplines:
+  - environmental_law
+  representative_examples:
+  - ISPRA site legal notice states CC BY 4.0 unless otherwise indicated; MOSAICO layer
+    metadata has no explicit licence field.
+  - ARPA Piemonte MapServer classification query returns 596 features but service
+    metadata does not state an explicit open licence.
+  potential_interpretations:
+  - Treat reuse terms as unresolved for redistribution/commercial reuse until the
+    publisher confirms layer-specific terms.
+  - Preserve local archival copy with attribution while flagging licence uncertainty
+    in publication metadata.
+  visualisation_consequences:
+  - Display provenance and licence status next to any preview or download.
+  - Withhold public redistribution of unresolved-licence layers until clarified.
+  questions_for_experts:
+  - Does the ISPRA site notice apply to individual WFS layers without a layer-specific
+    licence field?
+  - What reuse terms apply to ARPA Piemonte ArcGIS services without explicit licence
+    metadata?
 - id: cross-domain-identifiers-and-comparisons
   status: awaiting_human_review
   category: semantic_interoperability_issue
@@ -185,6 +345,28 @@ requests:
   - Build a common observation model before Phase 2 review.
   required_expertise: Environmental vocabularies, substance identities, administrative
     geographies and provenance modelling
+  disciplines:
+  - geoinformatics
+  - environmental_statistics
+  representative_examples:
+  - Food pesticide residues, EEA air pollutant codes, regional water parameters and
+    MOSAICO procedure/site identifiers use different code systems, units, matrices
+    and scopes.
+  - Regional station/water-body identifiers and coordinates use different formats
+    (e.g., Gauss-Boaga, WGS84, comma decimals).
+  potential_interpretations:
+  - Keep datasets independently queryable and treat cross-domain links as reviewed
+    hypotheses only.
+  - Use explicit provenance and identifier-mapping proposals rather than automatic
+    joins or composite indices.
+  visualisation_consequences:
+  - Prevent silent overlays or joins across domains; show source-specific layers and
+    mapping-status badges.
+  - Do not display a composite environmental score before reviewed crosswalks.
+  questions_for_experts:
+  - Which authoritative vocabularies and geographic identifiers should be used for
+    cross-domain joins?
+  - What provenance and uncertainty metadata must accompany any proposed crosswalk?
 - id: water-pesticides-and-pfas-qualifiers
   status: awaiting_human_review
   category: scientific_methodology
@@ -212,6 +394,28 @@ requests:
     sums.
   required_expertise: ARPA Veneto water chemistry, pesticide/PFAS analytical qualifiers,
     units and censoring conventions
+  disciplines:
+  - environmental_chemistry
+  - aquatic_ecology
+  representative_examples:
+  - 'ARPA Veneto river pesticide file: 64,053 rows, 113 columns, including 16,902
+    populated rows and 47,151 all-empty rows; lake file has 847 rows.'
+  - PFAS ODS has 16,204 data rows and 55 columns with qualifiers such as `< LOQ`,
+    `<10`, `(-)`, mixed compounds, matrices and units.
+  potential_interpretations:
+  - Preserve raw qualifiers, units, matrix and empty rows; compute concentrations
+    only from reviewed numeric entries.
+  - Document any rule for excluding all-empty rows before analysis rather than silently
+    dropping them.
+  visualisation_consequences:
+  - Show censored/qualified results as categories and separate compounds, matrices
+    and units.
+  - Display populated vs all-empty row counts or exclusion rules in quality notes.
+  questions_for_experts:
+  - How should ARPA Veneto pesticide and PFAS censoring qualifiers and `<` values
+    be interpreted statistically?
+  - What units and compound sums are comparable across water matrices and sampling
+    periods?
 - id: lazio-air-network-and-drinking-water-scope
   status: awaiting_human_review
   category: documentary_clarification
@@ -237,6 +441,27 @@ requests:
     and context.
   required_expertise: ARPA Lazio air monitoring network metadata and radiological
     drinking-water reporting
+  disciplines:
+  - atmospheric_science
+  - environmental_chemistry
+  representative_examples:
+  - Lazio 2024 air resource has 54 stations and 9 columns (station code, type, coordinates),
+    with no pollutant observations.
+  - Drinking-water radioactivity CSV has 392 rows, 21 columns, Latin-1 source characters
+    and fields for radionuclide, MAR, activity, unit, uncertainty and sampling context.
+  potential_interpretations:
+  - Treat the air file as monitoring-network metadata only, not air-quality measurements.
+  - Preserve radioactivity raw values, inequality/qualifier fields and uncertainties
+    until reviewed.
+  visualisation_consequences:
+  - Show air station locations separately from pollutant measurements and avoid implying
+    network completeness.
+  - Show radioactivity qualifiers/uncertainty and avoid compliance conclusions.
+  questions_for_experts:
+  - What quality and uncertainty fields are required before visualising drinking-water
+    radioactivity results?
+  - What does the Lazio air station registry imply about active network coverage in
+    2024?
 - id: wastewater-register-scope-and-licence
   status: awaiting_human_review
   category: regulatory_interpretation
@@ -257,6 +482,24 @@ requests:
   - Interpret plant counts or design capacity as treatment performance.
   required_expertise: ARPA Veneto wastewater treatment reporting, plant registers
     and licence attribution
+  disciplines:
+  - environmental_law
+  - environmental_statistics
+  representative_examples:
+  - 'ARPA Veneto public treatment-plant register: 454 rows, 17 columns, January 2024,
+    CC BY 3.0.'
+  - Fields include plant classification, equivalent inhabitants, discharge type/body
+    and plant/discharge status; no treatment-performance measurements.
+  potential_interpretations:
+  - Treat the file as an administrative/technical plant register, not compliance or
+    treatment-performance data.
+  - Preserve CC BY 3.0 attribution separately from newer ARPAV CC BY 4.0 datasets.
+  visualisation_consequences:
+  - Map plant locations/status separately from performance or compliance indicators.
+  - Avoid rankings or compliance maps based on plant counts or design capacity.
+  questions_for_experts:
+  - Which register fields can legitimately support service-coverage or treatment-performance
+    visualisations?
 - id: regional-socrata-duplicates-and-long-format
   status: awaiting_human_review
   category: semantic_interoperability_issue
@@ -288,3 +531,29 @@ requests:
     mappings.
   required_expertise: ARPA FVG and ARPA Lombardia monitoring data management and analytical
     chemistry
+  disciplines:
+  - environmental_statistics
+  - environmental_chemistry
+  - geoinformatics
+  representative_examples:
+  - 'FVG NO2: 311,169 rows, 113,458 exact duplicate rows; one sample date 2023-09-29
+    appears repeated up to 45 times for certain station/hour/value rows.'
+  - 'Lombardia groundwater 2013: 81,605 rows with 39 exact duplicates; Lombardia analytical
+    groundwater: 64,536 rows with 89 exact duplicates.'
+  - FVG groundwater/surface-water/coastal/sediment datasets have 518,643 / 959,573
+    / 277,147 / 5,577 long-format rows mixing CAS, parameter, unit, matrix and result
+    fields.
+  potential_interpretations:
+  - Preserve all raw rows and duplicate counts; investigate source publication behaviour
+    before deduplicating.
+  - Treat long-format chemistry rows as source-specific observations requiring reviewed
+    parameter/unit/matrix mappings.
+  visualisation_consequences:
+  - Show both raw and distinct row counts where duplicates affect visual weight; do
+    not silently deduplicate.
+  - Do not aggregate or pivot across units/parameters/matrices without reviewed mappings.
+  questions_for_experts:
+  - Are repeated Socrata rows genuine repeated observations or publication artifacts,
+    and what evidence distinguishes them?
+  - What preprocessing and aggregation rules are valid for FVG/Lombardia long-format
+    chemistry?

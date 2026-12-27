@@ -1,0 +1,723 @@
+- publisher: GRINS project (Italy)
+  landing_page: https://zenodo.org/records/17605148
+  documentation_url: https://github.com/GRINS-Spoke0-WP2/AQ-EEA
+  domain: air
+  matrix: ambient air
+  geographic_coverage: Italy — GRINS AQCLIM monitoring station locations
+  formats: &id001
+  - CSV
+  license: CC-BY-4.0
+  access_status: verified_headers
+  last_verified: '2026-12-27'
+  human_review_required: true
+  id: grins-aqclim-station-registry
+  name: GRINS AQCLIM — monitoring station registry
+  dataset_type: monitoring network station metadata
+  temporal_coverage: Station registry accompanying the 2013–2023 GRINS AQCLIM release;
+    exact snapshot date not stated
+  attribution: GRINS project — Station_registry_information.CSV, Zenodo record 17605148,
+    CC BY 4.0
+  access_notes: Zenodo API record 17605148 returned CC BY 4.0, DOI 10.5281/zenodo.17605148,
+    file size 78,837 bytes and MD5 170b42e3c89f6724468b6c6f3a3036a8 on 2026-12-27.
+  limitations:
+  - Station metadata must be matched to observations by station code after reviewing
+    code definitions and coordinate reference.
+  - The station registry does not itself contain pollutant measurements.
+  distribution:
+    url: https://zenodo.org/records/17605148/files/Station_registry_information.CSV?download=1
+    filename: Station_registry_information.CSV
+    format: csv
+    size_bytes: 78837
+    publisher_md5: 170b42e3c89f6724468b6c6f3a3036a8
+    authentication: none
+    subset: Station_registry_information.CSV from Zenodo record 17605148
+- publisher: GRINS project (Italy)
+  landing_page: https://zenodo.org/records/17605148
+  documentation_url: https://github.com/GRINS-Spoke0-WP2/AQ-EEA
+  domain: cross-domain
+  matrix: territorial identifiers and municipal metadata
+  geographic_coverage: Italy — GRINS AQCLIM monitoring station locations
+  formats:
+  - CSV
+  license: CC-BY-4.0
+  access_status: verified_headers
+  last_verified: '2026-12-27'
+  human_review_required: true
+  id: grins-aqclim-lau-metadata
+  name: GRINS AQCLIM — LAU metadata for Italian municipal aggregation
+  dataset_type: territorial and administrative metadata
+  temporal_coverage: Metadata accompanying the GRINS AQCLIM/LAU release; exact reference
+    period not stated in record metadata
+  attribution: GRINS project — metadata_GRINS_LAUs.csv, Zenodo record 17605148, CC
+    BY 4.0
+  access_notes: Zenodo API record 17605148 returned CC BY 4.0, DOI 10.5281/zenodo.17605148,
+    file size 558,556 bytes and MD5 de2f5f1e784492ecdf7954742f0bab99 on 2026-12-27.
+  limitations:
+  - LAU metadata supports territorial aggregation but does not establish administrative-boundary
+    geometry or official statistical validity.
+  - LAU identifiers and names require review before joins with ISTAT or regional datasets.
+  distribution:
+    url: https://zenodo.org/records/17605148/files/metadata_GRINS_LAUs.csv?download=1
+    filename: metadata_GRINS_LAUs.csv
+    format: csv
+    size_bytes: 558556
+    publisher_md5: de2f5f1e784492ecdf7954742f0bab99
+    authentication: none
+    subset: metadata_GRINS_LAUs.csv from Zenodo record 17605148
+- publisher: GRINS project (Italy)
+  landing_page: https://zenodo.org/records/17605148
+  documentation_url: https://github.com/GRINS-Spoke0-WP2/AQ-EEA
+  domain: air
+  matrix: ambient air
+  geographic_coverage: Italy — GRINS AQCLIM monitoring station locations
+  formats: *id001
+  license: CC-BY-4.0
+  access_status: verified_headers
+  last_verified: '2026-12-27'
+  human_review_required: true
+  id: grins-aqclim-2013-2014
+  name: GRINS AQCLIM — daily air-quality and climate statistics, 2013–2014
+  dataset_type: derived daily air-quality and climate summary statistics
+  temporal_coverage: 2013–2014
+  attribution: GRINS project — GRINS_AQCLIM_points_Italy_y20132014.csv, Zenodo record
+    17605148, CC BY 4.0
+  access_notes: Zenodo API record 17605148 returned CC BY 4.0, DOI 10.5281/zenodo.17605148,
+    file size 179,147,466 bytes and MD5 7339c403896d6641ad6ad161ce54c2cd on 2026-12-27.
+  limitations:
+  - Daily summary statistics are derived from ARPA/EEA air-quality observations and
+    Copernicus climate variables; they are not raw regulatory station observations.
+  - The release documentation describes processing and gap handling; preserve raw
+    cells and review unit, imputation and station-coverage documentation before analysis.
+  - Columns mix air-quality summaries (AQ_) and climate variables (CL_); do not compare
+    or aggregate across variables without reviewed definitions.
+  distribution:
+    url: https://zenodo.org/records/17605148/files/GRINS_AQCLIM_points_Italy_y20132014.csv?download=1
+    filename: GRINS_AQCLIM_points_Italy_y20132014.csv
+    format: csv
+    size_bytes: 179147466
+    publisher_md5: 7339c403896d6641ad6ad161ce54c2cd
+    authentication: none
+    subset: GRINS_AQCLIM_points_Italy_y20132014.csv — GRINS AQCLIM daily statistics,
+      2013–2014
+- publisher: GRINS project (Italy)
+  landing_page: https://zenodo.org/records/17605148
+  documentation_url: https://github.com/GRINS-Spoke0-WP2/AQ-EEA
+  domain: air
+  matrix: ambient air
+  geographic_coverage: Italy — GRINS AQCLIM monitoring station locations
+  formats: *id001
+  license: CC-BY-4.0
+  access_status: verified_headers
+  last_verified: '2026-12-27'
+  human_review_required: true
+  id: grins-aqclim-2015-2016
+  name: GRINS AQCLIM — daily air-quality and climate statistics, 2015–2016
+  dataset_type: derived daily air-quality and climate summary statistics
+  temporal_coverage: 2015–2016
+  attribution: GRINS project — GRINS_AQCLIM_points_Italy_y20152016.csv, Zenodo record
+    17605148, CC BY 4.0
+  access_notes: Zenodo API record 17605148 returned CC BY 4.0, DOI 10.5281/zenodo.17605148,
+    file size 194,023,032 bytes and MD5 8989a8eff6d5eedaf351963aba533985 on 2026-12-27.
+  limitations:
+  - Daily summary statistics are derived from ARPA/EEA air-quality observations and
+    Copernicus climate variables; they are not raw regulatory station observations.
+  - The release documentation describes processing and gap handling; preserve raw
+    cells and review unit, imputation and station-coverage documentation before analysis.
+  - Columns mix air-quality summaries (AQ_) and climate variables (CL_); do not compare
+    or aggregate across variables without reviewed definitions.
+  distribution:
+    url: https://zenodo.org/records/17605148/files/GRINS_AQCLIM_points_Italy_y20152016.csv?download=1
+    filename: GRINS_AQCLIM_points_Italy_y20152016.csv
+    format: csv
+    size_bytes: 194023032
+    publisher_md5: 8989a8eff6d5eedaf351963aba533985
+    authentication: none
+    subset: GRINS_AQCLIM_points_Italy_y20152016.csv — GRINS AQCLIM daily statistics,
+      2015–2016
+- publisher: GRINS project (Italy)
+  landing_page: https://zenodo.org/records/17605148
+  documentation_url: https://github.com/GRINS-Spoke0-WP2/AQ-EEA
+  domain: air
+  matrix: ambient air
+  geographic_coverage: Italy — GRINS AQCLIM monitoring station locations
+  formats: *id001
+  license: CC-BY-4.0
+  access_status: verified_headers
+  last_verified: '2026-12-27'
+  human_review_required: true
+  id: grins-aqclim-2017-2018
+  name: GRINS AQCLIM — daily air-quality and climate statistics, 2017–2018
+  dataset_type: derived daily air-quality and climate summary statistics
+  temporal_coverage: 2017–2018
+  attribution: GRINS project — GRINS_AQCLIM_points_Italy_y20172018.csv, Zenodo record
+    17605148, CC BY 4.0
+  access_notes: Zenodo API record 17605148 returned CC BY 4.0, DOI 10.5281/zenodo.17605148,
+    file size 200,911,846 bytes and MD5 37952b7bb4c353e6c9673ee46c3355e9 on 2026-12-27.
+  limitations:
+  - Daily summary statistics are derived from ARPA/EEA air-quality observations and
+    Copernicus climate variables; they are not raw regulatory station observations.
+  - The release documentation describes processing and gap handling; preserve raw
+    cells and review unit, imputation and station-coverage documentation before analysis.
+  - Columns mix air-quality summaries (AQ_) and climate variables (CL_); do not compare
+    or aggregate across variables without reviewed definitions.
+  distribution:
+    url: https://zenodo.org/records/17605148/files/GRINS_AQCLIM_points_Italy_y20172018.csv?download=1
+    filename: GRINS_AQCLIM_points_Italy_y20172018.csv
+    format: csv
+    size_bytes: 200911846
+    publisher_md5: 37952b7bb4c353e6c9673ee46c3355e9
+    authentication: none
+    subset: GRINS_AQCLIM_points_Italy_y20172018.csv — GRINS AQCLIM daily statistics,
+      2017–2018
+- publisher: GRINS project (Italy)
+  landing_page: https://zenodo.org/records/17605148
+  documentation_url: https://github.com/GRINS-Spoke0-WP2/AQ-EEA
+  domain: air
+  matrix: ambient air
+  geographic_coverage: Italy — GRINS AQCLIM monitoring station locations
+  formats: *id001
+  license: CC-BY-4.0
+  access_status: verified_headers
+  last_verified: '2026-12-27'
+  human_review_required: true
+  id: grins-aqclim-2019-2020
+  name: GRINS AQCLIM — daily air-quality and climate statistics, 2019–2020
+  dataset_type: derived daily air-quality and climate summary statistics
+  temporal_coverage: 2019–2020
+  attribution: GRINS project — GRINS_AQCLIM_points_Italy_y20192020.csv, Zenodo record
+    17605148, CC BY 4.0
+  access_notes: Zenodo API record 17605148 returned CC BY 4.0, DOI 10.5281/zenodo.17605148,
+    file size 205,616,090 bytes and MD5 50002b86d68ffe54161b05c530f8f76e on 2026-12-27.
+  limitations:
+  - Daily summary statistics are derived from ARPA/EEA air-quality observations and
+    Copernicus climate variables; they are not raw regulatory station observations.
+  - The release documentation describes processing and gap handling; preserve raw
+    cells and review unit, imputation and station-coverage documentation before analysis.
+  - Columns mix air-quality summaries (AQ_) and climate variables (CL_); do not compare
+    or aggregate across variables without reviewed definitions.
+  distribution:
+    url: https://zenodo.org/records/17605148/files/GRINS_AQCLIM_points_Italy_y20192020.csv?download=1
+    filename: GRINS_AQCLIM_points_Italy_y20192020.csv
+    format: csv
+    size_bytes: 205616090
+    publisher_md5: 50002b86d68ffe54161b05c530f8f76e
+    authentication: none
+    subset: GRINS_AQCLIM_points_Italy_y20192020.csv — GRINS AQCLIM daily statistics,
+      2019–2020
+- publisher: GRINS project (Italy)
+  landing_page: https://zenodo.org/records/17605148
+  documentation_url: https://github.com/GRINS-Spoke0-WP2/AQ-EEA
+  domain: air
+  matrix: ambient air
+  geographic_coverage: Italy — GRINS AQCLIM monitoring station locations
+  formats: *id001
+  license: CC-BY-4.0
+  access_status: verified_headers
+  last_verified: '2026-12-27'
+  human_review_required: true
+  id: grins-aqclim-2021-2022
+  name: GRINS AQCLIM — daily air-quality and climate statistics, 2021–2022
+  dataset_type: derived daily air-quality and climate summary statistics
+  temporal_coverage: 2021–2022
+  attribution: GRINS project — GRINS_AQCLIM_points_Italy_y20212022.csv, Zenodo record
+    17605148, CC BY 4.0
+  access_notes: Zenodo API record 17605148 returned CC BY 4.0, DOI 10.5281/zenodo.17605148,
+    file size 199,518,781 bytes and MD5 54e91039b64f433609934ac166519aea on 2026-12-27.
+  limitations:
+  - Daily summary statistics are derived from ARPA/EEA air-quality observations and
+    Copernicus climate variables; they are not raw regulatory station observations.
+  - The release documentation describes processing and gap handling; preserve raw
+    cells and review unit, imputation and station-coverage documentation before analysis.
+  - Columns mix air-quality summaries (AQ_) and climate variables (CL_); do not compare
+    or aggregate across variables without reviewed definitions.
+  distribution:
+    url: https://zenodo.org/records/17605148/files/GRINS_AQCLIM_points_Italy_y20212022.csv?download=1
+    filename: GRINS_AQCLIM_points_Italy_y20212022.csv
+    format: csv
+    size_bytes: 199518781
+    publisher_md5: 54e91039b64f433609934ac166519aea
+    authentication: none
+    subset: GRINS_AQCLIM_points_Italy_y20212022.csv — GRINS AQCLIM daily statistics,
+      2021–2022
+- publisher: GRINS project (Italy)
+  landing_page: https://zenodo.org/records/17605148
+  documentation_url: https://github.com/GRINS-Spoke0-WP2/AQ-EEA
+  domain: air
+  matrix: ambient air
+  geographic_coverage: Italy — GRINS AQCLIM monitoring station locations
+  formats: *id001
+  license: CC-BY-4.0
+  access_status: verified_headers
+  last_verified: '2026-12-27'
+  human_review_required: true
+  id: grins-aqclim-2023
+  name: GRINS AQCLIM — daily air-quality and climate statistics, 2023
+  dataset_type: derived daily air-quality and climate summary statistics
+  temporal_coverage: '2023'
+  attribution: GRINS project — GRINS_AQCLIM_points_Italy_y2023.csv, Zenodo record
+    17605148, CC BY 4.0
+  access_notes: Zenodo API record 17605148 returned CC BY 4.0, DOI 10.5281/zenodo.17605148,
+    file size 93,279,418 bytes and MD5 508a6f0826a94da7d2dd85b83cb4379f on 2026-12-27.
+  limitations:
+  - Daily summary statistics are derived from ARPA/EEA air-quality observations and
+    Copernicus climate variables; they are not raw regulatory station observations.
+  - The release documentation describes processing and gap handling; preserve raw
+    cells and review unit, imputation and station-coverage documentation before analysis.
+  - Columns mix air-quality summaries (AQ_) and climate variables (CL_); do not compare
+    or aggregate across variables without reviewed definitions.
+  distribution:
+    url: https://zenodo.org/records/17605148/files/GRINS_AQCLIM_points_Italy_y2023.csv?download=1
+    filename: GRINS_AQCLIM_points_Italy_y2023.csv
+    format: csv
+    size_bytes: 93279418
+    publisher_md5: 508a6f0826a94da7d2dd85b83cb4379f
+    authentication: none
+    subset: GRINS_AQCLIM_points_Italy_y2023.csv — GRINS AQCLIM daily statistics, 2023
+- id: ispra-emissioni-pol-nfr-2026
+  name: ISPRA — national atmospheric pollutant emission inventory, NFR series 1990–2024
+    (2026 submission)
+  publisher: ISPRA — Italian Institute for Environmental Protection and Research
+  landing_page: https://emissioni.sina.isprambiente.it/serie-storiche-emissioni-nazionali-inquinanti-atmosferici/
+  documentation_url: https://emissioni.sina.isprambiente.it/informative-inventory-report/
+  domain: air
+  matrix: national atmospheric emissions
+  dataset_type: national emission inventory estimates
+  geographic_coverage: Italy — national totals by NFR reporting categories
+  temporal_coverage: 1990–2024 (ISPRA page and NFR 2026 series)
+  formats:
+  - XLSX
+  license: CC-BY-4.0
+  attribution: ISPRA — Sezione Emissioni in atmosfera, Emissioni-POL-NFR-2026.xlsx,
+    DOI 10.83023/it-pol
+  access_status: verified_headers
+  last_verified: '2026-12-27'
+  human_review_required: true
+  access_notes: ISPRA page links Emissioni-POL-NFR-2026.xlsx (1,844,030 bytes). The
+    host returns 403 to HEAD but 206 to a bounded GET Range preflight, so preflight_mode
+    is range_get. ISPRA site legal notice states CC BY 4.0 unless otherwise indicated.
+  limitations:
+  - National inventory estimates, not direct measurements; they depend on emission
+    models, activity data and emission factors.
+  - Preserve sector, pollutant, unit and NFR/SNAP fields; do not compare with facility-level
+    PRTR or regional inventories without reviewed definitions.
+  - The workbook has 36 worksheets; the profiler selects the first non-cover year sheet (1990)
+    and records all worksheet names, but does not profile every year sheet.
+  distribution:
+    url: https://emissioni.sina.isprambiente.it/wp-content/uploads/2026/04/Emissioni-POL-NFR-2026.xlsx
+    filename: Emissioni-POL-NFR-2026.xlsx
+    format: xlsx
+    size_bytes: 1844030
+    authentication: none
+    preflight_mode: range_get
+    subset: Emissioni-POL-NFR-2026.xlsx — national NFR emission series 1990–2024
+- id: ispra-emissioni-ghg-crt-2026
+  name: ISPRA — national greenhouse gas inventory Common Reporting Tables 1990–2024
+    (2026 submission)
+  publisher: ISPRA — Italian Institute for Environmental Protection and Research
+  landing_page: https://emissioni.sina.isprambiente.it/serie-storiche-delle-emissioni-ghg-in-atmosfera/
+  documentation_url: https://emissioni.sina.isprambiente.it/inventario-nazionale/
+  domain: air
+  matrix: national greenhouse gas emissions
+  dataset_type: national greenhouse gas inventory tables
+  geographic_coverage: Italy — Common Reporting Tables submitted to UNFCCC
+  temporal_coverage: 1990–2024 (annual XLSX workbooks in 2026 submission)
+  formats:
+  - ZIP
+  - XLSX
+  license: CC-BY-4.0
+  attribution: ISPRA — Sezione Emissioni in atmosfera, Emissioni-GHG-CRT-2026.zip,
+    DOI 10.83023/it-ghgs
+  access_status: verified_headers
+  last_verified: '2026-12-27'
+  human_review_required: true
+  access_notes: ISPRA page links Emissioni-GHG-CRT-2026.zip (38,161,772 bytes); it
+    contains 36 XLSX workbooks for 1990–2024 plus a cover workbook. The host returns
+    403 to HEAD but 206 to a bounded GET Range preflight, so preflight_mode is range_get.
+    ISPRA site legal notice states CC BY 4.0 unless otherwise indicated.
+  limitations:
+  - National greenhouse gas inventory estimates, not direct measurements; workbook
+    structure and sheet definitions require review before aggregation.
+  - Each annual workbook has 61 worksheets; the profiler selects the first non-cover
+    data sheet (Table1) and records all worksheet names, but does not profile every table.
+  distribution:
+    url: https://emissioni.sina.isprambiente.it/wp-content/uploads/2026/04/Emissioni-GHG-CRT-2026.zip
+    filename: Emissioni-GHG-CRT-2026.zip
+    format: zip
+    size_bytes: 38161772
+    authentication: none
+    preflight_mode: range_get
+    subset: Emissioni-GHG-CRT-2026.zip — Italy Common Reporting Tables 1990–2024
+- id: ispra-consumo-suolo-2026-dati-principali
+  name: ISPRA/SNPA — land consumption main indicators 2026
+  publisher: ISPRA / Sistema Nazionale per la Protezione dell'Ambiente (SNPA)
+  landing_page: https://www.isprambiente.gov.it/it/attivita/suolo-e-territorio/suolo/il-consumo-di-suolo/i-dati-sul-consumo-di-suolo
+  domain: soil
+  matrix: land consumption and land cover change
+  dataset_type: official land-consumption indicators
+  geographic_coverage: Italy — national, regional, provincial and municipal indicator
+    file
+  temporal_coverage: 2026 report/data release; historical years included in the indicator
+    series per ISPRA description
+  formats:
+  - XLSX
+  license: CC-BY-4.0
+  attribution: ISPRA / SNPA — Consumo di suolo 2026, dati principali (CC BY 4.0 per
+    ISPRA site legal notice)
+  access_status: verified_headers
+  last_verified: '2026-12-27'
+  human_review_required: true
+  access_notes: ISPRA page links consumo_suolo_2026_dati_principali-1.xlsx (1,725,572
+    bytes) hosted on snpa.it. ISPRA site legal notice states CC BY 4.0 unless otherwise
+    indicated; the SNPA file host did not expose a separate licence page in this check,
+    so licence provenance is documented with this caveat.
+  limitations:
+  - Indicators are produced from official land-cover/consumption monitoring and may
+    be revised; preserve release-year metadata and all original indicator fields.
+  - The file is an indicator spreadsheet, not the full land-consumption cartography;
+    geometry and municipal boundary crosswalks are not included.
+  - The workbook has 4 worksheets; the profiler selects Comuni_2006_2025 (municipal indicators)
+    and records all worksheet names, but does not individually profile the Province and Regioni aggregates.
+  distribution:
+    url: https://www.snpambiente.it/wp-content/uploads/2026/10/consumo_suolo_2026_dati_principali-1.xlsx
+    filename: consumo_suolo_2026_dati_principali-1.xlsx
+    format: xlsx
+    size_bytes: 1725572
+    authentication: none
+    subset: consumo_suolo_2026_dati_principali-1.xlsx — main land consumption indicators
+- id: ispra-catasto-rifiuti-urbani-comunale-2024
+  name: ISPRA — municipal waste production and separate collection, 2024
+  publisher: ISPRA — Catasto Nazionale Rifiuti
+  landing_page: https://www.catasto-rifiuti.isprambiente.it/index.php?pg=downloadComune
+  domain: industrial
+  matrix: municipal waste generation and separate collection
+  dataset_type: municipal waste statistics and administrative data
+  geographic_coverage: Italy — all municipalities
+  temporal_coverage: '2024'
+  formats:
+  - CSV
+  license: CC-BY-4.0
+  attribution: ISPRA — Catasto Nazionale Rifiuti, produzione e raccolta differenziata
+    su scala comunale, anno 2024 (CC BY 4.0 per ISPRA site legal notice)
+  access_status: verified_headers
+  last_verified: '2026-12-27'
+  human_review_required: true
+  access_notes: ISPRA download page links getDettaglioComunale.csv.php?aa=2024. The
+    CSV has a title preamble line, semicolon field delimiter, UTF-8 BOM, leading tabs
+    in municipality rows and comma decimals; profiling uses csv_profile skip_rows=1
+    and delimiter=';'. ISPRA site legal notice states CC BY 4.0 unless otherwise indicated.
+  limitations:
+  - Municipal waste statistics are administrative declarations, not direct measurements;
+    preserve source `-` and formatting and verify calculation notes.
+  - The source file has a title preamble, trailing semicolons and some ragged rows;
+    raw bytes are preserved and profiling normalizes only the temporary profiling
+    representation.
+  distribution:
+    url: https://www.catasto-rifiuti.isprambiente.it/get/getDettaglioComunale.csv.php?aa=2024
+    filename: ISPRA_RUComunali_2024.csv
+    format: csv
+    authentication: none
+    csv_profile:
+      skip_rows: 1
+      delimiter: ;
+    subset: Municipal waste production and separate collection, year 2024, all municipalities
+- id: istat-limiti-amministrativi-2026-generalizzati
+  name: ISTAT — generalized administrative boundaries for statistical purposes, 1
+    January 2026
+  publisher: ISTAT — Istituto Nazionale di Statistica
+  landing_page: https://www.istat.it/notizia/confini-delle-unita-amministrative-a-fini-statistici-al-1-gennaio-2018-2/
+  documentation_url: https://geodati.gov.it/geoportale/visualizzazione-metadati/scheda-metadati?metadataid=istat%3A000021%3A20230411%3A123418
+  domain: cross-domain
+  matrix: administrative and territorial boundaries
+  dataset_type: official territorial boundaries
+  geographic_coverage: Italy — regions, provinces/metropolitan cities, municipalities
+    and geographic partitions
+  temporal_coverage: 2026-01-01 reference date
+  formats:
+  - ZIP
+  - Shapefile
+  - DBF
+  license: CC-BY-4.0
+  attribution: ISTAT — Limiti amministrativi correnti, generalized version 2026, CC
+    BY 4.0
+  access_status: verified_headers
+  last_verified: '2026-12-27'
+  human_review_required: true
+  access_notes: RNDT metadata for istat:000021:20230411:123418 lists CC BY 4.0 and
+    the generalized 2026 ZIP URL. ZIP is 10,450,609 bytes and contains four shapefiles
+    (municipalities, provinces/metropolitan cities, regions, geographic partitions)
+    with DBF attribute tables. DBF tables are profiled; companion geometry files are
+    retained raw and not geometrically profiled.
+  limitations:
+  - Generalized boundaries are intended for thematic mapping; do not use them as cadastral
+    or surveying geometry.
+  - Attribute tables preserve ISTAT codes and names; geometry bounds/CRS are not yet
+    profiled by the hub.
+  distribution:
+    url: https://www.istat.it/storage/cartografia/confini_amministrativi/generalizzati/2026/Limiti01012026_g.zip
+    filename: Limiti01012026_g.zip
+    format: zip
+    size_bytes: 10450609
+    crs: EPSG:32632
+    authentication: none
+    subset: Limiti01012026_g.zip — generalized administrative boundaries, 2026
+- publisher: Italian Ministry of Health (via EFSA Knowledge Junction on Zenodo)
+  landing_page: https://zenodo.org/records/24262120
+  documentation_url: https://doi.org/10.2903/sp.efsa.2025.EN-9245
+  domain: food
+  matrix: food and feed chemical contaminants
+  dataset_type: observed occurrence measurements
+  geographic_coverage: Italy — national chemical contaminant testing programmes
+  formats: &id002
+  - ZIP
+  - CSV
+  license: CC-BY-4.0
+  access_status: verified_headers
+  last_verified: '2026-12-27'
+  human_review_required: true
+  id: efsa-chemical-contaminants-it-2019
+  name: EFSA — Italian chemical contaminant occurrence data, 2019 collection
+  temporal_coverage: Sampling/collection period associated with OCC_CHEMMON2020_IT_2019.ZIP;
+    verify exact sampling years in the file
+  attribution: Italian Ministry of Health — OCC_CHEMMON2020_IT_2019.ZIP, EFSA Knowledge
+    Junction Zenodo record 24262120, CC BY 4.0
+  access_notes: Zenodo API record 24262120 returned creator Ministry of Health, CC
+    BY 4.0, DOI 10.5281/zenodo.24262120, file size 94,517 bytes and MD5 1c1f63308367d96f3f1529d9ec1c408f
+    on 2026-12-27.
+  limitations:
+  - Occurrence data are not risk assessments or compliance determinations; preserve
+    qualifiers, units, matrices and sampling context.
+  - Zenodo collection and sampling years in filenames may differ; verify actual periods
+    and SSD2 fields in the downloaded archive.
+  - Some archives may contain multiple tables or formats; raw ZIP contents are preserved
+    and profiling reports supported members.
+  distribution:
+    url: https://zenodo.org/records/24262120/files/OCC_CHEMMON2020_IT_2019.ZIP?download=1
+    filename: OCC_CHEMMON2020_IT_2019.ZIP
+    format: zip
+    size_bytes: 94517
+    publisher_md5: 1c1f63308367d96f3f1529d9ec1c408f
+    authentication: none
+    subset: OCC_CHEMMON2020_IT_2019.ZIP — Italian chemical contaminant occurrence
+      data
+- publisher: Italian Ministry of Health (via EFSA Knowledge Junction on Zenodo)
+  landing_page: https://zenodo.org/records/24262120
+  documentation_url: https://doi.org/10.2903/sp.efsa.2025.EN-9245
+  domain: food
+  matrix: food and feed chemical contaminants
+  dataset_type: observed occurrence measurements
+  geographic_coverage: Italy — national chemical contaminant testing programmes
+  formats: *id002
+  license: CC-BY-4.0
+  access_status: verified_headers
+  last_verified: '2026-12-27'
+  human_review_required: true
+  id: efsa-chemical-contaminants-it-2020
+  name: EFSA — Italian chemical contaminant occurrence data, 2020 collection
+  temporal_coverage: Sampling/collection period associated with OCC_CHEMMON2021_IT_2020.ZIP;
+    verify exact sampling years in the file
+  attribution: Italian Ministry of Health — OCC_CHEMMON2021_IT_2020.ZIP, EFSA Knowledge
+    Junction Zenodo record 24262120, CC BY 4.0
+  access_notes: Zenodo API record 24262120 returned creator Ministry of Health, CC
+    BY 4.0, DOI 10.5281/zenodo.24262120, file size 1,210,063 bytes and MD5 b180ad627a9c342aa1e261a161efe71b
+    on 2026-12-27.
+  limitations:
+  - Occurrence data are not risk assessments or compliance determinations; preserve
+    qualifiers, units, matrices and sampling context.
+  - Zenodo collection and sampling years in filenames may differ; verify actual periods
+    and SSD2 fields in the downloaded archive.
+  - Some archives may contain multiple tables or formats; raw ZIP contents are preserved
+    and profiling reports supported members.
+  distribution:
+    url: https://zenodo.org/records/24262120/files/OCC_CHEMMON2021_IT_2020.ZIP?download=1
+    filename: OCC_CHEMMON2021_IT_2020.ZIP
+    format: zip
+    size_bytes: 1210063
+    publisher_md5: b180ad627a9c342aa1e261a161efe71b
+    authentication: none
+    subset: OCC_CHEMMON2021_IT_2020.ZIP — Italian chemical contaminant occurrence
+      data
+- publisher: Italian Ministry of Health (via EFSA Knowledge Junction on Zenodo)
+  landing_page: https://zenodo.org/records/24262120
+  documentation_url: https://doi.org/10.2903/sp.efsa.2025.EN-9245
+  domain: food
+  matrix: food and feed chemical contaminants
+  dataset_type: observed occurrence measurements
+  geographic_coverage: Italy — national chemical contaminant testing programmes
+  formats: *id002
+  license: CC-BY-4.0
+  access_status: verified_headers
+  last_verified: '2026-12-27'
+  human_review_required: true
+  id: efsa-chemical-contaminants-it-2020-rev
+  name: EFSA — Italian chemical contaminant occurrence data, 2020-rev collection
+  temporal_coverage: Sampling/collection period associated with OCC_CHEMMON2022_IT_2020.ZIP;
+    verify exact sampling years in the file
+  attribution: Italian Ministry of Health — OCC_CHEMMON2022_IT_2020.ZIP, EFSA Knowledge
+    Junction Zenodo record 24262120, CC BY 4.0
+  access_notes: Zenodo API record 24262120 returned creator Ministry of Health, CC
+    BY 4.0, DOI 10.5281/zenodo.24262120, file size 9,876 bytes and MD5 5cf2a96723debe10bf938272efe8ebd5
+    on 2026-12-27.
+  limitations:
+  - Occurrence data are not risk assessments or compliance determinations; preserve
+    qualifiers, units, matrices and sampling context.
+  - Zenodo collection and sampling years in filenames may differ; verify actual periods
+    and SSD2 fields in the downloaded archive.
+  - Some archives may contain multiple tables or formats; raw ZIP contents are preserved
+    and profiling reports supported members.
+  distribution:
+    url: https://zenodo.org/records/24262120/files/OCC_CHEMMON2022_IT_2020.ZIP?download=1
+    filename: OCC_CHEMMON2022_IT_2020.ZIP
+    format: zip
+    size_bytes: 9876
+    publisher_md5: 5cf2a96723debe10bf938272efe8ebd5
+    authentication: none
+    subset: OCC_CHEMMON2022_IT_2020.ZIP — Italian chemical contaminant occurrence
+      data
+- publisher: Italian Ministry of Health (via EFSA Knowledge Junction on Zenodo)
+  landing_page: https://zenodo.org/records/24262120
+  documentation_url: https://doi.org/10.2903/sp.efsa.2025.EN-9245
+  domain: food
+  matrix: food and feed chemical contaminants
+  dataset_type: observed occurrence measurements
+  geographic_coverage: Italy — national chemical contaminant testing programmes
+  formats: *id002
+  license: CC-BY-4.0
+  access_status: verified_headers
+  last_verified: '2026-12-27'
+  human_review_required: true
+  id: efsa-chemical-contaminants-it-2021
+  name: EFSA — Italian chemical contaminant occurrence data, 2021 collection
+  temporal_coverage: Sampling/collection period associated with OCC_CHEMMON2022_IT_2021.ZIP;
+    verify exact sampling years in the file
+  attribution: Italian Ministry of Health — OCC_CHEMMON2022_IT_2021.ZIP, EFSA Knowledge
+    Junction Zenodo record 24262120, CC BY 4.0
+  access_notes: Zenodo API record 24262120 returned creator Ministry of Health, CC
+    BY 4.0, DOI 10.5281/zenodo.24262120, file size 1,653,574 bytes and MD5 e8215980453cd8f923f604ac36083651
+    on 2026-12-27.
+  limitations:
+  - Occurrence data are not risk assessments or compliance determinations; preserve
+    qualifiers, units, matrices and sampling context.
+  - Zenodo collection and sampling years in filenames may differ; verify actual periods
+    and SSD2 fields in the downloaded archive.
+  - Some archives may contain multiple tables or formats; raw ZIP contents are preserved
+    and profiling reports supported members.
+  distribution:
+    url: https://zenodo.org/records/24262120/files/OCC_CHEMMON2022_IT_2021.ZIP?download=1
+    filename: OCC_CHEMMON2022_IT_2021.ZIP
+    format: zip
+    size_bytes: 1653574
+    publisher_md5: e8215980453cd8f923f604ac36083651
+    authentication: none
+    subset: OCC_CHEMMON2022_IT_2021.ZIP — Italian chemical contaminant occurrence
+      data
+- publisher: Italian Ministry of Health (via EFSA Knowledge Junction on Zenodo)
+  landing_page: https://zenodo.org/records/24262120
+  documentation_url: https://doi.org/10.2903/sp.efsa.2025.EN-9245
+  domain: food
+  matrix: food and feed chemical contaminants
+  dataset_type: observed occurrence measurements
+  geographic_coverage: Italy — national chemical contaminant testing programmes
+  formats: *id002
+  license: CC-BY-4.0
+  access_status: verified_headers
+  last_verified: '2026-12-27'
+  human_review_required: true
+  id: efsa-chemical-contaminants-it-2022
+  name: EFSA — Italian chemical contaminant occurrence data, 2022 collection
+  temporal_coverage: Sampling/collection period associated with OCC_CHEMMON2023_IT_2022.ZIP;
+    verify exact sampling years in the file
+  attribution: Italian Ministry of Health — OCC_CHEMMON2023_IT_2022.ZIP, EFSA Knowledge
+    Junction Zenodo record 24262120, CC BY 4.0
+  access_notes: Zenodo API record 24262120 returned creator Ministry of Health, CC
+    BY 4.0, DOI 10.5281/zenodo.24262120, file size 3,413,315 bytes and MD5 9e8c2149146df0431089079ef9d9f7a8
+    on 2026-12-27.
+  limitations:
+  - Occurrence data are not risk assessments or compliance determinations; preserve
+    qualifiers, units, matrices and sampling context.
+  - Zenodo collection and sampling years in filenames may differ; verify actual periods
+    and SSD2 fields in the downloaded archive.
+  - Some archives may contain multiple tables or formats; raw ZIP contents are preserved
+    and profiling reports supported members.
+  distribution:
+    url: https://zenodo.org/records/24262120/files/OCC_CHEMMON2023_IT_2022.ZIP?download=1
+    filename: OCC_CHEMMON2023_IT_2022.ZIP
+    format: zip
+    size_bytes: 3413315
+    publisher_md5: 9e8c2149146df0431089079ef9d9f7a8
+    authentication: none
+    subset: OCC_CHEMMON2023_IT_2022.ZIP — Italian chemical contaminant occurrence
+      data
+- publisher: Italian Ministry of Health (via EFSA Knowledge Junction on Zenodo)
+  landing_page: https://zenodo.org/records/24262120
+  documentation_url: https://doi.org/10.2903/sp.efsa.2025.EN-9245
+  domain: food
+  matrix: food and feed chemical contaminants
+  dataset_type: observed occurrence measurements
+  geographic_coverage: Italy — national chemical contaminant testing programmes
+  formats: *id002
+  license: CC-BY-4.0
+  access_status: verified_headers
+  last_verified: '2026-12-27'
+  human_review_required: true
+  id: efsa-chemical-contaminants-it-2023
+  name: EFSA — Italian chemical contaminant occurrence data, 2023 collection
+  temporal_coverage: Sampling/collection period associated with OCC_CHEMMON2024_IT_2023.ZIP;
+    verify exact sampling years in the file
+  attribution: Italian Ministry of Health — OCC_CHEMMON2024_IT_2023.ZIP, EFSA Knowledge
+    Junction Zenodo record 24262120, CC BY 4.0
+  access_notes: Zenodo API record 24262120 returned creator Ministry of Health, CC
+    BY 4.0, DOI 10.5281/zenodo.24262120, file size 3,569,677 bytes and MD5 9629b01b46533f7c8f910daa5306c8d4
+    on 2026-12-27.
+  limitations:
+  - Occurrence data are not risk assessments or compliance determinations; preserve
+    qualifiers, units, matrices and sampling context.
+  - Zenodo collection and sampling years in filenames may differ; verify actual periods
+    and SSD2 fields in the downloaded archive.
+  - Some archives may contain multiple tables or formats; raw ZIP contents are preserved
+    and profiling reports supported members.
+  distribution:
+    url: https://zenodo.org/records/24262120/files/OCC_CHEMMON2024_IT_2023.ZIP?download=1
+    filename: OCC_CHEMMON2024_IT_2023.ZIP
+    format: zip
+    size_bytes: 3569677
+    publisher_md5: 9629b01b46533f7c8f910daa5306c8d4
+    authentication: none
+    subset: OCC_CHEMMON2024_IT_2023.ZIP — Italian chemical contaminant occurrence
+      data
+- publisher: Italian Ministry of Health (via EFSA Knowledge Junction on Zenodo)
+  landing_page: https://zenodo.org/records/24262120
+  documentation_url: https://doi.org/10.2903/sp.efsa.2025.EN-9245
+  domain: food
+  matrix: food and feed chemical contaminants
+  dataset_type: observed occurrence measurements
+  geographic_coverage: Italy — national chemical contaminant testing programmes
+  formats: *id002
+  license: CC-BY-4.0
+  access_status: verified_headers
+  last_verified: '2026-12-27'
+  human_review_required: true
+  id: efsa-chemical-contaminants-it-2024
+  name: EFSA — Italian chemical contaminant occurrence data, 2024 collection
+  temporal_coverage: Sampling/collection period associated with OCC_CHEMMON2025_IT_2024.ZIP;
+    verify exact sampling years in the file
+  attribution: Italian Ministry of Health — OCC_CHEMMON2025_IT_2024.ZIP, EFSA Knowledge
+    Junction Zenodo record 24262120, CC BY 4.0
+  access_notes: Zenodo API record 24262120 returned creator Ministry of Health, CC
+    BY 4.0, DOI 10.5281/zenodo.24262120, file size 6,508,130 bytes and MD5 c863ee13432befd8f23892372db64deb
+    on 2026-12-27.
+  limitations:
+  - Occurrence data are not risk assessments or compliance determinations; preserve
+    qualifiers, units, matrices and sampling context.
+  - Zenodo collection and sampling years in filenames may differ; verify actual periods
+    and SSD2 fields in the downloaded archive.
+  - Some archives may contain multiple tables or formats; raw ZIP contents are preserved
+    and profiling reports supported members.
+  distribution:
+    url: https://zenodo.org/records/24262120/files/OCC_CHEMMON2025_IT_2024.ZIP?download=1
+    filename: OCC_CHEMMON2025_IT_2024.ZIP
+    format: zip
+    size_bytes: 6508130
+    publisher_md5: c863ee13432befd8f23892372db64deb
+    authentication: none
+    subset: OCC_CHEMMON2025_IT_2024.ZIP — Italian chemical contaminant occurrence
+      data

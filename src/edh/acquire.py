@@ -16,7 +16,8 @@ from .storage import check_space, digest, now, read_json, snapshots, write_json
 
 
 TIMEOUT = (15, 60)
-HTTP_METADATA = ("Content-Type", "Content-Length", "Content-Disposition", "ETag", "Last-Modified", "Content-MD5")
+HTTP_METADATA = ("Content-Type", "Content-Length", "Content-Disposition", "ETag", "Last-Modified",
+                 "Content-MD5", "Content-Range")
 MAGIC = {"zip": b"PK\x03\x04", "xlsx": b"PK\x03\x04", "ods": b"PK\x03\x04", "parquet": b"PAR1",
          "xls": b"\xd0\xcf\x11\xe0", "sqlite": b"SQLite format 3\0", "gpkg": b"SQLite format 3\0"}
 LOGICAL_CONTENT_DIGEST_VERSION = 2
@@ -45,6 +46,25 @@ def preflight(client: requests.Session, distribution: Distribution) -> dict:
                     "request_parameters": export.parameters, "summary_url": export.summary_url,
                     "summary_number_files": expected_files, "max_bytes": export.max_bytes,
                     "summary_response": summary}
+    if distribution.preflight_mode == "range_get":
+        with client.get(distribution.url, headers={"Range": "bytes=0-0"}, stream=True,
+                        allow_redirects=True, timeout=TIMEOUT) as response:
+            if response.status_code != 206:
+                response.raise_for_status()
+                raise ValueError("range preflight requires a 206 partial response")
+            validate_headers(response)
+            http = {name: response.headers[name] for name in HTTP_METADATA if name in response.headers}
+            content_range = response.headers.get("Content-Range", "")
+            match = re.fullmatch(r"bytes 0-0/(\d+)", content_range)
+            if not match:
+                raise ValueError(f"unexpected range preflight Content-Range: {content_range!r}")
+            size = int(match.group(1))
+            if size < 0:
+                raise ValueError("invalid negative source size")
+            if distribution.size_bytes is not None and size != distribution.size_bytes:
+                raise ValueError("remote size differs from catalogue; verify the release before acquisition")
+            return {"source_url": distribution.url, "resolved_url": response.url,
+                    "size_bytes": size, "http": http}
     with client.head(distribution.url, allow_redirects=True, timeout=TIMEOUT) as response:
         response.raise_for_status()
         if response.status_code != 200:

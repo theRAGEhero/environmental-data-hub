@@ -40,9 +40,9 @@ operational state. Status and coverage also save JSON in external `metadata/`.
 
 Acquisition handles public direct HTTP files with verified metadata, bounded
 EEA Air Quality API exports, and WFS GeoJSON layers. Profiling covers CSV,
-Parquet (including ZIP members), ODS and XLSX spreadsheets and GeoJSON, with
-exact record, all-null-row, null, distinct, duplicate, geometry, and
-native-coordinate bounds counts. CSV columns are read as text by design;
+Parquet (including ZIP members), ODS and XLSX spreadsheets, DBF attribute
+tables and GeoJSON, with exact record, all-null-row, null, distinct, duplicate,
+geometry, and native-coordinate bounds counts. CSV columns are read as text by design;
 legacy non-UTF-8 CSV is decoded to a temporary UTF-8 copy for profiling while
 the raw bytes remain unchanged. Semantic typing and equivalence require
 evidence. Unsupported archive members are flagged as such. API-specific
@@ -54,4 +54,5 @@ inventory and regional matrix can be regenerated with
 `PYTHONPATH=src .venv/bin/python scripts/source_inventory.py` and
 `PYTHONPATH=src .venv/bin/python scripts/regional_matrix.py`; see
 `reports/phase1-status.md`, `reports/acquepulite-compatibility.md`,
-`reports/source-inventory.md` and `reports/regional-coverage.md`.
+`reports/source-inventory.md`, `reports/regional-coverage.md` and
+`reports/socrata-integrity.md`.

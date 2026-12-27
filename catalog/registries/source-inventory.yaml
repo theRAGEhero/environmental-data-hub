@@ -1,7 +1,7 @@
-generated_on: '2026-12-27'
+generated_on: '2026-12-28'
 method: Bounded GET probe of catalogued or candidate official landing pages; max 1.5
   MB body inspected; no dataset download; at most 2 attempts for 403/503.
-total_catalogue_entries: 75
+total_catalogue_entries: 98
 entries:
 - id: eea-air-quality-portal
   name: European Air Quality Portal
@@ -40,9 +40,9 @@ entries:
     - ', "description": "©: contains modified Copernicus Sentinel data (2018), processed
       by ESA, CC BY-SA 3.0 IGO", "effective": "1969-12-30T22:00:00+00:00", "end":
       null, "getObjSize": "4'
-    bytes_inspected: 709947
+    bytes_inspected: 718131
     outcome: reachable
-  checked_on: '2026-12-27'
+  checked_on: '2026-12-28'
 - id: eea-waterbase-emissions
   name: Waterbase Emissions
   publisher: European Environment Agency
@@ -73,7 +73,7 @@ entries:
     content_type: text/html
     content_length: '150'
     outcome: http_502
-  checked_on: '2026-12-27'
+  checked_on: '2026-12-28'
 - id: wise-bathing-water
   name: WISE Bathing Water Directive
   publisher: European Environment Agency
@@ -91,7 +91,7 @@ entries:
     content_type: text/html
     content_length: '150'
     outcome: http_502
-  checked_on: '2026-12-27'
+  checked_on: '2026-12-28'
 - id: eea-urban-wastewater
   name: Urban Waste Water Treatment Directive datasets
   publisher: European Environment Agency
@@ -109,7 +109,7 @@ entries:
     content_type: text/html
     content_length: '150'
     outcome: http_502
-  checked_on: '2026-12-27'
+  checked_on: '2026-12-28'
 - id: eea-contaminated-sites
   name: EEA contaminated sites datasets
   publisher: European Environment Agency
@@ -127,7 +127,7 @@ entries:
     content_type: text/html; charset=utf-8
     content_length: null
     outcome: http_404
-  checked_on: '2026-12-27'
+  checked_on: '2026-12-28'
 - id: ispra-sintai
   name: SINTAI
   publisher: ISPRA
@@ -152,7 +152,7 @@ entries:
     - ="menu-label" onclick="toggleSubMenu(this)"> Evento 15 dicembre 2023
     bytes_inspected: 66946
     outcome: reachable
-  checked_on: '2026-12-27'
+  checked_on: '2026-12-28'
 - id: ispra-sin
   name: Sites of National Interest
   publisher: null
@@ -176,7 +176,7 @@ entries:
     license_hints: []
     bytes_inspected: 37233
     outcome: reachable
-  checked_on: '2026-12-27'
+  checked_on: '2026-12-28'
 - id: ispra-atmospheric-inventory
   name: National atmospheric emissions inventory
   publisher: ISPRA
@@ -194,7 +194,7 @@ entries:
       NameResolutionError("HTTPSConnection(host=''www.sinanet.isprambiente.it'', port=443):
       Fa'
     outcome: request_failed
-  checked_on: '2026-12-27'
+  checked_on: '2026-12-28'
 - id: ispra-environmental-indicators
   name: Environmental indicators database
   publisher: ISPRA
@@ -209,9 +209,9 @@ entries:
     attempts: 2
     error: 'ConnectTimeout: HTTPSConnectionPool(host=''annuario.isprambiente.it'',
       port=443): Max retries exceeded with url: / (Caused by ConnectTimeoutError(<HTTPSConnection(host=''annuario.isprambiente.it'',
-      port=443) at 0x7bec42a816d0>, ''Connection '
+      port=443) at 0x78d61759fed0>, ''Connection '
     outcome: request_failed
-  checked_on: '2026-12-27'
+  checked_on: '2026-12-28'
 - id: ispra-waste-registry
   name: National waste registry
   publisher: ISPRA
@@ -239,7 +239,7 @@ entries:
       Eubea
     bytes_inspected: 703832
     outcome: reachable
-  checked_on: '2026-12-27'
+  checked_on: '2026-12-28'
 - id: snpa-soil-consumption
   name: National soil consumption datasets
   publisher: SNPA
@@ -263,7 +263,7 @@ entries:
     license_hints: []
     bytes_inspected: 174861
     outcome: reachable
-  checked_on: '2026-12-27'
+  checked_on: '2026-12-28'
 - id: ispra-land-cover
   name: ISPRA land cover datasets
   publisher: ISPRA
@@ -281,7 +281,7 @@ entries:
     content_type: application/json
     content_length: '26'
     outcome: http_404
-  checked_on: '2026-12-27'
+  checked_on: '2026-12-28'
 - id: ispra-pesticides-in-water
   name: Pesticides in water monitoring
   publisher: ISPRA
@@ -305,7 +305,7 @@ entries:
     license_hints: []
     bytes_inspected: 50084
     outcome: reachable
-  checked_on: '2026-12-27'
+  checked_on: '2026-12-28'
 - id: ispra-pfas
   name: PFAS monitoring
   publisher: ISPRA
@@ -335,7 +335,7 @@ entries:
       port=443): Max retries exceeded with url: / (Caused by NameResolutionError("HTTPSConnection(host=''www.sinanet.isprambiente.it'',
       port=443): Failed to resolve ''www.si'
     outcome: request_failed
-  checked_on: '2026-12-27'
+  checked_on: '2026-12-28'
 - id: ispra-geographic-services
   name: ISPRA geographical services and metadata catalogues
   publisher: ISPRA
@@ -358,9 +358,9 @@ entries:
     - https://js.arcgis.com/3.12/esri/css/esri.css
     - https://js.arcgis.com/3.13/
     license_hints: []
-    bytes_inspected: 23081
+    bytes_inspected: 23085
     outcome: reachable
-  checked_on: '2026-12-27'
+  checked_on: '2026-12-28'
 - id: cams-european-air-quality-reanalyses
   name: CAMS European air quality reanalyses
   publisher: Copernicus
@@ -378,7 +378,7 @@ entries:
     content_type: text/html; charset=utf-8
     content_length: '40104'
     outcome: http_404
-  checked_on: '2026-12-27'
+  checked_on: '2026-12-28'
 - id: cams-european-air-quality-forecasts
   name: CAMS European air quality forecasts
   publisher: Copernicus
@@ -396,7 +396,7 @@ entries:
     content_type: text/html; charset=utf-8
     content_length: '40103'
     outcome: http_404
-  checked_on: '2026-12-27'
+  checked_on: '2026-12-28'
 - id: sentinel-5p-atmosphere
   name: Sentinel-5P atmospheric products
   publisher: Copernicus
@@ -421,7 +421,7 @@ entries:
       processed by ESA, CC BY-SA 3.0 IGO <div
     bytes_inspected: 85210
     outcome: reachable
-  checked_on: '2026-12-27'
+  checked_on: '2026-12-28'
 - id: copernicus-corine
   name: CORINE Land Cover
   publisher: Copernicus
@@ -452,7 +452,7 @@ entries:
       use under the Unsplash license: https:\u002F\u002Funsplash.com\u002Fphotos\u002F37rhaUU3U1A","hasLocati'
     bytes_inspected: 720896
     outcome: reachable
-  checked_on: '2026-12-27'
+  checked_on: '2026-12-28'
 - id: copernicus-urban-atlas
   name: Urban Atlas
   publisher: Copernicus
@@ -482,7 +482,7 @@ entries:
       use under the Unsplash license: https:\u002F\u002Funsplash.com\u002Fphotos\u002F37rhaUU3U1A","hasLocati'
     bytes_inspected: 720896
     outcome: reachable
-  checked_on: '2026-12-27'
+  checked_on: '2026-12-28'
 - id: copernicus-high-resolution-layers
   name: High Resolution Layers
   publisher: Copernicus
@@ -513,7 +513,7 @@ entries:
       use under the Unsplash license: https:\u002F\u002Funsplash.com\u002Fphotos\u002F37rhaUU3U1A","hasLocati'
     bytes_inspected: 720896
     outcome: reachable
-  checked_on: '2026-12-27'
+  checked_on: '2026-12-28'
 - id: copernicus-imperviousness
   name: Copernicus Imperviousness
   publisher: Copernicus
@@ -544,7 +544,7 @@ entries:
       use under the Unsplash license: https:\u002F\u002Funsplash.com\u002Fphotos\u002F37rhaUU3U1A","hasLocati'
     bytes_inspected: 720896
     outcome: reachable
-  checked_on: '2026-12-27'
+  checked_on: '2026-12-28'
 - id: jrc-lucas-soil
   name: LUCAS Soil
   publisher: European Commission Joint Research Centre
@@ -566,7 +566,7 @@ entries:
     license_hints: []
     bytes_inspected: 102751
     outcome: reachable
-  checked_on: '2026-12-27'
+  checked_on: '2026-12-28'
 - id: jrc-lucas-topsoil
   name: LUCAS Topsoil
   publisher: European Commission Joint Research Centre
@@ -588,7 +588,7 @@ entries:
     license_hints: []
     bytes_inspected: 102751
     outcome: reachable
-  checked_on: '2026-12-27'
+  checked_on: '2026-12-28'
 - id: jrc-esdac
   name: European Soil Data Centre datasets
   publisher: European Commission Joint Research Centre
@@ -610,7 +610,7 @@ entries:
     license_hints: []
     bytes_inspected: 102751
     outcome: reachable
-  checked_on: '2026-12-27'
+  checked_on: '2026-12-28'
 - id: jrc-heavy-metals-soil
   name: Heavy metals in European soils
   publisher: European Commission Joint Research Centre
@@ -632,7 +632,7 @@ entries:
     license_hints: []
     bytes_inspected: 102751
     outcome: reachable
-  checked_on: '2026-12-27'
+  checked_on: '2026-12-28'
 - id: ec-nitrate-vulnerable-zones
   name: Nitrate Vulnerable Zones
   publisher: null
@@ -648,7 +648,7 @@ entries:
     status: 200
     final_url: https://environment.ec.europa.eu/topics/water/nitrates_en
     content_type: text/html; charset=utf-8
-    content_length: null
+    content_length: '96456'
     title: Nitrates - Environment - European Commission
     links: []
     license_hints:
@@ -656,9 +656,9 @@ entries:
       name="form_i
     - r7m3hwxscc0m" type="hidden" name="form_build_id" value="form-SJARn4dvHPIzCysjkLcSYwcefiBmvOWr7m3HWxSCC0M"
       /> </di
-    bytes_inspected: 96459
+    bytes_inspected: 96456
     outcome: reachable
-  checked_on: '2026-12-27'
+  checked_on: '2026-12-28'
 - id: efsa-pesticides-eu
   name: European pesticide residue monitoring datasets
   publisher: EFSA
@@ -681,7 +681,7 @@ entries:
     license_hints: []
     bytes_inspected: 22363
     outcome: reachable
-  checked_on: '2026-12-27'
+  checked_on: '2026-12-28'
 - id: efsa-chemical-contaminants
   name: Chemical contaminants in food and feed
   publisher: EFSA
@@ -697,9 +697,9 @@ entries:
     status: 429
     final_url: https://www.efsa.europa.eu/en/data/data-standards
     content_type: null
-    content_length: '40646'
+    content_length: '40644'
     outcome: http_429
-  checked_on: '2026-12-27'
+  checked_on: '2026-12-28'
 - id: efsa-heavy-metals
   name: Heavy metals in food
   publisher: EFSA
@@ -717,7 +717,7 @@ entries:
     content_type: null
     content_length: '40646'
     outcome: http_429
-  checked_on: '2026-12-27'
+  checked_on: '2026-12-28'
 - id: iss-antea
   name: AnTeA drinking water information system
   publisher: ISS
@@ -747,7 +747,7 @@ entries:
       * SPDX-License-Identifier: LGPL-2.1-or-later OR LicenseRef-Liferay-DXP-EULA-2.0.0-2023-06'
     bytes_inspected: 242824
     outcome: reachable
-  checked_on: '2026-12-27'
+  checked_on: '2026-12-28'
 - id: health-drinking-water
   name: Ministry of Health drinking water datasets
   publisher: Italian Ministry of Health
@@ -767,9 +767,9 @@ entries:
     title: Gcore
     links: []
     license_hints: []
-    bytes_inspected: 12829
+    bytes_inspected: 12828
     outcome: reachable
-  checked_on: '2026-12-27'
+  checked_on: '2026-12-28'
 - id: health-bathing-water
   name: Ministry of Health bathing water datasets
   publisher: Italian Ministry of Health
@@ -789,9 +789,9 @@ entries:
     title: Gcore
     links: []
     license_hints: []
-    bytes_inspected: 12829
+    bytes_inspected: 12830
     outcome: reachable
-  checked_on: '2026-12-27'
+  checked_on: '2026-12-28'
 - id: health-recalls
   name: Food safety notices and product recalls
   publisher: Italian Ministry of Health
@@ -813,7 +813,7 @@ entries:
     license_hints: []
     bytes_inspected: 12829
     outcome: reachable
-  checked_on: '2026-12-27'
+  checked_on: '2026-12-28'
 - id: grins-aqclim
   name: GRINS_AQCLIM
   publisher: null
@@ -837,7 +837,7 @@ entries:
     license_hints: []
     bytes_inspected: 174861
     outcome: reachable
-  checked_on: '2026-12-27'
+  checked_on: '2026-12-28'
 - id: openaq-observations
   name: OpenAQ observations
   publisher: OpenAQ
@@ -860,7 +860,7 @@ entries:
     license_hints: []
     bytes_inspected: 41680
     outcome: reachable
-  checked_on: '2026-12-27'
+  checked_on: '2026-12-28'
 - id: inemar-emissions
   name: INEMAR regional emission inventories
   publisher: null
@@ -877,7 +877,7 @@ entries:
       Max retries exceeded with url: / (Caused by NameResolutionError("HTTPSConnection(host=''www.inemar.eu'',
       port=443): Failed to resolve ''www.inemar.eu'' ([Errno -3] Tempora'
     outcome: request_failed
-  checked_on: '2026-12-27'
+  checked_on: '2026-12-28'
 - id: istat-boundaries
   name: ISTAT official administrative boundaries
   publisher: ISTAT
@@ -907,9 +907,9 @@ entries:
     - https://www.istat.it/storage/cartografia/confini_amministrativi/generalizzati/2023/Limiti01012023_g.zip
     - https://www.istat.it/storage/cartografia/confini_amministrativi/non_generalizzati/2023/Limiti01012023.zip
     license_hints: []
-    bytes_inspected: 132803
+    bytes_inspected: 132804
     outcome: reachable
-  checked_on: '2026-12-27'
+  checked_on: '2026-12-28'
 - id: official-hydrography
   name: Official hydrographical networks
   publisher: null
@@ -927,7 +927,7 @@ entries:
     content_type: text/html
     content_length: '1233'
     outcome: http_403
-  checked_on: '2026-12-27'
+  checked_on: '2026-12-28'
 - id: eea-air-quality-it-2024-01
   name: EEA Air Quality E1a — Italy, all main pollutants, January 2024
   publisher: European Environment Agency
@@ -967,7 +967,7 @@ entries:
       null, "getObjSize": "4'
     bytes_inspected: 720896
     outcome: reachable
-  checked_on: '2026-12-27'
+  checked_on: '2026-12-28'
 - id: arpa-veneto-limeco
   name: ARPA Veneto — LIMeco historical series for surface water bodies
   publisher: ARPA Veneto
@@ -1009,7 +1009,7 @@ entries:
       Attribuzione 4.0 Tipo di file CSV</
     bytes_inspected: 242984
     outcome: reachable
-  checked_on: '2026-12-27'
+  checked_on: '2026-12-28'
 - id: arpa-lazio-fiumi-2021-2023
   name: ARPA Lazio — ecological and chemical status of river water bodies 2021–2023
   publisher: ARPA Lazio
@@ -1045,7 +1045,7 @@ entries:
     - 'Licenza: Creative Commons Attribuzione <!-- PER APPROVAZIONE'
     bytes_inspected: 38407
     outcome: reachable
-  checked_on: '2026-12-27'
+  checked_on: '2026-12-28'
 - id: arpa-lombardia-acque-superficiali
   name: ARPA Lombardia — analytical data from the surface-water quality monitoring
     network
@@ -1086,7 +1086,7 @@ entries:
       le Condizioni d'Uso"},
     bytes_inspected: 657877
     outcome: reachable
-  checked_on: '2026-12-27'
+  checked_on: '2026-12-28'
 - id: arpa-piemonte-classificazione-acqua
   name: ARPA Piemonte — ecological and chemical classification of water bodies (Po
     basin)
@@ -1109,7 +1109,775 @@ entries:
     license_hints: []
     bytes_inspected: 6707
     outcome: reachable
-  checked_on: '2026-12-27'
+  checked_on: '2026-12-28'
+- id: grins-aqclim-station-registry
+  name: GRINS AQCLIM — monitoring station registry
+  publisher: GRINS project (Italy)
+  domain: air
+  catalogue_access_status: verified_headers
+  catalogue_license: CC-BY-4.0
+  landing_page: https://zenodo.org/records/17605148
+  probe_candidate: https://zenodo.org/records/17605148
+  candidate_source: catalogue
+  probe:
+    url: https://zenodo.org/records/17605148
+    attempts: 1
+    status: 200
+    final_url: https://zenodo.org/records/17605148
+    content_type: text/html; charset=utf-8
+    content_length: '204832'
+    title: 'GRINS AQCLIM: The GRINS datasets on Air Quality and CLimate for Italy
+      | Zenodo'
+    links:
+    - https://zenodo.org/records/17605148/files/GRINS_AQCLIM_points_Italy_y20172018.csv
+    - https://zenodo.org/records/17605148/files/GRINS_AQCLIM_points_Italy_y20152016.csv
+    - https://zenodo.org/records/17605148/files/GRINS_AQCLIM_points_Italy_y20212022.csv
+    - https://zenodo.org/records/17605148/files/GRINS_AQCLIM_points_Italy_y20132014.csv
+    - https://zenodo.org/records/17605148/files/Station_registry_information.CSV
+    - https://zenodo.org/records/17605148/files/GRINS_AQCLIM_points_Italy_y2023.csv
+    - https://zenodo.org/records/17605148/files/GRINS_AQCLIM_points_Italy_y20192020.csv
+    - https://zenodo.org/records/17605148/files/GRINS_AQCLIM_imputation_uncertainty.csv
+    - https://zenodo.org/records/17605148/files/metadata_GRINS_LAUs.csv
+    - https://zenodo.org/search?q=&f=resource_type%3Adataset
+    license_hints:
+    - ': "dataset", "title": {"de": "Datensatz", "en": "Dataset"}}, "rights": [{"description":
+      {"en": "The Creative Commons Attribution license allows re-distribution and
+      re-use of a lice'
+    - '"Datensatz", "en": "Dataset"}}, "rights": [{"description": {"en": "The Creative
+      Commons Attribution license allows re-distribution and re-use of a licensed
+      work on the condition th'
+    - 'ghts": [{"description": {"en": "The Creative Commons Attribution license allows
+      re-distribution and re-use of a licensed work on the condition that the creator
+      is appropriately cre'
+    bytes_inspected: 204832
+    outcome: reachable
+  checked_on: '2026-12-28'
+- id: grins-aqclim-lau-metadata
+  name: GRINS AQCLIM — LAU metadata for Italian municipal aggregation
+  publisher: GRINS project (Italy)
+  domain: cross-domain
+  catalogue_access_status: verified_headers
+  catalogue_license: CC-BY-4.0
+  landing_page: https://zenodo.org/records/17605148
+  probe_candidate: https://zenodo.org/records/17605148
+  candidate_source: catalogue
+  probe:
+    url: https://zenodo.org/records/17605148
+    attempts: 1
+    status: 200
+    final_url: https://zenodo.org/records/17605148
+    content_type: text/html; charset=utf-8
+    content_length: '204832'
+    title: 'GRINS AQCLIM: The GRINS datasets on Air Quality and CLimate for Italy
+      | Zenodo'
+    links:
+    - https://zenodo.org/records/17605148/files/GRINS_AQCLIM_points_Italy_y20172018.csv
+    - https://zenodo.org/records/17605148/files/GRINS_AQCLIM_points_Italy_y20152016.csv
+    - https://zenodo.org/records/17605148/files/GRINS_AQCLIM_points_Italy_y20212022.csv
+    - https://zenodo.org/records/17605148/files/GRINS_AQCLIM_points_Italy_y20132014.csv
+    - https://zenodo.org/records/17605148/files/Station_registry_information.CSV
+    - https://zenodo.org/records/17605148/files/GRINS_AQCLIM_points_Italy_y2023.csv
+    - https://zenodo.org/records/17605148/files/GRINS_AQCLIM_points_Italy_y20192020.csv
+    - https://zenodo.org/records/17605148/files/GRINS_AQCLIM_imputation_uncertainty.csv
+    - https://zenodo.org/records/17605148/files/metadata_GRINS_LAUs.csv
+    - https://zenodo.org/search?q=&f=resource_type%3Adataset
+    license_hints:
+    - ': "dataset", "title": {"de": "Datensatz", "en": "Dataset"}}, "rights": [{"description":
+      {"en": "The Creative Commons Attribution license allows re-distribution and
+      re-use of a lice'
+    - '"Datensatz", "en": "Dataset"}}, "rights": [{"description": {"en": "The Creative
+      Commons Attribution license allows re-distribution and re-use of a licensed
+      work on the condition th'
+    - 'ghts": [{"description": {"en": "The Creative Commons Attribution license allows
+      re-distribution and re-use of a licensed work on the condition that the creator
+      is appropriately cre'
+    bytes_inspected: 204832
+    outcome: reachable
+  checked_on: '2026-12-28'
+- id: grins-aqclim-2013-2014
+  name: GRINS AQCLIM — daily air-quality and climate statistics, 2013–2014
+  publisher: GRINS project (Italy)
+  domain: air
+  catalogue_access_status: verified_headers
+  catalogue_license: CC-BY-4.0
+  landing_page: https://zenodo.org/records/17605148
+  probe_candidate: https://zenodo.org/records/17605148
+  candidate_source: catalogue
+  probe:
+    url: https://zenodo.org/records/17605148
+    attempts: 1
+    status: 200
+    final_url: https://zenodo.org/records/17605148
+    content_type: text/html; charset=utf-8
+    content_length: '204832'
+    title: 'GRINS AQCLIM: The GRINS datasets on Air Quality and CLimate for Italy
+      | Zenodo'
+    links:
+    - https://zenodo.org/records/17605148/files/GRINS_AQCLIM_points_Italy_y20172018.csv
+    - https://zenodo.org/records/17605148/files/GRINS_AQCLIM_points_Italy_y20152016.csv
+    - https://zenodo.org/records/17605148/files/GRINS_AQCLIM_points_Italy_y20212022.csv
+    - https://zenodo.org/records/17605148/files/GRINS_AQCLIM_points_Italy_y20132014.csv
+    - https://zenodo.org/records/17605148/files/Station_registry_information.CSV
+    - https://zenodo.org/records/17605148/files/GRINS_AQCLIM_points_Italy_y2023.csv
+    - https://zenodo.org/records/17605148/files/GRINS_AQCLIM_points_Italy_y20192020.csv
+    - https://zenodo.org/records/17605148/files/GRINS_AQCLIM_imputation_uncertainty.csv
+    - https://zenodo.org/records/17605148/files/metadata_GRINS_LAUs.csv
+    - https://zenodo.org/search?q=&f=resource_type%3Adataset
+    license_hints:
+    - ': "dataset", "title": {"de": "Datensatz", "en": "Dataset"}}, "rights": [{"description":
+      {"en": "The Creative Commons Attribution license allows re-distribution and
+      re-use of a lice'
+    - '"Datensatz", "en": "Dataset"}}, "rights": [{"description": {"en": "The Creative
+      Commons Attribution license allows re-distribution and re-use of a licensed
+      work on the condition th'
+    - 'ghts": [{"description": {"en": "The Creative Commons Attribution license allows
+      re-distribution and re-use of a licensed work on the condition that the creator
+      is appropriately cre'
+    bytes_inspected: 204832
+    outcome: reachable
+  checked_on: '2026-12-28'
+- id: grins-aqclim-2015-2016
+  name: GRINS AQCLIM — daily air-quality and climate statistics, 2015–2016
+  publisher: GRINS project (Italy)
+  domain: air
+  catalogue_access_status: verified_headers
+  catalogue_license: CC-BY-4.0
+  landing_page: https://zenodo.org/records/17605148
+  probe_candidate: https://zenodo.org/records/17605148
+  candidate_source: catalogue
+  probe:
+    url: https://zenodo.org/records/17605148
+    attempts: 1
+    status: 200
+    final_url: https://zenodo.org/records/17605148
+    content_type: text/html; charset=utf-8
+    content_length: '204832'
+    title: 'GRINS AQCLIM: The GRINS datasets on Air Quality and CLimate for Italy
+      | Zenodo'
+    links:
+    - https://zenodo.org/records/17605148/files/GRINS_AQCLIM_points_Italy_y20172018.csv
+    - https://zenodo.org/records/17605148/files/GRINS_AQCLIM_points_Italy_y20152016.csv
+    - https://zenodo.org/records/17605148/files/GRINS_AQCLIM_points_Italy_y20212022.csv
+    - https://zenodo.org/records/17605148/files/GRINS_AQCLIM_points_Italy_y20132014.csv
+    - https://zenodo.org/records/17605148/files/Station_registry_information.CSV
+    - https://zenodo.org/records/17605148/files/GRINS_AQCLIM_points_Italy_y2023.csv
+    - https://zenodo.org/records/17605148/files/GRINS_AQCLIM_points_Italy_y20192020.csv
+    - https://zenodo.org/records/17605148/files/GRINS_AQCLIM_imputation_uncertainty.csv
+    - https://zenodo.org/records/17605148/files/metadata_GRINS_LAUs.csv
+    - https://zenodo.org/search?q=&f=resource_type%3Adataset
+    license_hints:
+    - ': "dataset", "title": {"de": "Datensatz", "en": "Dataset"}}, "rights": [{"description":
+      {"en": "The Creative Commons Attribution license allows re-distribution and
+      re-use of a lice'
+    - '"Datensatz", "en": "Dataset"}}, "rights": [{"description": {"en": "The Creative
+      Commons Attribution license allows re-distribution and re-use of a licensed
+      work on the condition th'
+    - 'ghts": [{"description": {"en": "The Creative Commons Attribution license allows
+      re-distribution and re-use of a licensed work on the condition that the creator
+      is appropriately cre'
+    bytes_inspected: 204832
+    outcome: reachable
+  checked_on: '2026-12-28'
+- id: grins-aqclim-2017-2018
+  name: GRINS AQCLIM — daily air-quality and climate statistics, 2017–2018
+  publisher: GRINS project (Italy)
+  domain: air
+  catalogue_access_status: verified_headers
+  catalogue_license: CC-BY-4.0
+  landing_page: https://zenodo.org/records/17605148
+  probe_candidate: https://zenodo.org/records/17605148
+  candidate_source: catalogue
+  probe:
+    url: https://zenodo.org/records/17605148
+    attempts: 1
+    status: 200
+    final_url: https://zenodo.org/records/17605148
+    content_type: text/html; charset=utf-8
+    content_length: '204832'
+    title: 'GRINS AQCLIM: The GRINS datasets on Air Quality and CLimate for Italy
+      | Zenodo'
+    links:
+    - https://zenodo.org/records/17605148/files/GRINS_AQCLIM_points_Italy_y20172018.csv
+    - https://zenodo.org/records/17605148/files/GRINS_AQCLIM_points_Italy_y20152016.csv
+    - https://zenodo.org/records/17605148/files/GRINS_AQCLIM_points_Italy_y20212022.csv
+    - https://zenodo.org/records/17605148/files/GRINS_AQCLIM_points_Italy_y20132014.csv
+    - https://zenodo.org/records/17605148/files/Station_registry_information.CSV
+    - https://zenodo.org/records/17605148/files/GRINS_AQCLIM_points_Italy_y2023.csv
+    - https://zenodo.org/records/17605148/files/GRINS_AQCLIM_points_Italy_y20192020.csv
+    - https://zenodo.org/records/17605148/files/GRINS_AQCLIM_imputation_uncertainty.csv
+    - https://zenodo.org/records/17605148/files/metadata_GRINS_LAUs.csv
+    - https://zenodo.org/search?q=&f=resource_type%3Adataset
+    license_hints:
+    - ': "dataset", "title": {"de": "Datensatz", "en": "Dataset"}}, "rights": [{"description":
+      {"en": "The Creative Commons Attribution license allows re-distribution and
+      re-use of a lice'
+    - '"Datensatz", "en": "Dataset"}}, "rights": [{"description": {"en": "The Creative
+      Commons Attribution license allows re-distribution and re-use of a licensed
+      work on the condition th'
+    - 'ghts": [{"description": {"en": "The Creative Commons Attribution license allows
+      re-distribution and re-use of a licensed work on the condition that the creator
+      is appropriately cre'
+    bytes_inspected: 204832
+    outcome: reachable
+  checked_on: '2026-12-28'
+- id: grins-aqclim-2019-2020
+  name: GRINS AQCLIM — daily air-quality and climate statistics, 2019–2020
+  publisher: GRINS project (Italy)
+  domain: air
+  catalogue_access_status: verified_headers
+  catalogue_license: CC-BY-4.0
+  landing_page: https://zenodo.org/records/17605148
+  probe_candidate: https://zenodo.org/records/17605148
+  candidate_source: catalogue
+  probe:
+    url: https://zenodo.org/records/17605148
+    attempts: 1
+    status: 200
+    final_url: https://zenodo.org/records/17605148
+    content_type: text/html; charset=utf-8
+    content_length: '204832'
+    title: 'GRINS AQCLIM: The GRINS datasets on Air Quality and CLimate for Italy
+      | Zenodo'
+    links:
+    - https://zenodo.org/records/17605148/files/GRINS_AQCLIM_points_Italy_y20172018.csv
+    - https://zenodo.org/records/17605148/files/GRINS_AQCLIM_points_Italy_y20152016.csv
+    - https://zenodo.org/records/17605148/files/GRINS_AQCLIM_points_Italy_y20212022.csv
+    - https://zenodo.org/records/17605148/files/GRINS_AQCLIM_points_Italy_y20132014.csv
+    - https://zenodo.org/records/17605148/files/Station_registry_information.CSV
+    - https://zenodo.org/records/17605148/files/GRINS_AQCLIM_points_Italy_y2023.csv
+    - https://zenodo.org/records/17605148/files/GRINS_AQCLIM_points_Italy_y20192020.csv
+    - https://zenodo.org/records/17605148/files/GRINS_AQCLIM_imputation_uncertainty.csv
+    - https://zenodo.org/records/17605148/files/metadata_GRINS_LAUs.csv
+    - https://zenodo.org/search?q=&f=resource_type%3Adataset
+    license_hints:
+    - ': "dataset", "title": {"de": "Datensatz", "en": "Dataset"}}, "rights": [{"description":
+      {"en": "The Creative Commons Attribution license allows re-distribution and
+      re-use of a lice'
+    - '"Datensatz", "en": "Dataset"}}, "rights": [{"description": {"en": "The Creative
+      Commons Attribution license allows re-distribution and re-use of a licensed
+      work on the condition th'
+    - 'ghts": [{"description": {"en": "The Creative Commons Attribution license allows
+      re-distribution and re-use of a licensed work on the condition that the creator
+      is appropriately cre'
+    bytes_inspected: 204832
+    outcome: reachable
+  checked_on: '2026-12-28'
+- id: grins-aqclim-2021-2022
+  name: GRINS AQCLIM — daily air-quality and climate statistics, 2021–2022
+  publisher: GRINS project (Italy)
+  domain: air
+  catalogue_access_status: verified_headers
+  catalogue_license: CC-BY-4.0
+  landing_page: https://zenodo.org/records/17605148
+  probe_candidate: https://zenodo.org/records/17605148
+  candidate_source: catalogue
+  probe:
+    url: https://zenodo.org/records/17605148
+    attempts: 1
+    status: 200
+    final_url: https://zenodo.org/records/17605148
+    content_type: text/html; charset=utf-8
+    content_length: '204832'
+    title: 'GRINS AQCLIM: The GRINS datasets on Air Quality and CLimate for Italy
+      | Zenodo'
+    links:
+    - https://zenodo.org/records/17605148/files/GRINS_AQCLIM_points_Italy_y20172018.csv
+    - https://zenodo.org/records/17605148/files/GRINS_AQCLIM_points_Italy_y20152016.csv
+    - https://zenodo.org/records/17605148/files/GRINS_AQCLIM_points_Italy_y20212022.csv
+    - https://zenodo.org/records/17605148/files/GRINS_AQCLIM_points_Italy_y20132014.csv
+    - https://zenodo.org/records/17605148/files/Station_registry_information.CSV
+    - https://zenodo.org/records/17605148/files/GRINS_AQCLIM_points_Italy_y2023.csv
+    - https://zenodo.org/records/17605148/files/GRINS_AQCLIM_points_Italy_y20192020.csv
+    - https://zenodo.org/records/17605148/files/GRINS_AQCLIM_imputation_uncertainty.csv
+    - https://zenodo.org/records/17605148/files/metadata_GRINS_LAUs.csv
+    - https://zenodo.org/search?q=&f=resource_type%3Adataset
+    license_hints:
+    - ': "dataset", "title": {"de": "Datensatz", "en": "Dataset"}}, "rights": [{"description":
+      {"en": "The Creative Commons Attribution license allows re-distribution and
+      re-use of a lice'
+    - '"Datensatz", "en": "Dataset"}}, "rights": [{"description": {"en": "The Creative
+      Commons Attribution license allows re-distribution and re-use of a licensed
+      work on the condition th'
+    - 'ghts": [{"description": {"en": "The Creative Commons Attribution license allows
+      re-distribution and re-use of a licensed work on the condition that the creator
+      is appropriately cre'
+    bytes_inspected: 204832
+    outcome: reachable
+  checked_on: '2026-12-28'
+- id: grins-aqclim-2023
+  name: GRINS AQCLIM — daily air-quality and climate statistics, 2023
+  publisher: GRINS project (Italy)
+  domain: air
+  catalogue_access_status: verified_headers
+  catalogue_license: CC-BY-4.0
+  landing_page: https://zenodo.org/records/17605148
+  probe_candidate: https://zenodo.org/records/17605148
+  candidate_source: catalogue
+  probe:
+    url: https://zenodo.org/records/17605148
+    attempts: 1
+    status: 200
+    final_url: https://zenodo.org/records/17605148
+    content_type: text/html; charset=utf-8
+    content_length: '204832'
+    title: 'GRINS AQCLIM: The GRINS datasets on Air Quality and CLimate for Italy
+      | Zenodo'
+    links:
+    - https://zenodo.org/records/17605148/files/GRINS_AQCLIM_points_Italy_y20172018.csv
+    - https://zenodo.org/records/17605148/files/GRINS_AQCLIM_points_Italy_y20152016.csv
+    - https://zenodo.org/records/17605148/files/GRINS_AQCLIM_points_Italy_y20212022.csv
+    - https://zenodo.org/records/17605148/files/GRINS_AQCLIM_points_Italy_y20132014.csv
+    - https://zenodo.org/records/17605148/files/Station_registry_information.CSV
+    - https://zenodo.org/records/17605148/files/GRINS_AQCLIM_points_Italy_y2023.csv
+    - https://zenodo.org/records/17605148/files/GRINS_AQCLIM_points_Italy_y20192020.csv
+    - https://zenodo.org/records/17605148/files/GRINS_AQCLIM_imputation_uncertainty.csv
+    - https://zenodo.org/records/17605148/files/metadata_GRINS_LAUs.csv
+    - https://zenodo.org/search?q=&f=resource_type%3Adataset
+    license_hints:
+    - ': "dataset", "title": {"de": "Datensatz", "en": "Dataset"}}, "rights": [{"description":
+      {"en": "The Creative Commons Attribution license allows re-distribution and
+      re-use of a lice'
+    - '"Datensatz", "en": "Dataset"}}, "rights": [{"description": {"en": "The Creative
+      Commons Attribution license allows re-distribution and re-use of a licensed
+      work on the condition th'
+    - 'ghts": [{"description": {"en": "The Creative Commons Attribution license allows
+      re-distribution and re-use of a licensed work on the condition that the creator
+      is appropriately cre'
+    bytes_inspected: 204832
+    outcome: reachable
+  checked_on: '2026-12-28'
+- id: ispra-emissioni-pol-nfr-2026
+  name: ISPRA — national atmospheric pollutant emission inventory, NFR series 1990–2024
+    (2026 submission)
+  publisher: ISPRA — Italian Institute for Environmental Protection and Research
+  domain: air
+  catalogue_access_status: verified_headers
+  catalogue_license: CC-BY-4.0
+  landing_page: https://emissioni.sina.isprambiente.it/serie-storiche-emissioni-nazionali-inquinanti-atmosferici/
+  probe_candidate: https://emissioni.sina.isprambiente.it/serie-storiche-emissioni-nazionali-inquinanti-atmosferici/
+  candidate_source: catalogue
+  probe:
+    url: https://emissioni.sina.isprambiente.it/serie-storiche-emissioni-nazionali-inquinanti-atmosferici/
+    attempts: 1
+    status: 200
+    final_url: https://emissioni.sina.isprambiente.it/serie-storiche-emissioni-nazionali-inquinanti-atmosferici/
+    content_type: text/html; charset=UTF-8
+    content_length: '120721'
+    title: Serie-storiche-emissioni-nazionali-inquinanti-atmosferici – EMISSIONI
+    links:
+    - https://emissioni.sina.isprambiente.it/wp-content/uploads/2026/04/Emissioni-POL-NFR-2026.xlsx
+    license_hints: []
+    bytes_inspected: 120721
+    outcome: reachable
+  checked_on: '2026-12-28'
+- id: ispra-emissioni-ghg-crt-2026
+  name: ISPRA — national greenhouse gas inventory Common Reporting Tables 1990–2024
+    (2026 submission)
+  publisher: ISPRA — Italian Institute for Environmental Protection and Research
+  domain: air
+  catalogue_access_status: verified_headers
+  catalogue_license: CC-BY-4.0
+  landing_page: https://emissioni.sina.isprambiente.it/serie-storiche-delle-emissioni-ghg-in-atmosfera/
+  probe_candidate: https://emissioni.sina.isprambiente.it/serie-storiche-delle-emissioni-ghg-in-atmosfera/
+  candidate_source: catalogue
+  probe:
+    url: https://emissioni.sina.isprambiente.it/serie-storiche-delle-emissioni-ghg-in-atmosfera/
+    attempts: 1
+    status: 200
+    final_url: https://emissioni.sina.isprambiente.it/serie-storiche-delle-emissioni-ghg-in-atmosfera/
+    content_type: text/html; charset=UTF-8
+    content_length: '120518'
+    title: Serie-storiche-delle-emissioni-GHG-in-atmosfera – EMISSIONI
+    links:
+    - https://emissioni.sina.isprambiente.it/wp-content/uploads/2026/04/Emissioni-GHG-CRT-2026.zip
+    license_hints: []
+    bytes_inspected: 120518
+    outcome: reachable
+  checked_on: '2026-12-28'
+- id: ispra-consumo-suolo-2026-dati-principali
+  name: ISPRA/SNPA — land consumption main indicators 2026
+  publisher: ISPRA / Sistema Nazionale per la Protezione dell'Ambiente (SNPA)
+  domain: soil
+  catalogue_access_status: verified_headers
+  catalogue_license: CC-BY-4.0
+  landing_page: https://www.isprambiente.gov.it/it/attivita/suolo-e-territorio/suolo/il-consumo-di-suolo/i-dati-sul-consumo-di-suolo
+  probe_candidate: https://www.isprambiente.gov.it/it/attivita/suolo-e-territorio/suolo/il-consumo-di-suolo/i-dati-sul-consumo-di-suolo
+  candidate_source: catalogue
+  probe:
+    url: https://www.isprambiente.gov.it/it/attivita/suolo-e-territorio/suolo/il-consumo-di-suolo/i-dati-sul-consumo-di-suolo
+    attempts: 1
+    status: 200
+    final_url: https://www.isprambiente.gov.it/it/attivita/suolo-e-territorio/suolo/il-consumo-di-suolo/i-dati-sul-consumo-di-suolo
+    content_type: text/html;charset=utf-8
+    content_length: '34647'
+    title: I dati sul consumo di suolo — Italiano
+    links:
+    - https://www.snpambiente.it/wp-content/uploads/2026/10/consumo_suolo_2026_dati_principali-1.xlsx
+    - https://www.isprambiente.gov.it/it/amministrazione-trasparente/altri-contenuti/g8-open-data
+    - https://www.isprambiente.gov.it/it/amministrazione-trasparente/altri-contenuti/accessibilita-e-catalogo-di-dati-metadati-e-banche-dati/catalogo-di-dati-metadati-e-banche-dati/linked-open-data
+    license_hints: []
+    bytes_inspected: 34647
+    outcome: reachable
+  checked_on: '2026-12-28'
+- id: ispra-catasto-rifiuti-urbani-comunale-2024
+  name: ISPRA — municipal waste production and separate collection, 2024
+  publisher: ISPRA — Catasto Nazionale Rifiuti
+  domain: industrial
+  catalogue_access_status: verified_headers
+  catalogue_license: CC-BY-4.0
+  landing_page: https://www.catasto-rifiuti.isprambiente.it/index.php?pg=downloadComune
+  probe_candidate: https://www.catasto-rifiuti.isprambiente.it/index.php?pg=downloadComune
+  candidate_source: catalogue
+  probe:
+    url: https://www.catasto-rifiuti.isprambiente.it/index.php?pg=downloadComune
+    attempts: 1
+    status: 200
+    final_url: https://www.catasto-rifiuti.isprambiente.it/index.php?pg=downloadComune
+    content_type: text/html; charset=UTF-8
+    content_length: '35664'
+    title: 'ISPRA :: Catasto Nazionale Rifiuti'
+    links:
+    - https://maps.googleapis.com/maps/api/js?key=AIzaSyAVufUSoPT1NRSt1hMD_nRsOW9EFr9Ec3c&v=3.exp&signed_in=false
+    - https://www.catasto-rifiuti.isprambiente.it/index.php?pg=downloadComune
+    - https://www.catasto-rifiuti.isprambiente.it/index.php?pg=gestdownloadimp
+    - https://www.catasto-rifiuti.isprambiente.it/index.php?pg=downloadcosticomune
+    - https://www.catasto-rifiuti.isprambiente.it/get/getDettaglioComunale.csv.php?&aa=2025
+    - https://www.catasto-rifiuti.isprambiente.it/images/icona_download.png
+    - https://www.catasto-rifiuti.isprambiente.it/get/getDettaglioComunale.csv.php?&aa=2024
+    - https://www.catasto-rifiuti.isprambiente.it/get/getDettaglioComunale.csv.php?&aa=2023
+    - https://www.catasto-rifiuti.isprambiente.it/get/getDettaglioComunale.csv.php?&aa=2022
+    - https://www.catasto-rifiuti.isprambiente.it/get/getDettaglioComunale.csv.php?&aa=2021
+    license_hints: []
+    bytes_inspected: 35664
+    outcome: reachable
+  checked_on: '2026-12-28'
+- id: istat-limiti-amministrativi-2026-generalizzati
+  name: ISTAT — generalized administrative boundaries for statistical purposes, 1
+    January 2026
+  publisher: ISTAT — Istituto Nazionale di Statistica
+  domain: cross-domain
+  catalogue_access_status: verified_headers
+  catalogue_license: CC-BY-4.0
+  landing_page: https://www.istat.it/notizia/confini-delle-unita-amministrative-a-fini-statistici-al-1-gennaio-2018-2/
+  probe_candidate: https://www.istat.it/notizia/confini-delle-unita-amministrative-a-fini-statistici-al-1-gennaio-2018-2/
+  candidate_source: catalogue
+  probe:
+    url: https://www.istat.it/notizia/confini-delle-unita-amministrative-a-fini-statistici-al-1-gennaio-2018-2/
+    attempts: 1
+    status: 200
+    final_url: https://www.istat.it/notizia/confini-delle-unita-amministrative-a-fini-statistici-al-1-gennaio-2018-2/
+    content_type: text/html; charset=UTF-8
+    content_length: null
+    title: Confini delle unità amministrative a fini statistici – Istat
+    links:
+    - https://www.istat.it/dati/open-data/
+    - https://www.istat.it/dati/open-data/high-value-datasets/
+    - https://www.istat.it/storage/cartografia/confini_amministrativi/generalizzati/2026/Limiti01012026_g.zip
+    - https://www.istat.it/storage/cartografia/confini_amministrativi/non_generalizzati/2026/Limiti01012026.zip
+    - https://www.istat.it/storage/cartografia/confini_amministrativi/generalizzati/2025/Limiti01012025_g.zip
+    - https://www.istat.it/storage/cartografia/confini_amministrativi/non_generalizzati/2025/Limiti01012025.zip
+    - https://www.istat.it/storage/cartografia/confini_amministrativi/generalizzati/2024/Limiti01012024_g.zip
+    - https://www.istat.it/storage/cartografia/confini_amministrativi/non_generalizzati/2024/Limiti01012024.zip
+    - https://www.istat.it/storage/cartografia/confini_amministrativi/generalizzati/2023/Limiti01012023_g.zip
+    - https://www.istat.it/storage/cartografia/confini_amministrativi/non_generalizzati/2023/Limiti01012023.zip
+    license_hints: []
+    bytes_inspected: 132804
+    outcome: reachable
+  checked_on: '2026-12-28'
+- id: efsa-chemical-contaminants-it-2019
+  name: EFSA — Italian chemical contaminant occurrence data, 2019 collection
+  publisher: Italian Ministry of Health (via EFSA Knowledge Junction on Zenodo)
+  domain: food
+  catalogue_access_status: verified_headers
+  catalogue_license: CC-BY-4.0
+  landing_page: https://zenodo.org/records/24262120
+  probe_candidate: https://zenodo.org/records/24262120
+  candidate_source: catalogue
+  probe:
+    url: https://zenodo.org/records/24262120
+    attempts: 1
+    status: 200
+    final_url: https://zenodo.org/records/24262120
+    content_type: text/html; charset=utf-8
+    content_length: '117988'
+    title: Results from national testing programs on the occurrence of chemical contaminants
+      in food and feed - Italy | Zenodo
+    links:
+    - https://zenodo.org/records/24262120/files/OCC_CHEMMON2021_IT_2020.ZIP
+    - https://zenodo.org/records/24262120/files/OCC_CHEMMON2020_IT_2019.ZIP
+    - https://zenodo.org/records/24262120/files/OCC_CHEMMON2022_IT_2021.ZIP
+    - https://zenodo.org/records/24262120/files/OCC_CHEMMON2022_IT_2020.ZIP
+    - https://zenodo.org/records/24262120/files/OCC_CHEMMON2023_IT_2022.ZIP
+    - https://zenodo.org/records/24262120/files/OCC_CHEMMON2024_IT_2023.ZIP
+    - https://zenodo.org/records/24262120/files/OCC_CHEMMON2025_IT_2024.ZIP
+    - https://zenodo.org/api/communities/e835d5a6-736e-4331-9727-fc97f7b4878b/logo
+    - https://zenodo.org/communities/efsa-kj/records?q=&f=resource_type%3Adataset
+    - https://zenodo.org/records/24262120/preview/OCC_CHEMMON2020_IT_2019.ZIP?include_deleted=0
+    license_hints:
+    - ': "dataset", "title": {"de": "Datensatz", "en": "Dataset"}}, "rights": [{"description":
+      {"en": "The Creative Commons Attribution license allows re-distribution and
+      re-use of a lice'
+    - '"Datensatz", "en": "Dataset"}}, "rights": [{"description": {"en": "The Creative
+      Commons Attribution license allows re-distribution and re-use of a licensed
+      work on the condition th'
+    - 'ghts": [{"description": {"en": "The Creative Commons Attribution license allows
+      re-distribution and re-use of a licensed work on the condition that the creator
+      is appropriately cre'
+    bytes_inspected: 117988
+    outcome: reachable
+  checked_on: '2026-12-28'
+- id: efsa-chemical-contaminants-it-2020
+  name: EFSA — Italian chemical contaminant occurrence data, 2020 collection
+  publisher: Italian Ministry of Health (via EFSA Knowledge Junction on Zenodo)
+  domain: food
+  catalogue_access_status: verified_headers
+  catalogue_license: CC-BY-4.0
+  landing_page: https://zenodo.org/records/24262120
+  probe_candidate: https://zenodo.org/records/24262120
+  candidate_source: catalogue
+  probe:
+    url: https://zenodo.org/records/24262120
+    attempts: 1
+    status: 200
+    final_url: https://zenodo.org/records/24262120
+    content_type: text/html; charset=utf-8
+    content_length: '117988'
+    title: Results from national testing programs on the occurrence of chemical contaminants
+      in food and feed - Italy | Zenodo
+    links:
+    - https://zenodo.org/records/24262120/files/OCC_CHEMMON2021_IT_2020.ZIP
+    - https://zenodo.org/records/24262120/files/OCC_CHEMMON2020_IT_2019.ZIP
+    - https://zenodo.org/records/24262120/files/OCC_CHEMMON2022_IT_2021.ZIP
+    - https://zenodo.org/records/24262120/files/OCC_CHEMMON2022_IT_2020.ZIP
+    - https://zenodo.org/records/24262120/files/OCC_CHEMMON2023_IT_2022.ZIP
+    - https://zenodo.org/records/24262120/files/OCC_CHEMMON2024_IT_2023.ZIP
+    - https://zenodo.org/records/24262120/files/OCC_CHEMMON2025_IT_2024.ZIP
+    - https://zenodo.org/api/communities/e835d5a6-736e-4331-9727-fc97f7b4878b/logo
+    - https://zenodo.org/communities/efsa-kj/records?q=&f=resource_type%3Adataset
+    - https://zenodo.org/records/24262120/preview/OCC_CHEMMON2020_IT_2019.ZIP?include_deleted=0
+    license_hints:
+    - ': "dataset", "title": {"de": "Datensatz", "en": "Dataset"}}, "rights": [{"description":
+      {"en": "The Creative Commons Attribution license allows re-distribution and
+      re-use of a lice'
+    - '"Datensatz", "en": "Dataset"}}, "rights": [{"description": {"en": "The Creative
+      Commons Attribution license allows re-distribution and re-use of a licensed
+      work on the condition th'
+    - 'ghts": [{"description": {"en": "The Creative Commons Attribution license allows
+      re-distribution and re-use of a licensed work on the condition that the creator
+      is appropriately cre'
+    bytes_inspected: 117988
+    outcome: reachable
+  checked_on: '2026-12-28'
+- id: efsa-chemical-contaminants-it-2020-rev
+  name: EFSA — Italian chemical contaminant occurrence data, 2020-rev collection
+  publisher: Italian Ministry of Health (via EFSA Knowledge Junction on Zenodo)
+  domain: food
+  catalogue_access_status: verified_headers
+  catalogue_license: CC-BY-4.0
+  landing_page: https://zenodo.org/records/24262120
+  probe_candidate: https://zenodo.org/records/24262120
+  candidate_source: catalogue
+  probe:
+    url: https://zenodo.org/records/24262120
+    attempts: 1
+    status: 200
+    final_url: https://zenodo.org/records/24262120
+    content_type: text/html; charset=utf-8
+    content_length: '117988'
+    title: Results from national testing programs on the occurrence of chemical contaminants
+      in food and feed - Italy | Zenodo
+    links:
+    - https://zenodo.org/records/24262120/files/OCC_CHEMMON2021_IT_2020.ZIP
+    - https://zenodo.org/records/24262120/files/OCC_CHEMMON2020_IT_2019.ZIP
+    - https://zenodo.org/records/24262120/files/OCC_CHEMMON2022_IT_2021.ZIP
+    - https://zenodo.org/records/24262120/files/OCC_CHEMMON2022_IT_2020.ZIP
+    - https://zenodo.org/records/24262120/files/OCC_CHEMMON2023_IT_2022.ZIP
+    - https://zenodo.org/records/24262120/files/OCC_CHEMMON2024_IT_2023.ZIP
+    - https://zenodo.org/records/24262120/files/OCC_CHEMMON2025_IT_2024.ZIP
+    - https://zenodo.org/api/communities/e835d5a6-736e-4331-9727-fc97f7b4878b/logo
+    - https://zenodo.org/communities/efsa-kj/records?q=&f=resource_type%3Adataset
+    - https://zenodo.org/records/24262120/preview/OCC_CHEMMON2020_IT_2019.ZIP?include_deleted=0
+    license_hints:
+    - ': "dataset", "title": {"de": "Datensatz", "en": "Dataset"}}, "rights": [{"description":
+      {"en": "The Creative Commons Attribution license allows re-distribution and
+      re-use of a lice'
+    - '"Datensatz", "en": "Dataset"}}, "rights": [{"description": {"en": "The Creative
+      Commons Attribution license allows re-distribution and re-use of a licensed
+      work on the condition th'
+    - 'ghts": [{"description": {"en": "The Creative Commons Attribution license allows
+      re-distribution and re-use of a licensed work on the condition that the creator
+      is appropriately cre'
+    bytes_inspected: 117988
+    outcome: reachable
+  checked_on: '2026-12-28'
+- id: efsa-chemical-contaminants-it-2021
+  name: EFSA — Italian chemical contaminant occurrence data, 2021 collection
+  publisher: Italian Ministry of Health (via EFSA Knowledge Junction on Zenodo)
+  domain: food
+  catalogue_access_status: verified_headers
+  catalogue_license: CC-BY-4.0
+  landing_page: https://zenodo.org/records/24262120
+  probe_candidate: https://zenodo.org/records/24262120
+  candidate_source: catalogue
+  probe:
+    url: https://zenodo.org/records/24262120
+    attempts: 1
+    status: 200
+    final_url: https://zenodo.org/records/24262120
+    content_type: text/html; charset=utf-8
+    content_length: '117988'
+    title: Results from national testing programs on the occurrence of chemical contaminants
+      in food and feed - Italy | Zenodo
+    links:
+    - https://zenodo.org/records/24262120/files/OCC_CHEMMON2021_IT_2020.ZIP
+    - https://zenodo.org/records/24262120/files/OCC_CHEMMON2020_IT_2019.ZIP
+    - https://zenodo.org/records/24262120/files/OCC_CHEMMON2022_IT_2021.ZIP
+    - https://zenodo.org/records/24262120/files/OCC_CHEMMON2022_IT_2020.ZIP
+    - https://zenodo.org/records/24262120/files/OCC_CHEMMON2023_IT_2022.ZIP
+    - https://zenodo.org/records/24262120/files/OCC_CHEMMON2024_IT_2023.ZIP
+    - https://zenodo.org/records/24262120/files/OCC_CHEMMON2025_IT_2024.ZIP
+    - https://zenodo.org/api/communities/e835d5a6-736e-4331-9727-fc97f7b4878b/logo
+    - https://zenodo.org/communities/efsa-kj/records?q=&f=resource_type%3Adataset
+    - https://zenodo.org/records/24262120/preview/OCC_CHEMMON2020_IT_2019.ZIP?include_deleted=0
+    license_hints:
+    - ': "dataset", "title": {"de": "Datensatz", "en": "Dataset"}}, "rights": [{"description":
+      {"en": "The Creative Commons Attribution license allows re-distribution and
+      re-use of a lice'
+    - '"Datensatz", "en": "Dataset"}}, "rights": [{"description": {"en": "The Creative
+      Commons Attribution license allows re-distribution and re-use of a licensed
+      work on the condition th'
+    - 'ghts": [{"description": {"en": "The Creative Commons Attribution license allows
+      re-distribution and re-use of a licensed work on the condition that the creator
+      is appropriately cre'
+    bytes_inspected: 117988
+    outcome: reachable
+  checked_on: '2026-12-28'
+- id: efsa-chemical-contaminants-it-2022
+  name: EFSA — Italian chemical contaminant occurrence data, 2022 collection
+  publisher: Italian Ministry of Health (via EFSA Knowledge Junction on Zenodo)
+  domain: food
+  catalogue_access_status: verified_headers
+  catalogue_license: CC-BY-4.0
+  landing_page: https://zenodo.org/records/24262120
+  probe_candidate: https://zenodo.org/records/24262120
+  candidate_source: catalogue
+  probe:
+    url: https://zenodo.org/records/24262120
+    attempts: 1
+    status: 200
+    final_url: https://zenodo.org/records/24262120
+    content_type: text/html; charset=utf-8
+    content_length: '117988'
+    title: Results from national testing programs on the occurrence of chemical contaminants
+      in food and feed - Italy | Zenodo
+    links:
+    - https://zenodo.org/records/24262120/files/OCC_CHEMMON2021_IT_2020.ZIP
+    - https://zenodo.org/records/24262120/files/OCC_CHEMMON2020_IT_2019.ZIP
+    - https://zenodo.org/records/24262120/files/OCC_CHEMMON2022_IT_2021.ZIP
+    - https://zenodo.org/records/24262120/files/OCC_CHEMMON2022_IT_2020.ZIP
+    - https://zenodo.org/records/24262120/files/OCC_CHEMMON2023_IT_2022.ZIP
+    - https://zenodo.org/records/24262120/files/OCC_CHEMMON2024_IT_2023.ZIP
+    - https://zenodo.org/records/24262120/files/OCC_CHEMMON2025_IT_2024.ZIP
+    - https://zenodo.org/api/communities/e835d5a6-736e-4331-9727-fc97f7b4878b/logo
+    - https://zenodo.org/communities/efsa-kj/records?q=&f=resource_type%3Adataset
+    - https://zenodo.org/records/24262120/preview/OCC_CHEMMON2020_IT_2019.ZIP?include_deleted=0
+    license_hints:
+    - ': "dataset", "title": {"de": "Datensatz", "en": "Dataset"}}, "rights": [{"description":
+      {"en": "The Creative Commons Attribution license allows re-distribution and
+      re-use of a lice'
+    - '"Datensatz", "en": "Dataset"}}, "rights": [{"description": {"en": "The Creative
+      Commons Attribution license allows re-distribution and re-use of a licensed
+      work on the condition th'
+    - 'ghts": [{"description": {"en": "The Creative Commons Attribution license allows
+      re-distribution and re-use of a licensed work on the condition that the creator
+      is appropriately cre'
+    bytes_inspected: 117988
+    outcome: reachable
+  checked_on: '2026-12-28'
+- id: efsa-chemical-contaminants-it-2023
+  name: EFSA — Italian chemical contaminant occurrence data, 2023 collection
+  publisher: Italian Ministry of Health (via EFSA Knowledge Junction on Zenodo)
+  domain: food
+  catalogue_access_status: verified_headers
+  catalogue_license: CC-BY-4.0
+  landing_page: https://zenodo.org/records/24262120
+  probe_candidate: https://zenodo.org/records/24262120
+  candidate_source: catalogue
+  probe:
+    url: https://zenodo.org/records/24262120
+    attempts: 1
+    status: 200
+    final_url: https://zenodo.org/records/24262120
+    content_type: text/html; charset=utf-8
+    content_length: '117988'
+    title: Results from national testing programs on the occurrence of chemical contaminants
+      in food and feed - Italy | Zenodo
+    links:
+    - https://zenodo.org/records/24262120/files/OCC_CHEMMON2021_IT_2020.ZIP
+    - https://zenodo.org/records/24262120/files/OCC_CHEMMON2020_IT_2019.ZIP
+    - https://zenodo.org/records/24262120/files/OCC_CHEMMON2022_IT_2021.ZIP
+    - https://zenodo.org/records/24262120/files/OCC_CHEMMON2022_IT_2020.ZIP
+    - https://zenodo.org/records/24262120/files/OCC_CHEMMON2023_IT_2022.ZIP
+    - https://zenodo.org/records/24262120/files/OCC_CHEMMON2024_IT_2023.ZIP
+    - https://zenodo.org/records/24262120/files/OCC_CHEMMON2025_IT_2024.ZIP
+    - https://zenodo.org/api/communities/e835d5a6-736e-4331-9727-fc97f7b4878b/logo
+    - https://zenodo.org/communities/efsa-kj/records?q=&f=resource_type%3Adataset
+    - https://zenodo.org/records/24262120/preview/OCC_CHEMMON2020_IT_2019.ZIP?include_deleted=0
+    license_hints:
+    - ': "dataset", "title": {"de": "Datensatz", "en": "Dataset"}}, "rights": [{"description":
+      {"en": "The Creative Commons Attribution license allows re-distribution and
+      re-use of a lice'
+    - '"Datensatz", "en": "Dataset"}}, "rights": [{"description": {"en": "The Creative
+      Commons Attribution license allows re-distribution and re-use of a licensed
+      work on the condition th'
+    - 'ghts": [{"description": {"en": "The Creative Commons Attribution license allows
+      re-distribution and re-use of a licensed work on the condition that the creator
+      is appropriately cre'
+    bytes_inspected: 117988
+    outcome: reachable
+  checked_on: '2026-12-28'
+- id: efsa-chemical-contaminants-it-2024
+  name: EFSA — Italian chemical contaminant occurrence data, 2024 collection
+  publisher: Italian Ministry of Health (via EFSA Knowledge Junction on Zenodo)
+  domain: food
+  catalogue_access_status: verified_headers
+  catalogue_license: CC-BY-4.0
+  landing_page: https://zenodo.org/records/24262120
+  probe_candidate: https://zenodo.org/records/24262120
+  candidate_source: catalogue
+  probe:
+    url: https://zenodo.org/records/24262120
+    attempts: 1
+    status: 200
+    final_url: https://zenodo.org/records/24262120
+    content_type: text/html; charset=utf-8
+    content_length: '117988'
+    title: Results from national testing programs on the occurrence of chemical contaminants
+      in food and feed - Italy | Zenodo
+    links:
+    - https://zenodo.org/records/24262120/files/OCC_CHEMMON2021_IT_2020.ZIP
+    - https://zenodo.org/records/24262120/files/OCC_CHEMMON2020_IT_2019.ZIP
+    - https://zenodo.org/records/24262120/files/OCC_CHEMMON2022_IT_2021.ZIP
+    - https://zenodo.org/records/24262120/files/OCC_CHEMMON2022_IT_2020.ZIP
+    - https://zenodo.org/records/24262120/files/OCC_CHEMMON2023_IT_2022.ZIP
+    - https://zenodo.org/records/24262120/files/OCC_CHEMMON2024_IT_2023.ZIP
+    - https://zenodo.org/records/24262120/files/OCC_CHEMMON2025_IT_2024.ZIP
+    - https://zenodo.org/api/communities/e835d5a6-736e-4331-9727-fc97f7b4878b/logo
+    - https://zenodo.org/communities/efsa-kj/records?q=&f=resource_type%3Adataset
+    - https://zenodo.org/records/24262120/preview/OCC_CHEMMON2020_IT_2019.ZIP?include_deleted=0
+    license_hints:
+    - ': "dataset", "title": {"de": "Datensatz", "en": "Dataset"}}, "rights": [{"description":
+      {"en": "The Creative Commons Attribution license allows re-distribution and
+      re-use of a lice'
+    - '"Datensatz", "en": "Dataset"}}, "rights": [{"description": {"en": "The Creative
+      Commons Attribution license allows re-distribution and re-use of a licensed
+      work on the condition th'
+    - 'ghts": [{"description": {"en": "The Creative Commons Attribution license allows
+      re-distribution and re-use of a licensed work on the condition that the creator
+      is appropriately cre'
+    bytes_inspected: 117988
+    outcome: reachable
+  checked_on: '2026-12-28'
 - id: efsa-pesticides-it
   name: Italian results from the monitoring of pesticide residues in food
   publisher: Italian Ministry of Health (via EFSA Knowledge Junction on Zenodo)
@@ -1145,7 +1913,7 @@ entries:
       is appropriately cre'
     bytes_inspected: 124257
     outcome: reachable
-  checked_on: '2026-12-27'
+  checked_on: '2026-12-28'
 - id: eea-air-quality
   name: Air Quality download service
   publisher: European Environment Agency
@@ -1185,7 +1953,7 @@ entries:
       null, "getObjSize": "4'
     bytes_inspected: 720896
     outcome: reachable
-  checked_on: '2026-12-27'
+  checked_on: '2026-12-28'
 - id: eea-waterbase-quality-icm
   name: Waterbase - Water Quality ICM
   publisher: European Environment Agency
@@ -1201,7 +1969,7 @@ entries:
     status: 200
     final_url: https://www.eea.europa.eu/en/datahub/datahubitem-view/fbf3717c-cd7b-4785-933a-d0cf510542e1
     content_type: text/html; charset=utf-8
-    content_length: null
+    content_length: '2861461'
     title: Waterbase - Water Quality ICM
     links:
     - https://sdi.eea.europa.eu/catalogue/datahub/api/records/82e194cc-2506-411c-b341-9eb50b6ad5e0/formatters/xsl-view?output=pdf&language=eng&approved=true
@@ -1218,9 +1986,9 @@ entries:
     - ', "description": "©: contains modified Copernicus Sentinel data (2018), processed
       by ESA, CC BY-SA 3.0 IGO", "effective": "1969-12-30T22:00:00+00:00", "end":
       null, "getObjSize": "4'
-    bytes_inspected: 726290
+    bytes_inspected: 720896
     outcome: reachable
-  checked_on: '2026-12-27'
+  checked_on: '2026-12-28'
 - id: eea-industrial-reporting
   name: Industrial Reporting under IED and E-PRTR
   publisher: European Environment Agency
@@ -1236,7 +2004,7 @@ entries:
     status: 200
     final_url: https://www.eea.europa.eu/en/datahub/datahubitem-view/9405f714-8015-4b5b-a63c-280b82861b3d
     content_type: text/html; charset=utf-8
-    content_length: '13237593'
+    content_length: '13237534'
     title: Industrial Reporting under the Industrial Emissions Directive 2010/75/EU
       and European Pollutant Release and Transfer Register Regulation (EC) No 166/2006
     links:
@@ -1262,7 +2030,7 @@ entries:
       null, "getObjSize": "4'
     bytes_inspected: 720896
     outcome: reachable
-  checked_on: '2026-12-27'
+  checked_on: '2026-12-28'
 - id: ispra-mosaico
   name: MOSAICO — Banca dati nazionale per i siti contaminati
   publisher: ISPRA
@@ -1284,7 +2052,7 @@ entries:
     license_hints: []
     bytes_inspected: 32945
     outcome: reachable
-  checked_on: '2026-12-27'
+  checked_on: '2026-12-28'
 - id: wise-drinking-water-legacy-it
   name: Drinking Water Directive - Italy 2014–2016 delivery
   publisher: Eionet
@@ -1302,7 +2070,7 @@ entries:
     content_type: text/html
     content_length: '187387'
     outcome: http_503
-  checked_on: '2026-12-27'
+  checked_on: '2026-12-28'
 - id: wise-drinking-water-recast-it
   name: Drinking Water Directive recast - Italian reporting
   publisher: null
@@ -1316,6 +2084,114 @@ entries:
     outcome: no_verified_candidate_url
     note: Discovery lead has no catalogued URL and no verified official page was resolved
       in this bounded pass.
+- id: arpa-puglia-acque-potabili-2023
+  name: ARPA Puglia — drinking-water analytical controls, 2023
+  publisher: Regione Puglia — ARPA Puglia / Servizio Sanitario Regionale
+  domain: water
+  catalogue_access_status: verified_headers
+  catalogue_license: CC-BY-4.0
+  landing_page: https://dati.puglia.it/v2/dataset/dati-controlli-qualita-acque-destinate-al-consumo-umano
+  probe_candidate: https://dati.puglia.it/v2/dataset/dati-controlli-qualita-acque-destinate-al-consumo-umano
+  candidate_source: catalogue
+  probe:
+    url: https://dati.puglia.it/v2/dataset/dati-controlli-qualita-acque-destinate-al-consumo-umano
+    attempts: 1
+    status: 200
+    final_url: https://dati.puglia.it/v2/dataset/dati-controlli-qualita-acque-destinate-al-consumo-umano
+    content_type: text/html;charset=UTF-8
+    content_length: null
+    title: Dati controlli qualità acque destinate al consumo umano | Catalogo dati
+      Regione Puglia
+    links:
+    - https://dati.puglia.it/v2/
+    - https://dati.puglia.it/v2/dataset/favicon.ico
+    - https://dati.puglia.it/v2/dataset/styles-DBHFEUEL.css
+    - https://dati.puglia.it
+    - https://dati.puglia.it/
+    - https://dati.puglia.it/dataset
+    - https://dati.puglia.it/organizzazioni
+    - https://dati.puglia.it/temi
+    - https://dati.puglia.it/dataset/dati-controlli-qualita-acque-destinate-al-consumo-umano/risorsa/755b7d20-65e7-426e-881a-862367aff91f
+    - https://dati.puglia.it/ckan/dataset/27bad2ab-9a70-49fd-be04-7ea10aa5e1ee/resource/755b7d20-65e7-426e-881a-862367aff91f/download/sezione-psb-open-data-qualita-acque-destinate-al-consumo-umano.csv
+    license_hints:
+    - uale Licenza CC-BY-4.0 Lingua <td role="cell" cla
+    - ="row" role="rowheader" class="typography-card">Licenza CC-BY-4.0 Lingua italiano
+      </
+    bytes_inspected: 136143
+    outcome: reachable
+  checked_on: '2026-12-28'
+- id: arpa-puglia-acque-potabili-2024
+  name: ARPA Puglia — drinking-water controls, 2024
+  publisher: Regione Puglia — ARPA Puglia / Servizio Sanitario Regionale
+  domain: water
+  catalogue_access_status: verified_headers
+  catalogue_license: CC-BY-4.0
+  landing_page: https://dati.puglia.it/v2/dataset/dati-controlli-qualita-acque-destinate-al-consumo-umano
+  probe_candidate: https://dati.puglia.it/v2/dataset/dati-controlli-qualita-acque-destinate-al-consumo-umano
+  candidate_source: catalogue
+  probe:
+    url: https://dati.puglia.it/v2/dataset/dati-controlli-qualita-acque-destinate-al-consumo-umano
+    attempts: 1
+    status: 200
+    final_url: https://dati.puglia.it/v2/dataset/dati-controlli-qualita-acque-destinate-al-consumo-umano
+    content_type: text/html;charset=UTF-8
+    content_length: null
+    title: Dati controlli qualità acque destinate al consumo umano | Catalogo dati
+      Regione Puglia
+    links:
+    - https://dati.puglia.it/v2/
+    - https://dati.puglia.it/v2/dataset/favicon.ico
+    - https://dati.puglia.it/v2/dataset/styles-DBHFEUEL.css
+    - https://dati.puglia.it
+    - https://dati.puglia.it/
+    - https://dati.puglia.it/dataset
+    - https://dati.puglia.it/organizzazioni
+    - https://dati.puglia.it/temi
+    - https://dati.puglia.it/dataset/dati-controlli-qualita-acque-destinate-al-consumo-umano/risorsa/755b7d20-65e7-426e-881a-862367aff91f
+    - https://dati.puglia.it/ckan/dataset/27bad2ab-9a70-49fd-be04-7ea10aa5e1ee/resource/755b7d20-65e7-426e-881a-862367aff91f/download/sezione-psb-open-data-qualita-acque-destinate-al-consumo-umano.csv
+    license_hints:
+    - uale Licenza CC-BY-4.0 Lingua <td role="cell" cla
+    - ="row" role="rowheader" class="typography-card">Licenza CC-BY-4.0 Lingua italiano
+      </
+    bytes_inspected: 136188
+    outcome: reachable
+  checked_on: '2026-12-28'
+- id: arpa-puglia-acque-potabili-2025
+  name: ARPA Puglia — drinking-water controls, 2025
+  publisher: Regione Puglia — ARPA Puglia / Servizio Sanitario Regionale
+  domain: water
+  catalogue_access_status: verified_headers
+  catalogue_license: CC-BY-4.0
+  landing_page: https://dati.puglia.it/v2/dataset/dati-controlli-qualita-acque-destinate-al-consumo-umano
+  probe_candidate: https://dati.puglia.it/v2/dataset/dati-controlli-qualita-acque-destinate-al-consumo-umano
+  candidate_source: catalogue
+  probe:
+    url: https://dati.puglia.it/v2/dataset/dati-controlli-qualita-acque-destinate-al-consumo-umano
+    attempts: 1
+    status: 200
+    final_url: https://dati.puglia.it/v2/dataset/dati-controlli-qualita-acque-destinate-al-consumo-umano
+    content_type: text/html;charset=UTF-8
+    content_length: null
+    title: Dati controlli qualità acque destinate al consumo umano | Catalogo dati
+      Regione Puglia
+    links:
+    - https://dati.puglia.it/v2/
+    - https://dati.puglia.it/v2/dataset/favicon.ico
+    - https://dati.puglia.it/v2/dataset/styles-DBHFEUEL.css
+    - https://dati.puglia.it
+    - https://dati.puglia.it/
+    - https://dati.puglia.it/dataset
+    - https://dati.puglia.it/organizzazioni
+    - https://dati.puglia.it/temi
+    - https://dati.puglia.it/dataset/dati-controlli-qualita-acque-destinate-al-consumo-umano/risorsa/755b7d20-65e7-426e-881a-862367aff91f
+    - https://dati.puglia.it/ckan/dataset/27bad2ab-9a70-49fd-be04-7ea10aa5e1ee/resource/755b7d20-65e7-426e-881a-862367aff91f/download/sezione-psb-open-data-qualita-acque-destinate-al-consumo-umano.csv
+    license_hints:
+    - uale Licenza CC-BY-4.0 Lingua <td role="cell" cla
+    - ="row" role="rowheader" class="typography-card">Licenza CC-BY-4.0 Lingua italiano
+      </
+    bytes_inspected: 136172
+    outcome: reachable
+  checked_on: '2026-12-28'
 - id: arpa-veneto-fiumi-pesticidi
   name: ARPA Veneto — pesticides in river water, historical series 2010–2025
   publisher: ARPA Veneto (ARPAV)
@@ -1355,7 +2231,7 @@ entries:
       Attribuzione 4.0 <a href="https://creative
     bytes_inspected: 236945
     outcome: reachable
-  checked_on: '2026-12-27'
+  checked_on: '2026-12-28'
 - id: arpa-veneto-laghi-pesticidi
   name: ARPA Veneto — pesticides in lake water, historical series 2010–2025
   publisher: ARPA Veneto (ARPAV)
@@ -1395,7 +2271,7 @@ entries:
       Attribuzione 4.0 Tipo di file CSV</
     bytes_inspected: 238922
     outcome: reachable
-  checked_on: '2026-12-27'
+  checked_on: '2026-12-28'
 - id: arpa-veneto-acque-sotterranee-qualita-chimica-2025
   name: ARPA Veneto — chemical quality of groundwater monitoring points, 2025 release
   publisher: ARPA Veneto (ARPAV)
@@ -1435,7 +2311,7 @@ entries:
       Attribuzione 4.0 Tipo di file CSV</
     bytes_inspected: 238465
     outcome: reachable
-  checked_on: '2026-12-27'
+  checked_on: '2026-12-28'
 - id: arpa-veneto-pfas-acque-prelevate
   name: ARPA Veneto — PFAS concentrations in water samples, 2013–2026 release
   publisher: ARPA Veneto (ARPAV)
@@ -1475,7 +2351,7 @@ entries:
       Download<
     bytes_inspected: 244532
     outcome: reachable
-  checked_on: '2026-12-27'
+  checked_on: '2026-12-28'
 - id: arpa-veneto-depuratori-acque-reflue-urbane
   name: ARPA Veneto — public urban wastewater treatment plants register, January 2024
   publisher: ARPA Veneto (ARPAV)
@@ -1514,7 +2390,7 @@ entries:
     - view"> Dato Licenza Questo opera è distribuito con <span clas
     bytes_inspected: 239653
     outcome: reachable
-  checked_on: '2026-12-27'
+  checked_on: '2026-12-28'
 - id: arpa-lazio-rete-monitoraggio-aria-2024
   name: ARPA Lazio — air-quality monitoring network stations, 2024 resource
   publisher: ARPA Lazio
@@ -1549,7 +2425,7 @@ entries:
     - ss="loghi footer-loghi"> <a href="http://ww
     bytes_inspected: 42611
     outcome: reachable
-  checked_on: '2026-12-27'
+  checked_on: '2026-12-28'
 - id: arpa-lazio-laghi-2021-2023
   name: ARPA Lazio — ecological and chemical status of lake water bodies 2021–2023
   publisher: ARPA Lazio
@@ -1585,7 +2461,7 @@ entries:
     - 'Licenza: Creative Commons Attribuzione <!-- PER APPROVAZIONE'
     bytes_inspected: 37357
     outcome: reachable
-  checked_on: '2026-12-27'
+  checked_on: '2026-12-28'
 - id: arpa-lazio-marino-costieri-2021-2023
   name: ARPA Lazio — ecological and chemical status of coastal water bodies 2021–2023
   publisher: ARPA Lazio
@@ -1621,7 +2497,7 @@ entries:
     - 'Licenza: Creative Commons Attribuzione <!-- PER APPROVAZIONE'
     bytes_inspected: 38200
     outcome: reachable
-  checked_on: '2026-12-27'
+  checked_on: '2026-12-28'
 - id: arpa-lazio-acque-transizione-2021-2023
   name: ARPA Lazio — ecological and chemical status of transitional water bodies 2021–2023
   publisher: ARPA Lazio
@@ -1657,7 +2533,7 @@ entries:
     - 'Licenza: Creative Commons Attribuzione <!-- PER APPROVAZIONE'
     bytes_inspected: 38579
     outcome: reachable
-  checked_on: '2026-12-27'
+  checked_on: '2026-12-28'
 - id: arpa-lazio-radioattivita-acque-potabili-2024
   name: ARPA Lazio — radioactivity of drinking water, 2024
   publisher: ARPA Lazio
@@ -1692,7 +2568,7 @@ entries:
     - ss="loghi footer-loghi"> <a href="http://ww
     bytes_inspected: 47570
     outcome: reachable
-  checked_on: '2026-12-27'
+  checked_on: '2026-12-28'
 - id: arpa-lazio-acque-sotterranee-2021-2023
   name: ARPA Lazio — chemical status of groundwater bodies 2021–2023
   publisher: ARPA Lazio
@@ -1727,7 +2603,7 @@ entries:
     - 'Licenza: Creative Commons Attribuzione <!-- PER APPROVAZIONE'
     bytes_inspected: 37810
     outcome: reachable
-  checked_on: '2026-12-27'
+  checked_on: '2026-12-28'
 - id: arpa-fvg-aria-no2
   name: ARPA FVG — nitrogen dioxide air-quality measurements
   publisher: ARPA FVG (Friuli-Venezia Giulia)
@@ -1766,7 +2642,7 @@ entries:
       le Condizioni d'Uso"},
     bytes_inspected: 627749
     outcome: reachable
-  checked_on: '2026-12-27'
+  checked_on: '2026-12-28'
 - id: arpa-fvg-aria-pm10
   name: ARPA FVG — PM10 air-quality measurements
   publisher: ARPA FVG (Friuli-Venezia Giulia)
@@ -1806,7 +2682,7 @@ entries:
       le Condizioni d'Uso"},
     bytes_inspected: 624776
     outcome: reachable
-  checked_on: '2026-12-27'
+  checked_on: '2026-12-28'
 - id: arpa-fvg-acque-balneazione
   name: ARPA FVG — bathing-water microbiological and environmental data
   publisher: ARPA FVG (Friuli-Venezia Giulia)
@@ -1846,7 +2722,7 @@ entries:
       le Condizioni d'Uso"},
     bytes_inspected: 609746
     outcome: reachable
-  checked_on: '2026-12-27'
+  checked_on: '2026-12-28'
 - id: arpa-fvg-acque-sotterranee
   name: ARPA FVG — groundwater classification monitoring data
   publisher: ARPA FVG (Friuli-Venezia Giulia)
@@ -1886,7 +2762,7 @@ entries:
       le Condizioni d'Uso"},
     bytes_inspected: 635020
     outcome: reachable
-  checked_on: '2026-12-27'
+  checked_on: '2026-12-28'
 - id: arpa-fvg-acque-superficiali-interne
   name: ARPA FVG — inland surface-water classification monitoring data
   publisher: ARPA FVG (Friuli-Venezia Giulia)
@@ -1926,7 +2802,7 @@ entries:
       le Condizioni d'Uso"},
     bytes_inspected: 634413
     outcome: reachable
-  checked_on: '2026-12-27'
+  checked_on: '2026-12-28'
 - id: arpa-fvg-acque-marino-costiere-transizione
   name: ARPA FVG — coastal and transitional water classification monitoring data
   publisher: ARPA FVG (Friuli-Venezia Giulia)
@@ -1966,7 +2842,7 @@ entries:
       le Condizioni d'Uso"},
     bytes_inspected: 627549
     outcome: reachable
-  checked_on: '2026-12-27'
+  checked_on: '2026-12-28'
 - id: arpa-fvg-acque-sedimenti
   name: ARPA FVG — sediment classification monitoring data
   publisher: ARPA FVG (Friuli-Venezia Giulia)
@@ -2006,7 +2882,7 @@ entries:
       le Condizioni d'Uso"},
     bytes_inspected: 631929
     outcome: reachable
-  checked_on: '2026-12-27'
+  checked_on: '2026-12-28'
 - id: fvg-impianti-trattamento-rifiuti-2020
   name: Friuli-Venezia Giulia — active waste treatment facilities, 2020
   publisher: Regione Autonoma Friuli Venezia Giulia
@@ -2046,7 +2922,7 @@ entries:
       le Condizioni d'Uso"},
     bytes_inspected: 628451
     outcome: reachable
-  checked_on: '2026-12-27'
+  checked_on: '2026-12-28'
 - id: arpa-lombardia-acque-sotterranee-qualita-2013
   name: ARPA Lombardia — groundwater quality analytical values, 2013
   publisher: ARPA Lombardia
@@ -2085,7 +2961,7 @@ entries:
       le Condizioni d'Uso"},
     bytes_inspected: 632362
     outcome: reachable
-  checked_on: '2026-12-27'
+  checked_on: '2026-12-28'
 - id: arpa-lombardia-acque-sotterranee-analitico
   name: ARPA Lombardia — analytical data for groundwater quality monitoring network
     points
@@ -2126,7 +3002,7 @@ entries:
       le Condizioni d'Uso"},
     bytes_inspected: 660003
     outcome: reachable
-  checked_on: '2026-12-27'
+  checked_on: '2026-12-28'
 - id: arpa-lombardia-catasto-impianti-rifiuti
   name: ARPA Lombardia — georeferenced waste-facility register
   publisher: ARPA Lombardia
@@ -2165,4 +3041,4 @@ entries:
       le Condizioni d'Uso"},
     bytes_inspected: 688781
     outcome: reachable
-  checked_on: '2026-12-27'
+  checked_on: '2026-12-28'

@@ -1,6 +1,6 @@
 # Italian regional environmental coverage matrix
 
-Generated 2026-12-27 by `scripts/regional_matrix.py`.
+Generated 2026-12-28 by `scripts/regional_matrix.py`.
 This is a coverage/status matrix, not a claim of complete regional source
 availability. National-only cells are explicitly distinguished from
 acquired regional sources.
@@ -23,7 +23,7 @@ acquired regional sources.
 | Abruzzo | request_failed | national_source_only | lead_only | not_assessed | blocked_or_unverified_national | national_source_only | blocked_national_source | not_assessed | not_assessed | not_assessed | national_source_only |
 | Molise | 200 | national_source_only | lead_only | not_assessed | blocked_or_unverified_national | national_source_only | blocked_national_source | not_assessed | not_assessed | not_assessed | national_source_only |
 | Campania | 200 | national_source_only | lead_only | not_assessed | blocked_or_unverified_national | national_source_only | blocked_national_source | not_assessed | not_assessed | not_assessed | national_source_only |
-| Puglia | request_failed | national_source_only | lead_only | not_assessed | blocked_or_unverified_national | national_source_only | blocked_national_source | not_assessed | not_assessed | not_assessed | national_source_only |
+| Puglia | request_failed | national_source_only | lead_only | not_assessed | acquired_measurements | national_source_only | blocked_national_source | not_assessed | not_assessed | not_assessed | national_source_only |
 | Basilicata | 200 | national_source_only | lead_only | not_assessed | blocked_or_unverified_national | national_source_only | blocked_national_source | not_assessed | not_assessed | not_assessed | national_source_only |
 | Calabria | 200 | national_source_only | lead_only | not_assessed | blocked_or_unverified_national | national_source_only | blocked_national_source | not_assessed | not_assessed | not_assessed | national_source_only |
 | Sicilia | request_failed | national_source_only | lead_only | not_assessed | blocked_or_unverified_national | national_source_only | blocked_national_source | not_assessed | not_assessed | not_assessed | national_source_only |
@@ -80,6 +80,7 @@ acquired regional sources.
 | Lazio | rivers_lakes | acquired_classification | arpa-lazio-fiumi-2021-2023, arpa-lazio-laghi-2021-2023, arpa-lazio-marino-costieri-2021-2023, arpa-lazio-acque-transizione-2021-2023 | Provisional 2021–2023 WFD river, lake, coastal and transitional classifications. |
 | Lazio | groundwater | acquired_classification | arpa-lazio-acque-sotterranee-2021-2023 | Provisional 2021–2023 groundwater chemical status; 209 rows incl. 13 all-null rows, labels include ND. |
 | Lazio | drinking_water | acquired_measurements | arpa-lazio-radioattivita-acque-potabili-2024 | 2024 radioactivity in drinking water; Latin-1 profiling fallback and qualifier fields require review. |
+| Puglia | drinking_water | acquired_measurements | arpa-puglia-acque-potabili-2023, arpa-puglia-acque-potabili-2024, arpa-puglia-acque-potabili-2025 | 2023 analytical results plus 2024–2025 control/compliance records; other Puglia domains not acquired. |
 
 ## National context cells
 

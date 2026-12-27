@@ -8,7 +8,10 @@
   Acquisition and profiling status comes from local artifacts. Optional
   `etag_policy: allow_change` records an explicit decision to tolerate changing
   weak validators on a verified public endpoint while still checking payload
-  integrity; the default remains strict.
+  integrity; the default remains strict. `preflight_mode: range_get` supports
+  servers that block HEAD but answer a bounded `Range: bytes=0-0` request;
+  `csv_profile` records a documented preamble-skip/delimiter policy for
+  profiler-only reading while raw bytes stay unchanged.
 - `src/edh/acquire.py`: HEAD preflight, transfer state, strict range handling,
   publisher checksum and content checks, quarantine, and snapshot manifests.
   Bounded API exports preserve request parameters and reject capped responses.
@@ -24,9 +27,14 @@
   property nulls/distinct values, geometry types and native CRS bounds without
   reprojecting. ODS and XLSX profiling read the first spreadsheet table/sheet
   and materialize raw cell text as a temporary UTF-8 CSV for the same tabular
-  checks. Legacy non-UTF-8 CSV falls back to a temporary Latin-1 decoding for
-  profiling only; raw snapshot bytes are unchanged and checked before
-  profiling.
+  checks; multi-sheet XLSX workbooks select the first non-index data worksheet
+  while recording all worksheet names; DBF attribute tables are profiled as
+  raw text while shapefile geometry companions remain preserved but not
+  geometrically profiled. CSV with documented preamble/delimiter options can
+  be read via a profiler-only
+  CSV representation. Legacy non-UTF-8 CSV falls back to a temporary Latin-1
+  decoding for profiling only; raw snapshot bytes are unchanged and checked
+  before profiling.
 - `src/edh/cli.py`: operator entry points, status/coverage and catalogue export.
   No execution step relies on AI.
 
@@ -38,7 +46,8 @@ can be selected after working against representative distributions.
 The usage limit applies to managed data and working data during acquisition
 and profiling; short JSON/YAML reports add small overhead. Automatic retention,
 routine remote refreshes, and arbitrary unknown-size transfers are not enabled.
-HEAD must expose usable metadata or a catalogue-pinned size for direct downloads.
+Direct downloads use HEAD metadata, a documented `Range: bytes=0-0` preflight
+where HEAD is blocked, or a catalogue-pinned size.
 
 ## AcquePulite.it
 
@@ -63,5 +72,7 @@ dependency on AcquePulite.it.
   human interpretation questions are queued in `decisions/methodology.yaml`
   rather than resolved by automation. Each request carries a `category`
   (technical, documentary, semantic, scientific, regulatory or
-  specialist-review) and remains non-blocking for acquisition and technical
+  specialist-review), relevant academic `disciplines`, affected datasets,
+  representative examples, visualisation consequences and questions for future
+  expert consultation; it remains non-blocking for acquisition and technical
   development.

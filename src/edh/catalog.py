@@ -18,6 +18,11 @@ class CatalogueModel(BaseModel):
     model_config = ConfigDict(extra="forbid")
 
 
+class CsvProfileOptions(CatalogueModel):
+    skip_rows: int = Field(default=0, ge=0)
+    delimiter: str | None = Field(default=None, min_length=1, max_length=1)
+
+
 class FilteredExport(CatalogueModel):
     summary_url: str
     parameters: dict[str, list[str] | str | int | bool]
@@ -35,8 +40,10 @@ class Distribution(CatalogueModel):
     publisher_md5: str | None = Field(default=None, pattern=r"^[a-f0-9]{32}$")
     authentication: Literal["none", "required", "unknown"] = "unknown"
     etag_policy: Literal["strict", "allow_change"] = "strict"
+    preflight_mode: Literal["head", "range_get"] = "head"
     subset: str | None = None
     crs: str | None = None
+    csv_profile: CsvProfileOptions | None = None
     filtered_export: FilteredExport | None = None
 
     @field_validator("filename")

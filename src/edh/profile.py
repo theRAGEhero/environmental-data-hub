@@ -1,9 +1,11 @@
 import csv
 import hashlib
+import io
 import json
 import posixpath
 import re
 import shutil
+import struct
 import tempfile
 import xml.etree.ElementTree as ET
 import zipfile
@@ -184,9 +186,15 @@ def profile_snapshot(dataset: Dataset, directory: Path, manifest: dict, root: Pa
                 members = profile_archive(payload, work, root, cap, extraction_limit, dataset.id)
             elif payload.suffix.lower() in TABULAR:
                 budget = workspace_budget(root, cap)
+                if (payload.suffix.lower() == ".csv" and dataset.distribution is not None
+                        and dataset.distribution.csv_profile is not None):
+                    options = dataset.distribution.csv_profile
+                    table_profile = profile_csv_with_options(
+                        payload, work, budget, dataset.id, options.skip_rows, options.delimiter)
+                else:
+                    table_profile = profile_table(payload, work, budget, dataset.id)
                 members = [{"name": payload.name, "size_bytes": payload.stat().st_size,
-                            "format": payload.suffix.lower()[1:],
-                            **profile_table(payload, work, budget, dataset.id)}]
+                            "format": payload.suffix.lower()[1:], **table_profile}]
             elif payload.suffix.lower() == ".ods":
                 budget = workspace_budget(root, cap)
                 members = [{"name": payload.name, "size_bytes": payload.stat().st_size,
@@ -197,6 +205,11 @@ def profile_snapshot(dataset: Dataset, directory: Path, manifest: dict, root: Pa
                 members = [{"name": payload.name, "size_bytes": payload.stat().st_size,
                             "format": "xlsx",
                             **profile_xlsx(payload, work, budget, dataset.id)}]
+            elif payload.suffix.lower() == ".dbf":
+                budget = workspace_budget(root, cap)
+                members = [{"name": payload.name, "size_bytes": payload.stat().st_size,
+                            "format": "dbf",
+                            **profile_dbf(payload, work, budget, dataset.id)}]
             elif payload.suffix.lower() in {".geojson", ".json"}:
                 members = [profile_geojson(payload, dataset.id, manifest.get("crs"))]
             else:
@@ -300,9 +313,91 @@ def profile_materialized_rows(rows: list[list[str]], work: Path, disk_budget: in
         materialized.unlink(missing_ok=True)
 
 
+def profile_csv_with_options(path: Path, work: Path, disk_budget: int, dataset_id: str,
+                             skip_rows: int, delimiter: str | None) -> dict:
+    """Profile a CSV with a documented preamble/delimiter policy while preserving raw bytes."""
+    try:
+        text = path.read_text(encoding="utf-8-sig")
+    except UnicodeDecodeError:
+        text = path.read_bytes().decode("latin-1")
+    parsed = list(csv.reader(io.StringIO(text), delimiter=delimiter or ","))
+    rows = []
+    for row in parsed[skip_rows:]:
+        while row and row[-1] == "":
+            row.pop()
+        if row:
+            rows.append(row)
+    if not rows:
+        raise ValueError("CSV has no records after preamble skip")
+    width = max(len(row) for row in rows)
+    while len(rows[0]) < width:
+        rows[0].append("")
+    return profile_materialized_rows(rows, work, disk_budget, dataset_id, "csv")
+
+
+def profile_dbf(path: Path, work: Path, disk_budget: int, dataset_id: str,
+                max_rows: int = 250_000) -> dict:
+    """Profile a DBF attribute table as raw text; geometry and deleted records are noted separately."""
+    data = path.read_bytes()
+    if len(data) < 32:
+        raise ValueError("DBF file is too short")
+    num_records = struct.unpack_from("<I", data, 4)[0]
+    header_length = struct.unpack_from("<H", data, 8)[0]
+    record_length = struct.unpack_from("<H", data, 10)[0]
+    fields: list[tuple[str, str, int]] = []
+    position = 32
+    while position + 32 <= header_length and data[position] != 0x0D:
+        name = data[position:position + 11].split(b"\0", 1)[0].decode("ascii", "replace")
+        kind = chr(data[position + 11])
+        length = data[position + 16]
+        fields.append((name, kind, length))
+        position += 32
+    if not fields:
+        raise ValueError("DBF file has no field descriptors")
+    if num_records > max_rows:
+        raise ValueError("DBF table exceeds row limit")
+    if 1 + sum(field[2] for field in fields) != record_length:
+        raise ValueError("DBF record length does not match field descriptors")
+    rows: list[list[str]] = []
+    deleted = 0
+    offset = header_length
+    for _ in range(num_records):
+        record = data[offset:offset + record_length]
+        if len(record) < record_length:
+            raise ValueError("truncated DBF record")
+        offset += record_length
+        if record[:1] == b"*":
+            deleted += 1
+            continue
+        field_offset = 1
+        values: list[str] = []
+        for _, kind, length in fields:
+            raw = record[field_offset:field_offset + length]
+            field_offset += length
+            if kind in {"C", "M"}:
+                raw = raw.rstrip(b" \0")
+                try:
+                    text = raw.decode("utf-8")
+                except UnicodeDecodeError:
+                    text = raw.decode("latin-1")
+            elif kind in {"N", "F"}:
+                text = raw.decode("ascii", "replace").strip()
+            else:
+                text = raw.decode("latin-1").strip(" \0")
+            values.append(text)
+        if any(value.strip() for value in values):
+            rows.append(values)
+    if not rows:
+        raise ValueError("DBF table has no active records")
+    result = profile_materialized_rows([[field[0] for field in fields], *rows],
+                                       work, disk_budget, dataset_id, "dbf")
+    result["dbf_deleted_records"] = deleted
+    return result
+
+
 def profile_xlsx(path: Path, work: Path, disk_budget: int, dataset_id: str,
                  max_rows: int = 250_000) -> dict:
-    """Profile the first worksheet of an XLSX workbook without converting cell types."""
+    """Profile the first non-index data worksheet of an XLSX workbook as raw text."""
     with zipfile.ZipFile(path) as archive:
         names = set(archive.namelist())
         try:
@@ -310,25 +405,37 @@ def profile_xlsx(path: Path, work: Path, disk_budget: int, dataset_id: str,
             relationships = ET.fromstring(archive.read("xl/_rels/workbook.xml.rels"))
         except KeyError as error:
             raise ValueError("XLSX archive lacks workbook metadata") from error
-        sheet = workbook.find(f".//{{{XLSX_MAIN}}}sheet")
-        if sheet is None:
+        sheet_elements = workbook.findall(f".//{{{XLSX_MAIN}}}sheet")
+        if not sheet_elements:
             raise ValueError("XLSX workbook contains no worksheets")
-        sheet_path = None
-        relationship_id = sheet.get(f"{{{XLSX_REL}}}id")
-        for relationship in relationships.findall(f"{{{XLSX_PKG}}}Relationship"):
-            if relationship.get("Id") == relationship_id:
-                target = relationship.get("Target", "")
-                sheet_path = (target.lstrip("/") if target.startswith("/")
-                              else posixpath.normpath("xl/" + target))
-                break
-        if not sheet_path and relationship_id:
-            raise ValueError("XLSX worksheet relationship not found")
-        if not sheet_path or sheet_path not in names:
+        relationship_targets = {
+            relationship.get("Id"): relationship.get("Target", "")
+            for relationship in relationships.findall(f"{{{XLSX_PKG}}}Relationship")
+        }
+        sheets: list[tuple[str, str | None]] = []
+        for element in sheet_elements:
+            name = element.get("name", "")
+            target = relationship_targets.get(element.get(f"{{{XLSX_REL}}}id"), "")
+            target_path = None
+            if target:
+                target_path = (target.lstrip("/") if target.startswith("/")
+                               else posixpath.normpath("xl/" + target))
+                if target_path not in names:
+                    target_path = None
+            sheets.append((name, target_path))
+        cover_name = re.compile(
+            r"^(?:index|indice|titolo|descrizione.*|copertina|cover|serie storiche.*)$", re.I)
+        chosen = next(((name, sheet_path) for name, sheet_path in sheets
+                       if sheet_path and not cover_name.match(name)), None)
+        if chosen is None:
+            chosen = next(((name, sheet_path) for name, sheet_path in sheets if sheet_path), None)
+        if chosen is None:
             candidates = sorted(name for name in names
                                 if name.startswith("xl/worksheets/sheet") and name.endswith(".xml"))
             if not candidates:
                 raise ValueError("XLSX workbook contains no worksheet XML")
-            sheet_path = candidates[0]
+            chosen = ("first_worksheet", candidates[0])
+        selected_worksheet, sheet_path = chosen
         shared_strings: list[str] = []
         if "xl/sharedStrings.xml" in names:
             shared_root = ET.fromstring(archive.read("xl/sharedStrings.xml"))
@@ -382,7 +489,11 @@ def profile_xlsx(path: Path, work: Path, disk_budget: int, dataset_id: str,
             raise ValueError("XLSX sheet exceeds row limit")
     if not rows:
         raise ValueError("XLSX sheet has no records")
-    return profile_materialized_rows(rows, work, disk_budget, dataset_id, "xlsx")
+    result = profile_materialized_rows(rows, work, disk_budget, dataset_id, "xlsx")
+    result["worksheet_count"] = len(sheets)
+    result["selected_worksheet"] = selected_worksheet
+    result["worksheet_names"] = [name for name, _ in sheets]
+    return result
 
 
 def profile_geojson(path: Path, dataset_id: str, manifest_crs: str | None) -> dict:
@@ -523,14 +634,22 @@ def profile_archive(path: Path, work: Path, root: Path, cap: int, extraction_lim
             suffix = Path(member.filename).suffix.lower()
             metadata = {"name": member.filename, "size_bytes": member.file_size,
                         "compressed_bytes": member.compress_size, "format": suffix[1:] or None}
-            if suffix in TABULAR:
+            if suffix in TABULAR or suffix in {".dbf", ".xlsx", ".ods"}:
                 # Never use an archive member path as a filesystem destination.
                 directory = work / str(index)
                 directory.mkdir()
                 extracted = directory / f"data{suffix}"
                 with archive.open(member) as source, extracted.open("xb") as destination:
                     shutil.copyfileobj(source, destination, length=1024 * 1024)
-                metadata.update(profile_table(extracted, work, workspace_budget(root, cap), dataset_id))
+                budget = workspace_budget(root, cap)
+                if suffix == ".dbf":
+                    metadata.update(profile_dbf(extracted, work, budget, dataset_id))
+                elif suffix == ".xlsx":
+                    metadata.update(profile_xlsx(extracted, work, budget, dataset_id))
+                elif suffix == ".ods":
+                    metadata.update(profile_ods(extracted, work, budget, dataset_id))
+                else:
+                    metadata.update(profile_table(extracted, work, budget, dataset_id))
                 extracted.unlink()
             else:
                 metadata["profile_status"] = "unsupported_member_format"

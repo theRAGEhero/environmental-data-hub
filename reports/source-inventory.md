@@ -1,6 +1,6 @@
 # Source inventory
 
-Generated 2026-12-27 by `scripts/source_inventory.py`.
+Generated 2026-12-28 by `scripts/source_inventory.py`.
 
 This is a bounded HTTP landing-page probe, not a claim that every linked file is
 accessible, complete or reusable. `reachable` means a page answered without HTTP
@@ -55,6 +55,26 @@ and `edh status`; unresolved entries remain explicit.
 | `arpa-lazio-fiumi-2021-2023` | water | verified_headers | reachable | 200 | https://dati.lazio.it/dataset/stato-ecologico-e-stato-chimico-dei-corpi-idrici-di-acque-fluviali |
 | `arpa-lombardia-acque-superficiali` | water | verified_api | reachable | 200 | https://www.dati.lombardia.it/Ambiente/Dato-analitico-puntuale-relativo-a-ciascun-punto-d/ixjj-e763 |
 | `arpa-piemonte-classificazione-acqua` | water | documented | reachable | 200 | https://webgis.arpa.piemonte.it/ags/rest/services/acqua/Classificazione_ambientale_CI_PdGPO/MapServer/2 |
+| `grins-aqclim-station-registry` | air | verified_headers | reachable | 200 | https://zenodo.org/records/17605148 |
+| `grins-aqclim-lau-metadata` | cross-domain | verified_headers | reachable | 200 | https://zenodo.org/records/17605148 |
+| `grins-aqclim-2013-2014` | air | verified_headers | reachable | 200 | https://zenodo.org/records/17605148 |
+| `grins-aqclim-2015-2016` | air | verified_headers | reachable | 200 | https://zenodo.org/records/17605148 |
+| `grins-aqclim-2017-2018` | air | verified_headers | reachable | 200 | https://zenodo.org/records/17605148 |
+| `grins-aqclim-2019-2020` | air | verified_headers | reachable | 200 | https://zenodo.org/records/17605148 |
+| `grins-aqclim-2021-2022` | air | verified_headers | reachable | 200 | https://zenodo.org/records/17605148 |
+| `grins-aqclim-2023` | air | verified_headers | reachable | 200 | https://zenodo.org/records/17605148 |
+| `ispra-emissioni-pol-nfr-2026` | air | verified_headers | reachable | 200 | https://emissioni.sina.isprambiente.it/serie-storiche-emissioni-nazionali-inquinanti-atmosferici/ |
+| `ispra-emissioni-ghg-crt-2026` | air | verified_headers | reachable | 200 | https://emissioni.sina.isprambiente.it/serie-storiche-delle-emissioni-ghg-in-atmosfera/ |
+| `ispra-consumo-suolo-2026-dati-principali` | soil | verified_headers | reachable | 200 | https://www.isprambiente.gov.it/it/attivita/suolo-e-territorio/suolo/il-consumo-di-suolo/i-dati-sul-consumo-di-suolo |
+| `ispra-catasto-rifiuti-urbani-comunale-2024` | industrial | verified_headers | reachable | 200 | https://www.catasto-rifiuti.isprambiente.it/index.php?pg=downloadComune |
+| `istat-limiti-amministrativi-2026-generalizzati` | cross-domain | verified_headers | reachable | 200 | https://www.istat.it/notizia/confini-delle-unita-amministrative-a-fini-statistici-al-1-gennaio-2018-2/ |
+| `efsa-chemical-contaminants-it-2019` | food | verified_headers | reachable | 200 | https://zenodo.org/records/24262120 |
+| `efsa-chemical-contaminants-it-2020` | food | verified_headers | reachable | 200 | https://zenodo.org/records/24262120 |
+| `efsa-chemical-contaminants-it-2020-rev` | food | verified_headers | reachable | 200 | https://zenodo.org/records/24262120 |
+| `efsa-chemical-contaminants-it-2021` | food | verified_headers | reachable | 200 | https://zenodo.org/records/24262120 |
+| `efsa-chemical-contaminants-it-2022` | food | verified_headers | reachable | 200 | https://zenodo.org/records/24262120 |
+| `efsa-chemical-contaminants-it-2023` | food | verified_headers | reachable | 200 | https://zenodo.org/records/24262120 |
+| `efsa-chemical-contaminants-it-2024` | food | verified_headers | reachable | 200 | https://zenodo.org/records/24262120 |
 | `efsa-pesticides-it` | food | verified_headers | reachable | 200 | https://zenodo.org/records/20035740 |
 | `eea-air-quality` | air | verified_api | reachable | 200 | https://www.eea.europa.eu/en/datahub/datahubitem-view/778ef9f5-6293-4846-badd-56a29c70880d |
 | `eea-waterbase-quality-icm` | water | documented | reachable | 200 | https://www.eea.europa.eu/en/datahub/datahubitem-view/fbf3717c-cd7b-4785-933a-d0cf510542e1 |
@@ -62,6 +82,9 @@ and `edh status`; unresolved entries remain explicit.
 | `ispra-mosaico` | soil | verified_wfs | reachable | 200 | https://mosaicositicontaminati.isprambiente.it/ |
 | `wise-drinking-water-legacy-it` | water | documented | http_503 | 503 | https://rod.eionet.europa.eu/obligations/171/deliveries |
 | `wise-drinking-water-recast-it` | water | discovered | no_verified_candidate_url |  |  |
+| `arpa-puglia-acque-potabili-2023` | water | verified_headers | reachable | 200 | https://dati.puglia.it/v2/dataset/dati-controlli-qualita-acque-destinate-al-consumo-umano |
+| `arpa-puglia-acque-potabili-2024` | water | verified_headers | reachable | 200 | https://dati.puglia.it/v2/dataset/dati-controlli-qualita-acque-destinate-al-consumo-umano |
+| `arpa-puglia-acque-potabili-2025` | water | verified_headers | reachable | 200 | https://dati.puglia.it/v2/dataset/dati-controlli-qualita-acque-destinate-al-consumo-umano |
 | `arpa-veneto-fiumi-pesticidi` | water | verified_headers | reachable | 200 | https://www.arpa.veneto.it/dati-ambientali/open-data/idrosfera/corsi-dacqua/fiumi-concentrazione-di-pesticidi |
 | `arpa-veneto-laghi-pesticidi` | water | verified_headers | reachable | 200 | https://www.arpa.veneto.it/dati-ambientali/open-data/idrosfera/laghi/laghi-concentrazione-di-pesticidi |
 | `arpa-veneto-acque-sotterranee-qualita-chimica-2025` | water | verified_headers | reachable | 200 | https://www.arpa.veneto.it/dati-ambientali/open-data/idrosfera/acque-sotterranee/acque-sotterranee-qualita-chimica |
@@ -93,5 +116,5 @@ and `edh status`; unresolved entries remain explicit.
 - `http_502`: 3
 - `http_503`: 1
 - `no_verified_candidate_url`: 3
-- `reachable`: 57
+- `reachable`: 80
 - `request_failed`: 4

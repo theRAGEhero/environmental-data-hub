@@ -1,4 +1,4 @@
-generated_on: '2026-12-27'
+generated_on: '2026-12-28'
 scope: 20 Italian regions plus the autonomous provinces of Bolzano/Bozen and Trento
 method: Independent bounded portal probes plus AcquePulite discovery leads; no regional
   dataset is claimed acquired/verified unless it appears in the catalogue and snapshot
@@ -716,8 +716,13 @@ entities:
       status: not_assessed
       refs: *id009
     drinking_water:
-      status: blocked_or_unverified_national
-      refs: *id002
+      status: acquired_measurements
+      refs:
+      - arpa-puglia-acque-potabili-2023
+      - arpa-puglia-acque-potabili-2024
+      - arpa-puglia-acque-potabili-2025
+      notes: 2023 analytical results plus 2024–2025 control/compliance records; other
+        Puglia domains not acquired.
     soil_contamination:
       status: national_source_only
       refs: *id003

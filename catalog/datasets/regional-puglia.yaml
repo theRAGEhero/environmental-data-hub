@@ -1,0 +1,100 @@
+- publisher: Regione Puglia — ARPA Puglia / Servizio Sanitario Regionale
+  landing_page: https://dati.puglia.it/v2/dataset/dati-controlli-qualita-acque-destinate-al-consumo-umano
+  domain: water
+  matrix: drinking water
+  formats: &id001
+  - CSV
+  license: CC-BY-4.0
+  access_status: verified_headers
+  last_verified: '2026-12-27'
+  human_review_required: true
+  id: arpa-puglia-acque-potabili-2023
+  name: ARPA Puglia — drinking-water analytical controls, 2023
+  dataset_type: observed analytical measurements and compliance outcomes
+  geographic_coverage: Puglia — drinking-water sampling points in the regional 2023
+    controls
+  temporal_coverage: 2023 sampling/control year
+  attribution: Regione Puglia / ARPA Puglia — Dati controlli qualità acque destinate
+    al consumo umano, 2023 resource (CC BY 4.0)
+  access_notes: CKAN package dati-controlli-qualita-acque-destinate-al-consumo-umano
+    returned license CC-BY-4.0 and three CSV resources; 2023 resource size 19,451,677
+    bytes. Direct CSV verified by HTTP headers and content; CSV contains parameter,
+    unit, result and conformity fields.
+  limitations:
+  - Analytical results use comma decimals and textual values/qualifiers; preserve
+    raw cells as text.
+  - Do not interpret conformity outcomes or individual measurements as health-risk
+    conclusions without reviewed context and sampling design.
+  - Sampling points and methods may differ across provinces and years; verify before
+    pooling.
+  distribution:
+    url: https://dati.puglia.it/ckan/dataset/27bad2ab-9a70-49fd-be04-7ea10aa5e1ee/resource/755b7d20-65e7-426e-881a-862367aff91f/download/sezione-psb-open-data-qualita-acque-destinate-al-consumo-umano.csv
+    filename: Puglia_acque_potabili_2023.csv
+    format: csv
+    size_bytes: 19451677
+    authentication: none
+    subset: Sezione PSB — open data drinking-water analytical results 2023
+- publisher: Regione Puglia — ARPA Puglia / Servizio Sanitario Regionale
+  landing_page: https://dati.puglia.it/v2/dataset/dati-controlli-qualita-acque-destinate-al-consumo-umano
+  domain: water
+  matrix: drinking water
+  formats: *id001
+  license: CC-BY-4.0
+  access_status: verified_headers
+  last_verified: '2026-12-27'
+  human_review_required: true
+  id: arpa-puglia-acque-potabili-2024
+  name: ARPA Puglia — drinking-water controls, 2024
+  dataset_type: drinking-water control records
+  geographic_coverage: Puglia — drinking-water sampling/control records in the 2024
+    resource
+  temporal_coverage: 2024 control year (dates in file)
+  attribution: Regione Puglia / ARPA Puglia — Dati controlli qualità acque destinate
+    al consumo umano, 2024 resource (CC BY 4.0)
+  access_notes: CKAN package returned license CC-BY-4.0; 2024 CSV size 237,818 bytes.
+    Direct CSV verified by HTTP headers and content; fields include sample date, sampling
+    organ/place, product and compliance outcome.
+  limitations:
+  - This resource appears to be control/compliance records rather than full analytical
+    concentrations; verify scope before analysis.
+  - Preserve raw dates, place names and outcome labels; do not aggregate compliance
+    across years without reviewing sampling frames.
+  distribution:
+    url: https://dati.puglia.it/ckan/dataset/27bad2ab-9a70-49fd-be04-7ea10aa5e1ee/resource/ee8473e8-d129-4104-9182-f4c6c37a106c/download/potabili-2024-regione-puglia.csv
+    filename: Puglia_acque_potabili_2024.csv
+    format: csv
+    size_bytes: 237818
+    authentication: none
+    subset: Sezione PSB — open data drinking-water controls 2024
+- publisher: Regione Puglia — ARPA Puglia / Servizio Sanitario Regionale
+  landing_page: https://dati.puglia.it/v2/dataset/dati-controlli-qualita-acque-destinate-al-consumo-umano
+  domain: water
+  matrix: drinking water
+  formats: *id001
+  license: CC-BY-4.0
+  access_status: verified_headers
+  last_verified: '2026-12-27'
+  human_review_required: true
+  id: arpa-puglia-acque-potabili-2025
+  name: ARPA Puglia — drinking-water controls, 2025
+  dataset_type: drinking-water control records
+  geographic_coverage: Puglia — drinking-water sampling/control records in the 2025
+    resource
+  temporal_coverage: 2025 control year (dates in file)
+  attribution: Regione Puglia / ARPA Puglia — Dati controlli qualità acque destinate
+    al consumo umano, 2025 resource (CC BY 4.0)
+  access_notes: CKAN package returned license CC-BY-4.0; 2025 CSV size 497,081 bytes.
+    Direct CSV verified by HTTP headers and content; fields include acceptance number,
+    sample year, arrival date, sampling organ/reason, category and product.
+  limitations:
+  - This resource appears to be control/sample intake records rather than full analytical
+    concentrations; verify scope before analysis.
+  - Preserve raw dates, sample identifiers and product categories; do not treat record
+    counts as compliance rates.
+  distribution:
+    url: https://dati.puglia.it/ckan/dataset/27bad2ab-9a70-49fd-be04-7ea10aa5e1ee/resource/ae00f4d1-e316-49a9-9231-c2632688121a/download/potabili2025-.csv
+    filename: Puglia_acque_potabili_2025.csv
+    format: csv
+    size_bytes: 497081
+    authentication: none
+    subset: Sezione PSB — open data drinking-water controls 2025

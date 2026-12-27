@@ -1,28 +1,30 @@
-# Phase 1 status — systematic expansion, 26 December 2026
+# Phase 1 status — systematic expansion, 26–28 December 2026
 
 Phase 1 remains in progress. The infrastructure works end to end across
-twenty-nine real distributions in five domains (air, food, industrial, soil
-and water). The catalogue now includes independent source verification, an
-AcquePulite compatibility review, a source inventory covering every catalogue
-entry and a regional coverage matrix.
+fifty-two real distributions in six domains (air, cross-domain, food,
+industrial, soil and water). The catalogue now includes independent source
+verification, an AcquePulite compatibility review, a source inventory covering
+every catalogue entry, a regional coverage matrix and a Socrata integrity
+audit.
 
 ## Measured status
 
 | Metric | Measured result |
 |---|---:|
-| Catalogue entries | 75 |
-| Distinct publisher labels in catalogue | 19 |
-| Distributions with verified response headers | 25 |
+| Catalogue entries | 98 |
+| Distinct publisher labels in catalogue | 25 |
+| Distributions with verified response headers | 48 |
 | Distributions with verified filtered API | 3 |
 | Distributions with verified WFS layer | 1 |
 | Other entries with documented access routes | 4 |
 | Unverified discovery leads | 42 |
-| Datasets acquired | 29 |
-| Datasets profiled | 29 |
-| Acquired domains | air, food, industrial, soil, water |
-| Raw snapshot bytes (31 snapshots, verified SHA-256) | 807,823,715 |
-| Local storage reported by `edh status` | 808,511,157 bytes |
-| Automated tests | 19 passed |
+| Datasets acquired | 52 |
+| Datasets profiled | 51 |
+| Datasets partially profiled (ISTAT geometry companions) | 1 |
+| Acquired domains | air, cross-domain, food, industrial, soil, water |
+| Raw snapshot bytes (54 snapshots, verified SHA-256) | 1,972,823,903 |
+| Local storage reported by `edh status` | 1,974,142,812 bytes |
+| Automated tests | 22 passed |
 | Methodology review requests awaiting human review | 13 |
 
 ## Consolidation and verification
@@ -31,22 +33,27 @@ entry and a regional coverage matrix.
   ZIP member give **4,530 populated `resVal` cells** (4,527 `VAL` + 3 `LOQ`);
   non-null and non-empty counts both equal 4,530. The earlier figure 530 was a
   transcription/truncation error. `resValRec` remains populated in 156,350 rows.
-- **Integrity:** all twenty raw snapshots in external storage match their
-  manifest SHA-256 and byte size. Repeat downloads of ARPA Lazio lakes and the
-  ARPA Veneto PFAS ODS reused their single snapshots without adding copies.
-  Earlier EFSA, EEA and MOSAICO reproductions are recorded below and in
-  external logs.
-- **Tests:** `python -m pytest -q` passes 19 tests, including bounded transfers,
+- **Integrity:** all fifty-four raw snapshots in external storage match their
+  manifest SHA-256 and byte size. Repeat downloads of ARPA Lazio lakes, ARPA
+  Veneto PFAS ODS and selected Socrata resources reused their single snapshots
+  without adding copies. Earlier EFSA, EEA and MOSAICO reproductions are
+  recorded below and in external logs. National-batch downloads verified
+  publisher MD5 for Zenodo GRINS/EFSA files where supplied; ISTAT ZIP was
+  retained raw with DBF attribute tables profiled and geometry companions
+  preserved but not geometrically profiled.
+- **Tests:** `python -m pytest -q` passes 22 tests, including bounded transfers,
   quarantine, logical deduplication, GeoJSON profiling, ODS and XLSX
-  spreadsheet profiling, legacy Latin-1 CSV profiling fallback, registry
+  spreadsheet profiling, DBF attribute profiling, custom CSV preamble
+  profiling, range-GET preflight, legacy Latin-1 CSV fallback, registry
   consistency and the opt-in `etag_policy` for Socrata weak GET ETags.
-- **Profiler/connector changes this pass:** added first-table ODS and XLSX
-  profiling (raw cell text is materialized as UTF-8 CSV in the work area,
-  never modifying the raw file), added an all-null row count (`all_null_rows`)
-  to tabular profiles, added a deterministic Latin-1 fallback when a CSV is
-  not valid UTF-8, and added `xls` acquisition format recognition while legacy
-  binary XLS profiling remains unsupported. Raw snapshots remain byte-for-byte
-  unchanged.
+- **Profiler/connector changes this pass:** added `preflight_mode: range_get`
+  for servers that reject HEAD but answer bounded ranges; added `csv_profile`
+  preamble/delimiter options; added DBF attribute-table profiling; improved
+  XLSX profiling to select the first non-index data worksheet and record all
+  worksheet names; added XLSX/ODS members inside ZIP archives; added
+  all-null-row counting, Latin-1 CSV fallback and `xls` acquisition signature
+  recognition (legacy XLS profiling remains unsupported). Raw snapshots remain
+  byte-for-byte unchanged.
 - **Failed runs retained:** six failed local operations remain logged: the
   earlier validation/ETag/no-snapshot failures plus two profiling attempts for
   the legacy-encoded ARPA Lazio radioactivity file before the Latin-1 fallback
@@ -62,8 +69,9 @@ entry and a regional coverage matrix.
 ## Acquired and profiled datasets
 
 External archive: `../environmental-data-storage/raw/`; companion documents:
-`../environmental-data-storage/profiles/`. The eleven new acquisitions are in
-`catalog/datasets/regional.yaml`.
+`../environmental-data-storage/profiles/`. Acquisitions are described across
+`catalog/datasets/expanded.yaml`, `regional.yaml`, `socrata-regional.yaml`,
+`regional-puglia.yaml` and `national.yaml`.
 
 | Dataset | Licence | Raw size | Profiled content and caveats |
 |---|---|---:|---|
@@ -107,6 +115,43 @@ integrity is still checked after transfer.
 | `arpa-lombardia-acque-sotterranee-analitico` | CC0 1.0 | 30,241,094 B | 64,536 rows, 33 columns; **89 exact duplicate rows retained**; long-format groundwater analytical data |
 | `arpa-lombardia-catasto-impianti-rifiuti` | CC0 1.0 | 1,972,265 B | 3,959 rows, 44 columns, 0 duplicates; georeferenced waste-facility register, not emissions |
 
+### National and Puglia batch, 27–28 December 2026
+
+`catalog/datasets/national.yaml` adds 20 national entries; three Puglia
+drinking-water entries are in `catalog/datasets/regional-puglia.yaml`.
+
+| Dataset | Licence | Raw size | Profiled content and caveats |
+|---|---|---:|---|
+| `grins-aqclim-station-registry` | CC BY 4.0 | 78,837 B | 744 rows, 15 columns; unique `AirQualityStation`; station metadata, not measurements |
+| `grins-aqclim-lau-metadata` | CC BY 4.0 | 558,556 B | 7,896 rows, 12 columns; LAU metadata and identifiers |
+| `grins-aqclim-2013-2014` … `grins-aqclim-2023` (6 slices) | CC BY 4.0 | 179,147,466–205,616,090 B each (2023: 93,279,418 B) | 543,120 / 543,864 / 543,120 / 543,864 / 543,120 / 271,560 rows; 59 columns; 0 duplicates; derived daily air-quality/climate statistics 2013–2023, not raw station observations |
+| `ispra-emissioni-pol-nfr-2026` | CC BY 4.0 | 1,844,030 B | XLSX with 36 worksheets; profiler selects first non-cover year sheet (1990): 163 rows, 38 columns; workbook includes 1990–2024 NFR series |
+| `ispra-emissioni-ghg-crt-2026` | CC BY 4.0 | 38,161,772 B | ZIP with 36 XLSX workbooks; all 36 profiled (Table1 selected; 61 worksheets per annual workbook); national GHG CRT 1990–2024 |
+| `ispra-consumo-suolo-2026-dati-principali` | CC BY 4.0 | 1,725,572 B | XLSX with 4 worksheets; selects Comuni_2006_2025: 7,896 rows, 42 columns; municipal land-consumption indicators |
+| `ispra-catasto-rifiuti-urbani-comunale-2024` | CC BY 4.0 | 3,038,451 B | 7,897 rows, 25 columns, 0 duplicates, key `IstatComune`; preamble/delimiter handled by `csv_profile`; municipal waste 2024 |
+| `istat-limiti-amministrativi-2026-generalizzati` | CC BY 4.0 | 10,450,609 B | ZIP with four shapefiles; 4/16 files profiled (DBF attributes: 7,896 municipalities, 110 provinces/metropolitan cities, 20 regions, 5 geographic partitions); geometry companions preserved but not profiled |
+| `efsa-chemical-contaminants-it-2019` … `-2024` (7 archives) | CC BY 4.0 | 9,876–6,508,130 B each | 215 or 89 columns; 2,346 / 17,558 / 103 / 19,267 / 70,803 / 77,291 / 81,576 rows; 0 duplicates; key `resId_A`; Italian chemical contaminant occurrence data (total 268,944 rows) |
+| `arpa-puglia-acque-potabili-2023` | CC BY 4.0 | 19,451,677 B | 115,843 rows, 9 columns; 5,226 exact duplicate rows retained; analytical parameter/unit/result/conformity fields |
+| `arpa-puglia-acque-potabili-2024` | CC BY 4.0 | 237,818 B | 1,939 rows, 5 columns; 70 exact duplicate rows retained; control/compliance records |
+| `arpa-puglia-acque-potabili-2025` | CC BY 4.0 | 497,081 B | 1,953 rows, 9 columns, 0 duplicates, key `N. Accettazione`; control/sample intake records |
+
+GRINS AQCLIM is a processed national daily-statistics product for 744 Italian
+stations derived from ARPA/EEA air-quality and Copernicus climate variables; it
+is not raw regulatory monitoring data. Its station registry, LAU metadata and
+six 2013–2023 slices are now preserved externally with Zenodo MD5 integrity
+pins. The large imputation-uncertainty CSV was not acquired in this batch due
+to the default 250 MiB per-transfer limit.
+
+### Socrata integrity review
+
+`reports/socrata-integrity.md` documents 12 Socrata datasets with
+`etag_policy: allow_change`: current source counts matched profiled raw row
+counts for all 12 at audit time, none uses explicit `$order`, and duplicate
+rows were investigated. FVG NO2 has 311,169 rows, 197,711 distinct exact rows
+and 113,458 duplicate rows after first, with multiplicities up to 45 (for
+example repeated rows dated 2023-09-29); root cause remains unexplained and
+all raw rows are preserved.
+
 ### Repeatability and deduplication notes
 
 - EEA ZIP responses regenerate container timestamps; logical identity hashes
@@ -128,12 +173,12 @@ integrity is still checked after transfer.
 
 ## Systematic source inventory (all catalogue entries)
 
-`scripts/source_inventory.py` probed all 75 current catalogue entries with
+`scripts/source_inventory.py` probed all 98 current catalogue entries with
 bounded requests and no dataset downloads. Machine-readable results:
 `catalog/registries/source-inventory.yaml`; summary:
 `reports/source-inventory.md`.
 
-Outcome counts from the latest run: 57 reachable pages, 3 no verified
+Outcome counts from the latest run: 80 reachable pages, 3 no verified
 candidate URL, 3 HTTP 502, 4 HTTP 404, 4 request failed/timeout, 2 HTTP 429,
 1 HTTP 403, 1 HTTP 503. Some counts changed from earlier runs because several
 hosts are intermittent (notably `dati.lazio.it` returned intermittent 502s
@@ -166,10 +211,26 @@ hosts redirect to a temporary-unavailability page.
   CSV returned HTTP 502 intermittently but succeeded on a later bounded retry
   and was acquired.
 - **Other unresolved leads:** annual ISPRA indicators and SINANET inventory
-  timed out; ISTAT/Copernicus/JRC pages are reachable but exact download
-  selection, size or licence checks were not completed; OpenAQ v3 requires an
-  API key (401), v2 is retired (410); official hydrography root returned 403;
-  three discovery leads have no verified candidate URL in this pass.
+  timed out; OpenAQ v3 requires an API key (401), v2 is retired (410); three
+  discovery leads have no verified candidate URL in this pass.
+- **National hydrography:** ISPRA RNDT metadata documents a CC BY 4.0 national
+  1:250,000 hydrographic network with WFS/GeoPackage channels, but
+  `sdi.isprambiente.it` WFS/GPKG endpoints returned HTTP 503; an ArcGIS
+  `MapServer` at `sinacloud.isprambiente.it` is reachable (61,978 polylines)
+  but its GeoJSON query returns an error and only Esri JSON is exposed.
+- **LUCAS Soil / JRC:** JRC ESDAC redirects to a temporary-unavailability page
+  and LUCAS 2018 topsoil requests registration; no LUCAS file was acquired in
+  this batch.
+- **Drinking water / ISS:** the ISS Open Data portal exposes CC BY 4.0 lake
+  monitoring archives (Albano, Bolsena, Nemi, Trasimeno, Vico) with small ZIP
+  bundles; these remain available for a future batch. AnTeA remains an
+  authenticated platform and the Ministry drinking-water portal host did not
+  resolve in this check. Puglia drinking-water 2023–2025 resources were
+  acquired instead.
+- **Copernicus / EFSA older pesticide records:** Copernicus product downloads
+  were not attempted beyond accessible landing pages; older EFSA Italian
+  pesticide record 1323528 is restricted on Zenodo, while the current pesticide
+  release and Italy chemical-contaminant archives are acquired.
 
 ## AcquePulite compatibility
 
@@ -184,10 +245,10 @@ documented coverage loss (1,214 of 3,208 water bodies), stale Lombardia 2016
 and ARPAE 2019 series, mixed classification/screening thresholds, broken
 ARPAT/ARPAE URLs, EEA 403/503 blocks, and no committed EEA industrial dataset.
 The initial three regional official sources were independently verified and
-acquired (Lombardia, Veneto, Lazio); eleven further official ARPA Veneto and
-ARPA Lazio datasets and eleven ARPA FVG/Lombardia Socrata datasets were then
-acquired directly from their portals. Piemonte endpoint was verified but
-licence remains unresolved.
+acquired (Lombardia, Veneto, Lazio); further official ARPA Veneto/Lazio,
+ARPA FVG/Lombardia Socrata and Puglia datasets were then acquired directly
+from their portals. National GRINS, ISPRA, ISTAT and EFSA resources were also
+acquired. Piemonte endpoint was verified but licence remains unresolved.
 
 ## Regional coverage matrix
 
@@ -215,6 +276,8 @@ emissions, wastewater, PFAS, pesticides, contaminated sites).
     surface-water, coastal/transitional and sediment classification monitoring
     data; bathing-water microbiological/environmental data; 2020 waste-treatment
     facility census.
+  - **Puglia:** 2023 drinking-water analytical results and 2024–2025
+    control/sample records; other Puglia domains remain not assessed.
   - **Piemonte:** verified endpoint with licence unresolved;
     **Emilia-Romagna/Toscana** cited URLs broken (404); remaining regions are
     leads only. Other regional domains remain `not_assessed` except explicitly
@@ -229,22 +292,27 @@ classification comparability, Lombardia qualifiers/detection limits, ARPA
 Veneto pesticide/PFAS qualifiers and empty rows, Lazio air-network/drinking
 water scope, wastewater-register scope and licence, FVG/Lombardia Socrata
 duplicates and long-format chemistry, licence scope, and cross-domain
-identifiers/relationships. Each request carries a `category` (technical,
-documentary, semantic, scientific, regulatory or specialist review).
-Acquisition continued without resolving these interpretations automatically.
+identifiers/relationships. Each request carries a `category` and relevant
+academic `disciplines`, plus affected datasets, representative examples from
+actual data, potential interpretations, visualisation consequences and
+questions for future expert consultation. Acquisition continued without
+resolving these interpretations automatically.
 
 ## Remaining work and blockers
 
 1. Keep the 13 methodology questions open for later specialist review; do not
    present unreviewed interpretations as validated conclusions.
-2. Retry EEA Waterbase/WISE/industrial/air metadata services later; find official
-   alternative channels without repeated hammering blocked hosts.
-3. Verify ARPAT/ARPAE updated endpoints, ARPA Piemonte licence, remaining regional
-   ARPA sources and Lazio portal stability.
-4. Expand air quality historically beyond January 2024 using bounded partitions
-   and obtain additional pollutant measurements (Lazio currently has station
-   metadata only; FVG has NO2/PM10).
-5. Investigate OpenAQ API credentials, Copernicus/JRC/ISTAT exact distributions,
-   ISPRA/SINPA water/pesticide/PFAS datasets and industrial registries.
+2. Retry EEA Waterbase/WISE/industrial metadata services later; find official
+   alternative channels without repeatedly hammering blocked hosts.
+3. Acquire national hydrography through an accessible official channel
+   (e.g., when ISPRA WFS/GPKG recovers), LUCAS Soil when ESDAC registration or
+   availability permits, and Copernicus products where licences/selection are
+   clear.
+4. Expand air quality historically using EEA extracts and GRINS; obtain
+   additional regional pollutant measurements (Lazio currently has station
+   metadata only; FVG has NO2/PM10; GRINS provides derived national daily
+   statistics 2013–2023).
+5. Add remaining low-coverage regional sources, ISS lake archives, more Puglia
+   domains, ARPAT/ARPAE updated endpoints and unresolved-licence Piemonte.
 6. Commit and push meaningful milestones to the private GitHub repository;
    external storage remains excluded via `.gitignore`.

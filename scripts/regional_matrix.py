@@ -113,6 +113,14 @@ ACQUIRED = {
             "notes": "River/lake pesticide series 2010–2025; river file includes 47,151 all-empty rows.",
         },
     },
+    "PUG": {
+        "drinking_water": {
+            "status": "acquired_measurements",
+            "refs": ["arpa-puglia-acque-potabili-2023", "arpa-puglia-acque-potabili-2024",
+                     "arpa-puglia-acque-potabili-2025"],
+            "notes": "2023 analytical results plus 2024–2025 control/compliance records; other Puglia domains not acquired.",
+        },
+    },
     "LAZ": {
         "air_quality": {
             "status": "acquired_station_metadata",
