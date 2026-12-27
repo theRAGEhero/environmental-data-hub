@@ -1,0 +1,161 @@
+# Read-only compatibility inventory derived from the public AcquePulite repository.
+# Clone inspected at commit 8295e58b9aee05137cae8c88098d1eacfb4bf348 on 2026-12-26.
+repository:
+  url: https://github.com/theRAGEhero/acquepulite
+  license: EUPL-1.2
+  read_only: true
+  inspected_commit: 8295e58b9aee05137cae8c88098d1eacfb4bf348
+  inspected_ref: main (shallow clone, 2026-12-26)
+  role: external upstream reference and discovery lead; no code copied verbatim
+  local_reference_clone: /tmp/opencode/acquepulite-reference
+
+existing_snapshots:
+  - path: backend/data/regional/wise-wfd-2022-it-status.json
+    size_bytes: 3550000
+    note: Approximate cloned file size; WISE WFD 2022 Italian status records.
+  - path: backend/data/regional/arpa-lazio-fiumi-2021-2023.csv
+    size_bytes: 12000
+    note: Versioned official CSV fallback used when live CKAN/CSV is unavailable.
+  - path: backend/data/regional/nuts-2024-it-regions.geojson
+    size_bytes: 40000
+    note: NUTS 2024 Italian regions used to assign geometry to regions.
+  - path: backend/data/hydrography/manifest.json
+    note: Manifest points to WISE WFD 2022 line layer version 2022-v1.7-2024-07 with a SHA-256; the referenced GeoJSON file was not present in the clone.
+  - path: backend/data/arpae/monitoraggio_fiumi.csv
+    note: Referenced by the ARPAE adapter but absent from the clone; comments describe a local snapshot ending 2019 while upstream is cited as 2010-2025.
+  - path: backend/data/eea/
+    note: Referenced by the EEA industrial adapter but absent from the clone; the adapter's Playwright script requires manual browser blob download.
+
+upstream_sources:
+  - id: arpa-lombardia
+    name: ARPA Lombardia surface-water analytical data
+    portal: https://www.dati.lombardia.it
+    api_type: Socrata
+    dataset_id: ixjj-e763
+    dataset_url: https://www.dati.lombardia.it/d/ixjj-e763
+    download_pattern: https://www.dati.lombardia.it/resource/ixjj-e763.csv?$limit=226346
+    license_claim: CC0 1.0
+    license_url: https://creativecommons.org/publicdomain/zero/1.0/
+    independent_check: Socrata metadata licenseId CC0_10; 226,346 rows; dates 2016-01-07 to 2016-12-29; acquired as arpa-lombardia-acque-superficiali.
+    status: acquired
+  - id: arpa-veneto
+    name: ARPA Veneto LIMeco river series
+    portal: https://www.arpa.veneto.it
+    api_type: CSV/HTML
+    dataset_url: https://www.arpa.veneto.it/dati-ambientali/open-data/idrosfera/corsi-dacqua/limeco-livello-di-inquinamento-espresso-dai-macrodescrittori-per-lo-stato-ecologico-dei-corsi-dacqua
+    download_url: https://www.arpa.veneto.it/dati-ambientali/open-data/file-e-allegati/acque-interne/fiumi_limeco_serie_storica_opendata.csv/@@download/file
+    license_claim: CC BY 4.0
+    license_url: https://creativecommons.org/licenses/by/4.0/
+    independent_check: Dataset page states CC BY 4.0; CSV 958,202 bytes; acquired as arpa-veneto-limeco.
+    status: acquired
+  - id: arpa-lazio
+    name: ARPA Lazio ecological and chemical status of river water bodies 2021-2023
+    portal: https://dati.lazio.it
+    api_type: CKAN/CSV
+    dataset_url: https://dati.lazio.it/dataset/stato-ecologico-e-stato-chimico-dei-corpi-idrici-di-acque-fluviali
+    download_url: https://dati.lazio.it/dataset/1a5e3f3a-5dc1-43c4-adae-6d4451df2d56/resource/fccf2de5-3290-41da-a803-4f5a36e9d6ce/download/stato-ecologico-e-stato-chimico-fiumi-2021-2023.csv
+    api_url: https://dati.lazio.it/api/3/action/datastore_search?resource_id=fccf2de5-3290-41da-a803-4f5a36e9d6ce&limit=500
+    license_claim: CC BY 4.0
+    license_url: https://creativecommons.org/licenses/by/4.0/
+    independent_check: CKAN package_show returned license_id cc-by and issued 2026-01-14; CSV 10,198 bytes; acquired as arpa-lazio-fiumi-2021-2023.
+    status: acquired
+  - id: arpa-piemonte
+    name: ARPA Piemonte Po basin water-body classification
+    portal: https://www.dati.piemonte.it
+    api_type: ArcGIS REST
+    dataset_url: https://webgis.arpa.piemonte.it/ags/rest/services/acqua/Classificazione_ambientale_CI_PdGPO/MapServer/2
+    query_url: https://webgis.arpa.piemonte.it/ags/rest/services/acqua/Classificazione_ambientale_CI_PdGPO/MapServer/2/query?where=1%3D1&outFields=*&returnGeometry=true&outSR=4326&f=geojson
+    license_claim: ARPA Piemonte attribution; see service metadata
+    license_url: https://webgis.arpa.piemonte.it/ags/rest/services/acqua/Classificazione_ambientale_CI_PdGPO/MapServer
+    independent_check: Layer metadata and GeoJSON query returned HTTP 200 with 596 features; service metadata does not state an explicit open licence; catalogue entry left documented pending licence review.
+    status: verified_endpoint_license_unresolved
+  - id: arpa-fvg
+    name: ARPA FVG water-body classification HTML tables
+    portal: https://www.arpa.fvg.it
+    api_type: HTML
+    dataset_url: https://www.arpa.fvg.it/temi/temi/acqua/sezioni-principali/acque-interne/qualita-delle-acque/
+    license_claim: CC BY 4.0
+    license_url: https://www.arpa.fvg.it/link-footer/link-in-basso-cookie-privacy/note-legali/
+    independent_check: Official page reachable; AcquePulite parses HTML table rows (regional code, river, municipality, ecological/chemical status, European code); classification vintage 2014-2019.
+    status: documented
+  - id: arpae-emilia-romagna
+    name: ARPAE Emilia-Romagna surface-water quality dataset
+    portal: https://dati.arpae.it
+    api_type: CKAN/CSV/Google Sheets export (per adapter comment)
+    dataset_url: https://dati.arpae.it/dataset/rete-regionale-per-la-qualita-ambientale-acque-superficiali-fluviali-dati-2010-2025
+    license_claim: CC BY 4.0
+    license_url: https://creativecommons.org/licenses/by/4.0/
+    independent_check: Cited dataset URL returned HTTP 404 on 2026-12-26; local snapshot files referenced by adapter are absent from clone; no fetch script is present.
+    status: blocked_404
+  - id: arpat-toscana
+    name: ARPAT Toscana basin ecological and chemical status CSVs
+    portal: https://www.arpat.toscana.it
+    api_type: CSV
+    dataset_urls:
+      - https://www.arpat.toscana.it/app/uploads/datiemappe/dati/bacino-arno-stato-ecologico-e-chimico-delle-acque-superficiali/bacino-arno-2010-2024.csv
+      - https://www.arpat.toscana.it/app/uploads/datiemappe/dati/bacino-serchio-stato-ecologico-e-chimico-delle-acque-superficiali/bacino-serchio-2010-2024.csv
+      - https://www.arpat.toscana.it/app/uploads/datiemappe/dati/bacino-ombrone-grossetano-stato-ecologico-e-chimico-delle-acque-superficiali/bacino-ombrone-grossetano-2010-2024.csv
+      - https://www.arpat.toscana.it/app/uploads/datiemappe/dati/bacino-toscana-nord-stato-ecologico-e-chimico-delle-acque-superficiali/bacino-toscana-nord-2010-2024.csv
+    license_claim: CC BY 4.0
+    license_url: https://creativecommons.org/licenses/by/4.0/
+    independent_check: All four cited CSV URLs returned HTTP 404 on 2026-12-26; no local snapshot present in clone.
+    status: blocked_404
+  - id: wise-wfd
+    name: WISE WFD 2022 surface-water status and line layers
+    portal: https://water.discomap.eea.europa.eu
+    api_type: ArcGIS REST
+    dataset_url: https://water.discomap.eea.europa.eu/arcgis/rest/services/WISE_WFD/WFD2022_SurfaceWaterBody_WM/MapServer/2
+    hydrography_url: https://water.discomap.eea.europa.eu/arcgis/rest/services/WISE_WFD/WFD2022_SurfaceWaterBody_WM/MapServer/16
+    license_claim: EEA standard re-use policy / CC BY 4.0
+    license_url: https://www.eea.europa.eu/en/legal-notice
+    independent_check: EEA discomap host returned HTTP 403 from this environment on 2026-12-26; AcquePulite committed local WISE status snapshot and references a missing hydrography GeoJSON via manifest.
+    status: blocked_403
+  - id: eea-industrial
+    name: EEA Industrial Emissions Portal / IED dataset
+    portal: https://industry.eea.europa.eu
+    api_type: Web SPA (client-side blob download)
+    dataset_url: https://industry.eea.europa.eu/industrial-emissions/dataset
+    license_claim: EEA standard re-use conditions (CC BY 4.0)
+    license_url: https://www.eea.europa.eu/en/legal-notice
+    independent_check: Portal and related EEA SDI/discodata endpoints returned HTTP 503 on 2026-12-26; AcquePulite requires a browser download script and has no committed dataset snapshot.
+    status: blocked_503
+  - id: osm
+    name: OpenStreetMap Overpass/Nominatim/API
+    portal: https://www.openstreetmap.org
+    api_type: Overpass/Nominatim/API
+    license_claim: ODbL 1.0
+    license_url: https://www.openstreetmap.org/copyright
+    independent_check: External on-demand enrichment for river geometry and facilities; not an official regulatory emissions source.
+    status: external_reference
+  - id: wikimedia
+    name: Wikidata and Wikipedia
+    portal: https://www.wikidata.org
+    api_type: REST/SPARQL
+    license_claim: Wikidata CC0; Wikipedia CC BY-SA
+    license_url: https://www.wikidata.org/wiki/Wikidata:Licensing
+    independent_check: External on-demand river context; conservative matching, not official monitoring data.
+    status: external_reference
+
+arpa_agencies:
+  - {code: LOM, name: Lombardia, agency: ARPA Lombardia, portal: https://www.dati.lombardia.it, portal_verified_on: 2026-12-26, water_status: acquired_historical_measurements, water_ref: arpa-lombardia-acque-superficiali, notes: "Acquired series ends 2016; historical measurements only, no current WFD classification."}
+  - {code: PIE, name: Piemonte, agency: ARPA Piemonte, portal: https://www.dati.piemonte.it, portal_verified_on: 2026-12-26, water_status: verified_endpoint_license_unresolved, water_ref: arpa-piemonte-classificazione-acqua, notes: "ArcGIS classification endpoint returns 596 features; explicit licence unresolved; not acquired."}
+  - {code: VEN, name: Veneto, agency: ARPA Veneto (ARPAV), portal: https://www.arpa.veneto.it, portal_verified_on: 2026-12-26, water_status: acquired_classification, water_ref: arpa-veneto-limeco, notes: "LIMeco indicator acquired; not complete WFD ecological status."}
+  - {code: TAA, name: Trentino-Alto Adige/Südtirol, agency: APPA Trento and APPA Bolzano, portal: https://www.appa.tn.it, portal_verified_on: null, water_status: lead_only, water_ref: null, notes: "AcquePulite lists two provincial agencies and PDF/CSV reports; not independently verified."}
+  - {code: FVG, name: Friuli-Venezia Giulia, agency: ARPA FVG, portal: https://www.arpa.fvg.it, portal_verified_on: 2026-12-26, water_status: reachable_official_html_tables, water_ref: null, notes: "Official classification tables reachable; HTML tables not yet acquired; licence page linked."}
+  - {code: LIG, name: Liguria, agency: ARPAL, portal: https://www.arpalge.net, portal_verified_on: null, water_status: lead_only, water_ref: null, notes: "AcquePulite reports PDF reports and no structured API; not verified."}
+  - {code: EMR, name: Emilia-Romagna, agency: ARPAE, portal: https://dati.arpae.it, portal_verified_on: 2026-12-26, water_status: blocked_source_url_404, water_ref: null, notes: "Cited dataset URL returns 404; local adapter snapshot absent and stale according to upstream README."}
+  - {code: TOS, name: Toscana, agency: ARPAT, portal: https://dati.toscana.it, portal_verified_on: null, water_status: blocked_source_url_404, water_ref: null, notes: "Four cited basin CSV URLs return 404; update needed before acquisition."}
+  - {code: UMB, name: Umbria, agency: ARPA Umbria, portal: https://www.arpa.umbria.it, portal_verified_on: null, water_status: lead_only, water_ref: null, notes: "AcquePulite reports CSV availability; exact endpoint not recorded or verified."}
+  - {code: LAZ, name: Lazio, agency: ARPA Lazio, portal: https://dati.lazio.it, portal_verified_on: 2026-12-26, water_status: acquired_classification, water_ref: arpa-lazio-fiumi-2021-2023, notes: "Provisional 2021-2023 WFD classification acquired from official CKAN CSV."}
+  - {code: MAR, name: Marche, agency: ARPAM, portal: https://www.arpam.marche.it, portal_verified_on: null, water_status: lead_only, water_ref: null, notes: "AcquePulite reports CSV data from monitoring section; not verified."}
+  - {code: ABR, name: Abruzzo, agency: ARTA Abruzzo, portal: https://www.arta.abruzzo.it, portal_verified_on: null, water_status: lead_only, water_ref: null, notes: "AcquePulite reports PDF reports; not verified."}
+  - {code: MOL, name: Molise, agency: ARPAM Molise, portal: https://www.arpamolise.it, portal_verified_on: null, water_status: lead_only, water_ref: null, notes: "AcquePulite reports limited online PDF data; not verified."}
+  - {code: CAM, name: Campania, agency: ARPAC, portal: https://www.arpacampania.it, portal_verified_on: null, water_status: lead_only, water_ref: null, notes: "AcquePulite reports some CSV data; not verified."}
+  - {code: PUG, name: Puglia, agency: ARPA Puglia, portal: https://www.arpa.puglia.it, portal_verified_on: null, water_status: lead_only, water_ref: null, notes: "AcquePulite reports regional open-data portal; not verified."}
+  - {code: BAS, name: Basilicata, agency: ARPAB, portal: https://www.arpab.it, portal_verified_on: null, water_status: lead_only, water_ref: null, notes: "AcquePulite reports PDF reports; not verified."}
+  - {code: CAL, name: Calabria, agency: ARPACAL, portal: https://www.arpacal.it, portal_verified_on: null, water_status: lead_only, water_ref: null, notes: "AcquePulite reports limited online data; not verified."}
+  - {code: SIC, name: Sicilia, agency: ARPA Sicilia, portal: https://www.arpa.sicilia.it, portal_verified_on: null, water_status: lead_only, water_ref: null, notes: "AcquePulite reports some regional open-data; not verified."}
+  - {code: SAR, name: Sardegna, agency: ARPAS, portal: https://www.sardegnaambiente.it, portal_verified_on: null, water_status: lead_only, water_ref: null, notes: "AcquePulite reports Sardegna Ambiente/WMS; not verified."}
+  - {code: VDA, name: Valle d'Aosta/Vallée d'Aoste, agency: ARPA VdA, portal: https://Arpa.Vda.It, portal_verified_on: null, water_status: lead_only, water_ref: null, notes: "AcquePulite reports CSV availability; not verified."}
+  - {code: BOZ, name: Bolzano/Bozen, agency: APPA Bolzano, portal: https://www.provincia.bz.it/agenzia-ambiente/, portal_verified_on: null, water_status: lead_only, water_ref: null, notes: "Autonomous province checked separately from Trentino-Alto Adige region; not independently verified."}
+  - {code: TRN, name: Trento, agency: APPA Trento, portal: https://www.appa.provincia.tn.it/, portal_verified_on: null, water_status: lead_only, water_ref: null, notes: "Autonomous province checked separately from Trentino-Alto Adige region; not independently verified."}

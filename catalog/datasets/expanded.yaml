@@ -1,0 +1,134 @@
+# Acquisitions and source checks added during systematic Phase 1 expansion.
+- id: eea-air-quality-it-2024-01
+  name: EEA Air Quality E1a — Italy, all main pollutants, January 2024
+  publisher: European Environment Agency
+  landing_page: https://www.eea.europa.eu/en/datahub/datahubitem-view/778ef9f5-6293-4846-badd-56a29c70880d
+  documentation_url: https://eeadmz1-downloads-webapp.azurewebsites.net/content/documentation/How_To_Downloads.pdf
+  domain: air
+  matrix: ambient air
+  dataset_type: observed measurements
+  geographic_coverage: Italy (all cities in the EEA download service filter)
+  temporal_coverage: "2024-01-01T00:00:00Z to 2024-02-01T00:00:00Z requested (hourly aggregation)"
+  formats: [ZIP, Parquet]
+  license: CC-BY-4.0
+  attribution: European Environment Agency, Air Quality Download Service (EEA AQ e-Reporting)
+  access_status: verified_api
+  last_verified: 2026-12-26
+  human_review_required: true
+  access_notes: Bounded national extract requested with countries=[IT], cities=[], seven pollutant notations and hourly aggregation. The summary endpoint ignores dates and aggregation, so it does not establish filtered completeness.
+  limitations:
+    - One calendar month is a deliberate bounded extract, not historical coverage.
+    - All raw validity, verification and negative/sentinel values are preserved without interpretation.
+    - Pollutant coverage and station completeness require review before comparisons.
+    - The response currently contains a single Parquet member when cities is empty; do not assume per-station file naming from the city pilot.
+  distribution:
+    url: https://eeadmz1-downloads-api-appservice.azurewebsites.net/ParquetFile/dynamic
+    filename: EEA_E1a_IT_7pollutants_202401.zip
+    format: zip
+    authentication: none
+    subset: Verified E1a, IT all cities, NO2/PM10/PM2.5/O3/SO2/CO/C6H6, hourly, 2024-01-01T00:00:00Z to 2024-02-01T00:00:00Z
+    filtered_export:
+      summary_url: https://eeadmz1-downloads-api-appservice.azurewebsites.net/DownloadSummary
+      max_bytes: 90000000
+      parameters:
+        countries: [IT]
+        cities: []
+        pollutants: [NO2, PM10, PM2.5, O3, SO2, CO, C6H6]
+        dataset: 2
+        dateTimeStart: "2024-01-01T00:00:00Z"
+        dateTimeEnd: "2024-02-01T00:00:00Z"
+        aggregationType: hour
+        compress: true
+- id: arpa-veneto-limeco
+  name: ARPA Veneto — LIMeco historical series for surface water bodies
+  publisher: ARPA Veneto
+  landing_page: https://www.arpa.veneto.it/dati-ambientali/open-data/idrosfera/corsi-dacqua/limeco-livello-di-inquinamento-espresso-dai-macrodescrittori-per-lo-stato-ecologico-dei-corsi-dacqua
+  domain: water
+  matrix: rivers and lakes
+  dataset_type: official classification tables
+  geographic_coverage: Veneto surface water bodies in the ARPAV LIMeco determination
+  formats: [CSV]
+  license: CC-BY-4.0
+  attribution: ARPA Veneto — Open Data, LIMeco series (CC BY 4.0 licence stated on the dataset page)
+  access_status: verified_headers
+  last_verified: 2026-12-26
+  human_review_required: true
+  access_notes: Official page verified 2026-12-26 with CC BY 4.0 licence statement; direct CSV download verified by response headers and content. AcquePulite identified this endpoint as a discovery lead.
+  limitations:
+    - LIMeco is a nutrient/oxygen indicator, not the complete WFD ecological status.
+    - Preserve original status labels and assessment periods; verify typology and comparability across years.
+  distribution:
+    url: https://www.arpa.veneto.it/dati-ambientali/open-data/file-e-allegati/acque-interne/fiumi_limeco_serie_storica_opendata.csv/@@download/file
+    filename: ARPAV_fiumi_limeco_serie_storica.csv
+    format: csv
+    size_bytes: 958202
+    authentication: none
+    subset: LIMeco historical series CSV; complete file as linked by ARPA Veneto
+- id: arpa-lazio-fiumi-2021-2023
+  name: ARPA Lazio — ecological and chemical status of river water bodies 2021–2023
+  publisher: ARPA Lazio
+  landing_page: https://dati.lazio.it/dataset/stato-ecologico-e-stato-chimico-dei-corpi-idrici-di-acque-fluviali
+  domain: water
+  matrix: rivers and lakes
+  dataset_type: official classification tables
+  geographic_coverage: Lazio river water bodies in the regional 2021–2023 monitoring
+  temporal_coverage: "Provisional WFD assessment, monitoring triennium 2021–2023 (per CKAN metadata)"
+  formats: [CSV]
+  license: CC-BY-4.0
+  attribution: ARPA Lazio, Dipartimento Stato dell'Ambiente — Stato ecologico e stato chimico dei corpi idrici fluviali
+  access_status: verified_headers
+  last_verified: 2026-12-26
+  human_review_required: true
+  access_notes: CKAN package metadata at dati.lazio.it returned license_id cc-by and issued 2026-01-14; direct CSV verified by HTTP headers and content. AcquePulite identified this endpoint as a discovery lead.
+  limitations:
+    - Provisional regional WFD assessment; preserve original labels, confidence and codes.
+    - Do not assume comparability with classifications from other regions or triennia.
+  distribution:
+    url: https://dati.lazio.it/dataset/1a5e3f3a-5dc1-43c4-adae-6d4451df2d56/resource/fccf2de5-3290-41da-a803-4f5a36e9d6ce/download/stato-ecologico-e-stato-chimico-fiumi-2021-2023.csv
+    filename: ARPALazio_stato_ecologico_chimico_fiumi_2021-2023.csv
+    format: csv
+    size_bytes: 10198
+    authentication: none
+    subset: Official CSV resource referenced by the dati.lazio.it CKAN package
+- id: arpa-lombardia-acque-superficiali
+  name: ARPA Lombardia — analytical data from the surface-water quality monitoring network
+  publisher: ARPA Lombardia
+  landing_page: https://www.dati.lombardia.it/d/ixjj-e763
+  domain: water
+  matrix: rivers and lakes
+  dataset_type: observed measurements
+  geographic_coverage: Lombardia surface-water quality monitoring points in the regional dataset
+  temporal_coverage: "2016-01-07 to 2016-12-29 measured in the retrieved dataset (Socrata query)"
+  formats: [CSV]
+  license: CC0-1.0
+  attribution: ARPA Lombardia — Dato analitico puntuale rete monitoraggio qualitativo corsi d'acqua (Socrata view ixjj-e763)
+  access_status: verified_api
+  last_verified: 2026-12-26
+  human_review_required: true
+  access_notes: Socrata view metadata API returned licenseId CC0_10; row count query returned 226,346 rows and date range 2016-01-07 to 2016-12-29. GET responses return a weak Socrata ETag that differs from the HEAD value, so etag_policy is explicitly allow_change while payload integrity is still checked after transfer. The deprecated rows.csv export returned HTTP 410. AcquePulite identified this endpoint as a discovery lead and reports the series is historical.
+  limitations:
+    - Series ends in 2016 and is historical, not current monitoring status.
+    - Preserve original parameter names, units, textual qualifiers and analytical values; values can include non-numeric qualifiers.
+    - Socrata CSV ordering may not be stable across requests; content deduplication is based on logical bytes and profiles report exact counts.
+  distribution:
+    url: https://www.dati.lombardia.it/resource/ixjj-e763.csv?$limit=226346
+    filename: ARPALombardia_ixjj-e763.csv
+    format: csv
+    authentication: none
+    etag_policy: allow_change
+    subset: Socrata view ixjj-e763 complete resource CSV, 226,346 rows as verified on 2026-12-26
+- id: arpa-piemonte-classificazione-acqua
+  name: ARPA Piemonte — ecological and chemical classification of water bodies (Po basin)
+  publisher: ARPA Piemonte
+  landing_page: https://webgis.arpa.piemonte.it/ags/rest/services/acqua/Classificazione_ambientale_CI_PdGPO/MapServer/2
+  domain: water
+  matrix: rivers and lakes
+  dataset_type: official classification tables
+  geographic_coverage: Po River basin district water bodies shown in the ARPA Piemonte layer
+  formats: [GeoJSON, ArcGIS REST]
+  access_status: documented
+  last_verified: 2026-12-26
+  access_notes: ArcGIS MapServer layer metadata and a GeoJSON query returned HTTP 200 with 596 features; service metadata did not state a licence explicitly. Recorded as documented pending licence review; not acquired.
+  limitations:
+    - Classification is for the Po basin district management plan (2021) with periods spanning 2014–2019; not a current status.
+    - Licence and reuse terms are unresolved in the service metadata.

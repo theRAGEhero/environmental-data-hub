@@ -1,0 +1,42 @@
+# Research candidates from the project brief. These are not verified distributions.
+- {id: eea-air-quality-portal, name: European Air Quality Portal, publisher: European Environment Agency, domain: air}
+- {id: eea-waterbase-emissions, name: Waterbase Emissions, publisher: European Environment Agency, domain: water}
+- {id: wise-wfd, name: WISE Water Framework Directive, publisher: European Environment Agency, domain: water}
+- {id: wise-bathing-water, name: WISE Bathing Water Directive, publisher: European Environment Agency, domain: water}
+- {id: eea-urban-wastewater, name: Urban Waste Water Treatment Directive datasets, publisher: European Environment Agency, domain: water}
+- {id: eea-contaminated-sites, name: EEA contaminated sites datasets, publisher: European Environment Agency, domain: soil}
+- {id: ispra-sintai, name: SINTAI, publisher: ISPRA, domain: water}
+- {id: ispra-sin, name: Sites of National Interest, domain: soil}
+- {id: ispra-atmospheric-inventory, name: National atmospheric emissions inventory, publisher: ISPRA, domain: air}
+- {id: ispra-environmental-indicators, name: Environmental indicators database, publisher: ISPRA, domain: cross-domain}
+- {id: ispra-waste-registry, name: National waste registry, publisher: ISPRA, domain: soil}
+- {id: snpa-soil-consumption, name: National soil consumption datasets, publisher: SNPA, domain: soil}
+- {id: ispra-land-cover, name: ISPRA land cover datasets, publisher: ISPRA, domain: soil}
+- {id: ispra-pesticides-in-water, name: Pesticides in water monitoring, publisher: ISPRA, domain: water}
+- {id: ispra-pfas, name: PFAS monitoring, publisher: ISPRA, domain: water}
+- {id: ispra-national-environmental-information, name: National environmental information systems, publisher: ISPRA, domain: cross-domain}
+- {id: ispra-geographic-services, name: ISPRA geographical services and metadata catalogues, publisher: ISPRA, domain: cross-domain}
+- {id: cams-european-air-quality-reanalyses, name: CAMS European air quality reanalyses, publisher: Copernicus, domain: air}
+- {id: cams-european-air-quality-forecasts, name: CAMS European air quality forecasts, publisher: Copernicus, domain: air}
+- {id: sentinel-5p-atmosphere, name: Sentinel-5P atmospheric products, publisher: Copernicus, domain: air}
+- {id: copernicus-corine, name: CORINE Land Cover, publisher: Copernicus, domain: soil}
+- {id: copernicus-urban-atlas, name: Urban Atlas, publisher: Copernicus, domain: soil}
+- {id: copernicus-high-resolution-layers, name: High Resolution Layers, publisher: Copernicus, domain: soil}
+- {id: copernicus-imperviousness, name: Copernicus Imperviousness, publisher: Copernicus, domain: soil}
+- {id: jrc-lucas-soil, name: LUCAS Soil, publisher: European Commission Joint Research Centre, domain: soil}
+- {id: jrc-lucas-topsoil, name: LUCAS Topsoil, publisher: European Commission Joint Research Centre, domain: soil}
+- {id: jrc-esdac, name: European Soil Data Centre datasets, publisher: European Commission Joint Research Centre, domain: soil}
+- {id: jrc-heavy-metals-soil, name: Heavy metals in European soils, publisher: European Commission Joint Research Centre, domain: soil}
+- {id: ec-nitrate-vulnerable-zones, name: Nitrate Vulnerable Zones, domain: cross-domain}
+- {id: efsa-pesticides-eu, name: European pesticide residue monitoring datasets, publisher: EFSA, domain: food}
+- {id: efsa-chemical-contaminants, name: Chemical contaminants in food and feed, publisher: EFSA, domain: food}
+- {id: efsa-heavy-metals, name: Heavy metals in food, publisher: EFSA, domain: food}
+- {id: iss-antea, name: AnTeA drinking water information system, publisher: ISS, domain: water}
+- {id: health-drinking-water, name: Ministry of Health drinking water datasets, publisher: Italian Ministry of Health, domain: water}
+- {id: health-bathing-water, name: Ministry of Health bathing water datasets, publisher: Italian Ministry of Health, domain: water}
+- {id: health-recalls, name: Food safety notices and product recalls, publisher: Italian Ministry of Health, domain: food}
+- {id: grins-aqclim, name: GRINS_AQCLIM, domain: air}
+- {id: openaq-observations, name: OpenAQ observations, publisher: OpenAQ, domain: air}
+- {id: inemar-emissions, name: INEMAR regional emission inventories, domain: air}
+- {id: istat-boundaries, name: ISTAT official administrative boundaries, publisher: ISTAT, domain: cross-domain}
+- {id: official-hydrography, name: Official hydrographical networks, domain: water}

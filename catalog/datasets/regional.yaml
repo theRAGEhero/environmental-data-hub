@@ -1,0 +1,295 @@
+# Official regional open-data acquisitions added during Phase 1 expansion.
+# Licences were checked on each publisher's dataset page or CKAN metadata on 2026-12-26.
+- id: arpa-veneto-fiumi-pesticidi
+  name: ARPA Veneto — pesticides in river water, historical series 2010–2025
+  publisher: ARPA Veneto (ARPAV)
+  landing_page: https://www.arpa.veneto.it/dati-ambientali/open-data/idrosfera/corsi-dacqua/fiumi-concentrazione-di-pesticidi
+  domain: water
+  matrix: rivers and lakes
+  dataset_type: observed measurements
+  geographic_coverage: Veneto river monitoring points in the ARPAV surface-water network
+  temporal_coverage: "2010–2025 (ARPAV page: raw data downloadable for 2010–2025; single combined file published 2026-04-27)"
+  formats: [CSV]
+  license: CC-BY-4.0
+  attribution: "ARPA Veneto — Open Data, Fiumi: concentrazione di pesticidi, serie storica 2010–2025 (CC BY 4.0)"
+  access_status: verified_headers
+  last_verified: 2026-12-26
+  human_review_required: true
+  access_notes: Official ARPAV dataset page verified 2026-12-26; page states Creative Commons Attribuzione 4.0 and says the combined 2010–2025 CSV is UTF-8 with decimal point and comma field separator. Direct CSV verified by HTTP headers and content.
+  limitations:
+    - Pesticide results may include non-numeric qualifiers, detection limits or censored values; preserve raw cells.
+    - The series combines historical analytical campaigns with changing monitoring programmes; verify comparability before pooling years or determinands.
+    - Raw concentration values are not directly comparable across substances or analytical methods without review.
+  distribution:
+    url: https://www.arpa.veneto.it/dati-ambientali/open-data/file-e-allegati/acque-interne/fiumi-pesticidi/fiumi_eq_pesticidi_serie_storica.csv/@@download/file
+    filename: FIUMI_EQ_Pesticidi_2010_2025_OPEN_DATA.csv
+    format: csv
+    size_bytes: 13703446
+    authentication: none
+    subset: Combined ARPAV river pesticide series 2010–2025 as published
+- id: arpa-veneto-laghi-pesticidi
+  name: ARPA Veneto — pesticides in lake water, historical series 2010–2025
+  publisher: ARPA Veneto (ARPAV)
+  landing_page: https://www.arpa.veneto.it/dati-ambientali/open-data/idrosfera/laghi/laghi-concentrazione-di-pesticidi
+  domain: water
+  matrix: rivers and lakes
+  dataset_type: observed measurements
+  geographic_coverage: Veneto lake monitoring points in the ARPAV surface-water network
+  temporal_coverage: "2010–2025 (ARPAV page: raw data downloadable for 2010–2025; single combined file published 2026-04-28)"
+  formats: [CSV]
+  license: CC-BY-4.0
+  attribution: "ARPA Veneto — Open Data, Laghi: concentrazione di pesticidi, serie storica 2010–2025 (CC BY 4.0)"
+  access_status: verified_headers
+  last_verified: 2026-12-26
+  human_review_required: true
+  access_notes: Official ARPAV dataset page verified 2026-12-26; page states Creative Commons Attribuzione 4.0. Direct CSV verified by HTTP headers and content; ARPAV notes the lake pesticide indicator is marked not updatable on the linked indicator page.
+  limitations:
+    - Pesticide results may include non-numeric qualifiers, detection limits or censored values; preserve raw cells.
+    - The series combines historical analytical campaigns; verify comparability before pooling years or determinands.
+  distribution:
+    url: https://www.arpa.veneto.it/dati-ambientali/open-data/file-e-allegati/acque-interne/laghi-pesticidi/laghi_pesticidi_serie_storica.csv/@@download/file
+    filename: LAGHI_Pesticidi_2010_2025_OPEN_DATA.csv
+    format: csv
+    size_bytes: 380282
+    authentication: none
+    subset: Combined ARPAV lake pesticide series 2010–2025 as published
+- id: arpa-veneto-acque-sotterranee-qualita-chimica-2025
+  name: ARPA Veneto — chemical quality of groundwater monitoring points, 2025 release
+  publisher: ARPA Veneto (ARPAV)
+  landing_page: https://www.arpa.veneto.it/dati-ambientali/open-data/idrosfera/acque-sotterranee/acque-sotterranee-qualita-chimica
+  domain: water
+  matrix: groundwater
+  dataset_type: official classification tables
+  geographic_coverage: Veneto groundwater monitoring points in the ARPAV network
+  temporal_coverage: "Reference period 2010–2025 per ARPAV page; current download is the 2025 release"
+  formats: [CSV]
+  license: CC-BY-4.0
+  attribution: "ARPA Veneto — Open Data, Acque sotterranee: qualità chimica (CC BY 4.0)"
+  access_status: verified_headers
+  last_verified: 2026-12-26
+  human_review_required: true
+  access_notes: Official ARPAV dataset page verified 2026-12-26; page states Creative Commons Attribuzione 4.0 and describes quality classes based on annual mean concentrations compared with D.Lgs. 30/09 Annex 3 standards/thresholds. Direct CSV verified by HTTP headers and content.
+  limitations:
+    - Preserve ARPAV quality classes and exceedance parameter fields; do not map directly to other regional or national classifications without review.
+    - The file is the 2025 release; verify whether earlier years are separate resources.
+  distribution:
+    url: https://www.arpa.veneto.it/dati-ambientali/open-data/file-e-allegati/acque-sotterranee-qualita-chimica/qualita_sotterranee_2025.csv/@@download/file
+    filename: ARPAV_qualita_sotterranee_2025.csv
+    format: csv
+    size_bytes: 21180
+    authentication: none
+    subset: ARPAV groundwater chemical-quality 2025 CSV
+- id: arpa-veneto-pfas-acque-prelevate
+  name: ARPA Veneto — PFAS concentrations in water samples, 2013–2026 release
+  publisher: ARPA Veneto (ARPAV)
+  landing_page: https://www.arpa.veneto.it/dati-ambientali/open-data/idrosfera/concentrazione-di-sostanze-perfluoroalchiliche-pfas-nelle-acque-prelevate-da-arpav
+  domain: water
+  matrix: surface water, groundwater and other water samples
+  dataset_type: observed measurements
+  geographic_coverage: Water samples collected by ARPAV DRQA at georeferenced SIRAV points in Veneto
+  temporal_coverage: "Samples from 2013-07-02 to 2026-10-31 according to ARPAV's dataset page (published 2026-10-31 file)"
+  formats: [ODS]
+  license: CC-BY-4.0
+  attribution: ARPA Veneto — Open Data, Concentrazione di sostanze perfluoroalchiliche (PFAS) nelle acque prelevate da ARPAV (CC BY 4.0)
+  access_status: verified_headers
+  last_verified: 2026-12-26
+  human_review_required: true
+  access_notes: Official ARPAV dataset page verified 2026-12-26; page states Creative Commons Attribuzione 4.0. Direct ODS verified by HTTP headers and content; source file is an OpenDocument spreadsheet with one data sheet (16,205 rows in a preliminary structure check).
+  limitations:
+    - Preserve raw qualifiers and censored values such as `< LOQ`, `<10` and `(-)`; these are not numeric concentrations.
+    - Units vary between records and columns (`ng/L`, `µg/L`); do not aggregate or compare without reviewed unit and compound mappings.
+    - Sample matrix is recorded in a source field; surface water, groundwater and other waters must be separated only with reviewed definitions.
+    - ARPAV states the publication was extended in November 2026; confirm the release and period coverage independently before historical comparisons.
+  distribution:
+    url: https://www.arpa.veneto.it/dati-ambientali/open-data/file-e-allegati/pfas/pfas_in_acque_2026_10_31.ods/@@download/file
+    filename: ARPAV_pfas_in_acque_2026_10_31.ods
+    format: ods
+    size_bytes: 1734167
+    authentication: none
+    subset: ARPAV PFAS in water samples release dated 2026-10-31 as published
+- id: arpa-veneto-depuratori-acque-reflue-urbane
+  name: ARPA Veneto — public urban wastewater treatment plants register, January 2024
+  publisher: ARPA Veneto (ARPAV)
+  landing_page: https://www.arpa.veneto.it/dati-ambientali/open-data/idrosfera/elenco-depuratori-pubblici
+  domain: water
+  matrix: wastewater
+  dataset_type: administrative and technical register
+  geographic_coverage: Public urban wastewater treatment plants in Veneto
+  temporal_coverage: "January 2024 (ARPAV page: list of public treatment plants by municipality, January 2024)"
+  formats: [CSV]
+  license: CC-BY-3.0
+  attribution: ARPA Veneto — Open Data, Elenco dei depuratori pubblici (CC BY 3.0 Unported as stated on page)
+  access_status: verified_headers
+  last_verified: 2026-12-26
+  human_review_required: true
+  access_notes: Official ARPAV dataset page verified 2026-12-26; page states Creative Commons Attribuzione 3.0 Unported (not 4.0). The linked 2024 CSV is `Elenco_impianti_depurazione_Veneto_agg_gen2024.csv`; direct download verified by HTTP headers and content.
+  limitations:
+    - Register describes plants and discharges, not measured wastewater treatment performance.
+    - Licence is CC BY 3.0, differing from newer ARPAV 4.0 datasets; preserve the attribution and licence version.
+    - Verify whether design capacity, status and classification fields changed definitions since earlier registers.
+  distribution:
+    url: https://www.arpa.veneto.it/dati-ambientali/open-data/file-e-allegati/elenco-depuratori-acque-reflue-urbane/elenco_impianti_depurazione_veneto_agg_gen2024.csv/@@download/file
+    filename: Elenco_impianti_depurazione_Veneto_agg_gen2024.csv
+    format: csv
+    size_bytes: 97105
+    authentication: none
+    subset: ARPAV public wastewater treatment plants register, January 2024
+- id: arpa-lazio-rete-monitoraggio-aria-2024
+  name: ARPA Lazio — air-quality monitoring network stations, 2024 resource
+  publisher: ARPA Lazio
+  landing_page: https://dati.lazio.it/dataset/rete-di-monitoraggio-della-qualita-dell-aria
+  domain: air
+  matrix: ambient air
+  dataset_type: monitoring network station metadata
+  geographic_coverage: Lazio air-quality monitoring stations listed in the regional open dataset
+  temporal_coverage: "Station registry resource named for 2024; not a time series of pollutant observations"
+  formats: [CSV]
+  license: CC-BY-4.0
+  attribution: ARPA Lazio — Rete di monitoraggio della qualità dell'aria (CC BY 4.0 per CKAN metadata)
+  access_status: verified_headers
+  last_verified: 2026-12-26
+  human_review_required: true
+  access_notes: CKAN package metadata returned license_id `cc-by4`; the resource `arpaaria2024.csv` was verified by HTTP headers and content. The CSV uses semicolons and comma decimal separators and lists station code, province, locality, name, type, network project and coordinates.
+  limitations:
+    - This resource is a station registry, not pollutant concentration measurements.
+    - Coordinates use comma decimal formatting; parse as text and validate coordinate reference assumptions before geospatial analysis.
+    - The resource naming does not prove complete annual station coverage or that all listed stations operated throughout 2024.
+  distribution:
+    url: https://dati.lazio.it/dataset/f50934ce-3e66-4e62-907a-f84a827fd5c2/resource/c7cd1487-103d-4437-b98d-64519f084e6b/download/arpaaria2024.csv
+    filename: ARPALazio_rete_monitoraggio_aria_2024.csv
+    format: csv
+    size_bytes: 4451
+    authentication: none
+    subset: Lazio air-quality monitoring network station registry, 2024 resource
+- id: arpa-lazio-laghi-2021-2023
+  name: ARPA Lazio — ecological and chemical status of lake water bodies 2021–2023
+  publisher: ARPA Lazio
+  landing_page: https://dati.lazio.it/dataset/stato-ecologico-e-stato-chimico-dei-corpi-idrici-lacustri
+  domain: water
+  matrix: rivers and lakes
+  dataset_type: official classification tables
+  geographic_coverage: Lazio lake water bodies in the regional 2021–2023 monitoring
+  temporal_coverage: "Provisional WFD assessment, monitoring triennium 2021–2023 (CKAN metadata)"
+  formats: [CSV]
+  license: CC-BY-4.0
+  attribution: ARPA Lazio — Stato ecologico e stato chimico dei corpi idrici lacustri (CC BY per CKAN metadata)
+  access_status: verified_headers
+  last_verified: 2026-12-26
+  human_review_required: true
+  access_notes: CKAN package metadata returned license_id `cc-by` (Creative Commons Attribution); direct CSV verified by HTTP headers and content. Semicolon-separated with Italian status labels.
+  limitations:
+    - Provisional regional WFD assessment; preserve original labels, confidence and codes.
+    - Do not assume comparability with classifications from other regions, matrices or triennia.
+  distribution:
+    url: https://dati.lazio.it/dataset/84078cfe-4a35-4e9d-b055-8f79ac8c0c82/resource/12b6ea9b-92a8-45b6-a6d3-f56aef48286e/download/stato-ecologico-e-chimico_acque_lacustri_2021-2023.csv
+    filename: ARPALazio_stato_ecologico_chimico_lacustri_2021-2023.csv
+    format: csv
+    size_bytes: 1381
+    authentication: none
+    subset: Official CKAN CSV resource for Lazio lake water bodies 2021–2023
+- id: arpa-lazio-marino-costieri-2021-2023
+  name: ARPA Lazio — ecological and chemical status of coastal water bodies 2021–2023
+  publisher: ARPA Lazio
+  landing_page: https://dati.lazio.it/dataset/stato-ecologico-e-stato-chimico-dei-corpi-idrici-marino-costieri
+  domain: water
+  matrix: marine and coastal waters
+  dataset_type: official classification tables
+  geographic_coverage: Lazio coastal water bodies in the regional 2021–2023 monitoring
+  temporal_coverage: "Provisional WFD assessment, monitoring triennium 2021–2023 (CKAN metadata)"
+  formats: [CSV]
+  license: CC-BY-4.0
+  attribution: ARPA Lazio — Stato ecologico e stato chimico dei corpi idrici marino costieri (CC BY per CKAN metadata)
+  access_status: verified_headers
+  last_verified: 2026-12-26
+  human_review_required: true
+  access_notes: CKAN package metadata returned license_id `cc-by`; direct CSV verified by HTTP headers and content. Semicolon-separated with Italian status labels.
+  limitations:
+    - Provisional regional WFD assessment; preserve original labels and assessment period.
+    - Do not assume comparability with river, lake or transitional-water classifications without review.
+  distribution:
+    url: https://dati.lazio.it/dataset/1f04224b-5ab6-4ced-a5a2-176bab628dbd/resource/9414d43f-3342-4a93-abb1-586539437e9e/download/stato-ecologico-e-chimico-acque-marino-costiere-2021-2023.csv
+    filename: ARPALazio_stato_ecologico_chimico_marino_costiere_2021-2023.csv
+    format: csv
+    size_bytes: 2044
+    authentication: none
+    subset: Official CKAN CSV resource for Lazio coastal water bodies 2021–2023
+- id: arpa-lazio-acque-transizione-2021-2023
+  name: ARPA Lazio — ecological and chemical status of transitional water bodies 2021–2023
+  publisher: ARPA Lazio
+  landing_page: https://dati.lazio.it/dataset/stato-ecologico-e-stato-chimico-dei-corpi-idrici-delle-acque-di-transizione
+  domain: water
+  matrix: transitional waters
+  dataset_type: official classification tables
+  geographic_coverage: Lazio transitional water bodies in the regional 2021–2023 monitoring
+  temporal_coverage: "Provisional WFD assessment, monitoring triennium 2021–2023 (CKAN metadata)"
+  formats: [CSV]
+  license: CC-BY-4.0
+  attribution: ARPA Lazio — Stato ecologico e stato chimico dei corpi idrici delle acque di transizione (CC BY per CKAN metadata)
+  access_status: verified_headers
+  last_verified: 2026-12-26
+  human_review_required: true
+  access_notes: CKAN package metadata returned license_id `cc-by`; direct CSV verified by HTTP headers and content. Semicolon-separated with Italian status labels.
+  limitations:
+    - Provisional regional WFD assessment; preserve original labels and assessment period.
+    - Do not assume comparability with river, lake or coastal classifications without review.
+  distribution:
+    url: https://dati.lazio.it/dataset/51071627-5cb1-46e7-8243-4c4922d9dbc9/resource/043fc0f8-be6e-45e3-91bd-7599d6c1191f/download/stato-ecologico-e-chimico-acque-di-transizione-2021-2023.csv
+    filename: ARPALazio_stato_ecologico_chimico_transizione_2021-2023.csv
+    format: csv
+    size_bytes: 744
+    authentication: none
+    subset: Official CKAN CSV resource for Lazio transitional water bodies 2021–2023
+- id: arpa-lazio-radioattivita-acque-potabili-2024
+  name: ARPA Lazio — radioactivity of drinking water, 2024
+  publisher: ARPA Lazio
+  landing_page: https://dati.lazio.it/dataset/radioattivita-acque-potabili
+  domain: water
+  matrix: drinking water
+  dataset_type: observed measurements
+  geographic_coverage: Lazio drinking-water sampling points and supply zones in the 2024 resource
+  temporal_coverage: "2024 (CKAN resource title and dates in file)"
+  formats: [CSV]
+  license: CC-BY-4.0
+  attribution: ARPA Lazio — Radioattività acque potabili (CC BY 4.0 per CKAN metadata)
+  access_status: verified_headers
+  last_verified: 2026-12-26
+  human_review_required: true
+  access_notes: CKAN package metadata returned license_id `cc-by4`; direct CSV for 2024 verified by HTTP headers and content. Semicolon-separated; source text uses legacy byte encoding for some accented characters and Italian coordinate formatting.
+  limitations:
+    - Preserve raw radionuclide, activity, uncertainty, unit, inequality/qualifier and sampling fields; do not treat all rows as exact numeric concentrations.
+    - Source file contains legacy-encoded characters and comma decimal/degree formatting; verify decoding and coordinate parsing before analysis.
+    - Radionuclide results across different matrices or units require reviewed definitions before comparison.
+  distribution:
+    url: https://dati.lazio.it/dataset/f4928a03-e788-4ec8-b700-815060e54abc/resource/3725a293-9ea4-4b79-baf0-c5713da7488d/download/radioattivita-acque-potabili-2024.csv
+    filename: ARPALazio_radioattivita_acque_potabili_2024.csv
+    format: csv
+    size_bytes: 65504
+    authentication: none
+    subset: Official CKAN CSV resource for 2024 drinking-water radioactivity
+- id: arpa-lazio-acque-sotterranee-2021-2023
+  name: ARPA Lazio — chemical status of groundwater bodies 2021–2023
+  publisher: ARPA Lazio
+  landing_page: https://dati.lazio.it/dataset/stato-chimico-acque-sotterranee
+  domain: water
+  matrix: groundwater
+  dataset_type: official classification tables
+  geographic_coverage: Lazio groundwater bodies in the regional 2021–2023 monitoring
+  temporal_coverage: "Provisional WFD groundwater chemical status, monitoring triennium 2021–2023 (CKAN metadata)"
+  formats: [CSV]
+  license: CC-BY-4.0
+  attribution: ARPA Lazio — Stato Chimico Acque Sotterranee (CC BY per CKAN metadata)
+  access_status: verified_headers
+  last_verified: 2026-12-26
+  human_review_required: true
+  access_notes: CKAN package metadata returned license_id `cc-by` and resource 2021–2023; direct CSV verified by HTTP headers and content after intermittent portal 502s. Semicolon-separated with Italian status labels including ND.
+  limitations:
+    - Provisional regional WFD groundwater chemical-status classification; preserve original labels, station codes and monitoring type.
+    - Do not assume comparability with ARPA Veneto groundwater quality classes or other regional classifications without review.
+    - ND and other source status labels must not be coerced to good/bad classifications without documented semantics.
+  distribution:
+    url: https://dati.lazio.it/dataset/8a3cdc1e-ae61-4482-97ee-4e1aa23f799f/resource/0dd42a39-24ff-446f-9ffb-724f4b84973f/download/stato_chimico_sotterranee_2021_2023.csv
+    filename: ARPALazio_stato_chimico_sotterranee_2021-2023.csv
+    format: csv
+    size_bytes: 16358
+    authentication: none
+    subset: Official CKAN CSV resource for Lazio groundwater bodies 2021–2023

@@ -1,0 +1,1732 @@
+generated_on: '2026-12-26'
+method: Bounded GET probe of catalogued or candidate official landing pages; max 1.5
+  MB body inspected; no dataset download; at most 2 attempts for 403/503.
+total_catalogue_entries: 64
+entries:
+- id: eea-air-quality-portal
+  name: European Air Quality Portal
+  publisher: European Environment Agency
+  domain: air
+  catalogue_access_status: discovered
+  catalogue_license: null
+  landing_page: null
+  probe_candidate: https://www.eea.europa.eu/en/datahub/datahubitem-view/778ef9f5-6293-4846-badd-56a29c70880d
+  candidate_source: manual_candidate
+  probe:
+    url: https://www.eea.europa.eu/en/datahub/datahubitem-view/778ef9f5-6293-4846-badd-56a29c70880d
+    attempts: 1
+    status: 200
+    final_url: https://www.eea.europa.eu/en/datahub/datahubitem-view/778ef9f5-6293-4846-badd-56a29c70880d
+    content_type: text/html; charset=utf-8
+    content_length: '1083550'
+    title: Air Quality download service
+    links:
+    - https://sdi.eea.europa.eu/catalogue/datahub/api/records/fe809728-9cec-41c0-a9be-3a8f04600974/formatters/xsl-view?output=pdf&language=eng&approved=true
+    - https://eeadmz1-downloads-api-appservice.azurewebsites.net/swagger/index.html
+    - https://eeadmz1-downloads-webapp.azurewebsites.net/
+    - https://sdi.eea.europa.eu/catalogue/srv/api/records/fe809728-9cec-41c0-a9be-3a8f04600974/attachments/Reference%20metadata%20on%20methodology%20and%20quality%20for%20Air%20Quality%20reports.pdf
+    - https://sdi.eea.europa.eu/catalogue/datahub/api/records/09637656-c7e0-4091-aac3-1c67358cbe90/formatters/xsl-view?output=pdf&language=eng&approved=true
+    - https://air.discomap.eea.europa.eu/arcgis/rest/services/AirQuality/AirQualityDownloadServiceEUMonitoringStations/MapServer
+    - https://air.discomap.eea.europa.eu/arcgis/services/AirQuality/AirQualityDownloadServiceEUMonitoringStations/MapServer/WMSServer?request=GetCapabilities&service=WMS
+    - https://portal.discomap.eea.europa.eu/arcgis/apps/mapviewer/index.html?webmap=c946494c142040208e3a5b32716bab64
+    - https://sdi.eea.europa.eu/catalogue/datahub/api/records/778ef9f5-6293-4846-badd-56a29c70880d/formatters/xsl-view?output=pdf&language=eng&approved=true
+    license_hints:
+    - ': "", "Disabled": "", "Disabled apply to subfolders": "", "Distributed under
+      the {license}.": "", "Divide each row into separate cells": "", "Do you really
+      want to delete the group'
+    - '"", "From": "", "Full": "", "Full Name": "", "Fullname": "", "GNU GPL license":
+      "", "General": "", "Global role": "", "Google Maps Embedded Block": "", "Grid":
+      "", "Group": "", "Gr'
+    - ', "description": "©: contains modified Copernicus Sentinel data (2018), processed
+      by ESA, CC BY-SA 3.0 IGO", "effective": "1969-12-30T22:00:00+00:00", "end":
+      null, "getObjSize": "4'
+    bytes_inspected: 720896
+    outcome: reachable
+  checked_on: '2026-12-26'
+- id: eea-waterbase-emissions
+  name: Waterbase Emissions
+  publisher: European Environment Agency
+  domain: water
+  catalogue_access_status: discovered
+  catalogue_license: null
+  landing_page: null
+  probe_candidate: null
+  candidate_source: null
+  probe:
+    outcome: no_verified_candidate_url
+    note: Discovery lead has no catalogued URL and no verified official page was resolved
+      in this bounded pass.
+- id: wise-wfd
+  name: WISE Water Framework Directive
+  publisher: European Environment Agency
+  domain: water
+  catalogue_access_status: discovered
+  catalogue_license: null
+  landing_page: null
+  probe_candidate: https://water.europa.eu/freshwater/europe-freshwater/water-framework-directive
+  candidate_source: manual_candidate
+  probe:
+    url: https://water.europa.eu/freshwater/europe-freshwater/water-framework-directive
+    attempts: 2
+    error: 'ReadTimeout: HTTPSConnectionPool(host=''water.europa.eu'', port=443):
+      Read timed out. (read timeout=12)'
+    status: 502
+    final_url: https://water.europa.eu/freshwater/europe-freshwater/water-framework-directive
+    content_type: text/html
+    content_length: '150'
+    outcome: http_502
+  checked_on: '2026-12-26'
+- id: wise-bathing-water
+  name: WISE Bathing Water Directive
+  publisher: European Environment Agency
+  domain: water
+  catalogue_access_status: discovered
+  catalogue_license: null
+  landing_page: null
+  probe_candidate: https://water.europa.eu/freshwater/europe-freshwater/bathing-water-directive
+  candidate_source: manual_candidate
+  probe:
+    url: https://water.europa.eu/freshwater/europe-freshwater/bathing-water-directive
+    attempts: 1
+    status: 502
+    final_url: https://water.europa.eu/freshwater/europe-freshwater/bathing-water-directive
+    content_type: text/html
+    content_length: '150'
+    outcome: http_502
+  checked_on: '2026-12-26'
+- id: eea-urban-wastewater
+  name: Urban Waste Water Treatment Directive datasets
+  publisher: European Environment Agency
+  domain: water
+  catalogue_access_status: discovered
+  catalogue_license: null
+  landing_page: null
+  probe_candidate: https://water.europa.eu/freshwater/europe-freshwater/urban-waste-water-treatment-directive
+  candidate_source: manual_candidate
+  probe:
+    url: https://water.europa.eu/freshwater/europe-freshwater/urban-waste-water-treatment-directive
+    attempts: 1
+    status: 502
+    final_url: https://water.europa.eu/freshwater/europe-freshwater/urban-waste-water-treatment-directive
+    content_type: text/html
+    content_length: '150'
+    outcome: http_502
+  checked_on: '2026-12-26'
+- id: eea-contaminated-sites
+  name: EEA contaminated sites datasets
+  publisher: European Environment Agency
+  domain: soil
+  catalogue_access_status: discovered
+  catalogue_license: null
+  landing_page: null
+  probe_candidate: https://www.eea.europa.eu/en/topics/in-depth/contaminated-sites
+  candidate_source: manual_candidate
+  probe:
+    url: https://www.eea.europa.eu/en/topics/in-depth/contaminated-sites
+    attempts: 1
+    status: 404
+    final_url: https://www.eea.europa.eu/en/topics/in-depth/contaminated-sites
+    content_type: text/html; charset=utf-8
+    content_length: null
+    outcome: http_404
+  checked_on: '2026-12-26'
+- id: ispra-sintai
+  name: SINTAI
+  publisher: ISPRA
+  domain: water
+  catalogue_access_status: discovered
+  catalogue_license: null
+  landing_page: null
+  probe_candidate: https://www.sintai.isprambiente.it/
+  candidate_source: manual_candidate
+  probe:
+    url: https://www.sintai.isprambiente.it/
+    attempts: 1
+    status: 200
+    final_url: https://www.sintai.isprambiente.it/
+    content_type: text/html;charset=UTF-8
+    content_length: null
+    title: SINTAI
+    links: []
+    license_hints:
+    - Riutilizzo acque reflue
+    - ="menu-label" onclick="toggleSubMenu(this)"> Home
+    - ="menu-label" onclick="toggleSubMenu(this)"> Evento 15 dicembre 2023
+    bytes_inspected: 66946
+    outcome: reachable
+  checked_on: '2026-12-26'
+- id: ispra-sin
+  name: Sites of National Interest
+  publisher: null
+  domain: soil
+  catalogue_access_status: discovered
+  catalogue_license: null
+  landing_page: null
+  probe_candidate: https://www.isprambiente.gov.it/it/attivita/suolo-e-territorio/siti-contaminati
+  candidate_source: manual_candidate
+  probe:
+    url: https://www.isprambiente.gov.it/it/attivita/suolo-e-territorio/siti-contaminati
+    attempts: 1
+    status: 200
+    final_url: https://www.isprambiente.gov.it/it/attivita/suolo-e-territorio/siti-contaminati
+    content_type: text/html;charset=utf-8
+    content_length: '37233'
+    title: Siti contaminati — Italiano
+    links:
+    - https://www.isprambiente.gov.it/it/amministrazione-trasparente/altri-contenuti/g8-open-data
+    - https://www.isprambiente.gov.it/it/amministrazione-trasparente/altri-contenuti/accessibilita-e-catalogo-di-dati-metadati-e-banche-dati/catalogo-di-dati-metadati-e-banche-dati/linked-open-data
+    license_hints: []
+    bytes_inspected: 37233
+    outcome: reachable
+  checked_on: '2026-12-26'
+- id: ispra-atmospheric-inventory
+  name: National atmospheric emissions inventory
+  publisher: ISPRA
+  domain: air
+  catalogue_access_status: discovered
+  catalogue_license: null
+  landing_page: null
+  probe_candidate: https://www.sinanet.isprambiente.it/it/sia-ispra/inventaria
+  candidate_source: manual_candidate
+  probe:
+    url: https://www.sinanet.isprambiente.it/it/sia-ispra/inventaria
+    attempts: 2
+    error: 'ConnectionError: HTTPSConnectionPool(host=''www.sinanet.isprambiente.it'',
+      port=443): Max retries exceeded with url: /it/sia-ispra/inventaria (Caused by
+      NameResolutionError("HTTPSConnection(host=''www.sinanet.isprambiente.it'', port=443):
+      Fa'
+    outcome: request_failed
+  checked_on: '2026-12-26'
+- id: ispra-environmental-indicators
+  name: Environmental indicators database
+  publisher: ISPRA
+  domain: cross-domain
+  catalogue_access_status: discovered
+  catalogue_license: null
+  landing_page: null
+  probe_candidate: https://annuario.isprambiente.it/
+  candidate_source: manual_candidate
+  probe:
+    url: https://annuario.isprambiente.it/
+    attempts: 2
+    error: 'ConnectTimeout: HTTPSConnectionPool(host=''annuario.isprambiente.it'',
+      port=443): Max retries exceeded with url: / (Caused by ConnectTimeoutError(<HTTPSConnection(host=''annuario.isprambiente.it'',
+      port=443) at 0x71858b537110>, ''Connection '
+    outcome: request_failed
+  checked_on: '2026-12-26'
+- id: ispra-waste-registry
+  name: National waste registry
+  publisher: ISPRA
+  domain: soil
+  catalogue_access_status: discovered
+  catalogue_license: null
+  landing_page: null
+  probe_candidate: https://www.catasto-rifiuti.isprambiente.it/
+  candidate_source: manual_candidate
+  probe:
+    url: https://www.catasto-rifiuti.isprambiente.it/
+    attempts: 1
+    status: 200
+    final_url: https://www.catasto-rifiuti.isprambiente.it/
+    content_type: text/html; charset=UTF-8
+    content_length: null
+    title: 'ISPRA :: Catasto Nazionale Rifiuti'
+    links:
+    - https://maps.googleapis.com/maps/api/js?key=AIzaSyAVufUSoPT1NRSt1hMD_nRsOW9EFr9Ec3c&v=3.exp&signed_in=false
+    license_hints:
+    - assa-Carrara)","value":"Licciana Nardi","id":"09045009","regid":"09","nomereg":"Toscana"},{"label":"Licenza
+      (Roma)","value":"Licenza","id":"12058051","regid":"12","nomereg":"Lazio"
+    - icciana Nardi","id":"09045009","regid":"09","nomereg":"Toscana"},{"label":"Licenza
+      (Roma)","value":"Licenza","id":"12058051","regid":"12","nomereg":"Lazio"},{"label":"Licodia
+      Eubea
+    bytes_inspected: 703832
+    outcome: reachable
+  checked_on: '2026-12-26'
+- id: snpa-soil-consumption
+  name: National soil consumption datasets
+  publisher: SNPA
+  domain: soil
+  catalogue_access_status: discovered
+  catalogue_license: null
+  landing_page: null
+  probe_candidate: https://www.snpa.it/
+  candidate_source: manual_candidate
+  probe:
+    url: https://www.snpa.it/
+    attempts: 1
+    status: 200
+    final_url: https://www.snpambiente.it/
+    content_type: text/html; charset=UTF-8
+    content_length: '174861'
+    title: Homepage - SNPA - Sistema nazionale protezione ambiente
+    links:
+    - https://maps.googleapis.com/maps/api/js?ver=1.0
+    - https://meet.jit.si/external_api.js?ver=5.1.1
+    license_hints: []
+    bytes_inspected: 174861
+    outcome: reachable
+  checked_on: '2026-12-26'
+- id: ispra-land-cover
+  name: ISPRA land cover datasets
+  publisher: ISPRA
+  domain: soil
+  catalogue_access_status: discovered
+  catalogue_license: null
+  landing_page: null
+  probe_candidate: https://www.isprambiente.gov.it/it/attivita/cartografia-e-informazione-geografica
+  candidate_source: manual_candidate
+  probe:
+    url: https://www.isprambiente.gov.it/it/attivita/cartografia-e-informazione-geografica
+    attempts: 1
+    status: 404
+    final_url: https://www.isprambiente.gov.it/it/attivita/cartografia-e-informazione-geografica
+    content_type: application/json
+    content_length: '26'
+    outcome: http_404
+  checked_on: '2026-12-26'
+- id: ispra-pesticides-in-water
+  name: Pesticides in water monitoring
+  publisher: ISPRA
+  domain: water
+  catalogue_access_status: discovered
+  catalogue_license: null
+  landing_page: null
+  probe_candidate: https://www.isprambiente.gov.it/it/attivita/acqua
+  candidate_source: manual_candidate
+  probe:
+    url: https://www.isprambiente.gov.it/it/attivita/acqua
+    attempts: 1
+    status: 200
+    final_url: https://www.isprambiente.gov.it/it/attivita/acqua
+    content_type: text/html;charset=utf-8
+    content_length: '50084'
+    title: Acqua — Italiano
+    links:
+    - https://www.isprambiente.gov.it/it/amministrazione-trasparente/altri-contenuti/g8-open-data
+    - https://www.isprambiente.gov.it/it/amministrazione-trasparente/altri-contenuti/accessibilita-e-catalogo-di-dati-metadati-e-banche-dati/catalogo-di-dati-metadati-e-banche-dati/linked-open-data
+    license_hints: []
+    bytes_inspected: 50084
+    outcome: reachable
+  checked_on: '2026-12-26'
+- id: ispra-pfas
+  name: PFAS monitoring
+  publisher: ISPRA
+  domain: water
+  catalogue_access_status: discovered
+  catalogue_license: null
+  landing_page: null
+  probe_candidate: null
+  candidate_source: null
+  probe:
+    outcome: no_verified_candidate_url
+    note: Discovery lead has no catalogued URL and no verified official page was resolved
+      in this bounded pass.
+- id: ispra-national-environmental-information
+  name: National environmental information systems
+  publisher: ISPRA
+  domain: cross-domain
+  catalogue_access_status: discovered
+  catalogue_license: null
+  landing_page: null
+  probe_candidate: https://www.sinanet.isprambiente.it/
+  candidate_source: manual_candidate
+  probe:
+    url: https://www.sinanet.isprambiente.it/
+    attempts: 2
+    error: 'ConnectionError: HTTPSConnectionPool(host=''www.sinanet.isprambiente.it'',
+      port=443): Max retries exceeded with url: / (Caused by NameResolutionError("HTTPSConnection(host=''www.sinanet.isprambiente.it'',
+      port=443): Failed to resolve ''www.si'
+    outcome: request_failed
+  checked_on: '2026-12-26'
+- id: ispra-geographic-services
+  name: ISPRA geographical services and metadata catalogues
+  publisher: ISPRA
+  domain: cross-domain
+  catalogue_access_status: discovered
+  catalogue_license: null
+  landing_page: null
+  probe_candidate: https://catalogosgi.isprambiente.it/
+  candidate_source: manual_candidate
+  probe:
+    url: https://catalogosgi.isprambiente.it/
+    attempts: 1
+    status: 200
+    final_url: https://catalogosgi.isprambiente.it/geoportal2/catalog/main/home.page
+    content_type: text/html;charset=UTF-8
+    content_length: null
+    title: Geoportal RNDT
+    links:
+    - https://js.arcgis.com/3.13/dijit/themes/tundra/tundra.css
+    - https://js.arcgis.com/3.12/esri/css/esri.css
+    - https://js.arcgis.com/3.13/
+    license_hints: []
+    bytes_inspected: 23085
+    outcome: reachable
+  checked_on: '2026-12-26'
+- id: cams-european-air-quality-reanalyses
+  name: CAMS European air quality reanalyses
+  publisher: Copernicus
+  domain: air
+  catalogue_access_status: discovered
+  catalogue_license: null
+  landing_page: null
+  probe_candidate: https://ads.atmosphere.copernicus.eu/datasets/cams-european-air-quality-reanalyses?tab=overview
+  candidate_source: manual_candidate
+  probe:
+    url: https://ads.atmosphere.copernicus.eu/datasets/cams-european-air-quality-reanalyses?tab=overview
+    attempts: 1
+    status: 404
+    final_url: https://ads.atmosphere.copernicus.eu/datasets/cams-european-air-quality-reanalyses?tab=overview
+    content_type: text/html; charset=utf-8
+    content_length: '40104'
+    outcome: http_404
+  checked_on: '2026-12-26'
+- id: cams-european-air-quality-forecasts
+  name: CAMS European air quality forecasts
+  publisher: Copernicus
+  domain: air
+  catalogue_access_status: discovered
+  catalogue_license: null
+  landing_page: null
+  probe_candidate: https://ads.atmosphere.copernicus.eu/datasets/cams-european-air-quality-forecasts?tab=overview
+  candidate_source: manual_candidate
+  probe:
+    url: https://ads.atmosphere.copernicus.eu/datasets/cams-european-air-quality-forecasts?tab=overview
+    attempts: 1
+    status: 404
+    final_url: https://ads.atmosphere.copernicus.eu/datasets/cams-european-air-quality-forecasts?tab=overview
+    content_type: text/html; charset=utf-8
+    content_length: '40103'
+    outcome: http_404
+  checked_on: '2026-12-26'
+- id: sentinel-5p-atmosphere
+  name: Sentinel-5P atmospheric products
+  publisher: Copernicus
+  domain: air
+  catalogue_access_status: discovered
+  catalogue_license: null
+  landing_page: null
+  probe_candidate: https://dataspace.copernicus.eu/explore-data/data-collections/sentinel-data/sentinel-5p
+  candidate_source: manual_candidate
+  probe:
+    url: https://dataspace.copernicus.eu/explore-data/data-collections/sentinel-data/sentinel-5p
+    attempts: 1
+    status: 200
+    final_url: https://dataspace.copernicus.eu/data-collections/copernicus-sentinel-missions/sentinel-5p
+    content_type: text/html; charset=utf-8
+    content_length: '85210'
+    title: Sentinel-5P | Copernicus Data Space Ecosystem
+    links:
+    - https://dataspace.copernicus.eu/manifest.json
+    license_hints:
+    - l class="media-copyright">© contains modified Copernicus Sentinel data (2019-20),
+      processed by ESA, CC BY-SA 3.0 IGO <div
+    bytes_inspected: 85210
+    outcome: reachable
+  checked_on: '2026-12-26'
+- id: copernicus-corine
+  name: CORINE Land Cover
+  publisher: Copernicus
+  domain: soil
+  catalogue_access_status: discovered
+  catalogue_license: null
+  landing_page: null
+  probe_candidate: https://land.copernicus.eu/en/products/corine-land-cover
+  candidate_source: manual_candidate
+  probe:
+    url: https://land.copernicus.eu/en/products/corine-land-cover
+    attempts: 1
+    status: 200
+    final_url: https://land.copernicus.eu/en/products/corine-land-cover
+    content_type: text/html; charset=utf-8
+    content_length: '1285526'
+    title: CORINE Land Cover — Copernicus Land Monitoring Service
+    links:
+    - https://land.copernicus.eu/en/dataset-catalog
+    - https://land.copernicus.eu/en/products/corine-land-cover?tab=datasets
+    - https://land.copernicus.eu/en/products/corine-land-cover#datasets
+    license_hints:
+    - 'nd can be used for any purpose. ","greenText":"Credit: Michal Kmet''. Free
+      to use under the Unsplash License: https:\u002F\u002Funsplash.com\u002Fphotos\u002FM9O6GRrEEDY","hasLocati'
+    - ',"location":" Credits","locationDescription":"Credits: Michal Kmet''. Free
+      tu use under the Unsplash License","locationHref":[{"@id":"https:\u002F\u002Funsplash.com\u002Fphotos\u002'
+    - 'harge and can be used for any purpose. ","greenText":"Credit: Daren. Free to
+      use under the Unsplash license: https:\u002F\u002Funsplash.com\u002Fphotos\u002F37rhaUU3U1A","hasLocati'
+    bytes_inspected: 720896
+    outcome: reachable
+  checked_on: '2026-12-26'
+- id: copernicus-urban-atlas
+  name: Urban Atlas
+  publisher: Copernicus
+  domain: soil
+  catalogue_access_status: discovered
+  catalogue_license: null
+  landing_page: null
+  probe_candidate: https://land.copernicus.eu/en/products/urban-atlas
+  candidate_source: manual_candidate
+  probe:
+    url: https://land.copernicus.eu/en/products/urban-atlas
+    attempts: 1
+    status: 200
+    final_url: https://land.copernicus.eu/en/products/urban-atlas
+    content_type: text/html; charset=utf-8
+    content_length: '1170421'
+    title: Urban Atlas — Copernicus Land Monitoring Service
+    links:
+    - https://land.copernicus.eu/en/dataset-catalog
+    - https://land.copernicus.eu/en/products/urban-atlas?tab=datasets
+    license_hints:
+    - 'nd can be used for any purpose. ","greenText":"Credit: Michal Kmet''. Free
+      to use under the Unsplash License: https:\u002F\u002Funsplash.com\u002Fphotos\u002FM9O6GRrEEDY","hasLocati'
+    - ',"location":" Credits","locationDescription":"Credits: Michal Kmet''. Free
+      tu use under the Unsplash License","locationHref":[{"@id":"https:\u002F\u002Funsplash.com\u002Fphotos\u002'
+    - 'harge and can be used for any purpose. ","greenText":"Credit: Daren. Free to
+      use under the Unsplash license: https:\u002F\u002Funsplash.com\u002Fphotos\u002F37rhaUU3U1A","hasLocati'
+    bytes_inspected: 720896
+    outcome: reachable
+  checked_on: '2026-12-26'
+- id: copernicus-high-resolution-layers
+  name: High Resolution Layers
+  publisher: Copernicus
+  domain: soil
+  catalogue_access_status: discovered
+  catalogue_license: null
+  landing_page: null
+  probe_candidate: https://land.copernicus.eu/en/products/high-resolution-layer-imperviousness
+  candidate_source: manual_candidate
+  probe:
+    url: https://land.copernicus.eu/en/products/high-resolution-layer-imperviousness
+    attempts: 1
+    status: 200
+    final_url: https://land.copernicus.eu/en/products/high-resolution-layer-imperviousness
+    content_type: text/html; charset=utf-8
+    content_length: '1228032'
+    title: High Resolution Layer Imperviousness — Copernicus Land Monitoring Service
+    links:
+    - https://land.copernicus.eu/en/dataset-catalog
+    - https://land.copernicus.eu/en/products/high-resolution-layer-imperviousness?tab=datasets
+    - https://land.copernicus.eu/en/products/high-resolution-layer-imperviousness#datasets
+    license_hints:
+    - 'nd can be used for any purpose. ","greenText":"Credit: Michal Kmet''. Free
+      to use under the Unsplash License: https:\u002F\u002Funsplash.com\u002Fphotos\u002FM9O6GRrEEDY","hasLocati'
+    - ',"location":" Credits","locationDescription":"Credits: Michal Kmet''. Free
+      tu use under the Unsplash License","locationHref":[{"@id":"https:\u002F\u002Funsplash.com\u002Fphotos\u002'
+    - 'harge and can be used for any purpose. ","greenText":"Credit: Daren. Free to
+      use under the Unsplash license: https:\u002F\u002Funsplash.com\u002Fphotos\u002F37rhaUU3U1A","hasLocati'
+    bytes_inspected: 720896
+    outcome: reachable
+  checked_on: '2026-12-26'
+- id: copernicus-imperviousness
+  name: Copernicus Imperviousness
+  publisher: Copernicus
+  domain: soil
+  catalogue_access_status: discovered
+  catalogue_license: null
+  landing_page: null
+  probe_candidate: https://land.copernicus.eu/en/products/high-resolution-layer-imperviousness
+  candidate_source: manual_candidate
+  probe:
+    url: https://land.copernicus.eu/en/products/high-resolution-layer-imperviousness
+    attempts: 1
+    status: 200
+    final_url: https://land.copernicus.eu/en/products/high-resolution-layer-imperviousness
+    content_type: text/html; charset=utf-8
+    content_length: '1228032'
+    title: High Resolution Layer Imperviousness — Copernicus Land Monitoring Service
+    links:
+    - https://land.copernicus.eu/en/dataset-catalog
+    - https://land.copernicus.eu/en/products/high-resolution-layer-imperviousness?tab=datasets
+    - https://land.copernicus.eu/en/products/high-resolution-layer-imperviousness#datasets
+    license_hints:
+    - 'nd can be used for any purpose. ","greenText":"Credit: Michal Kmet''. Free
+      to use under the Unsplash License: https:\u002F\u002Funsplash.com\u002Fphotos\u002FM9O6GRrEEDY","hasLocati'
+    - ',"location":" Credits","locationDescription":"Credits: Michal Kmet''. Free
+      tu use under the Unsplash License","locationHref":[{"@id":"https:\u002F\u002Funsplash.com\u002Fphotos\u002'
+    - 'harge and can be used for any purpose. ","greenText":"Credit: Daren. Free to
+      use under the Unsplash license: https:\u002F\u002Funsplash.com\u002Fphotos\u002F37rhaUU3U1A","hasLocati'
+    bytes_inspected: 720896
+    outcome: reachable
+  checked_on: '2026-12-26'
+- id: jrc-lucas-soil
+  name: LUCAS Soil
+  publisher: European Commission Joint Research Centre
+  domain: soil
+  catalogue_access_status: discovered
+  catalogue_license: null
+  landing_page: null
+  probe_candidate: https://esdac.jrc.ec.europa.eu/content/lucas-soil
+  candidate_source: manual_candidate
+  probe:
+    url: https://esdac.jrc.ec.europa.eu/content/lucas-soil
+    attempts: 1
+    status: 200
+    final_url: https://joint-research-centre.ec.europa.eu/temporary-unavailability-services_en
+    content_type: text/html; charset=utf-8
+    content_length: '102751'
+    title: Temporary unavailability of services - European Commission
+    links: []
+    license_hints: []
+    bytes_inspected: 102751
+    outcome: reachable
+  checked_on: '2026-12-26'
+- id: jrc-lucas-topsoil
+  name: LUCAS Topsoil
+  publisher: European Commission Joint Research Centre
+  domain: soil
+  catalogue_access_status: discovered
+  catalogue_license: null
+  landing_page: null
+  probe_candidate: https://esdac.jrc.ec.europa.eu/content/lucas-topsoil
+  candidate_source: manual_candidate
+  probe:
+    url: https://esdac.jrc.ec.europa.eu/content/lucas-topsoil
+    attempts: 1
+    status: 200
+    final_url: https://joint-research-centre.ec.europa.eu/temporary-unavailability-services_en
+    content_type: text/html; charset=utf-8
+    content_length: '102751'
+    title: Temporary unavailability of services - European Commission
+    links: []
+    license_hints: []
+    bytes_inspected: 102751
+    outcome: reachable
+  checked_on: '2026-12-26'
+- id: jrc-esdac
+  name: European Soil Data Centre datasets
+  publisher: European Commission Joint Research Centre
+  domain: soil
+  catalogue_access_status: discovered
+  catalogue_license: null
+  landing_page: null
+  probe_candidate: https://esdac.jrc.ec.europa.eu/
+  candidate_source: manual_candidate
+  probe:
+    url: https://esdac.jrc.ec.europa.eu/
+    attempts: 1
+    status: 200
+    final_url: https://joint-research-centre.ec.europa.eu/temporary-unavailability-services_en
+    content_type: text/html; charset=utf-8
+    content_length: '102751'
+    title: Temporary unavailability of services - European Commission
+    links: []
+    license_hints: []
+    bytes_inspected: 102751
+    outcome: reachable
+  checked_on: '2026-12-26'
+- id: jrc-heavy-metals-soil
+  name: Heavy metals in European soils
+  publisher: European Commission Joint Research Centre
+  domain: soil
+  catalogue_access_status: discovered
+  catalogue_license: null
+  landing_page: null
+  probe_candidate: https://esdac.jrc.ec.europa.eu/content/heavy-metals-soils
+  candidate_source: manual_candidate
+  probe:
+    url: https://esdac.jrc.ec.europa.eu/content/heavy-metals-soils
+    attempts: 1
+    status: 200
+    final_url: https://joint-research-centre.ec.europa.eu/temporary-unavailability-services_en
+    content_type: text/html; charset=utf-8
+    content_length: '102751'
+    title: Temporary unavailability of services - European Commission
+    links: []
+    license_hints: []
+    bytes_inspected: 102751
+    outcome: reachable
+  checked_on: '2026-12-26'
+- id: ec-nitrate-vulnerable-zones
+  name: Nitrate Vulnerable Zones
+  publisher: null
+  domain: cross-domain
+  catalogue_access_status: discovered
+  catalogue_license: null
+  landing_page: null
+  probe_candidate: https://environment.ec.europa.eu/topics/water/nitrates_en
+  candidate_source: manual_candidate
+  probe:
+    url: https://environment.ec.europa.eu/topics/water/nitrates_en
+    attempts: 1
+    status: 200
+    final_url: https://environment.ec.europa.eu/topics/water/nitrates_en
+    content_type: text/html; charset=utf-8
+    content_length: '82647'
+    title: Nitrates - Environment - European Commission
+    links: []
+    license_hints:
+    - /button> <input data-drupal-selector="edit-oe-search-search-form" type="hidden"
+      name="form_i
+    - r7m3hwxscc0m" type="hidden" name="form_build_id" value="form-SJARn4dvHPIzCysjkLcSYwcefiBmvOWr7m3HWxSCC0M"
+      /> </di
+    bytes_inspected: 82647
+    outcome: reachable
+  checked_on: '2026-12-26'
+- id: efsa-pesticides-eu
+  name: European pesticide residue monitoring datasets
+  publisher: EFSA
+  domain: food
+  catalogue_access_status: discovered
+  catalogue_license: null
+  landing_page: null
+  probe_candidate: https://zenodo.org/communities/efsa-kj/
+  candidate_source: manual_candidate
+  probe:
+    url: https://zenodo.org/communities/efsa-kj/
+    attempts: 1
+    status: 200
+    final_url: https://zenodo.org/communities/efsa-kj/records
+    content_type: text/html; charset=utf-8
+    content_length: '22363'
+    title: Search Knowledge Junction | Zenodo
+    links:
+    - https://zenodo.org/api/communities/e835d5a6-736e-4331-9727-fc97f7b4878b/logo
+    license_hints: []
+    bytes_inspected: 22363
+    outcome: reachable
+  checked_on: '2026-12-26'
+- id: efsa-chemical-contaminants
+  name: Chemical contaminants in food and feed
+  publisher: EFSA
+  domain: food
+  catalogue_access_status: discovered
+  catalogue_license: null
+  landing_page: null
+  probe_candidate: https://www.efsa.europa.eu/en/data/data-standards
+  candidate_source: manual_candidate
+  probe:
+    url: https://www.efsa.europa.eu/en/data/data-standards
+    attempts: 1
+    status: 429
+    final_url: https://www.efsa.europa.eu/en/data/data-standards
+    content_type: null
+    content_length: '40642'
+    outcome: http_429
+  checked_on: '2026-12-26'
+- id: efsa-heavy-metals
+  name: Heavy metals in food
+  publisher: EFSA
+  domain: food
+  catalogue_access_status: discovered
+  catalogue_license: null
+  landing_page: null
+  probe_candidate: https://www.efsa.europa.eu/en/data/data-standards
+  candidate_source: manual_candidate
+  probe:
+    url: https://www.efsa.europa.eu/en/data/data-standards
+    attempts: 1
+    status: 429
+    final_url: https://www.efsa.europa.eu/en/data/data-standards
+    content_type: null
+    content_length: '40642'
+    outcome: http_429
+  checked_on: '2026-12-26'
+- id: iss-antea
+  name: AnTeA drinking water information system
+  publisher: ISS
+  domain: water
+  catalogue_access_status: discovered
+  catalogue_license: null
+  landing_page: null
+  probe_candidate: https://www.iss.it/
+  candidate_source: manual_candidate
+  probe:
+    url: https://www.iss.it/
+    attempts: 1
+    status: 200
+    final_url: https://www.iss.it/
+    content_type: text/html;charset=UTF-8
+    content_length: null
+    title: Home - ISS
+    links:
+    - https://www.iss.it/at_map.json
+    license_hints:
+    - '''/o/calendar-web'';/** * SPDX-FileCopyrightText: (c) 2000 Liferay, Inc. https://liferay.com
+      * SPDX-License-Identifier: LGPL-2.1-or-later OR LicenseRef-Liferay-DXP-EULA-2.0.0-2023-06'
+    - 'htText: (c) 2000 Liferay, Inc. https://liferay.com * SPDX-License-Identifier:
+      LGPL-2.1-or-later OR LicenseRef-Liferay-DXP-EULA-2.0.0-2023-06 */ (function
+      () { AUI().applyConfig({ g'
+    - '''/o/contacts-web'';/** * SPDX-FileCopyrightText: (c) 2000 Liferay, Inc. https://liferay.com
+      * SPDX-License-Identifier: LGPL-2.1-or-later OR LicenseRef-Liferay-DXP-EULA-2.0.0-2023-06'
+    bytes_inspected: 242824
+    outcome: reachable
+  checked_on: '2026-12-26'
+- id: health-drinking-water
+  name: Ministry of Health drinking water datasets
+  publisher: Italian Ministry of Health
+  domain: water
+  catalogue_access_status: discovered
+  catalogue_license: null
+  landing_page: null
+  probe_candidate: https://www.salute.gov.it/portale/acquaDestinataConsumoUmano/homeAcquaDestinataConsumoUmano.jsp
+  candidate_source: manual_candidate
+  probe:
+    url: https://www.salute.gov.it/portale/acquaDestinataConsumoUmano/homeAcquaDestinataConsumoUmano.jsp
+    attempts: 1
+    status: 200
+    final_url: https://www.salute.gov.it/portale/acquaDestinataConsumoUmano/homeAcquaDestinataConsumoUmano.jsp
+    content_type: text/html; charset=UTF-8
+    content_length: null
+    title: Gcore
+    links: []
+    license_hints: []
+    bytes_inspected: 12830
+    outcome: reachable
+  checked_on: '2026-12-26'
+- id: health-bathing-water
+  name: Ministry of Health bathing water datasets
+  publisher: Italian Ministry of Health
+  domain: water
+  catalogue_access_status: discovered
+  catalogue_license: null
+  landing_page: null
+  probe_candidate: https://www.salute.gov.it/portale/acqua/homeAcqua.jsp
+  candidate_source: manual_candidate
+  probe:
+    url: https://www.salute.gov.it/portale/acqua/homeAcqua.jsp
+    attempts: 1
+    status: 200
+    final_url: https://www.salute.gov.it/portale/acqua/homeAcqua.jsp
+    content_type: text/html; charset=UTF-8
+    content_length: null
+    title: Gcore
+    links: []
+    license_hints: []
+    bytes_inspected: 12829
+    outcome: reachable
+  checked_on: '2026-12-26'
+- id: health-recalls
+  name: Food safety notices and product recalls
+  publisher: Italian Ministry of Health
+  domain: food
+  catalogue_access_status: discovered
+  catalogue_license: null
+  landing_page: null
+  probe_candidate: https://www.salute.gov.it/portale/controlli/homeControlli.jsp
+  candidate_source: manual_candidate
+  probe:
+    url: https://www.salute.gov.it/portale/controlli/homeControlli.jsp
+    attempts: 1
+    status: 200
+    final_url: https://www.salute.gov.it/portale/controlli/homeControlli.jsp
+    content_type: text/html; charset=UTF-8
+    content_length: null
+    title: Gcore
+    links: []
+    license_hints: []
+    bytes_inspected: 12830
+    outcome: reachable
+  checked_on: '2026-12-26'
+- id: grins-aqclim
+  name: GRINS_AQCLIM
+  publisher: null
+  domain: air
+  catalogue_access_status: discovered
+  catalogue_license: null
+  landing_page: null
+  probe_candidate: https://www.snpambiente.it/
+  candidate_source: manual_candidate
+  probe:
+    url: https://www.snpambiente.it/
+    attempts: 1
+    status: 200
+    final_url: https://www.snpambiente.it/
+    content_type: text/html; charset=UTF-8
+    content_length: '174861'
+    title: Homepage - SNPA - Sistema nazionale protezione ambiente
+    links:
+    - https://maps.googleapis.com/maps/api/js?ver=1.0
+    - https://meet.jit.si/external_api.js?ver=5.1.1
+    license_hints: []
+    bytes_inspected: 174861
+    outcome: reachable
+  checked_on: '2026-12-26'
+- id: openaq-observations
+  name: OpenAQ observations
+  publisher: OpenAQ
+  domain: air
+  catalogue_access_status: discovered
+  catalogue_license: null
+  landing_page: null
+  probe_candidate: https://openaq.org/
+  candidate_source: manual_candidate
+  probe:
+    url: https://openaq.org/
+    attempts: 1
+    status: 200
+    final_url: https://openaq.org/
+    content_type: text/html
+    content_length: '41680'
+    title: OpenAQ | Free Global Air Quality Data & API
+    links:
+    - https://openaq.org/why-open-data
+    license_hints: []
+    bytes_inspected: 41680
+    outcome: reachable
+  checked_on: '2026-12-26'
+- id: inemar-emissions
+  name: INEMAR regional emission inventories
+  publisher: null
+  domain: air
+  catalogue_access_status: discovered
+  catalogue_license: null
+  landing_page: null
+  probe_candidate: https://www.inemar.eu/
+  candidate_source: manual_candidate
+  probe:
+    url: https://www.inemar.eu/
+    attempts: 2
+    error: 'ConnectionError: HTTPSConnectionPool(host=''www.inemar.eu'', port=443):
+      Max retries exceeded with url: / (Caused by NameResolutionError("HTTPSConnection(host=''www.inemar.eu'',
+      port=443): Failed to resolve ''www.inemar.eu'' ([Errno -3] Tempora'
+    outcome: request_failed
+  checked_on: '2026-12-26'
+- id: istat-boundaries
+  name: ISTAT official administrative boundaries
+  publisher: ISTAT
+  domain: cross-domain
+  catalogue_access_status: discovered
+  catalogue_license: null
+  landing_page: null
+  probe_candidate: https://www.istat.it/it/archivio/222527
+  candidate_source: manual_candidate
+  probe:
+    url: https://www.istat.it/it/archivio/222527
+    attempts: 1
+    status: 200
+    final_url: https://www.istat.it/notizia/confini-delle-unita-amministrative-a-fini-statistici-al-1-gennaio-2018-2/
+    content_type: text/html; charset=UTF-8
+    content_length: null
+    title: Confini delle unità amministrative a fini statistici – Istat
+    links:
+    - https://www.istat.it/dati/open-data/
+    - https://www.istat.it/dati/open-data/high-value-datasets/
+    - https://www.istat.it/storage/cartografia/confini_amministrativi/generalizzati/2026/Limiti01012026_g.zip
+    - https://www.istat.it/storage/cartografia/confini_amministrativi/non_generalizzati/2026/Limiti01012026.zip
+    - https://www.istat.it/storage/cartografia/confini_amministrativi/generalizzati/2025/Limiti01012025_g.zip
+    - https://www.istat.it/storage/cartografia/confini_amministrativi/non_generalizzati/2025/Limiti01012025.zip
+    - https://www.istat.it/storage/cartografia/confini_amministrativi/generalizzati/2024/Limiti01012024_g.zip
+    - https://www.istat.it/storage/cartografia/confini_amministrativi/non_generalizzati/2024/Limiti01012024.zip
+    - https://www.istat.it/storage/cartografia/confini_amministrativi/generalizzati/2023/Limiti01012023_g.zip
+    - https://www.istat.it/storage/cartografia/confini_amministrativi/non_generalizzati/2023/Limiti01012023.zip
+    license_hints: []
+    bytes_inspected: 132803
+    outcome: reachable
+  checked_on: '2026-12-26'
+- id: official-hydrography
+  name: Official hydrographical networks
+  publisher: null
+  domain: water
+  catalogue_access_status: discovered
+  catalogue_license: null
+  landing_page: null
+  probe_candidate: https://sgi.isprambiente.it/
+  candidate_source: manual_candidate
+  probe:
+    url: https://sgi.isprambiente.it/
+    attempts: 2
+    status: 403
+    final_url: https://sgi.isprambiente.it/
+    content_type: text/html
+    content_length: '1233'
+    outcome: http_403
+  checked_on: '2026-12-26'
+- id: eea-air-quality-it-2024-01
+  name: EEA Air Quality E1a — Italy, all main pollutants, January 2024
+  publisher: European Environment Agency
+  domain: air
+  catalogue_access_status: verified_api
+  catalogue_license: CC-BY-4.0
+  landing_page: https://www.eea.europa.eu/en/datahub/datahubitem-view/778ef9f5-6293-4846-badd-56a29c70880d
+  probe_candidate: https://www.eea.europa.eu/en/datahub/datahubitem-view/778ef9f5-6293-4846-badd-56a29c70880d
+  candidate_source: catalogue
+  probe:
+    url: https://www.eea.europa.eu/en/datahub/datahubitem-view/778ef9f5-6293-4846-badd-56a29c70880d
+    attempts: 1
+    status: 200
+    final_url: https://www.eea.europa.eu/en/datahub/datahubitem-view/778ef9f5-6293-4846-badd-56a29c70880d
+    content_type: text/html; charset=utf-8
+    content_length: '1083550'
+    title: Air Quality download service
+    links:
+    - https://sdi.eea.europa.eu/catalogue/datahub/api/records/fe809728-9cec-41c0-a9be-3a8f04600974/formatters/xsl-view?output=pdf&language=eng&approved=true
+    - https://eeadmz1-downloads-api-appservice.azurewebsites.net/swagger/index.html
+    - https://eeadmz1-downloads-webapp.azurewebsites.net/
+    - https://sdi.eea.europa.eu/catalogue/srv/api/records/fe809728-9cec-41c0-a9be-3a8f04600974/attachments/Reference%20metadata%20on%20methodology%20and%20quality%20for%20Air%20Quality%20reports.pdf
+    - https://sdi.eea.europa.eu/catalogue/datahub/api/records/09637656-c7e0-4091-aac3-1c67358cbe90/formatters/xsl-view?output=pdf&language=eng&approved=true
+    - https://air.discomap.eea.europa.eu/arcgis/rest/services/AirQuality/AirQualityDownloadServiceEUMonitoringStations/MapServer
+    - https://air.discomap.eea.europa.eu/arcgis/services/AirQuality/AirQualityDownloadServiceEUMonitoringStations/MapServer/WMSServer?request=GetCapabilities&service=WMS
+    - https://portal.discomap.eea.europa.eu/arcgis/apps/mapviewer/index.html?webmap=c946494c142040208e3a5b32716bab64
+    - https://sdi.eea.europa.eu/catalogue/datahub/api/records/778ef9f5-6293-4846-badd-56a29c70880d/formatters/xsl-view?output=pdf&language=eng&approved=true
+    license_hints:
+    - ': "", "Disabled": "", "Disabled apply to subfolders": "", "Distributed under
+      the {license}.": "", "Divide each row into separate cells": "", "Do you really
+      want to delete the group'
+    - '"", "From": "", "Full": "", "Full Name": "", "Fullname": "", "GNU GPL license":
+      "", "General": "", "Global role": "", "Google Maps Embedded Block": "", "Grid":
+      "", "Group": "", "Gr'
+    - ', "description": "©: contains modified Copernicus Sentinel data (2018), processed
+      by ESA, CC BY-SA 3.0 IGO", "effective": "1969-12-30T22:00:00+00:00", "end":
+      null, "getObjSize": "4'
+    bytes_inspected: 720896
+    outcome: reachable
+  checked_on: '2026-12-26'
+- id: arpa-veneto-limeco
+  name: ARPA Veneto — LIMeco historical series for surface water bodies
+  publisher: ARPA Veneto
+  domain: water
+  catalogue_access_status: verified_headers
+  catalogue_license: CC-BY-4.0
+  landing_page: https://www.arpa.veneto.it/dati-ambientali/open-data/idrosfera/corsi-dacqua/limeco-livello-di-inquinamento-espresso-dai-macrodescrittori-per-lo-stato-ecologico-dei-corsi-dacqua
+  probe_candidate: https://www.arpa.veneto.it/dati-ambientali/open-data/idrosfera/corsi-dacqua/limeco-livello-di-inquinamento-espresso-dai-macrodescrittori-per-lo-stato-ecologico-dei-corsi-dacqua
+  candidate_source: catalogue
+  probe:
+    url: https://www.arpa.veneto.it/dati-ambientali/open-data/idrosfera/corsi-dacqua/limeco-livello-di-inquinamento-espresso-dai-macrodescrittori-per-lo-stato-ecologico-dei-corsi-dacqua
+    attempts: 1
+    status: 200
+    final_url: https://www.arpa.veneto.it/dati-ambientali/open-data/idrosfera/corsi-dacqua/limeco-livello-di-inquinamento-espresso-dai-macrodescrittori-per-lo-stato-ecologico-dei-corsi-dacqua
+    content_type: text/html; charset=utf-8
+    content_length: '242984'
+    title: 'FIUMI: Livello di Inquinamento espresso dai Macrodescrittori per lo stato
+      ecologico nel periodo 2010-2025(LIMeco) - Agenzia Regionale per la Prevenzione
+      e Protezione Ambientale del'
+    links:
+    - https://www.arpa.veneto.it/dati-ambientali/open-data
+    - https://www.arpa.veneto.it/dati-ambientali/geoportale
+    - https://www.arpa.veneto.it/dati-ambientali/open-data/idrosfera
+    - https://www.arpa.veneto.it/dati-ambientali/open-data/idrosfera/corsi-dacqua
+    - https://www.facebook.com/sharer/sharer.php?u=https://www.arpa.veneto.it/dati-ambientali/open-data/idrosfera/corsi-dacqua/limeco-livello-di-inquinamento-espresso-dai-macrodescrittori-per-lo-stato-ecologico-dei-corsi-dacqua
+    - https://twitter.com/intent/tweet?url=https://www.arpa.veneto.it/dati-ambientali/open-data/idrosfera/corsi-dacqua/limeco-livello-di-inquinamento-espresso-dai-macrodescrittori-per-lo-stato-ecologico-dei-corsi-dacqua
+    - https://www.linkedin.com/shareArticle?mini=true&url=https://www.arpa.veneto.it/dati-ambientali/open-data/idrosfera/corsi-dacqua/limeco-livello-di-inquinamento-espresso-dai-macrodescrittori-per-lo-stato-ecologico-dei-corsi-dacqua&title=https://www.arpa.veneto.it/dati-ambientali/open-data/idrosfera/corsi-dacqua/limeco-livello-di-inquinamento-espresso-dai-macrodescrittori-per-lo-stato-ecologico-dei-corsi-dacqua
+    - https://api.whatsapp.com/send?phone=&text=https://www.arpa.veneto.it/dati-ambientali/open-data/idrosfera/corsi-dacqua/limeco-livello-di-inquinamento-espresso-dai-macrodescrittori-per-lo-stato-ecologico-dei-corsi-dacqua
+    - 'https://t.me/share/url?url=https://www.arpa.veneto.it/dati-ambientali/open-data/idrosfera/corsi-dacqua/limeco-livello-di-inquinamento-espresso-dai-macrodescrittori-per-lo-stato-ecologico-dei-corsi-dacqua&text=FIUMI:
+      Livello di Inquinamento espresso dai Macrodescrittori per lo stato ecologico
+      nel periodo 2010-2025(LIMeco)'
+    - https://www.arpa.veneto.it/dati-ambientali/open-data/idrosfera/corsi-dacqua/fiumi-concentrazione-dei-parametri-di-base/resolveuid/353cbd97297b8b3690dad2cba299d95d
+    license_hints:
+    - h3 id="f6d8a024-4d00-4e45-a5ef-0e873c7924df">Dato Licenza <
+    - y:block;max-width:100%;max-height:20em;box-shadow:none"/> Questa opera è distribuita
+      con <a href="https://creativecommons.org/licenses/by/4.0/deed.it" target="_blank"
+      rel="noopener
+    - ="noopener noreferrer"> Questa opera è distribuita con licenza Creative Commons
+      Attribuzione 4.0 Tipo di file CSV</
+    bytes_inspected: 242984
+    outcome: reachable
+  checked_on: '2026-12-26'
+- id: arpa-lazio-fiumi-2021-2023
+  name: ARPA Lazio — ecological and chemical status of river water bodies 2021–2023
+  publisher: ARPA Lazio
+  domain: water
+  catalogue_access_status: verified_headers
+  catalogue_license: CC-BY-4.0
+  landing_page: https://dati.lazio.it/dataset/stato-ecologico-e-stato-chimico-dei-corpi-idrici-di-acque-fluviali
+  probe_candidate: https://dati.lazio.it/dataset/stato-ecologico-e-stato-chimico-dei-corpi-idrici-di-acque-fluviali
+  candidate_source: catalogue
+  probe:
+    url: https://dati.lazio.it/dataset/stato-ecologico-e-stato-chimico-dei-corpi-idrici-di-acque-fluviali
+    attempts: 1
+    status: 200
+    final_url: https://dati.lazio.it/dataset/stato-ecologico-e-stato-chimico-dei-corpi-idrici-di-acque-fluviali
+    content_type: text/html; charset=utf-8
+    content_length: '38407'
+    title: Stato ecologico e stato chimico dei corpi idrici di acque fluviali - Dataset
+      - Open Data Lazio
+    links:
+    - https://dati.lazio.it/favicon/favicon.ico
+    - https://dati.lazio.it/dataset/1a5e3f3a-5dc1-43c4-adae-6d4451df2d56.n3
+    - https://dati.lazio.it/dataset/1a5e3f3a-5dc1-43c4-adae-6d4451df2d56.ttl
+    - https://dati.lazio.it/dataset/1a5e3f3a-5dc1-43c4-adae-6d4451df2d56.xml
+    - https://dati.lazio.it/dataset/1a5e3f3a-5dc1-43c4-adae-6d4451df2d56.jsonld
+    - https://dati.lazio.it/css/multilang.css
+    - https://dati.lazio.it/webassets/base/2471d0b8_main.css
+    - https://dati.lazio.it/webassets/ckanext-opendata_theme/9d058463_custom.css
+    - https://dati.lazio.it/webassets/ckanext-opendata_theme/1d88cc77_owl.css
+    - https://dati.lazio.it/webassets/ckanext-opendata_theme/5303db2c_raty.css
+    license_hints:
+    - 'za. Licenza: Creative Commons Attribuzione </u'
+    - 'Licenza: Creative Commons Attribuzione'
+    - 'Licenza: Creative Commons Attribuzione <!-- PER APPROVAZIONE'
+    bytes_inspected: 38407
+    outcome: reachable
+  checked_on: '2026-12-26'
+- id: arpa-lombardia-acque-superficiali
+  name: ARPA Lombardia — analytical data from the surface-water quality monitoring
+    network
+  publisher: ARPA Lombardia
+  domain: water
+  catalogue_access_status: verified_api
+  catalogue_license: CC0-1.0
+  landing_page: https://www.dati.lombardia.it/d/ixjj-e763
+  probe_candidate: https://www.dati.lombardia.it/d/ixjj-e763
+  candidate_source: catalogue
+  probe:
+    url: https://www.dati.lombardia.it/d/ixjj-e763
+    attempts: 1
+    status: 200
+    final_url: https://www.dati.lombardia.it/Ambiente/Dato-analitico-puntuale-relativo-a-ciascun-punto-d/ixjj-e763
+    content_type: text/html; charset=utf-8
+    content_length: null
+    title: Dato analitico puntuale relativo a ciascun punto della rete di monitoraggio
+      qualitativo dei corsi d'acqua | Open Data Regione Lombardia
+    links:
+    - https://www.dati.lombardia.it/admin/assets
+    - https://www.dati.lombardia.it/socrata_site_chrome/themes/custom.css
+    - https://cdn.socrata.com/frontend/Y26/javascripts/build/style-packages/datasets-common.5bb64cd925af014ec899.css?2291a61b8b1f6adeaaac9a49a33e833a758ed691.52.1716942423
+    - https://www.dati.lombardia.it/Ambiente/Dato-analitico-puntuale-relativo-a-ciascun-punto-d/ixjj-e763
+    - https://cdn.socrata.com/frontend/Y26/javascripts/build/style-packages/dataset-landing-page.501041b6c6358ed189d5.css?2291a61b8b1f6adeaaac9a49a33e833a758ed691.52.1716942423
+    - https://www.dati.lombardia.it/api/assets/C0AF4C24-6255-47D0-A3E5-2A9B77A13086?favicon-32x32.png
+    - https://dati.lombardia.it/api/assets/B6972BD1-996B-48A9-8A54-41658563910D?region_lombardia_logo
+    - https://www.dati.lombardia.it/
+    - https://www.dati.lombardia.it/browse?sortBy=last_modified&utf8=%E2%9C%93
+    - https://www.dati.lombardia.it/login
+    license_hints:
+    - Campo obbligatorio"},"group_function":{"date_day":"Giorno","date_month":"Mese","date_year":"Anno"},"licenses":{"nbogl":"Licenza
+      New Brunswick Open Government","no_license":"Nessuna
+    - ',"group_function":{"date_day":"Giorno","date_month":"Mese","date_year":"Anno"},"licenses":{"nbogl":"Licenza
+      New Brunswick Open Government","no_license":"Nessuna Licenza","see_terms'
+    - e_month":"Mese","date_year":"Anno"},"licenses":{"nbogl":"Licenza New Brunswick
+      Open Government","no_license":"Nessuna Licenza","see_terms_of_use":"Visualizza
+      le Condizioni d'Uso"},
+    bytes_inspected: 657877
+    outcome: reachable
+  checked_on: '2026-12-26'
+- id: arpa-piemonte-classificazione-acqua
+  name: ARPA Piemonte — ecological and chemical classification of water bodies (Po
+    basin)
+  publisher: ARPA Piemonte
+  domain: water
+  catalogue_access_status: documented
+  catalogue_license: null
+  landing_page: https://webgis.arpa.piemonte.it/ags/rest/services/acqua/Classificazione_ambientale_CI_PdGPO/MapServer/2
+  probe_candidate: https://webgis.arpa.piemonte.it/ags/rest/services/acqua/Classificazione_ambientale_CI_PdGPO/MapServer/2
+  candidate_source: catalogue
+  probe:
+    url: https://webgis.arpa.piemonte.it/ags/rest/services/acqua/Classificazione_ambientale_CI_PdGPO/MapServer/2
+    attempts: 1
+    status: 200
+    final_url: https://webgis.arpa.piemonte.it/ags/rest/services/acqua/Classificazione_ambientale_CI_PdGPO/MapServer/2
+    content_type: text/html;charset=utf-8
+    content_length: '6707'
+    title: 'Layer: Stato ecologico - fiumi (ID: 2)'
+    links: []
+    license_hints: []
+    bytes_inspected: 6707
+    outcome: reachable
+  checked_on: '2026-12-26'
+- id: efsa-pesticides-it
+  name: Italian results from the monitoring of pesticide residues in food
+  publisher: Italian Ministry of Health (via EFSA Knowledge Junction on Zenodo)
+  domain: food
+  catalogue_access_status: verified_headers
+  catalogue_license: CC-BY-4.0
+  landing_page: https://zenodo.org/records/20035740
+  probe_candidate: https://zenodo.org/records/20035740
+  candidate_source: catalogue
+  probe:
+    url: https://zenodo.org/records/20035740
+    attempts: 1
+    status: 200
+    final_url: https://zenodo.org/records/20035740
+    content_type: text/html; charset=utf-8
+    content_length: '124257'
+    title: Italian results from the monitoring of pesticide residues in food | Zenodo
+    links:
+    - https://zenodo.org/records/20035740/files/MOPER_ALL_DATA_SSD2_2024_IT.ZIP
+    - https://zenodo.org/api/communities/e835d5a6-736e-4331-9727-fc97f7b4878b/logo
+    - https://zenodo.org/communities/efsa-kj/records?q=&f=resource_type%3Adataset
+    - https://zenodo.org/records/20035740/preview/MOPER_ALL_DATA_SSD2_2024_IT.ZIP?include_deleted=0
+    - https://zenodo.org/records/20035740/files/MOPER_ALL_DATA_SSD2_2024_IT.ZIP?download=1
+    license_hints:
+    - ': "dataset", "title": {"de": "Datensatz", "en": "Dataset"}}, "rights": [{"description":
+      {"en": "The Creative Commons Attribution license allows re-distribution and
+      re-use of a lice'
+    - '"Datensatz", "en": "Dataset"}}, "rights": [{"description": {"en": "The Creative
+      Commons Attribution license allows re-distribution and re-use of a licensed
+      work on the condition th'
+    - 'ghts": [{"description": {"en": "The Creative Commons Attribution license allows
+      re-distribution and re-use of a licensed work on the condition that the creator
+      is appropriately cre'
+    bytes_inspected: 124257
+    outcome: reachable
+  checked_on: '2026-12-26'
+- id: eea-air-quality
+  name: Air Quality download service
+  publisher: European Environment Agency
+  domain: air
+  catalogue_access_status: verified_api
+  catalogue_license: CC-BY-4.0
+  landing_page: https://www.eea.europa.eu/en/datahub/datahubitem-view/778ef9f5-6293-4846-badd-56a29c70880d
+  probe_candidate: https://www.eea.europa.eu/en/datahub/datahubitem-view/778ef9f5-6293-4846-badd-56a29c70880d
+  candidate_source: catalogue
+  probe:
+    url: https://www.eea.europa.eu/en/datahub/datahubitem-view/778ef9f5-6293-4846-badd-56a29c70880d
+    attempts: 1
+    status: 200
+    final_url: https://www.eea.europa.eu/en/datahub/datahubitem-view/778ef9f5-6293-4846-badd-56a29c70880d
+    content_type: text/html; charset=utf-8
+    content_length: '1083550'
+    title: Air Quality download service
+    links:
+    - https://sdi.eea.europa.eu/catalogue/datahub/api/records/fe809728-9cec-41c0-a9be-3a8f04600974/formatters/xsl-view?output=pdf&language=eng&approved=true
+    - https://eeadmz1-downloads-api-appservice.azurewebsites.net/swagger/index.html
+    - https://eeadmz1-downloads-webapp.azurewebsites.net/
+    - https://sdi.eea.europa.eu/catalogue/srv/api/records/fe809728-9cec-41c0-a9be-3a8f04600974/attachments/Reference%20metadata%20on%20methodology%20and%20quality%20for%20Air%20Quality%20reports.pdf
+    - https://sdi.eea.europa.eu/catalogue/datahub/api/records/09637656-c7e0-4091-aac3-1c67358cbe90/formatters/xsl-view?output=pdf&language=eng&approved=true
+    - https://air.discomap.eea.europa.eu/arcgis/rest/services/AirQuality/AirQualityDownloadServiceEUMonitoringStations/MapServer
+    - https://air.discomap.eea.europa.eu/arcgis/services/AirQuality/AirQualityDownloadServiceEUMonitoringStations/MapServer/WMSServer?request=GetCapabilities&service=WMS
+    - https://portal.discomap.eea.europa.eu/arcgis/apps/mapviewer/index.html?webmap=c946494c142040208e3a5b32716bab64
+    - https://sdi.eea.europa.eu/catalogue/datahub/api/records/778ef9f5-6293-4846-badd-56a29c70880d/formatters/xsl-view?output=pdf&language=eng&approved=true
+    license_hints:
+    - ': "", "Disabled": "", "Disabled apply to subfolders": "", "Distributed under
+      the {license}.": "", "Divide each row into separate cells": "", "Do you really
+      want to delete the group'
+    - '"", "From": "", "Full": "", "Full Name": "", "Fullname": "", "GNU GPL license":
+      "", "General": "", "Global role": "", "Google Maps Embedded Block": "", "Grid":
+      "", "Group": "", "Gr'
+    - ', "description": "©: contains modified Copernicus Sentinel data (2018), processed
+      by ESA, CC BY-SA 3.0 IGO", "effective": "1969-12-30T22:00:00+00:00", "end":
+      null, "getObjSize": "4'
+    bytes_inspected: 720896
+    outcome: reachable
+  checked_on: '2026-12-26'
+- id: eea-waterbase-quality-icm
+  name: Waterbase - Water Quality ICM
+  publisher: European Environment Agency
+  domain: water
+  catalogue_access_status: documented
+  catalogue_license: null
+  landing_page: https://www.eea.europa.eu/en/datahub/datahubitem-view/fbf3717c-cd7b-4785-933a-d0cf510542e1
+  probe_candidate: https://www.eea.europa.eu/en/datahub/datahubitem-view/fbf3717c-cd7b-4785-933a-d0cf510542e1
+  candidate_source: catalogue
+  probe:
+    url: https://www.eea.europa.eu/en/datahub/datahubitem-view/fbf3717c-cd7b-4785-933a-d0cf510542e1
+    attempts: 1
+    status: 200
+    final_url: https://www.eea.europa.eu/en/datahub/datahubitem-view/fbf3717c-cd7b-4785-933a-d0cf510542e1
+    content_type: text/html; charset=utf-8
+    content_length: '2861553'
+    title: Waterbase - Water Quality ICM
+    links:
+    - https://sdi.eea.europa.eu/catalogue/datahub/api/records/82e194cc-2506-411c-b341-9eb50b6ad5e0/formatters/xsl-view?output=pdf&language=eng&approved=true
+    - https://sdi.eea.europa.eu/catalogue/datahub/api/records/77976729-1aeb-4b61-a673-83db6c6a2ab2/formatters/xsl-view?output=pdf&language=eng&approved=true
+    - https://sdi.eea.europa.eu/catalogue/srv/api/records/77976729-1aeb-4b61-a673-83db6c6a2ab2/attachments/EEA_Discodata_WISE_SOE_BasicUserGuide_v1.0.pdf
+    - https://sdi.eea.europa.eu/catalogue/datahub/api/records/fbf3717c-cd7b-4785-933a-d0cf510542e1/formatters/xsl-view?output=pdf&language=eng&approved=true
+    license_hints:
+    - ': "", "Disabled": "", "Disabled apply to subfolders": "", "Distributed under
+      the {license}.": "", "Divide each row into separate cells": "", "Do you really
+      want to delete the group'
+    - '"", "From": "", "Full": "", "Full Name": "", "Fullname": "", "GNU GPL license":
+      "", "General": "", "Global role": "", "Google Maps Embedded Block": "", "Grid":
+      "", "Group": "", "Gr'
+    - ', "description": "©: contains modified Copernicus Sentinel data (2018), processed
+      by ESA, CC BY-SA 3.0 IGO", "effective": "1969-12-30T22:00:00+00:00", "end":
+      null, "getObjSize": "4'
+    bytes_inspected: 720896
+    outcome: reachable
+  checked_on: '2026-12-26'
+- id: eea-industrial-reporting
+  name: Industrial Reporting under IED and E-PRTR
+  publisher: European Environment Agency
+  domain: industrial
+  catalogue_access_status: documented
+  catalogue_license: null
+  landing_page: https://www.eea.europa.eu/en/datahub/datahubitem-view/9405f714-8015-4b5b-a63c-280b82861b3d
+  probe_candidate: https://www.eea.europa.eu/en/datahub/datahubitem-view/9405f714-8015-4b5b-a63c-280b82861b3d
+  candidate_source: catalogue
+  probe:
+    url: https://www.eea.europa.eu/en/datahub/datahubitem-view/9405f714-8015-4b5b-a63c-280b82861b3d
+    attempts: 1
+    status: 200
+    final_url: https://www.eea.europa.eu/en/datahub/datahubitem-view/9405f714-8015-4b5b-a63c-280b82861b3d
+    content_type: text/html; charset=utf-8
+    content_length: '13237534'
+    title: Industrial Reporting under the Industrial Emissions Directive 2010/75/EU
+      and European Pollutant Release and Transfer Register Regulation (EC) No 166/2006
+    links:
+    - https://sdi.eea.europa.eu/catalogue/datahub/api/records/3bbf28cb-70e8-4073-8fe9-8c1d9c513f52/formatters/xsl-view?output=pdf&language=eng&approved=true
+    - https://air.discomap.eea.europa.eu/arcgis/rest/services/Air/IED_SiteMap/MapServer
+    - https://air.discomap.eea.europa.eu/arcgis/rest/services/Air/IED_Clusters_WM/MapServer
+    - https://air.discomap.eea.europa.eu/arcgis/services/Air/IED_SiteMap/MapServer/WMSServer?request=GetCapabilities&service=WMS
+    - https://air.discomap.eea.europa.eu/arcgis/services/Air/IED_Clusters_WM/MapServer/WMSServer?request=GetCapabilities&service=WMS
+    - https://sdi.eea.europa.eu/catalogue/datahub/api/records/657ac3cb-affa-4295-a4a9-27b4f539adab/formatters/xsl-view?output=pdf&language=eng&approved=true
+    - https://sdi.eea.europa.eu/catalogue/datahub/api/records/3461f4ab-a3ee-4af2-bc11-95e651a8d0ba/formatters/xsl-view?output=pdf&language=eng&approved=true
+    - https://sdi.eea.europa.eu/catalogue/datahub/api/records/9f373400-35b7-4978-9a34-a3cf839e053f/formatters/xsl-view?output=pdf&language=eng&approved=true
+    - https://sdi.eea.europa.eu/catalogue/api/records/9f373400-35b7-4978-9a34-a3cf839e053f/attachments/EEA_Industrial_Reporting_Metadata_v15.pdf
+    - https://sdi.eea.europa.eu/catalogue/datahub/api/records/9405f714-8015-4b5b-a63c-280b82861b3d/formatters/xsl-view?output=pdf&language=eng&approved=true
+    license_hints:
+    - ': "", "Disabled": "", "Disabled apply to subfolders": "", "Distributed under
+      the {license}.": "", "Divide each row into separate cells": "", "Do you really
+      want to delete the group'
+    - '"", "From": "", "Full": "", "Full Name": "", "Fullname": "", "GNU GPL license":
+      "", "General": "", "Global role": "", "Google Maps Embedded Block": "", "Grid":
+      "", "Group": "", "Gr'
+    - ', "description": "©: contains modified Copernicus Sentinel data (2018), processed
+      by ESA, CC BY-SA 3.0 IGO", "effective": "1969-12-30T22:00:00+00:00", "end":
+      null, "getObjSize": "4'
+    bytes_inspected: 720896
+    outcome: reachable
+  checked_on: '2026-12-26'
+- id: ispra-mosaico
+  name: MOSAICO — Banca dati nazionale per i siti contaminati
+  publisher: ISPRA
+  domain: soil
+  catalogue_access_status: verified_wfs
+  catalogue_license: CC-BY-4.0
+  landing_page: https://mosaicositicontaminati.isprambiente.it/
+  probe_candidate: https://mosaicositicontaminati.isprambiente.it/
+  candidate_source: catalogue
+  probe:
+    url: https://mosaicositicontaminati.isprambiente.it/
+    attempts: 1
+    status: 200
+    final_url: https://mosaicositicontaminati.isprambiente.it/
+    content_type: text/html
+    content_length: '32945'
+    title: MOSAICO
+    links: []
+    license_hints: []
+    bytes_inspected: 32945
+    outcome: reachable
+  checked_on: '2026-12-26'
+- id: wise-drinking-water-legacy-it
+  name: Drinking Water Directive - Italy 2014–2016 delivery
+  publisher: Eionet
+  domain: water
+  catalogue_access_status: documented
+  catalogue_license: null
+  landing_page: https://rod.eionet.europa.eu/obligations/171/deliveries
+  probe_candidate: https://rod.eionet.europa.eu/obligations/171/deliveries
+  candidate_source: catalogue
+  probe:
+    url: https://rod.eionet.europa.eu/obligations/171/deliveries
+    attempts: 2
+    status: 503
+    final_url: https://rod.eionet.europa.eu/obligations/171/deliveries
+    content_type: text/html
+    content_length: '187387'
+    outcome: http_503
+  checked_on: '2026-12-26'
+- id: wise-drinking-water-recast-it
+  name: Drinking Water Directive recast - Italian reporting
+  publisher: null
+  domain: water
+  catalogue_access_status: discovered
+  catalogue_license: null
+  landing_page: null
+  probe_candidate: null
+  candidate_source: null
+  probe:
+    outcome: no_verified_candidate_url
+    note: Discovery lead has no catalogued URL and no verified official page was resolved
+      in this bounded pass.
+- id: arpa-veneto-fiumi-pesticidi
+  name: ARPA Veneto — pesticides in river water, historical series 2010–2025
+  publisher: ARPA Veneto (ARPAV)
+  domain: water
+  catalogue_access_status: verified_headers
+  catalogue_license: CC-BY-4.0
+  landing_page: https://www.arpa.veneto.it/dati-ambientali/open-data/idrosfera/corsi-dacqua/fiumi-concentrazione-di-pesticidi
+  probe_candidate: https://www.arpa.veneto.it/dati-ambientali/open-data/idrosfera/corsi-dacqua/fiumi-concentrazione-di-pesticidi
+  candidate_source: catalogue
+  probe:
+    url: https://www.arpa.veneto.it/dati-ambientali/open-data/idrosfera/corsi-dacqua/fiumi-concentrazione-di-pesticidi
+    attempts: 1
+    status: 200
+    final_url: https://www.arpa.veneto.it/dati-ambientali/open-data/idrosfera/corsi-dacqua/fiumi-concentrazione-di-pesticidi
+    content_type: text/html; charset=utf-8
+    content_length: '236945'
+    title: 'Fiumi: Concentrazione di pesticidi - Agenzia Regionale per la Prevenzione
+      e Protezione Ambientale del Veneto'
+    links:
+    - https://www.arpa.veneto.it/dati-ambientali/open-data
+    - https://www.arpa.veneto.it/dati-ambientali/geoportale
+    - https://www.arpa.veneto.it/dati-ambientali/open-data/idrosfera
+    - https://www.arpa.veneto.it/dati-ambientali/open-data/idrosfera/corsi-dacqua
+    - https://www.facebook.com/sharer/sharer.php?u=https://www.arpa.veneto.it/dati-ambientali/open-data/idrosfera/corsi-dacqua/fiumi-concentrazione-di-pesticidi
+    - https://twitter.com/intent/tweet?url=https://www.arpa.veneto.it/dati-ambientali/open-data/idrosfera/corsi-dacqua/fiumi-concentrazione-di-pesticidi
+    - https://www.linkedin.com/shareArticle?mini=true&url=https://www.arpa.veneto.it/dati-ambientali/open-data/idrosfera/corsi-dacqua/fiumi-concentrazione-di-pesticidi&title=https://www.arpa.veneto.it/dati-ambientali/open-data/idrosfera/corsi-dacqua/fiumi-concentrazione-di-pesticidi
+    - https://api.whatsapp.com/send?phone=&text=https://www.arpa.veneto.it/dati-ambientali/open-data/idrosfera/corsi-dacqua/fiumi-concentrazione-di-pesticidi
+    - 'https://t.me/share/url?url=https://www.arpa.veneto.it/dati-ambientali/open-data/idrosfera/corsi-dacqua/fiumi-concentrazione-di-pesticidi&text=Fiumi:
+      Concentrazione di pesticidi'
+    - https://www.arpa.veneto.it/dati-ambientali/open-data/file-e-allegati/acque-interne/fiumi-pesticidi/fiumi_eq_pesticidi_serie_storica.csv/@@download/file
+    license_hints:
+    - h3 id="598749c4-ffd2-4dcd-8917-e821c1766683">Dato Licenza <
+    - y:block;max-width:100%;max-height:20em;box-shadow:none"/> Questa opera è distribuita
+      con <a href="https://creativecommons.org/licenses/by/4.0/deed.it" target="_blank"
+      rel="noopener
+    - ="noopener noreferrer"> Questa opera è distribuita con licenza Creative Commons
+      Attribuzione 4.0 <a href="https://creative
+    bytes_inspected: 236945
+    outcome: reachable
+  checked_on: '2026-12-26'
+- id: arpa-veneto-laghi-pesticidi
+  name: ARPA Veneto — pesticides in lake water, historical series 2010–2025
+  publisher: ARPA Veneto (ARPAV)
+  domain: water
+  catalogue_access_status: verified_headers
+  catalogue_license: CC-BY-4.0
+  landing_page: https://www.arpa.veneto.it/dati-ambientali/open-data/idrosfera/laghi/laghi-concentrazione-di-pesticidi
+  probe_candidate: https://www.arpa.veneto.it/dati-ambientali/open-data/idrosfera/laghi/laghi-concentrazione-di-pesticidi
+  candidate_source: catalogue
+  probe:
+    url: https://www.arpa.veneto.it/dati-ambientali/open-data/idrosfera/laghi/laghi-concentrazione-di-pesticidi
+    attempts: 1
+    status: 200
+    final_url: https://www.arpa.veneto.it/dati-ambientali/open-data/idrosfera/laghi/laghi-concentrazione-di-pesticidi
+    content_type: text/html; charset=utf-8
+    content_length: '238922'
+    title: 'Laghi: Concentrazione di pesticidi - Agenzia Regionale per la Prevenzione
+      e Protezione Ambientale del Veneto'
+    links:
+    - https://www.arpa.veneto.it/dati-ambientali/open-data
+    - https://www.arpa.veneto.it/dati-ambientali/geoportale
+    - https://www.arpa.veneto.it/dati-ambientali/open-data/idrosfera
+    - https://www.arpa.veneto.it/dati-ambientali/open-data/idrosfera/laghi
+    - https://www.facebook.com/sharer/sharer.php?u=https://www.arpa.veneto.it/dati-ambientali/open-data/idrosfera/laghi/laghi-concentrazione-di-pesticidi
+    - https://twitter.com/intent/tweet?url=https://www.arpa.veneto.it/dati-ambientali/open-data/idrosfera/laghi/laghi-concentrazione-di-pesticidi
+    - https://www.linkedin.com/shareArticle?mini=true&url=https://www.arpa.veneto.it/dati-ambientali/open-data/idrosfera/laghi/laghi-concentrazione-di-pesticidi&title=https://www.arpa.veneto.it/dati-ambientali/open-data/idrosfera/laghi/laghi-concentrazione-di-pesticidi
+    - https://api.whatsapp.com/send?phone=&text=https://www.arpa.veneto.it/dati-ambientali/open-data/idrosfera/laghi/laghi-concentrazione-di-pesticidi
+    - 'https://t.me/share/url?url=https://www.arpa.veneto.it/dati-ambientali/open-data/idrosfera/laghi/laghi-concentrazione-di-pesticidi&text=Laghi:
+      Concentrazione di pesticidi'
+    - https://www.arpa.veneto.it/dati-ambientali/open-data/file-e-allegati/acque-interne/laghi-pesticidi/laghi_pesticidi_serie_storica.csv/@@download/file
+    license_hints:
+    - h3 id="7fb687ee-4a0e-4e8f-bdc2-124edefc8dc0">Dato Licenza <
+    - y:block;max-width:100%;max-height:20em;box-shadow:none"/> Questa opera è distribuita
+      con <a href="https://creativecommons.org/licenses/by/4.0/deed.it" target="_blank"
+      rel="noopener
+    - ="noopener noreferrer"> Questa opera è distribuita con licenza Creative Commons
+      Attribuzione 4.0 Tipo di file CSV</
+    bytes_inspected: 238922
+    outcome: reachable
+  checked_on: '2026-12-26'
+- id: arpa-veneto-acque-sotterranee-qualita-chimica-2025
+  name: ARPA Veneto — chemical quality of groundwater monitoring points, 2025 release
+  publisher: ARPA Veneto (ARPAV)
+  domain: water
+  catalogue_access_status: verified_headers
+  catalogue_license: CC-BY-4.0
+  landing_page: https://www.arpa.veneto.it/dati-ambientali/open-data/idrosfera/acque-sotterranee/acque-sotterranee-qualita-chimica
+  probe_candidate: https://www.arpa.veneto.it/dati-ambientali/open-data/idrosfera/acque-sotterranee/acque-sotterranee-qualita-chimica
+  candidate_source: catalogue
+  probe:
+    url: https://www.arpa.veneto.it/dati-ambientali/open-data/idrosfera/acque-sotterranee/acque-sotterranee-qualita-chimica
+    attempts: 1
+    status: 200
+    final_url: https://www.arpa.veneto.it/dati-ambientali/open-data/idrosfera/acque-sotterranee/acque-sotterranee-qualita-chimica
+    content_type: text/html; charset=utf-8
+    content_length: '238465'
+    title: Acque sotterranee - Qualità chimica - Agenzia Regionale per la Prevenzione
+      e Protezione Ambientale del Veneto
+    links:
+    - https://www.arpa.veneto.it/dati-ambientali/open-data
+    - https://www.arpa.veneto.it/dati-ambientali/geoportale
+    - https://www.arpa.veneto.it/dati-ambientali/open-data/idrosfera
+    - https://www.arpa.veneto.it/dati-ambientali/open-data/idrosfera/acque-sotterranee
+    - https://www.facebook.com/sharer/sharer.php?u=https://www.arpa.veneto.it/dati-ambientali/open-data/idrosfera/acque-sotterranee/acque-sotterranee-qualita-chimica
+    - https://twitter.com/intent/tweet?url=https://www.arpa.veneto.it/dati-ambientali/open-data/idrosfera/acque-sotterranee/acque-sotterranee-qualita-chimica
+    - https://www.linkedin.com/shareArticle?mini=true&url=https://www.arpa.veneto.it/dati-ambientali/open-data/idrosfera/acque-sotterranee/acque-sotterranee-qualita-chimica&title=https://www.arpa.veneto.it/dati-ambientali/open-data/idrosfera/acque-sotterranee/acque-sotterranee-qualita-chimica
+    - https://api.whatsapp.com/send?phone=&text=https://www.arpa.veneto.it/dati-ambientali/open-data/idrosfera/acque-sotterranee/acque-sotterranee-qualita-chimica
+    - https://t.me/share/url?url=https://www.arpa.veneto.it/dati-ambientali/open-data/idrosfera/acque-sotterranee/acque-sotterranee-qualita-chimica&text=Acque
+      sotterranee - Qualità chimica
+    - https://www.arpa.veneto.it/dati-ambientali/open-data/file-e-allegati/acque-sotterranee-qualita-chimica/qualita_sotterranee_2025.csv/@@download/file
+    license_hints:
+    - h3 id="52598a95-878b-4cd7-93c3-34dc42cb3e23">Dato Licenza <
+    - y:block;max-width:100%;max-height:20em;box-shadow:none"/> Questa opera è distribuita
+      con <a href="https://creativecommons.org/licenses/by/4.0/deed.it" target="_blank"
+      rel="noopener
+    - ="noopener noreferrer"> Questa opera è distribuita con licenza Creative Commons
+      Attribuzione 4.0 Tipo di file CSV</
+    bytes_inspected: 238465
+    outcome: reachable
+  checked_on: '2026-12-26'
+- id: arpa-veneto-pfas-acque-prelevate
+  name: ARPA Veneto — PFAS concentrations in water samples, 2013–2026 release
+  publisher: ARPA Veneto (ARPAV)
+  domain: water
+  catalogue_access_status: verified_headers
+  catalogue_license: CC-BY-4.0
+  landing_page: https://www.arpa.veneto.it/dati-ambientali/open-data/idrosfera/concentrazione-di-sostanze-perfluoroalchiliche-pfas-nelle-acque-prelevate-da-arpav
+  probe_candidate: https://www.arpa.veneto.it/dati-ambientali/open-data/idrosfera/concentrazione-di-sostanze-perfluoroalchiliche-pfas-nelle-acque-prelevate-da-arpav
+  candidate_source: catalogue
+  probe:
+    url: https://www.arpa.veneto.it/dati-ambientali/open-data/idrosfera/concentrazione-di-sostanze-perfluoroalchiliche-pfas-nelle-acque-prelevate-da-arpav
+    attempts: 1
+    status: 200
+    final_url: https://www.arpa.veneto.it/dati-ambientali/open-data/idrosfera/concentrazione-di-sostanze-perfluoroalchiliche-pfas-nelle-acque-prelevate-da-arpav
+    content_type: text/html; charset=utf-8
+    content_length: '244532'
+    title: Concentrazione di sostanze perfluoroalchiliche (PFAS) nelle acque prelevate
+      da ARPAV - Agenzia Regionale per la Prevenzione e Protezione Ambientale del
+      Veneto
+    links:
+    - https://www.arpa.veneto.it/dati-ambientali/open-data
+    - https://www.arpa.veneto.it/dati-ambientali/geoportale
+    - https://www.arpa.veneto.it/dati-ambientali/open-data/idrosfera
+    - https://www.facebook.com/sharer/sharer.php?u=https://www.arpa.veneto.it/dati-ambientali/open-data/idrosfera/concentrazione-di-sostanze-perfluoroalchiliche-pfas-nelle-acque-prelevate-da-arpav
+    - https://twitter.com/intent/tweet?url=https://www.arpa.veneto.it/dati-ambientali/open-data/idrosfera/concentrazione-di-sostanze-perfluoroalchiliche-pfas-nelle-acque-prelevate-da-arpav
+    - https://www.linkedin.com/shareArticle?mini=true&url=https://www.arpa.veneto.it/dati-ambientali/open-data/idrosfera/concentrazione-di-sostanze-perfluoroalchiliche-pfas-nelle-acque-prelevate-da-arpav&title=https://www.arpa.veneto.it/dati-ambientali/open-data/idrosfera/concentrazione-di-sostanze-perfluoroalchiliche-pfas-nelle-acque-prelevate-da-arpav
+    - https://api.whatsapp.com/send?phone=&text=https://www.arpa.veneto.it/dati-ambientali/open-data/idrosfera/concentrazione-di-sostanze-perfluoroalchiliche-pfas-nelle-acque-prelevate-da-arpav
+    - https://t.me/share/url?url=https://www.arpa.veneto.it/dati-ambientali/open-data/idrosfera/concentrazione-di-sostanze-perfluoroalchiliche-pfas-nelle-acque-prelevate-da-arpav&text=Concentrazione
+      di sostanze perfluoroalchiliche (PFAS) nelle acque prelevate da ARPAV
+    - https://www.arpa.veneto.it/dati-ambientali/open-data/file-e-allegati/pfas/pfas_in_acque_2026_10_31.ods/@@download/file
+    license_hints:
+    - h2 id="9558cb55-397d-4d37-b18f-f9d5c33b1aab">Dato Licenza <
+    - m;box-shadow:none"/> Questa opera è distribuita con licenza Creative Commons
+      Attribuzione 4.0 Tipo di file Open
+    - ref="https://creativecommons.org/licenses/by/4.0/deed.it" target="_blank" rel="noopener
+      noreferrer">licenza Creative Commons Attribuzione 4.0 Tipo di file Open document
+      Download<
+    bytes_inspected: 244532
+    outcome: reachable
+  checked_on: '2026-12-26'
+- id: arpa-veneto-depuratori-acque-reflue-urbane
+  name: ARPA Veneto — public urban wastewater treatment plants register, January 2024
+  publisher: ARPA Veneto (ARPAV)
+  domain: water
+  catalogue_access_status: verified_headers
+  catalogue_license: CC-BY-3.0
+  landing_page: https://www.arpa.veneto.it/dati-ambientali/open-data/idrosfera/elenco-depuratori-pubblici
+  probe_candidate: https://www.arpa.veneto.it/dati-ambientali/open-data/idrosfera/elenco-depuratori-pubblici
+  candidate_source: catalogue
+  probe:
+    url: https://www.arpa.veneto.it/dati-ambientali/open-data/idrosfera/elenco-depuratori-pubblici
+    attempts: 1
+    status: 200
+    final_url: https://www.arpa.veneto.it/dati-ambientali/open-data/idrosfera/elenco-depuratori-pubblici
+    content_type: text/html; charset=utf-8
+    content_length: '239653'
+    title: Elenco depuratori pubblici - Agenzia Regionale per la Prevenzione e Protezione
+      Ambientale del Veneto
+    links:
+    - https://www.arpa.veneto.it/dati-ambientali/open-data
+    - https://www.arpa.veneto.it/dati-ambientali/geoportale
+    - https://www.arpa.veneto.it/dati-ambientali/open-data/idrosfera
+    - https://www.facebook.com/sharer/sharer.php?u=https://www.arpa.veneto.it/dati-ambientali/open-data/idrosfera/elenco-depuratori-pubblici
+    - https://twitter.com/intent/tweet?url=https://www.arpa.veneto.it/dati-ambientali/open-data/idrosfera/elenco-depuratori-pubblici
+    - https://www.linkedin.com/shareArticle?mini=true&url=https://www.arpa.veneto.it/dati-ambientali/open-data/idrosfera/elenco-depuratori-pubblici&title=https://www.arpa.veneto.it/dati-ambientali/open-data/idrosfera/elenco-depuratori-pubblici
+    - https://api.whatsapp.com/send?phone=&text=https://www.arpa.veneto.it/dati-ambientali/open-data/idrosfera/elenco-depuratori-pubblici
+    - https://t.me/share/url?url=https://www.arpa.veneto.it/dati-ambientali/open-data/idrosfera/elenco-depuratori-pubblici&text=Elenco
+      depuratori pubblici
+    - https://www.arpa.veneto.it/dati-ambientali/open-data/file-e-allegati/elenco-depuratori-acque-reflue-urbane/elenco_impianti_depurazione_veneto_agg_gen2024.csv
+    - https://www.arpa.veneto.it/dati-ambientali/open-data/file-e-allegati/elenco-depuratori-acque-reflue-urbane/elenco_depuratori_veneto.csv
+    license_hints:
+    - -atfieldname-text kssattr-templateId-widgets/rich kssattr-macro-rich-field-view">
+      Dato Licenza Q
+    - sattr-macro-rich-field-view"> Dato Licenza Questo opera è distribuito con <span
+      class="li
+    - view"> Dato Licenza Questo opera è distribuito con <span clas
+    bytes_inspected: 239653
+    outcome: reachable
+  checked_on: '2026-12-26'
+- id: arpa-lazio-rete-monitoraggio-aria-2024
+  name: ARPA Lazio — air-quality monitoring network stations, 2024 resource
+  publisher: ARPA Lazio
+  domain: air
+  catalogue_access_status: verified_headers
+  catalogue_license: CC-BY-4.0
+  landing_page: https://dati.lazio.it/dataset/rete-di-monitoraggio-della-qualita-dell-aria
+  probe_candidate: https://dati.lazio.it/dataset/rete-di-monitoraggio-della-qualita-dell-aria
+  candidate_source: catalogue
+  probe:
+    url: https://dati.lazio.it/dataset/rete-di-monitoraggio-della-qualita-dell-aria
+    attempts: 1
+    status: 200
+    final_url: https://dati.lazio.it/dataset/rete-di-monitoraggio-della-qualita-dell-aria
+    content_type: text/html; charset=utf-8
+    content_length: '42611'
+    title: Rete di monitoraggio della qualità dell’aria - Dataset - Open Data Lazio
+    links:
+    - https://dati.lazio.it/favicon/favicon.ico
+    - https://dati.lazio.it/dataset/f50934ce-3e66-4e62-907a-f84a827fd5c2.n3
+    - https://dati.lazio.it/dataset/f50934ce-3e66-4e62-907a-f84a827fd5c2.ttl
+    - https://dati.lazio.it/dataset/f50934ce-3e66-4e62-907a-f84a827fd5c2.xml
+    - https://dati.lazio.it/dataset/f50934ce-3e66-4e62-907a-f84a827fd5c2.jsonld
+    - https://dati.lazio.it/css/multilang.css
+    - https://dati.lazio.it/webassets/base/2471d0b8_main.css
+    - https://dati.lazio.it/webassets/ckanext-opendata_theme/9d058463_custom.css
+    - https://dati.lazio.it/webassets/ckanext-opendata_theme/1d88cc77_owl.css
+    - https://dati.lazio.it/webassets/ckanext-opendata_theme/5303db2c_raty.css
+    license_hints:
+    - ia. Nessuna licenza trovata <section id="datas
+    - /div> Nessuna licenza trovata <section id="dataset-resources" cla
+    - ss="loghi footer-loghi"> <a href="http://ww
+    bytes_inspected: 42611
+    outcome: reachable
+  checked_on: '2026-12-26'
+- id: arpa-lazio-laghi-2021-2023
+  name: ARPA Lazio — ecological and chemical status of lake water bodies 2021–2023
+  publisher: ARPA Lazio
+  domain: water
+  catalogue_access_status: verified_headers
+  catalogue_license: CC-BY-4.0
+  landing_page: https://dati.lazio.it/dataset/stato-ecologico-e-stato-chimico-dei-corpi-idrici-lacustri
+  probe_candidate: https://dati.lazio.it/dataset/stato-ecologico-e-stato-chimico-dei-corpi-idrici-lacustri
+  candidate_source: catalogue
+  probe:
+    url: https://dati.lazio.it/dataset/stato-ecologico-e-stato-chimico-dei-corpi-idrici-lacustri
+    attempts: 1
+    status: 200
+    final_url: https://dati.lazio.it/dataset/stato-ecologico-e-stato-chimico-dei-corpi-idrici-lacustri
+    content_type: text/html; charset=utf-8
+    content_length: '37357'
+    title: Stato ecologico e stato chimico dei corpi idrici lacustri - Dataset - Open
+      Data Lazio
+    links:
+    - https://dati.lazio.it/favicon/favicon.ico
+    - https://dati.lazio.it/dataset/84078cfe-4a35-4e9d-b055-8f79ac8c0c82.n3
+    - https://dati.lazio.it/dataset/84078cfe-4a35-4e9d-b055-8f79ac8c0c82.ttl
+    - https://dati.lazio.it/dataset/84078cfe-4a35-4e9d-b055-8f79ac8c0c82.xml
+    - https://dati.lazio.it/dataset/84078cfe-4a35-4e9d-b055-8f79ac8c0c82.jsonld
+    - https://dati.lazio.it/css/multilang.css
+    - https://dati.lazio.it/webassets/base/2471d0b8_main.css
+    - https://dati.lazio.it/webassets/ckanext-opendata_theme/9d058463_custom.css
+    - https://dati.lazio.it/webassets/ckanext-opendata_theme/1d88cc77_owl.css
+    - https://dati.lazio.it/webassets/ckanext-opendata_theme/5303db2c_raty.css
+    license_hints:
+    - '023 Licenza: Creative Commons Attribuzione </u'
+    - 'Licenza: Creative Commons Attribuzione'
+    - 'Licenza: Creative Commons Attribuzione <!-- PER APPROVAZIONE'
+    bytes_inspected: 37357
+    outcome: reachable
+  checked_on: '2026-12-26'
+- id: arpa-lazio-marino-costieri-2021-2023
+  name: ARPA Lazio — ecological and chemical status of coastal water bodies 2021–2023
+  publisher: ARPA Lazio
+  domain: water
+  catalogue_access_status: verified_headers
+  catalogue_license: CC-BY-4.0
+  landing_page: https://dati.lazio.it/dataset/stato-ecologico-e-stato-chimico-dei-corpi-idrici-marino-costieri
+  probe_candidate: https://dati.lazio.it/dataset/stato-ecologico-e-stato-chimico-dei-corpi-idrici-marino-costieri
+  candidate_source: catalogue
+  probe:
+    url: https://dati.lazio.it/dataset/stato-ecologico-e-stato-chimico-dei-corpi-idrici-marino-costieri
+    attempts: 1
+    status: 200
+    final_url: https://dati.lazio.it/dataset/stato-ecologico-e-stato-chimico-dei-corpi-idrici-marino-costieri
+    content_type: text/html; charset=utf-8
+    content_length: '38200'
+    title: Stato ecologico e stato chimico dei corpi idrici marino costieri - Dataset
+      - Open Data Lazio
+    links:
+    - https://dati.lazio.it/favicon/favicon.ico
+    - https://dati.lazio.it/dataset/1f04224b-5ab6-4ced-a5a2-176bab628dbd.n3
+    - https://dati.lazio.it/dataset/1f04224b-5ab6-4ced-a5a2-176bab628dbd.ttl
+    - https://dati.lazio.it/dataset/1f04224b-5ab6-4ced-a5a2-176bab628dbd.xml
+    - https://dati.lazio.it/dataset/1f04224b-5ab6-4ced-a5a2-176bab628dbd.jsonld
+    - https://dati.lazio.it/css/multilang.css
+    - https://dati.lazio.it/webassets/base/2471d0b8_main.css
+    - https://dati.lazio.it/webassets/ckanext-opendata_theme/9d058463_custom.css
+    - https://dati.lazio.it/webassets/ckanext-opendata_theme/1d88cc77_owl.css
+    - https://dati.lazio.it/webassets/ckanext-opendata_theme/5303db2c_raty.css
+    license_hints:
+    - 'za. Licenza: Creative Commons Attribuzione </u'
+    - 'Licenza: Creative Commons Attribuzione'
+    - 'Licenza: Creative Commons Attribuzione <!-- PER APPROVAZIONE'
+    bytes_inspected: 38200
+    outcome: reachable
+  checked_on: '2026-12-26'
+- id: arpa-lazio-acque-transizione-2021-2023
+  name: ARPA Lazio — ecological and chemical status of transitional water bodies 2021–2023
+  publisher: ARPA Lazio
+  domain: water
+  catalogue_access_status: verified_headers
+  catalogue_license: CC-BY-4.0
+  landing_page: https://dati.lazio.it/dataset/stato-ecologico-e-stato-chimico-dei-corpi-idrici-delle-acque-di-transizione
+  probe_candidate: https://dati.lazio.it/dataset/stato-ecologico-e-stato-chimico-dei-corpi-idrici-delle-acque-di-transizione
+  candidate_source: catalogue
+  probe:
+    url: https://dati.lazio.it/dataset/stato-ecologico-e-stato-chimico-dei-corpi-idrici-delle-acque-di-transizione
+    attempts: 1
+    status: 200
+    final_url: https://dati.lazio.it/dataset/stato-ecologico-e-stato-chimico-dei-corpi-idrici-delle-acque-di-transizione
+    content_type: text/html; charset=utf-8
+    content_length: '38579'
+    title: Stato ecologico e stato chimico dei corpi idrici delle acque di transizione
+      - Dataset - Open Data Lazio
+    links:
+    - https://dati.lazio.it/favicon/favicon.ico
+    - https://dati.lazio.it/dataset/51071627-5cb1-46e7-8243-4c4922d9dbc9.n3
+    - https://dati.lazio.it/dataset/51071627-5cb1-46e7-8243-4c4922d9dbc9.ttl
+    - https://dati.lazio.it/dataset/51071627-5cb1-46e7-8243-4c4922d9dbc9.xml
+    - https://dati.lazio.it/dataset/51071627-5cb1-46e7-8243-4c4922d9dbc9.jsonld
+    - https://dati.lazio.it/css/multilang.css
+    - https://dati.lazio.it/webassets/base/2471d0b8_main.css
+    - https://dati.lazio.it/webassets/ckanext-opendata_theme/9d058463_custom.css
+    - https://dati.lazio.it/webassets/ckanext-opendata_theme/1d88cc77_owl.css
+    - https://dati.lazio.it/webassets/ckanext-opendata_theme/5303db2c_raty.css
+    license_hints:
+    - 'za. Licenza: Creative Commons Attribuzione </u'
+    - 'Licenza: Creative Commons Attribuzione'
+    - 'Licenza: Creative Commons Attribuzione <!-- PER APPROVAZIONE'
+    bytes_inspected: 38579
+    outcome: reachable
+  checked_on: '2026-12-26'
+- id: arpa-lazio-radioattivita-acque-potabili-2024
+  name: ARPA Lazio — radioactivity of drinking water, 2024
+  publisher: ARPA Lazio
+  domain: water
+  catalogue_access_status: verified_headers
+  catalogue_license: CC-BY-4.0
+  landing_page: https://dati.lazio.it/dataset/radioattivita-acque-potabili
+  probe_candidate: https://dati.lazio.it/dataset/radioattivita-acque-potabili
+  candidate_source: catalogue
+  probe:
+    url: https://dati.lazio.it/dataset/radioattivita-acque-potabili
+    attempts: 1
+    status: 200
+    final_url: https://dati.lazio.it/dataset/radioattivita-acque-potabili
+    content_type: text/html; charset=utf-8
+    content_length: '47570'
+    title: Radioattività acque potabili - Dataset - Open Data Lazio
+    links:
+    - https://dati.lazio.it/favicon/favicon.ico
+    - https://dati.lazio.it/dataset/f4928a03-e788-4ec8-b700-815060e54abc.n3
+    - https://dati.lazio.it/dataset/f4928a03-e788-4ec8-b700-815060e54abc.ttl
+    - https://dati.lazio.it/dataset/f4928a03-e788-4ec8-b700-815060e54abc.xml
+    - https://dati.lazio.it/dataset/f4928a03-e788-4ec8-b700-815060e54abc.jsonld
+    - https://dati.lazio.it/css/multilang.css
+    - https://dati.lazio.it/webassets/base/2471d0b8_main.css
+    - https://dati.lazio.it/webassets/ckanext-opendata_theme/9d058463_custom.css
+    - https://dati.lazio.it/webassets/ckanext-opendata_theme/1d88cc77_owl.css
+    - https://dati.lazio.it/webassets/ckanext-opendata_theme/5303db2c_raty.css
+    license_hints:
+    - bo. Nessuna licenza trovata <section id="datas
+    - /div> Nessuna licenza trovata <section id="dataset-resources" cla
+    - ss="loghi footer-loghi"> <a href="http://ww
+    bytes_inspected: 47570
+    outcome: reachable
+  checked_on: '2026-12-26'
+- id: arpa-lazio-acque-sotterranee-2021-2023
+  name: ARPA Lazio — chemical status of groundwater bodies 2021–2023
+  publisher: ARPA Lazio
+  domain: water
+  catalogue_access_status: verified_headers
+  catalogue_license: CC-BY-4.0
+  landing_page: https://dati.lazio.it/dataset/stato-chimico-acque-sotterranee
+  probe_candidate: https://dati.lazio.it/dataset/stato-chimico-acque-sotterranee
+  candidate_source: catalogue
+  probe:
+    url: https://dati.lazio.it/dataset/stato-chimico-acque-sotterranee
+    attempts: 1
+    status: 200
+    final_url: https://dati.lazio.it/dataset/stato-chimico-acque-sotterranee
+    content_type: text/html; charset=utf-8
+    content_length: '37810'
+    title: Stato Chimico Acque Sotterranee - Dataset - Open Data Lazio
+    links:
+    - https://dati.lazio.it/favicon/favicon.ico
+    - https://dati.lazio.it/dataset/8a3cdc1e-ae61-4482-97ee-4e1aa23f799f.n3
+    - https://dati.lazio.it/dataset/8a3cdc1e-ae61-4482-97ee-4e1aa23f799f.ttl
+    - https://dati.lazio.it/dataset/8a3cdc1e-ae61-4482-97ee-4e1aa23f799f.xml
+    - https://dati.lazio.it/dataset/8a3cdc1e-ae61-4482-97ee-4e1aa23f799f.jsonld
+    - https://dati.lazio.it/css/multilang.css
+    - https://dati.lazio.it/webassets/base/2471d0b8_main.css
+    - https://dati.lazio.it/webassets/ckanext-opendata_theme/9d058463_custom.css
+    - https://dati.lazio.it/webassets/ckanext-opendata_theme/1d88cc77_owl.css
+    - https://dati.lazio.it/webassets/ckanext-opendata_theme/5303db2c_raty.css
+    license_hints:
+    - 'ei. Licenza: Creative Commons Attribuzione </u'
+    - 'Licenza: Creative Commons Attribuzione'
+    - 'Licenza: Creative Commons Attribuzione <!-- PER APPROVAZIONE'
+    bytes_inspected: 37810
+    outcome: reachable
+  checked_on: '2026-12-26'

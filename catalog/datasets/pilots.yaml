@@ -1,0 +1,130 @@
+- id: efsa-pesticides-it
+  name: Italian results from the monitoring of pesticide residues in food
+  publisher: Italian Ministry of Health (via EFSA Knowledge Junction on Zenodo)
+  landing_page: https://zenodo.org/records/20035740
+  documentation_url: https://doi.org/10.2903/sp.efsa.2019.EN-1544
+  domain: food
+  matrix: food
+  dataset_type: observed measurements
+  geographic_coverage: Italian reporting authority; product origin is a separate attribute
+  temporal_coverage: "2011–2024 reporting collections (publisher metadata)"
+  formats: [ZIP, CSV]
+  license: CC-BY-4.0
+  attribution: Italian Ministry of Health, version 10, DOI 10.5281/zenodo.20035740
+  limitations:
+    - Below the limit of quantification does not establish absence.
+    - Reporting authority does not establish product origin.
+    - Verify the file's sampling and reporting years independently of the landing page's collection list.
+  human_review_required: true
+  last_verified: 2026-12-26
+  access_status: verified_headers
+  distribution:
+    url: https://zenodo.org/records/20035740/files/MOPER_ALL_DATA_SSD2_2024_IT.ZIP?download=1
+    filename: MOPER_ALL_DATA_SSD2_2024_IT.ZIP
+    version: "10"
+    format: zip
+    size_bytes: 30080989
+    publisher_md5: e1ff6220f8902585e5e8286fcddeab04
+    authentication: none
+    subset: Italian reporting authority distribution as published; no additional filtering
+- id: eea-air-quality
+  name: Air Quality download service
+  publisher: European Environment Agency
+  landing_page: https://www.eea.europa.eu/en/datahub/datahubitem-view/778ef9f5-6293-4846-badd-56a29c70880d
+  documentation_url: https://eeadmz1-downloads-webapp.azurewebsites.net/content/documentation/How_To_Downloads.pdf
+  domain: air
+  matrix: ambient air
+  dataset_type: observed measurements
+  geographic_coverage: Rome city as defined by the EEA download service
+  formats: [ZIP, Parquet]
+  license: CC-BY-4.0
+  attribution: European Environment Agency, Air Quality Download Service (EEA AQ e-Reporting)
+  access_status: verified_api
+  last_verified: 2026-12-26
+  access_notes: The EEA summary ignores dates and aggregation, so it cannot establish a filtered export's completeness. The operator cap is not an estimate of the response size.
+  limitations:
+    - The summary endpoint does not apply the date and aggregation filters used by the download endpoint.
+    - Source validity and verification flags are retained; the requested extract is not proof of complete monitoring coverage.
+    - Raw Value includes -9999 values; confirm their flag semantics before treating values as physical measurements.
+  distribution:
+    url: https://eeadmz1-downloads-api-appservice.azurewebsites.net/ParquetFile/dynamic
+    filename: EEA_E1a_Roma_NO2_20240101.zip
+    format: zip
+    authentication: none
+    subset: Verified E1a, IT / Roma, NO2, hourly, 2024-01-01T00:00:00Z to 2024-01-02T00:00:00Z (request filters)
+    filtered_export:
+      summary_url: https://eeadmz1-downloads-api-appservice.azurewebsites.net/DownloadSummary
+      max_bytes: 25000000
+      parameters:
+        countries: [IT]
+        cities: [Roma]
+        pollutants: [NO2]
+        dataset: 2
+        dateTimeStart: "2024-01-01T00:00:00Z"
+        dateTimeEnd: "2024-01-02T00:00:00Z"
+        aggregationType: hour
+        compress: true
+- id: eea-waterbase-quality-icm
+  name: Waterbase - Water Quality ICM
+  publisher: European Environment Agency
+  landing_page: https://www.eea.europa.eu/en/datahub/datahubitem-view/fbf3717c-cd7b-4785-933a-d0cf510542e1
+  documentation_url: https://dd.eionet.europa.eu/datasets/3363
+  domain: water
+  dataset_type: observed measurements and aggregates
+  formats: [CSV, SQLite]
+  access_status: documented
+  access_notes: Check that the selected Italy extract corresponds to the 2026 release rather than stale Discodata tables.
+- id: eea-industrial-reporting
+  name: Industrial Reporting under IED and E-PRTR
+  publisher: European Environment Agency
+  landing_page: https://www.eea.europa.eu/en/datahub/datahubitem-view/9405f714-8015-4b5b-a63c-280b82861b3d
+  documentation_url: https://sdi.eea.europa.eu/catalogue/api/records/657ac3cb-affa-4295-a4a9-27b4f539adab/attachments/EEA_Industrial_Reporting_Metadata_v16.pdf
+  domain: industrial
+  dataset_type: declared emissions and administrative records
+  formats: [CSV, XLSX, GeoPackage, GDB]
+  access_status: documented
+  access_notes: Verify Italy filtering separately for registry entities and releases.
+- id: ispra-mosaico
+  name: MOSAICO — Banca dati nazionale per i siti contaminati
+  publisher: ISPRA
+  landing_page: https://mosaicositicontaminati.isprambiente.it/
+  documentation_url: https://mosaicositicontaminati.isprambiente.it/docs/MOSAICO-Dataset2024-per-visualizzatore-pubblico1.0.pdf
+  domain: soil
+  matrix: soil, groundwater and remediation procedures
+  dataset_type: administrative records
+  geographic_coverage: Procedure-point layer for Italy in the public MOSAICO WFS release
+  temporal_coverage: Dataset updated to 2024-01-01 according to ISPRA's 2024 publication document
+  formats: [WFS, GeoJSON, WMS]
+  license: CC-BY-4.0
+  attribution: ISPRA — MOSAICO, Procedimenti_anno_2024, https://mosaicositicontaminati.isprambiente.it/
+  access_status: verified_wfs
+  last_verified: 2026-12-26
+  human_review_required: true
+  access_notes: CSW record ispra_rm:mosaico01-MD lists the WFS. License is from ISPRA's site-wide legal notice; the CSW record has no explicit licence field.
+  limitations:
+    - A remediation procedure is not proof that a site is contaminated.
+    - ISPRA states that MOSAICO coverage is not territorially homogeneous; verify current release completeness.
+    - GeoJSON coordinates are requested in EPSG:32632 (UTM zone 32N), not longitude/latitude.
+  distribution:
+    url: https://sgi3.isprambiente.it/geoserver_api/MOSAICO24/Procedimenti_anno_2024/ows?service=WFS&version=2.0.0&request=GetFeature&typeNames=MOSAICO24%3AProcedimenti_anno_2024&outputFormat=application%2Fjson&srsName=EPSG%3A32632
+    filename: MOSAICO_Procedimenti_anno_2024.geojson
+    format: geojson
+    crs: EPSG:32632
+    authentication: none
+    subset: WFS layer MOSAICO24:Procedimenti_anno_2024; all returned features, GeoJSON, srsName EPSG:32632
+- id: wise-drinking-water-legacy-it
+  name: Drinking Water Directive - Italy 2014–2016 delivery
+  publisher: Eionet
+  landing_page: https://rod.eionet.europa.eu/obligations/171/deliveries
+  documentation_url: https://dd.eionet.europa.eu/datasets/3156
+  domain: water
+  matrix: drinking water
+  access_status: documented
+  access_notes: Reporting delivery under Directive 98/83/EC; verify available data files and reuse terms.
+- id: wise-drinking-water-recast-it
+  name: Drinking Water Directive recast - Italian reporting
+  documentation_url: https://eur-lex.europa.eu/eli/dir/2020/2184
+  domain: water
+  matrix: drinking water
+  access_status: discovered
+  access_notes: Public Italian dataset and distribution unverified.

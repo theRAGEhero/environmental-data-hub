@@ -1,0 +1,34 @@
+# Discovery checklist; no regional dataset availability is asserted.
+domains_to_search:
+  - air quality
+  - surface water
+  - groundwater
+  - soil contamination and remediation
+  - industrial emissions
+  - wastewater
+  - drinking water
+  - pesticides and PFAS
+regions:
+  Abruzzo: {status: pending}
+  Basilicata: {status: pending}
+  Calabria: {status: pending}
+  Campania: {status: pending}
+  Emilia-Romagna: {status: pending}
+  Friuli-Venezia Giulia: {status: pending}
+  Lazio: {status: pending}
+  Liguria: {status: pending}
+  Lombardia: {status: pending}
+  Marche: {status: pending}
+  Molise: {status: pending}
+  Piemonte: {status: pending}
+  Puglia: {status: pending}
+  Sardegna: {status: pending}
+  Sicilia: {status: pending}
+  Toscana: {status: pending}
+  Trentino-Alto Adige/Südtirol: {status: pending}
+  Umbria: {status: pending}
+  Valle d'Aosta/Vallée d'Aoste: {status: pending}
+  Veneto: {status: pending}
+autonomous_provinces:
+  Bolzano/Bozen: {status: pending}
+  Trento: {status: pending}
