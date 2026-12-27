@@ -150,7 +150,10 @@ hosts redirect to a temporary-unavailability page.
   pages are reachable, but discomap ArcGIS services and related EEA SDI/discodata
   endpoints returned HTTP 403/503; legacy Eionet drinking-water deliveries
   returned 503; EEA industrial portal/dataset endpoints returned 503 or 403.
-  AcquePulite confirms the industrial dataset requires a browser-generated blob.
+  Rechecked 2026-12-27: `discodata.eea.europa.eu`, SDI data endpoints and the
+  industrial dataset endpoint returned 503; WISE and IED discomap ArcGIS
+  endpoints returned 403. AcquePulite confirms the industrial dataset requires
+  a browser-generated blob.
 - **EEA Water Directives pages:** three water.europa.eu directive candidates
   returned HTTP 502 in this environment; EEA contaminated-sites topic returned
   HTTP 404; CAMS dataset pages returned 404 (landing portal may have moved).
