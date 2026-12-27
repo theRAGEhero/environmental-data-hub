@@ -1,6 +1,6 @@
 # Italian regional environmental coverage matrix
 
-Generated 2026-12-26 by `scripts/regional_matrix.py`.
+Generated 2026-12-27 by `scripts/regional_matrix.py`.
 This is a coverage/status matrix, not a claim of complete regional source
 availability. National-only cells are explicitly distinguished from
 acquired regional sources.
@@ -9,11 +9,11 @@ acquired regional sources.
 
 | Entity | Portal probe | air_quality | rivers_lakes | groundwater | drinking_water | soil_contamination | industrial_emissions | wastewater | pfas | pesticides | contaminated_sites |
 |---|---|---|---|---|---|---|---|---|---|---|---|
-| Lombardia | 200 | national_source_only | acquired_historical_measurements | not_assessed | blocked_or_unverified_national | national_source_only | blocked_national_source | not_assessed | not_assessed | not_assessed | national_source_only |
+| Lombardia | 200 | national_source_only | acquired_historical_measurements | acquired_measurements | blocked_or_unverified_national | national_source_only | acquired_facility_register | not_assessed | not_assessed | not_assessed | national_source_only |
 | Piemonte | 200 | national_source_only | verified_endpoint_license_unresolved | not_assessed | blocked_or_unverified_national | national_source_only | blocked_national_source | not_assessed | not_assessed | not_assessed | national_source_only |
 | Veneto | 200 | national_source_only | acquired_classification_and_measurements | acquired_classification | blocked_or_unverified_national | national_source_only | blocked_national_source | acquired_wastewater_register | acquired_measurements | acquired_measurements | national_source_only |
 | Trentino-Alto Adige/Südtirol | 200 | national_source_only | lead_only | not_assessed | blocked_or_unverified_national | national_source_only | blocked_national_source | not_assessed | not_assessed | not_assessed | national_source_only |
-| Friuli-Venezia Giulia | 200 | national_source_only | reachable_official_html_tables | not_assessed | blocked_or_unverified_national | national_source_only | blocked_national_source | not_assessed | not_assessed | not_assessed | national_source_only |
+| Friuli-Venezia Giulia | 200 | acquired_measurements | acquired_measurements | acquired_measurements | blocked_or_unverified_national | national_source_only | acquired_facility_register | not_assessed | not_assessed | not_assessed | national_source_only |
 | Liguria | request_failed | national_source_only | lead_only | not_assessed | blocked_or_unverified_national | national_source_only | blocked_national_source | not_assessed | not_assessed | not_assessed | national_source_only |
 | Emilia-Romagna | 200 | national_source_only | blocked_source_url_404 | not_assessed | blocked_or_unverified_national | national_source_only | blocked_national_source | not_assessed | not_assessed | not_assessed | national_source_only |
 | Toscana | 200 | national_source_only | blocked_source_url_404 | not_assessed | blocked_or_unverified_national | national_source_only | blocked_national_source | not_assessed | not_assessed | not_assessed | national_source_only |
@@ -40,7 +40,7 @@ acquired regional sources.
 | Piemonte | ARPA Piemonte | verified_endpoint_license_unresolved | https://www.dati.piemonte.it | arpa-piemonte-classificazione-acqua | ArcGIS classification endpoint returns 596 features; explicit licence unresolved; not acquired. |
 | Veneto | ARPA Veneto (ARPAV) | acquired_classification_and_measurements | https://www.arpa.veneto.it | arpa-veneto-limeco, arpa-veneto-fiumi-pesticidi, arpa-veneto-laghi-pesticidi | LIMeco indicator plus 2010–2025 river and lake pesticide series; LIMeco is not full ecological status. |
 | Trentino-Alto Adige/Südtirol | APPA Trento and APPA Bolzano | lead_only | https://www.appa.tn.it | - | AcquePulite lists two provincial agencies and PDF/CSV reports; not independently verified. |
-| Friuli-Venezia Giulia | ARPA FVG | reachable_official_html_tables | https://www.arpa.fvg.it | - | Official classification tables reachable; HTML tables not yet acquired; licence page linked. |
+| Friuli-Venezia Giulia | ARPA FVG | acquired_measurements | https://www.arpa.fvg.it | arpa-fvg-acque-superficiali-interne | Inland surface-water classification monitoring data; plus bathing-water and sediment datasets outside this cell taxonomy. |
 | Liguria | ARPAL | lead_only | https://www.arpalge.net | - | AcquePulite reports PDF reports and no structured API; not verified. |
 | Emilia-Romagna | ARPAE | blocked_source_url_404 | https://dati.arpae.it | - | Cited dataset URL returns 404; local adapter snapshot absent and stale according to upstream README. |
 | Toscana | ARPAT | blocked_source_url_404 | https://dati.toscana.it | - | Four cited basin CSV URLs return 404; update needed before acquisition. |
@@ -64,12 +64,18 @@ acquired regional sources.
 | Entity | Domain | Status | Dataset refs | Notes |
 |---|---|---|---|---|
 | Lombardia | rivers_lakes | acquired_historical_measurements | arpa-lombardia-acque-superficiali | Acquired series ends 2016; historical measurements only, no current WFD classification. |
+| Lombardia | groundwater | acquired_measurements | arpa-lombardia-acque-sotterranee-qualita-2013, arpa-lombardia-acque-sotterranee-analitico | Historical 2013 analytical values and long-format groundwater analytical data; not current status. |
+| Lombardia | industrial_emissions | acquired_facility_register | arpa-lombardia-catasto-impianti-rifiuti | Georeferenced waste-facility register; not emission measurements. |
 | Piemonte | rivers_lakes | verified_endpoint_license_unresolved | arpa-piemonte-classificazione-acqua | ArcGIS classification endpoint returns 596 features; explicit licence unresolved; not acquired. |
 | Veneto | rivers_lakes | acquired_classification_and_measurements | arpa-veneto-limeco, arpa-veneto-fiumi-pesticidi, arpa-veneto-laghi-pesticidi | LIMeco indicator plus 2010–2025 river and lake pesticide series; LIMeco is not full ecological status. |
 | Veneto | groundwater | acquired_classification | arpa-veneto-acque-sotterranee-qualita-chimica-2025 | 2025 chemical-quality release; preserve ARPAV classes and exceedance parameters. |
 | Veneto | wastewater | acquired_wastewater_register | arpa-veneto-depuratori-acque-reflue-urbane | January 2024 public treatment-plant register under CC BY 3.0; not treatment performance. |
 | Veneto | pfas | acquired_measurements | arpa-veneto-pfas-acque-prelevate | 2013–2026 water-sample PFAS ODS; mixed matrices, compounds, units and qualifiers. |
 | Veneto | pesticides | acquired_measurements | arpa-veneto-fiumi-pesticidi, arpa-veneto-laghi-pesticidi | River/lake pesticide series 2010–2025; river file includes 47,151 all-empty rows. |
+| Friuli-Venezia Giulia | air_quality | acquired_measurements | arpa-fvg-aria-no2, arpa-fvg-aria-pm10 | NO2 maximum hourly averages and PM10 daily averages; other pollutants not yet acquired. |
+| Friuli-Venezia Giulia | rivers_lakes | acquired_measurements | arpa-fvg-acque-superficiali-interne | Inland surface-water classification monitoring data; plus bathing-water and sediment datasets outside this cell taxonomy. |
+| Friuli-Venezia Giulia | groundwater | acquired_measurements | arpa-fvg-acque-sotterranee | Groundwater classification monitoring data in long format. |
+| Friuli-Venezia Giulia | industrial_emissions | acquired_facility_register | fvg-impianti-trattamento-rifiuti-2020 | 2020 active waste-treatment facility census; not emission measurements. |
 | Lazio | air_quality | acquired_station_metadata | arpa-lazio-rete-monitoraggio-aria-2024 | 54-station registry only; no pollutant concentration time series acquired. |
 | Lazio | rivers_lakes | acquired_classification | arpa-lazio-fiumi-2021-2023, arpa-lazio-laghi-2021-2023, arpa-lazio-marino-costieri-2021-2023, arpa-lazio-acque-transizione-2021-2023 | Provisional 2021–2023 WFD river, lake, coastal and transitional classifications. |
 | Lazio | groundwater | acquired_classification | arpa-lazio-acque-sotterranee-2021-2023 | Provisional 2021–2023 groundwater chemical status; 209 rows incl. 13 all-null rows, labels include ND. |
@@ -79,6 +85,6 @@ acquired regional sources.
 
 - `air_quality`: national bounded EEA E1a extract acquired for seven pollutants (January 2024); only Lazio station metadata acquired regionally, no regional pollutant time series.
 - `contaminated_sites` / `soil_contamination`: national ISPRA MOSAICO remediation-procedure layer acquired; procedures are not confirmed contamination and territorial coverage is non-homogeneous.
-- `industrial_emissions`: EEA industrial reporting is documented but EEA endpoints returned 403/503; regional industrial sources not assessed.
+- `industrial_emissions`: EEA industrial reporting is documented but EEA endpoints returned 403/503; regional sources are waste-facility registers only, not emission measurements.
 - `drinking_water`: legacy WISE drinking-water endpoint returned 503 and recast Italian reporting is unverified; Veneto drinking-water leads are not assessed, while Lazio has 2024 radioactivity measurements only.
-- `groundwater`, `wastewater`, `pfas`, `pesticides`: only Veneto/Lazio regional sources listed above are acquired; other regions remain not assessed in this pass.
+- `groundwater`, `wastewater`, `pfas`, `pesticides`: only regional sources listed above are acquired; other regions remain not assessed in this pass.

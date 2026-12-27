@@ -18,7 +18,7 @@ from .storage import check_space, digest, now, read_json, snapshots, write_json
 TIMEOUT = (15, 60)
 HTTP_METADATA = ("Content-Type", "Content-Length", "Content-Disposition", "ETag", "Last-Modified", "Content-MD5")
 MAGIC = {"zip": b"PK\x03\x04", "xlsx": b"PK\x03\x04", "ods": b"PK\x03\x04", "parquet": b"PAR1",
-         "sqlite": b"SQLite format 3\0", "gpkg": b"SQLite format 3\0"}
+         "xls": b"\xd0\xcf\x11\xe0", "sqlite": b"SQLite format 3\0", "gpkg": b"SQLite format 3\0"}
 LOGICAL_CONTENT_DIGEST_VERSION = 2
 
 
@@ -156,6 +156,10 @@ def validate_payload(path: Path, distribution: Distribution) -> None:
         with zipfile.ZipFile(path) as archive:
             if not any(member.file_size for member in archive.infolist() if not member.is_dir()):
                 raise ValueError("archive has no non-empty files")
+    if distribution.format == "xls":
+        # Legacy binary spreadsheet; acquisition is allowed but profiling is unsupported.
+        if not prefix.startswith(MAGIC["xls"]):
+            raise ValueError("payload does not match expected xls signature")
     if distribution.publisher_md5 and digest(path, "md5") != distribution.publisher_md5:
         raise ValueError("publisher MD5 mismatch")
 

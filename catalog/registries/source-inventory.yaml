@@ -1,7 +1,7 @@
-generated_on: '2026-12-26'
+generated_on: '2026-12-27'
 method: Bounded GET probe of catalogued or candidate official landing pages; max 1.5
   MB body inspected; no dataset download; at most 2 attempts for 403/503.
-total_catalogue_entries: 64
+total_catalogue_entries: 75
 entries:
 - id: eea-air-quality-portal
   name: European Air Quality Portal
@@ -18,7 +18,7 @@ entries:
     status: 200
     final_url: https://www.eea.europa.eu/en/datahub/datahubitem-view/778ef9f5-6293-4846-badd-56a29c70880d
     content_type: text/html; charset=utf-8
-    content_length: '1083550'
+    content_length: null
     title: Air Quality download service
     links:
     - https://sdi.eea.europa.eu/catalogue/datahub/api/records/fe809728-9cec-41c0-a9be-3a8f04600974/formatters/xsl-view?output=pdf&language=eng&approved=true
@@ -40,9 +40,9 @@ entries:
     - ', "description": "©: contains modified Copernicus Sentinel data (2018), processed
       by ESA, CC BY-SA 3.0 IGO", "effective": "1969-12-30T22:00:00+00:00", "end":
       null, "getObjSize": "4'
-    bytes_inspected: 720896
+    bytes_inspected: 709947
     outcome: reachable
-  checked_on: '2026-12-26'
+  checked_on: '2026-12-27'
 - id: eea-waterbase-emissions
   name: Waterbase Emissions
   publisher: European Environment Agency
@@ -67,15 +67,13 @@ entries:
   candidate_source: manual_candidate
   probe:
     url: https://water.europa.eu/freshwater/europe-freshwater/water-framework-directive
-    attempts: 2
-    error: 'ReadTimeout: HTTPSConnectionPool(host=''water.europa.eu'', port=443):
-      Read timed out. (read timeout=12)'
+    attempts: 1
     status: 502
     final_url: https://water.europa.eu/freshwater/europe-freshwater/water-framework-directive
     content_type: text/html
     content_length: '150'
     outcome: http_502
-  checked_on: '2026-12-26'
+  checked_on: '2026-12-27'
 - id: wise-bathing-water
   name: WISE Bathing Water Directive
   publisher: European Environment Agency
@@ -93,7 +91,7 @@ entries:
     content_type: text/html
     content_length: '150'
     outcome: http_502
-  checked_on: '2026-12-26'
+  checked_on: '2026-12-27'
 - id: eea-urban-wastewater
   name: Urban Waste Water Treatment Directive datasets
   publisher: European Environment Agency
@@ -111,7 +109,7 @@ entries:
     content_type: text/html
     content_length: '150'
     outcome: http_502
-  checked_on: '2026-12-26'
+  checked_on: '2026-12-27'
 - id: eea-contaminated-sites
   name: EEA contaminated sites datasets
   publisher: European Environment Agency
@@ -129,7 +127,7 @@ entries:
     content_type: text/html; charset=utf-8
     content_length: null
     outcome: http_404
-  checked_on: '2026-12-26'
+  checked_on: '2026-12-27'
 - id: ispra-sintai
   name: SINTAI
   publisher: ISPRA
@@ -154,7 +152,7 @@ entries:
     - ="menu-label" onclick="toggleSubMenu(this)"> Evento 15 dicembre 2023
     bytes_inspected: 66946
     outcome: reachable
-  checked_on: '2026-12-26'
+  checked_on: '2026-12-27'
 - id: ispra-sin
   name: Sites of National Interest
   publisher: null
@@ -178,7 +176,7 @@ entries:
     license_hints: []
     bytes_inspected: 37233
     outcome: reachable
-  checked_on: '2026-12-26'
+  checked_on: '2026-12-27'
 - id: ispra-atmospheric-inventory
   name: National atmospheric emissions inventory
   publisher: ISPRA
@@ -196,7 +194,7 @@ entries:
       NameResolutionError("HTTPSConnection(host=''www.sinanet.isprambiente.it'', port=443):
       Fa'
     outcome: request_failed
-  checked_on: '2026-12-26'
+  checked_on: '2026-12-27'
 - id: ispra-environmental-indicators
   name: Environmental indicators database
   publisher: ISPRA
@@ -211,9 +209,9 @@ entries:
     attempts: 2
     error: 'ConnectTimeout: HTTPSConnectionPool(host=''annuario.isprambiente.it'',
       port=443): Max retries exceeded with url: / (Caused by ConnectTimeoutError(<HTTPSConnection(host=''annuario.isprambiente.it'',
-      port=443) at 0x71858b537110>, ''Connection '
+      port=443) at 0x7bec42a816d0>, ''Connection '
     outcome: request_failed
-  checked_on: '2026-12-26'
+  checked_on: '2026-12-27'
 - id: ispra-waste-registry
   name: National waste registry
   publisher: ISPRA
@@ -241,7 +239,7 @@ entries:
       Eubea
     bytes_inspected: 703832
     outcome: reachable
-  checked_on: '2026-12-26'
+  checked_on: '2026-12-27'
 - id: snpa-soil-consumption
   name: National soil consumption datasets
   publisher: SNPA
@@ -265,7 +263,7 @@ entries:
     license_hints: []
     bytes_inspected: 174861
     outcome: reachable
-  checked_on: '2026-12-26'
+  checked_on: '2026-12-27'
 - id: ispra-land-cover
   name: ISPRA land cover datasets
   publisher: ISPRA
@@ -283,7 +281,7 @@ entries:
     content_type: application/json
     content_length: '26'
     outcome: http_404
-  checked_on: '2026-12-26'
+  checked_on: '2026-12-27'
 - id: ispra-pesticides-in-water
   name: Pesticides in water monitoring
   publisher: ISPRA
@@ -307,7 +305,7 @@ entries:
     license_hints: []
     bytes_inspected: 50084
     outcome: reachable
-  checked_on: '2026-12-26'
+  checked_on: '2026-12-27'
 - id: ispra-pfas
   name: PFAS monitoring
   publisher: ISPRA
@@ -337,7 +335,7 @@ entries:
       port=443): Max retries exceeded with url: / (Caused by NameResolutionError("HTTPSConnection(host=''www.sinanet.isprambiente.it'',
       port=443): Failed to resolve ''www.si'
     outcome: request_failed
-  checked_on: '2026-12-26'
+  checked_on: '2026-12-27'
 - id: ispra-geographic-services
   name: ISPRA geographical services and metadata catalogues
   publisher: ISPRA
@@ -360,9 +358,9 @@ entries:
     - https://js.arcgis.com/3.12/esri/css/esri.css
     - https://js.arcgis.com/3.13/
     license_hints: []
-    bytes_inspected: 23085
+    bytes_inspected: 23081
     outcome: reachable
-  checked_on: '2026-12-26'
+  checked_on: '2026-12-27'
 - id: cams-european-air-quality-reanalyses
   name: CAMS European air quality reanalyses
   publisher: Copernicus
@@ -380,7 +378,7 @@ entries:
     content_type: text/html; charset=utf-8
     content_length: '40104'
     outcome: http_404
-  checked_on: '2026-12-26'
+  checked_on: '2026-12-27'
 - id: cams-european-air-quality-forecasts
   name: CAMS European air quality forecasts
   publisher: Copernicus
@@ -398,7 +396,7 @@ entries:
     content_type: text/html; charset=utf-8
     content_length: '40103'
     outcome: http_404
-  checked_on: '2026-12-26'
+  checked_on: '2026-12-27'
 - id: sentinel-5p-atmosphere
   name: Sentinel-5P atmospheric products
   publisher: Copernicus
@@ -423,7 +421,7 @@ entries:
       processed by ESA, CC BY-SA 3.0 IGO <div
     bytes_inspected: 85210
     outcome: reachable
-  checked_on: '2026-12-26'
+  checked_on: '2026-12-27'
 - id: copernicus-corine
   name: CORINE Land Cover
   publisher: Copernicus
@@ -439,7 +437,7 @@ entries:
     status: 200
     final_url: https://land.copernicus.eu/en/products/corine-land-cover
     content_type: text/html; charset=utf-8
-    content_length: '1285526'
+    content_length: '1285458'
     title: CORINE Land Cover — Copernicus Land Monitoring Service
     links:
     - https://land.copernicus.eu/en/dataset-catalog
@@ -454,7 +452,7 @@ entries:
       use under the Unsplash license: https:\u002F\u002Funsplash.com\u002Fphotos\u002F37rhaUU3U1A","hasLocati'
     bytes_inspected: 720896
     outcome: reachable
-  checked_on: '2026-12-26'
+  checked_on: '2026-12-27'
 - id: copernicus-urban-atlas
   name: Urban Atlas
   publisher: Copernicus
@@ -484,7 +482,7 @@ entries:
       use under the Unsplash license: https:\u002F\u002Funsplash.com\u002Fphotos\u002F37rhaUU3U1A","hasLocati'
     bytes_inspected: 720896
     outcome: reachable
-  checked_on: '2026-12-26'
+  checked_on: '2026-12-27'
 - id: copernicus-high-resolution-layers
   name: High Resolution Layers
   publisher: Copernicus
@@ -515,7 +513,7 @@ entries:
       use under the Unsplash license: https:\u002F\u002Funsplash.com\u002Fphotos\u002F37rhaUU3U1A","hasLocati'
     bytes_inspected: 720896
     outcome: reachable
-  checked_on: '2026-12-26'
+  checked_on: '2026-12-27'
 - id: copernicus-imperviousness
   name: Copernicus Imperviousness
   publisher: Copernicus
@@ -546,7 +544,7 @@ entries:
       use under the Unsplash license: https:\u002F\u002Funsplash.com\u002Fphotos\u002F37rhaUU3U1A","hasLocati'
     bytes_inspected: 720896
     outcome: reachable
-  checked_on: '2026-12-26'
+  checked_on: '2026-12-27'
 - id: jrc-lucas-soil
   name: LUCAS Soil
   publisher: European Commission Joint Research Centre
@@ -568,7 +566,7 @@ entries:
     license_hints: []
     bytes_inspected: 102751
     outcome: reachable
-  checked_on: '2026-12-26'
+  checked_on: '2026-12-27'
 - id: jrc-lucas-topsoil
   name: LUCAS Topsoil
   publisher: European Commission Joint Research Centre
@@ -590,7 +588,7 @@ entries:
     license_hints: []
     bytes_inspected: 102751
     outcome: reachable
-  checked_on: '2026-12-26'
+  checked_on: '2026-12-27'
 - id: jrc-esdac
   name: European Soil Data Centre datasets
   publisher: European Commission Joint Research Centre
@@ -612,7 +610,7 @@ entries:
     license_hints: []
     bytes_inspected: 102751
     outcome: reachable
-  checked_on: '2026-12-26'
+  checked_on: '2026-12-27'
 - id: jrc-heavy-metals-soil
   name: Heavy metals in European soils
   publisher: European Commission Joint Research Centre
@@ -634,7 +632,7 @@ entries:
     license_hints: []
     bytes_inspected: 102751
     outcome: reachable
-  checked_on: '2026-12-26'
+  checked_on: '2026-12-27'
 - id: ec-nitrate-vulnerable-zones
   name: Nitrate Vulnerable Zones
   publisher: null
@@ -650,7 +648,7 @@ entries:
     status: 200
     final_url: https://environment.ec.europa.eu/topics/water/nitrates_en
     content_type: text/html; charset=utf-8
-    content_length: '82647'
+    content_length: null
     title: Nitrates - Environment - European Commission
     links: []
     license_hints:
@@ -658,9 +656,9 @@ entries:
       name="form_i
     - r7m3hwxscc0m" type="hidden" name="form_build_id" value="form-SJARn4dvHPIzCysjkLcSYwcefiBmvOWr7m3HWxSCC0M"
       /> </di
-    bytes_inspected: 82647
+    bytes_inspected: 96459
     outcome: reachable
-  checked_on: '2026-12-26'
+  checked_on: '2026-12-27'
 - id: efsa-pesticides-eu
   name: European pesticide residue monitoring datasets
   publisher: EFSA
@@ -683,7 +681,7 @@ entries:
     license_hints: []
     bytes_inspected: 22363
     outcome: reachable
-  checked_on: '2026-12-26'
+  checked_on: '2026-12-27'
 - id: efsa-chemical-contaminants
   name: Chemical contaminants in food and feed
   publisher: EFSA
@@ -699,9 +697,9 @@ entries:
     status: 429
     final_url: https://www.efsa.europa.eu/en/data/data-standards
     content_type: null
-    content_length: '40642'
+    content_length: '40646'
     outcome: http_429
-  checked_on: '2026-12-26'
+  checked_on: '2026-12-27'
 - id: efsa-heavy-metals
   name: Heavy metals in food
   publisher: EFSA
@@ -717,9 +715,9 @@ entries:
     status: 429
     final_url: https://www.efsa.europa.eu/en/data/data-standards
     content_type: null
-    content_length: '40642'
+    content_length: '40646'
     outcome: http_429
-  checked_on: '2026-12-26'
+  checked_on: '2026-12-27'
 - id: iss-antea
   name: AnTeA drinking water information system
   publisher: ISS
@@ -749,7 +747,7 @@ entries:
       * SPDX-License-Identifier: LGPL-2.1-or-later OR LicenseRef-Liferay-DXP-EULA-2.0.0-2023-06'
     bytes_inspected: 242824
     outcome: reachable
-  checked_on: '2026-12-26'
+  checked_on: '2026-12-27'
 - id: health-drinking-water
   name: Ministry of Health drinking water datasets
   publisher: Italian Ministry of Health
@@ -769,9 +767,9 @@ entries:
     title: Gcore
     links: []
     license_hints: []
-    bytes_inspected: 12830
+    bytes_inspected: 12829
     outcome: reachable
-  checked_on: '2026-12-26'
+  checked_on: '2026-12-27'
 - id: health-bathing-water
   name: Ministry of Health bathing water datasets
   publisher: Italian Ministry of Health
@@ -793,7 +791,7 @@ entries:
     license_hints: []
     bytes_inspected: 12829
     outcome: reachable
-  checked_on: '2026-12-26'
+  checked_on: '2026-12-27'
 - id: health-recalls
   name: Food safety notices and product recalls
   publisher: Italian Ministry of Health
@@ -813,9 +811,9 @@ entries:
     title: Gcore
     links: []
     license_hints: []
-    bytes_inspected: 12830
+    bytes_inspected: 12829
     outcome: reachable
-  checked_on: '2026-12-26'
+  checked_on: '2026-12-27'
 - id: grins-aqclim
   name: GRINS_AQCLIM
   publisher: null
@@ -839,7 +837,7 @@ entries:
     license_hints: []
     bytes_inspected: 174861
     outcome: reachable
-  checked_on: '2026-12-26'
+  checked_on: '2026-12-27'
 - id: openaq-observations
   name: OpenAQ observations
   publisher: OpenAQ
@@ -862,7 +860,7 @@ entries:
     license_hints: []
     bytes_inspected: 41680
     outcome: reachable
-  checked_on: '2026-12-26'
+  checked_on: '2026-12-27'
 - id: inemar-emissions
   name: INEMAR regional emission inventories
   publisher: null
@@ -879,7 +877,7 @@ entries:
       Max retries exceeded with url: / (Caused by NameResolutionError("HTTPSConnection(host=''www.inemar.eu'',
       port=443): Failed to resolve ''www.inemar.eu'' ([Errno -3] Tempora'
     outcome: request_failed
-  checked_on: '2026-12-26'
+  checked_on: '2026-12-27'
 - id: istat-boundaries
   name: ISTAT official administrative boundaries
   publisher: ISTAT
@@ -911,7 +909,7 @@ entries:
     license_hints: []
     bytes_inspected: 132803
     outcome: reachable
-  checked_on: '2026-12-26'
+  checked_on: '2026-12-27'
 - id: official-hydrography
   name: Official hydrographical networks
   publisher: null
@@ -929,7 +927,7 @@ entries:
     content_type: text/html
     content_length: '1233'
     outcome: http_403
-  checked_on: '2026-12-26'
+  checked_on: '2026-12-27'
 - id: eea-air-quality-it-2024-01
   name: EEA Air Quality E1a — Italy, all main pollutants, January 2024
   publisher: European Environment Agency
@@ -969,7 +967,7 @@ entries:
       null, "getObjSize": "4'
     bytes_inspected: 720896
     outcome: reachable
-  checked_on: '2026-12-26'
+  checked_on: '2026-12-27'
 - id: arpa-veneto-limeco
   name: ARPA Veneto — LIMeco historical series for surface water bodies
   publisher: ARPA Veneto
@@ -1011,7 +1009,7 @@ entries:
       Attribuzione 4.0 Tipo di file CSV</
     bytes_inspected: 242984
     outcome: reachable
-  checked_on: '2026-12-26'
+  checked_on: '2026-12-27'
 - id: arpa-lazio-fiumi-2021-2023
   name: ARPA Lazio — ecological and chemical status of river water bodies 2021–2023
   publisher: ARPA Lazio
@@ -1047,7 +1045,7 @@ entries:
     - 'Licenza: Creative Commons Attribuzione <!-- PER APPROVAZIONE'
     bytes_inspected: 38407
     outcome: reachable
-  checked_on: '2026-12-26'
+  checked_on: '2026-12-27'
 - id: arpa-lombardia-acque-superficiali
   name: ARPA Lombardia — analytical data from the surface-water quality monitoring
     network
@@ -1088,7 +1086,7 @@ entries:
       le Condizioni d'Uso"},
     bytes_inspected: 657877
     outcome: reachable
-  checked_on: '2026-12-26'
+  checked_on: '2026-12-27'
 - id: arpa-piemonte-classificazione-acqua
   name: ARPA Piemonte — ecological and chemical classification of water bodies (Po
     basin)
@@ -1111,7 +1109,7 @@ entries:
     license_hints: []
     bytes_inspected: 6707
     outcome: reachable
-  checked_on: '2026-12-26'
+  checked_on: '2026-12-27'
 - id: efsa-pesticides-it
   name: Italian results from the monitoring of pesticide residues in food
   publisher: Italian Ministry of Health (via EFSA Knowledge Junction on Zenodo)
@@ -1147,7 +1145,7 @@ entries:
       is appropriately cre'
     bytes_inspected: 124257
     outcome: reachable
-  checked_on: '2026-12-26'
+  checked_on: '2026-12-27'
 - id: eea-air-quality
   name: Air Quality download service
   publisher: European Environment Agency
@@ -1187,7 +1185,7 @@ entries:
       null, "getObjSize": "4'
     bytes_inspected: 720896
     outcome: reachable
-  checked_on: '2026-12-26'
+  checked_on: '2026-12-27'
 - id: eea-waterbase-quality-icm
   name: Waterbase - Water Quality ICM
   publisher: European Environment Agency
@@ -1203,7 +1201,7 @@ entries:
     status: 200
     final_url: https://www.eea.europa.eu/en/datahub/datahubitem-view/fbf3717c-cd7b-4785-933a-d0cf510542e1
     content_type: text/html; charset=utf-8
-    content_length: '2861553'
+    content_length: null
     title: Waterbase - Water Quality ICM
     links:
     - https://sdi.eea.europa.eu/catalogue/datahub/api/records/82e194cc-2506-411c-b341-9eb50b6ad5e0/formatters/xsl-view?output=pdf&language=eng&approved=true
@@ -1220,9 +1218,9 @@ entries:
     - ', "description": "©: contains modified Copernicus Sentinel data (2018), processed
       by ESA, CC BY-SA 3.0 IGO", "effective": "1969-12-30T22:00:00+00:00", "end":
       null, "getObjSize": "4'
-    bytes_inspected: 720896
+    bytes_inspected: 726290
     outcome: reachable
-  checked_on: '2026-12-26'
+  checked_on: '2026-12-27'
 - id: eea-industrial-reporting
   name: Industrial Reporting under IED and E-PRTR
   publisher: European Environment Agency
@@ -1238,7 +1236,7 @@ entries:
     status: 200
     final_url: https://www.eea.europa.eu/en/datahub/datahubitem-view/9405f714-8015-4b5b-a63c-280b82861b3d
     content_type: text/html; charset=utf-8
-    content_length: '13237534'
+    content_length: '13237593'
     title: Industrial Reporting under the Industrial Emissions Directive 2010/75/EU
       and European Pollutant Release and Transfer Register Regulation (EC) No 166/2006
     links:
@@ -1264,7 +1262,7 @@ entries:
       null, "getObjSize": "4'
     bytes_inspected: 720896
     outcome: reachable
-  checked_on: '2026-12-26'
+  checked_on: '2026-12-27'
 - id: ispra-mosaico
   name: MOSAICO — Banca dati nazionale per i siti contaminati
   publisher: ISPRA
@@ -1286,7 +1284,7 @@ entries:
     license_hints: []
     bytes_inspected: 32945
     outcome: reachable
-  checked_on: '2026-12-26'
+  checked_on: '2026-12-27'
 - id: wise-drinking-water-legacy-it
   name: Drinking Water Directive - Italy 2014–2016 delivery
   publisher: Eionet
@@ -1304,7 +1302,7 @@ entries:
     content_type: text/html
     content_length: '187387'
     outcome: http_503
-  checked_on: '2026-12-26'
+  checked_on: '2026-12-27'
 - id: wise-drinking-water-recast-it
   name: Drinking Water Directive recast - Italian reporting
   publisher: null
@@ -1357,7 +1355,7 @@ entries:
       Attribuzione 4.0 <a href="https://creative
     bytes_inspected: 236945
     outcome: reachable
-  checked_on: '2026-12-26'
+  checked_on: '2026-12-27'
 - id: arpa-veneto-laghi-pesticidi
   name: ARPA Veneto — pesticides in lake water, historical series 2010–2025
   publisher: ARPA Veneto (ARPAV)
@@ -1397,7 +1395,7 @@ entries:
       Attribuzione 4.0 Tipo di file CSV</
     bytes_inspected: 238922
     outcome: reachable
-  checked_on: '2026-12-26'
+  checked_on: '2026-12-27'
 - id: arpa-veneto-acque-sotterranee-qualita-chimica-2025
   name: ARPA Veneto — chemical quality of groundwater monitoring points, 2025 release
   publisher: ARPA Veneto (ARPAV)
@@ -1437,7 +1435,7 @@ entries:
       Attribuzione 4.0 Tipo di file CSV</
     bytes_inspected: 238465
     outcome: reachable
-  checked_on: '2026-12-26'
+  checked_on: '2026-12-27'
 - id: arpa-veneto-pfas-acque-prelevate
   name: ARPA Veneto — PFAS concentrations in water samples, 2013–2026 release
   publisher: ARPA Veneto (ARPAV)
@@ -1477,7 +1475,7 @@ entries:
       Download<
     bytes_inspected: 244532
     outcome: reachable
-  checked_on: '2026-12-26'
+  checked_on: '2026-12-27'
 - id: arpa-veneto-depuratori-acque-reflue-urbane
   name: ARPA Veneto — public urban wastewater treatment plants register, January 2024
   publisher: ARPA Veneto (ARPAV)
@@ -1516,7 +1514,7 @@ entries:
     - view"> Dato Licenza Questo opera è distribuito con <span clas
     bytes_inspected: 239653
     outcome: reachable
-  checked_on: '2026-12-26'
+  checked_on: '2026-12-27'
 - id: arpa-lazio-rete-monitoraggio-aria-2024
   name: ARPA Lazio — air-quality monitoring network stations, 2024 resource
   publisher: ARPA Lazio
@@ -1551,7 +1549,7 @@ entries:
     - ss="loghi footer-loghi"> <a href="http://ww
     bytes_inspected: 42611
     outcome: reachable
-  checked_on: '2026-12-26'
+  checked_on: '2026-12-27'
 - id: arpa-lazio-laghi-2021-2023
   name: ARPA Lazio — ecological and chemical status of lake water bodies 2021–2023
   publisher: ARPA Lazio
@@ -1587,7 +1585,7 @@ entries:
     - 'Licenza: Creative Commons Attribuzione <!-- PER APPROVAZIONE'
     bytes_inspected: 37357
     outcome: reachable
-  checked_on: '2026-12-26'
+  checked_on: '2026-12-27'
 - id: arpa-lazio-marino-costieri-2021-2023
   name: ARPA Lazio — ecological and chemical status of coastal water bodies 2021–2023
   publisher: ARPA Lazio
@@ -1623,7 +1621,7 @@ entries:
     - 'Licenza: Creative Commons Attribuzione <!-- PER APPROVAZIONE'
     bytes_inspected: 38200
     outcome: reachable
-  checked_on: '2026-12-26'
+  checked_on: '2026-12-27'
 - id: arpa-lazio-acque-transizione-2021-2023
   name: ARPA Lazio — ecological and chemical status of transitional water bodies 2021–2023
   publisher: ARPA Lazio
@@ -1659,7 +1657,7 @@ entries:
     - 'Licenza: Creative Commons Attribuzione <!-- PER APPROVAZIONE'
     bytes_inspected: 38579
     outcome: reachable
-  checked_on: '2026-12-26'
+  checked_on: '2026-12-27'
 - id: arpa-lazio-radioattivita-acque-potabili-2024
   name: ARPA Lazio — radioactivity of drinking water, 2024
   publisher: ARPA Lazio
@@ -1694,7 +1692,7 @@ entries:
     - ss="loghi footer-loghi"> <a href="http://ww
     bytes_inspected: 47570
     outcome: reachable
-  checked_on: '2026-12-26'
+  checked_on: '2026-12-27'
 - id: arpa-lazio-acque-sotterranee-2021-2023
   name: ARPA Lazio — chemical status of groundwater bodies 2021–2023
   publisher: ARPA Lazio
@@ -1729,4 +1727,442 @@ entries:
     - 'Licenza: Creative Commons Attribuzione <!-- PER APPROVAZIONE'
     bytes_inspected: 37810
     outcome: reachable
-  checked_on: '2026-12-26'
+  checked_on: '2026-12-27'
+- id: arpa-fvg-aria-no2
+  name: ARPA FVG — nitrogen dioxide air-quality measurements
+  publisher: ARPA FVG (Friuli-Venezia Giulia)
+  domain: air
+  catalogue_access_status: verified_headers
+  catalogue_license: IODL-2.0
+  landing_page: https://www.dati.friuliveneziagiulia.it/d/ke9b-p6z2
+  probe_candidate: https://www.dati.friuliveneziagiulia.it/d/ke9b-p6z2
+  candidate_source: catalogue
+  probe:
+    url: https://www.dati.friuliveneziagiulia.it/d/ke9b-p6z2
+    attempts: 1
+    status: 200
+    final_url: https://www.dati.friuliveneziagiulia.it/Ambiente/Aria-Biossido-d-Azoto/ke9b-p6z2
+    content_type: text/html; charset=utf-8
+    content_length: null
+    title: Aria - Biossido d'Azoto | Open Data | Regione Autonoma Friuli Venezia Giulia
+    links:
+    - https://www.dati.friuliveneziagiulia.it/admin/assets
+    - https://www.dati.friuliveneziagiulia.it/socrata_site_chrome/themes/custom.css
+    - https://cdn.socrata.com/frontend/Y26/javascripts/build/style-packages/datasets-common.5bb64cd925af014ec899.css?2291a61b8b1f6adeaaac9a49a33e833a758ed691.91.1646688500
+    - https://www.dati.friuliveneziagiulia.it/Ambiente/Aria-Biossido-d-Azoto/ke9b-p6z2
+    - https://cdn.socrata.com/frontend/Y26/javascripts/build/style-packages/dataset-landing-page.501041b6c6358ed189d5.css?2291a61b8b1f6adeaaac9a49a33e833a758ed691.91.1646688500
+    - https://www.dati.friuliveneziagiulia.it/assets/E35B4298-1993-4487-8537-A3CC178866EA
+    - https://www.dati.friuliveneziagiulia.it/
+    - https://www.dati.friuliveneziagiulia.it/api/assets/FC6D75F7-9D6A-44E1-9623-B2F6C7D10CF3?logo-Barra-FVG.png
+    - https://www.dati.friuliveneziagiulia.it/browse
+    - https://opendata-lod.regione.fvg.it/lodview/
+    license_hints:
+    - Campo obbligatorio"},"group_function":{"date_day":"Giorno","date_month":"Mese","date_year":"Anno"},"licenses":{"nbogl":"Licenza
+      New Brunswick Open Government","no_license":"Nessuna
+    - ',"group_function":{"date_day":"Giorno","date_month":"Mese","date_year":"Anno"},"licenses":{"nbogl":"Licenza
+      New Brunswick Open Government","no_license":"Nessuna Licenza","see_terms'
+    - e_month":"Mese","date_year":"Anno"},"licenses":{"nbogl":"Licenza New Brunswick
+      Open Government","no_license":"Nessuna Licenza","see_terms_of_use":"Visualizza
+      le Condizioni d'Uso"},
+    bytes_inspected: 627749
+    outcome: reachable
+  checked_on: '2026-12-27'
+- id: arpa-fvg-aria-pm10
+  name: ARPA FVG — PM10 air-quality measurements
+  publisher: ARPA FVG (Friuli-Venezia Giulia)
+  domain: air
+  catalogue_access_status: verified_headers
+  catalogue_license: IODL-2.0
+  landing_page: https://www.dati.friuliveneziagiulia.it/d/qp5k-6pvm
+  probe_candidate: https://www.dati.friuliveneziagiulia.it/d/qp5k-6pvm
+  candidate_source: catalogue
+  probe:
+    url: https://www.dati.friuliveneziagiulia.it/d/qp5k-6pvm
+    attempts: 1
+    status: 200
+    final_url: https://www.dati.friuliveneziagiulia.it/Ambiente/Aria-Particelle-Sospese-PM10/qp5k-6pvm
+    content_type: text/html; charset=utf-8
+    content_length: null
+    title: Aria - Particelle Sospese PM10 | Open Data | Regione Autonoma Friuli Venezia
+      Giulia
+    links:
+    - https://www.dati.friuliveneziagiulia.it/admin/assets
+    - https://www.dati.friuliveneziagiulia.it/socrata_site_chrome/themes/custom.css
+    - https://cdn.socrata.com/frontend/Y26/javascripts/build/style-packages/datasets-common.5bb64cd925af014ec899.css?2291a61b8b1f6adeaaac9a49a33e833a758ed691.91.1646688500
+    - https://www.dati.friuliveneziagiulia.it/Ambiente/Aria-Particelle-Sospese-PM10/qp5k-6pvm
+    - https://cdn.socrata.com/frontend/Y26/javascripts/build/style-packages/dataset-landing-page.501041b6c6358ed189d5.css?2291a61b8b1f6adeaaac9a49a33e833a758ed691.91.1646688500
+    - https://www.dati.friuliveneziagiulia.it/assets/E35B4298-1993-4487-8537-A3CC178866EA
+    - https://www.dati.friuliveneziagiulia.it/
+    - https://www.dati.friuliveneziagiulia.it/api/assets/FC6D75F7-9D6A-44E1-9623-B2F6C7D10CF3?logo-Barra-FVG.png
+    - https://www.dati.friuliveneziagiulia.it/browse
+    - https://opendata-lod.regione.fvg.it/lodview/
+    license_hints:
+    - Campo obbligatorio"},"group_function":{"date_day":"Giorno","date_month":"Mese","date_year":"Anno"},"licenses":{"nbogl":"Licenza
+      New Brunswick Open Government","no_license":"Nessuna
+    - ',"group_function":{"date_day":"Giorno","date_month":"Mese","date_year":"Anno"},"licenses":{"nbogl":"Licenza
+      New Brunswick Open Government","no_license":"Nessuna Licenza","see_terms'
+    - e_month":"Mese","date_year":"Anno"},"licenses":{"nbogl":"Licenza New Brunswick
+      Open Government","no_license":"Nessuna Licenza","see_terms_of_use":"Visualizza
+      le Condizioni d'Uso"},
+    bytes_inspected: 624776
+    outcome: reachable
+  checked_on: '2026-12-27'
+- id: arpa-fvg-acque-balneazione
+  name: ARPA FVG — bathing-water microbiological and environmental data
+  publisher: ARPA FVG (Friuli-Venezia Giulia)
+  domain: water
+  catalogue_access_status: verified_headers
+  catalogue_license: IODL-2.0
+  landing_page: https://www.dati.friuliveneziagiulia.it/d/fpj6-y9vk
+  probe_candidate: https://www.dati.friuliveneziagiulia.it/d/fpj6-y9vk
+  candidate_source: catalogue
+  probe:
+    url: https://www.dati.friuliveneziagiulia.it/d/fpj6-y9vk
+    attempts: 1
+    status: 200
+    final_url: https://www.dati.friuliveneziagiulia.it/Ambiente/Acqua-Acque-di-Balneazione/fpj6-y9vk
+    content_type: text/html; charset=utf-8
+    content_length: null
+    title: Acqua - Acque di Balneazione | Open Data | Regione Autonoma Friuli Venezia
+      Giulia
+    links:
+    - https://www.dati.friuliveneziagiulia.it/admin/assets
+    - https://www.dati.friuliveneziagiulia.it/socrata_site_chrome/themes/custom.css
+    - https://cdn.socrata.com/frontend/Y26/javascripts/build/style-packages/datasets-common.5bb64cd925af014ec899.css?2291a61b8b1f6adeaaac9a49a33e833a758ed691.91.1646688500
+    - https://www.dati.friuliveneziagiulia.it/Ambiente/Acqua-Acque-di-Balneazione/fpj6-y9vk
+    - https://cdn.socrata.com/frontend/Y26/javascripts/build/style-packages/dataset-landing-page.501041b6c6358ed189d5.css?2291a61b8b1f6adeaaac9a49a33e833a758ed691.91.1646688500
+    - https://www.dati.friuliveneziagiulia.it/assets/E35B4298-1993-4487-8537-A3CC178866EA
+    - https://www.dati.friuliveneziagiulia.it/
+    - https://www.dati.friuliveneziagiulia.it/api/assets/FC6D75F7-9D6A-44E1-9623-B2F6C7D10CF3?logo-Barra-FVG.png
+    - https://www.dati.friuliveneziagiulia.it/browse
+    - https://opendata-lod.regione.fvg.it/lodview/
+    license_hints:
+    - Campo obbligatorio"},"group_function":{"date_day":"Giorno","date_month":"Mese","date_year":"Anno"},"licenses":{"nbogl":"Licenza
+      New Brunswick Open Government","no_license":"Nessuna
+    - ',"group_function":{"date_day":"Giorno","date_month":"Mese","date_year":"Anno"},"licenses":{"nbogl":"Licenza
+      New Brunswick Open Government","no_license":"Nessuna Licenza","see_terms'
+    - e_month":"Mese","date_year":"Anno"},"licenses":{"nbogl":"Licenza New Brunswick
+      Open Government","no_license":"Nessuna Licenza","see_terms_of_use":"Visualizza
+      le Condizioni d'Uso"},
+    bytes_inspected: 609746
+    outcome: reachable
+  checked_on: '2026-12-27'
+- id: arpa-fvg-acque-sotterranee
+  name: ARPA FVG — groundwater classification monitoring data
+  publisher: ARPA FVG (Friuli-Venezia Giulia)
+  domain: water
+  catalogue_access_status: verified_headers
+  catalogue_license: IODL-2.0
+  landing_page: https://www.dati.friuliveneziagiulia.it/d/wthn-aebz
+  probe_candidate: https://www.dati.friuliveneziagiulia.it/d/wthn-aebz
+  candidate_source: catalogue
+  probe:
+    url: https://www.dati.friuliveneziagiulia.it/d/wthn-aebz
+    attempts: 1
+    status: 200
+    final_url: https://www.dati.friuliveneziagiulia.it/Ambiente/Acqua-Acque-di-classificazione-Sotterranee/wthn-aebz
+    content_type: text/html; charset=utf-8
+    content_length: null
+    title: 'Acqua - Acque di classificazione: Sotterranee | Open Data | Regione Autonoma
+      Friuli Venezia Giulia'
+    links:
+    - https://www.dati.friuliveneziagiulia.it/admin/assets
+    - https://www.dati.friuliveneziagiulia.it/socrata_site_chrome/themes/custom.css
+    - https://cdn.socrata.com/frontend/Y26/javascripts/build/style-packages/datasets-common.5bb64cd925af014ec899.css?2291a61b8b1f6adeaaac9a49a33e833a758ed691.91.1646688500
+    - https://www.dati.friuliveneziagiulia.it/Ambiente/Acqua-Acque-di-classificazione-Sotterranee/wthn-aebz
+    - https://cdn.socrata.com/frontend/Y26/javascripts/build/style-packages/dataset-landing-page.501041b6c6358ed189d5.css?2291a61b8b1f6adeaaac9a49a33e833a758ed691.91.1646688500
+    - https://www.dati.friuliveneziagiulia.it/assets/E35B4298-1993-4487-8537-A3CC178866EA
+    - https://www.dati.friuliveneziagiulia.it/
+    - https://www.dati.friuliveneziagiulia.it/api/assets/FC6D75F7-9D6A-44E1-9623-B2F6C7D10CF3?logo-Barra-FVG.png
+    - https://www.dati.friuliveneziagiulia.it/browse
+    - https://opendata-lod.regione.fvg.it/lodview/
+    license_hints:
+    - Campo obbligatorio"},"group_function":{"date_day":"Giorno","date_month":"Mese","date_year":"Anno"},"licenses":{"nbogl":"Licenza
+      New Brunswick Open Government","no_license":"Nessuna
+    - ',"group_function":{"date_day":"Giorno","date_month":"Mese","date_year":"Anno"},"licenses":{"nbogl":"Licenza
+      New Brunswick Open Government","no_license":"Nessuna Licenza","see_terms'
+    - e_month":"Mese","date_year":"Anno"},"licenses":{"nbogl":"Licenza New Brunswick
+      Open Government","no_license":"Nessuna Licenza","see_terms_of_use":"Visualizza
+      le Condizioni d'Uso"},
+    bytes_inspected: 635020
+    outcome: reachable
+  checked_on: '2026-12-27'
+- id: arpa-fvg-acque-superficiali-interne
+  name: ARPA FVG — inland surface-water classification monitoring data
+  publisher: ARPA FVG (Friuli-Venezia Giulia)
+  domain: water
+  catalogue_access_status: verified_headers
+  catalogue_license: IODL-2.0
+  landing_page: https://www.dati.friuliveneziagiulia.it/d/q8d6-8b5n
+  probe_candidate: https://www.dati.friuliveneziagiulia.it/d/q8d6-8b5n
+  candidate_source: catalogue
+  probe:
+    url: https://www.dati.friuliveneziagiulia.it/d/q8d6-8b5n
+    attempts: 1
+    status: 200
+    final_url: https://www.dati.friuliveneziagiulia.it/Ambiente/Acqua-Acque-di-classificazione-Superficiali-intern/q8d6-8b5n
+    content_type: text/html; charset=utf-8
+    content_length: null
+    title: 'Acqua - Acque di classificazione: Superficiali interne | Open Data | Regione
+      Autonoma Friuli Venezia Giulia'
+    links:
+    - https://www.dati.friuliveneziagiulia.it/admin/assets
+    - https://www.dati.friuliveneziagiulia.it/socrata_site_chrome/themes/custom.css
+    - https://cdn.socrata.com/frontend/Y26/javascripts/build/style-packages/datasets-common.5bb64cd925af014ec899.css?2291a61b8b1f6adeaaac9a49a33e833a758ed691.91.1646688500
+    - https://www.dati.friuliveneziagiulia.it/Ambiente/Acqua-Acque-di-classificazione-Superficiali-intern/q8d6-8b5n
+    - https://cdn.socrata.com/frontend/Y26/javascripts/build/style-packages/dataset-landing-page.501041b6c6358ed189d5.css?2291a61b8b1f6adeaaac9a49a33e833a758ed691.91.1646688500
+    - https://www.dati.friuliveneziagiulia.it/assets/E35B4298-1993-4487-8537-A3CC178866EA
+    - https://www.dati.friuliveneziagiulia.it/
+    - https://www.dati.friuliveneziagiulia.it/api/assets/FC6D75F7-9D6A-44E1-9623-B2F6C7D10CF3?logo-Barra-FVG.png
+    - https://www.dati.friuliveneziagiulia.it/browse
+    - https://opendata-lod.regione.fvg.it/lodview/
+    license_hints:
+    - Campo obbligatorio"},"group_function":{"date_day":"Giorno","date_month":"Mese","date_year":"Anno"},"licenses":{"nbogl":"Licenza
+      New Brunswick Open Government","no_license":"Nessuna
+    - ',"group_function":{"date_day":"Giorno","date_month":"Mese","date_year":"Anno"},"licenses":{"nbogl":"Licenza
+      New Brunswick Open Government","no_license":"Nessuna Licenza","see_terms'
+    - e_month":"Mese","date_year":"Anno"},"licenses":{"nbogl":"Licenza New Brunswick
+      Open Government","no_license":"Nessuna Licenza","see_terms_of_use":"Visualizza
+      le Condizioni d'Uso"},
+    bytes_inspected: 634413
+    outcome: reachable
+  checked_on: '2026-12-27'
+- id: arpa-fvg-acque-marino-costiere-transizione
+  name: ARPA FVG — coastal and transitional water classification monitoring data
+  publisher: ARPA FVG (Friuli-Venezia Giulia)
+  domain: water
+  catalogue_access_status: verified_headers
+  catalogue_license: IODL-2.0
+  landing_page: https://www.dati.friuliveneziagiulia.it/d/qcsf-bwk5
+  probe_candidate: https://www.dati.friuliveneziagiulia.it/d/qcsf-bwk5
+  candidate_source: catalogue
+  probe:
+    url: https://www.dati.friuliveneziagiulia.it/d/qcsf-bwk5
+    attempts: 1
+    status: 200
+    final_url: https://www.dati.friuliveneziagiulia.it/Ambiente/Acqua-Acque-di-classificazione-Superficiali-marino/qcsf-bwk5
+    content_type: text/html; charset=utf-8
+    content_length: null
+    title: 'Acqua - Acque di classificazione: Superficiali marino-costiere e di transizione
+      | Open Data | Regione Autonoma Friuli Venezia Giulia'
+    links:
+    - https://www.dati.friuliveneziagiulia.it/admin/assets
+    - https://www.dati.friuliveneziagiulia.it/socrata_site_chrome/themes/custom.css
+    - https://cdn.socrata.com/frontend/Y26/javascripts/build/style-packages/datasets-common.5bb64cd925af014ec899.css?2291a61b8b1f6adeaaac9a49a33e833a758ed691.91.1646688500
+    - https://www.dati.friuliveneziagiulia.it/Ambiente/Acqua-Acque-di-classificazione-Superficiali-marino/qcsf-bwk5
+    - https://cdn.socrata.com/frontend/Y26/javascripts/build/style-packages/dataset-landing-page.501041b6c6358ed189d5.css?2291a61b8b1f6adeaaac9a49a33e833a758ed691.91.1646688500
+    - https://www.dati.friuliveneziagiulia.it/assets/E35B4298-1993-4487-8537-A3CC178866EA
+    - https://www.dati.friuliveneziagiulia.it/
+    - https://www.dati.friuliveneziagiulia.it/api/assets/FC6D75F7-9D6A-44E1-9623-B2F6C7D10CF3?logo-Barra-FVG.png
+    - https://www.dati.friuliveneziagiulia.it/browse
+    - https://opendata-lod.regione.fvg.it/lodview/
+    license_hints:
+    - Campo obbligatorio"},"group_function":{"date_day":"Giorno","date_month":"Mese","date_year":"Anno"},"licenses":{"nbogl":"Licenza
+      New Brunswick Open Government","no_license":"Nessuna
+    - ',"group_function":{"date_day":"Giorno","date_month":"Mese","date_year":"Anno"},"licenses":{"nbogl":"Licenza
+      New Brunswick Open Government","no_license":"Nessuna Licenza","see_terms'
+    - e_month":"Mese","date_year":"Anno"},"licenses":{"nbogl":"Licenza New Brunswick
+      Open Government","no_license":"Nessuna Licenza","see_terms_of_use":"Visualizza
+      le Condizioni d'Uso"},
+    bytes_inspected: 627549
+    outcome: reachable
+  checked_on: '2026-12-27'
+- id: arpa-fvg-acque-sedimenti
+  name: ARPA FVG — sediment classification monitoring data
+  publisher: ARPA FVG (Friuli-Venezia Giulia)
+  domain: water
+  catalogue_access_status: verified_headers
+  catalogue_license: IODL-2.0
+  landing_page: https://www.dati.friuliveneziagiulia.it/d/f68q-kif9
+  probe_candidate: https://www.dati.friuliveneziagiulia.it/d/f68q-kif9
+  candidate_source: catalogue
+  probe:
+    url: https://www.dati.friuliveneziagiulia.it/d/f68q-kif9
+    attempts: 1
+    status: 200
+    final_url: https://www.dati.friuliveneziagiulia.it/Ambiente/Acqua-Acque-di-classificazione-Sedimenti/f68q-kif9
+    content_type: text/html; charset=utf-8
+    content_length: null
+    title: 'Acqua - Acque di classificazione: Sedimenti | Open Data | Regione Autonoma
+      Friuli Venezia Giulia'
+    links:
+    - https://www.dati.friuliveneziagiulia.it/admin/assets
+    - https://www.dati.friuliveneziagiulia.it/socrata_site_chrome/themes/custom.css
+    - https://cdn.socrata.com/frontend/Y26/javascripts/build/style-packages/datasets-common.5bb64cd925af014ec899.css?2291a61b8b1f6adeaaac9a49a33e833a758ed691.91.1646688500
+    - https://www.dati.friuliveneziagiulia.it/Ambiente/Acqua-Acque-di-classificazione-Sedimenti/f68q-kif9
+    - https://cdn.socrata.com/frontend/Y26/javascripts/build/style-packages/dataset-landing-page.501041b6c6358ed189d5.css?2291a61b8b1f6adeaaac9a49a33e833a758ed691.91.1646688500
+    - https://www.dati.friuliveneziagiulia.it/assets/E35B4298-1993-4487-8537-A3CC178866EA
+    - https://www.dati.friuliveneziagiulia.it/
+    - https://www.dati.friuliveneziagiulia.it/api/assets/FC6D75F7-9D6A-44E1-9623-B2F6C7D10CF3?logo-Barra-FVG.png
+    - https://www.dati.friuliveneziagiulia.it/browse
+    - https://opendata-lod.regione.fvg.it/lodview/
+    license_hints:
+    - Campo obbligatorio"},"group_function":{"date_day":"Giorno","date_month":"Mese","date_year":"Anno"},"licenses":{"nbogl":"Licenza
+      New Brunswick Open Government","no_license":"Nessuna
+    - ',"group_function":{"date_day":"Giorno","date_month":"Mese","date_year":"Anno"},"licenses":{"nbogl":"Licenza
+      New Brunswick Open Government","no_license":"Nessuna Licenza","see_terms'
+    - e_month":"Mese","date_year":"Anno"},"licenses":{"nbogl":"Licenza New Brunswick
+      Open Government","no_license":"Nessuna Licenza","see_terms_of_use":"Visualizza
+      le Condizioni d'Uso"},
+    bytes_inspected: 631929
+    outcome: reachable
+  checked_on: '2026-12-27'
+- id: fvg-impianti-trattamento-rifiuti-2020
+  name: Friuli-Venezia Giulia — active waste treatment facilities, 2020
+  publisher: Regione Autonoma Friuli Venezia Giulia
+  domain: industrial
+  catalogue_access_status: verified_headers
+  catalogue_license: IODL-2.0
+  landing_page: https://www.dati.friuliveneziagiulia.it/d/q58c-v69s
+  probe_candidate: https://www.dati.friuliveneziagiulia.it/d/q58c-v69s
+  candidate_source: catalogue
+  probe:
+    url: https://www.dati.friuliveneziagiulia.it/d/q58c-v69s
+    attempts: 1
+    status: 200
+    final_url: https://www.dati.friuliveneziagiulia.it/Ambiente/Impianti-attivi-trattamento-rifiuti-2020/q58c-v69s
+    content_type: text/html; charset=utf-8
+    content_length: null
+    title: Impianti attivi trattamento rifiuti 2020 | Open Data | Regione Autonoma
+      Friuli Venezia Giulia
+    links:
+    - https://www.dati.friuliveneziagiulia.it/admin/assets
+    - https://www.dati.friuliveneziagiulia.it/socrata_site_chrome/themes/custom.css
+    - https://cdn.socrata.com/frontend/Y26/javascripts/build/style-packages/datasets-common.5bb64cd925af014ec899.css?2291a61b8b1f6adeaaac9a49a33e833a758ed691.91.1646688500
+    - https://www.dati.friuliveneziagiulia.it/Ambiente/Impianti-attivi-trattamento-rifiuti-2020/q58c-v69s
+    - https://cdn.socrata.com/frontend/Y26/javascripts/build/style-packages/dataset-landing-page.501041b6c6358ed189d5.css?2291a61b8b1f6adeaaac9a49a33e833a758ed691.91.1646688500
+    - https://www.dati.friuliveneziagiulia.it/assets/E35B4298-1993-4487-8537-A3CC178866EA
+    - https://www.dati.friuliveneziagiulia.it/
+    - https://www.dati.friuliveneziagiulia.it/api/assets/FC6D75F7-9D6A-44E1-9623-B2F6C7D10CF3?logo-Barra-FVG.png
+    - https://www.dati.friuliveneziagiulia.it/browse
+    - https://opendata-lod.regione.fvg.it/lodview/
+    license_hints:
+    - Campo obbligatorio"},"group_function":{"date_day":"Giorno","date_month":"Mese","date_year":"Anno"},"licenses":{"nbogl":"Licenza
+      New Brunswick Open Government","no_license":"Nessuna
+    - ',"group_function":{"date_day":"Giorno","date_month":"Mese","date_year":"Anno"},"licenses":{"nbogl":"Licenza
+      New Brunswick Open Government","no_license":"Nessuna Licenza","see_terms'
+    - e_month":"Mese","date_year":"Anno"},"licenses":{"nbogl":"Licenza New Brunswick
+      Open Government","no_license":"Nessuna Licenza","see_terms_of_use":"Visualizza
+      le Condizioni d'Uso"},
+    bytes_inspected: 628451
+    outcome: reachable
+  checked_on: '2026-12-27'
+- id: arpa-lombardia-acque-sotterranee-qualita-2013
+  name: ARPA Lombardia — groundwater quality analytical values, 2013
+  publisher: ARPA Lombardia
+  domain: water
+  catalogue_access_status: verified_headers
+  catalogue_license: CC0-1.0
+  landing_page: https://www.dati.lombardia.it/d/48pe-a97y
+  probe_candidate: https://www.dati.lombardia.it/d/48pe-a97y
+  candidate_source: catalogue
+  probe:
+    url: https://www.dati.lombardia.it/d/48pe-a97y
+    attempts: 1
+    status: 200
+    final_url: https://www.dati.lombardia.it/Ambiente/QUALITA-ACQUE-SOTTERRANEE/48pe-a97y
+    content_type: text/html; charset=utf-8
+    content_length: null
+    title: QUALITA' ACQUE SOTTERRANEE | Open Data Regione Lombardia
+    links:
+    - https://www.dati.lombardia.it/admin/assets
+    - https://www.dati.lombardia.it/socrata_site_chrome/themes/custom.css
+    - https://cdn.socrata.com/frontend/Y26/javascripts/build/style-packages/datasets-common.5bb64cd925af014ec899.css?2291a61b8b1f6adeaaac9a49a33e833a758ed691.52.1716942423
+    - https://www.dati.lombardia.it/Ambiente/QUALITA-ACQUE-SOTTERRANEE/48pe-a97y
+    - https://cdn.socrata.com/frontend/Y26/javascripts/build/style-packages/dataset-landing-page.501041b6c6358ed189d5.css?2291a61b8b1f6adeaaac9a49a33e833a758ed691.52.1716942423
+    - https://www.dati.lombardia.it/api/assets/C0AF4C24-6255-47D0-A3E5-2A9B77A13086?favicon-32x32.png
+    - https://dati.lombardia.it/api/assets/B6972BD1-996B-48A9-8A54-41658563910D?region_lombardia_logo
+    - https://www.dati.lombardia.it/
+    - https://www.dati.lombardia.it/browse?sortBy=last_modified&utf8=%E2%9C%93
+    - https://www.dati.lombardia.it/login
+    license_hints:
+    - Campo obbligatorio"},"group_function":{"date_day":"Giorno","date_month":"Mese","date_year":"Anno"},"licenses":{"nbogl":"Licenza
+      New Brunswick Open Government","no_license":"Nessuna
+    - ',"group_function":{"date_day":"Giorno","date_month":"Mese","date_year":"Anno"},"licenses":{"nbogl":"Licenza
+      New Brunswick Open Government","no_license":"Nessuna Licenza","see_terms'
+    - e_month":"Mese","date_year":"Anno"},"licenses":{"nbogl":"Licenza New Brunswick
+      Open Government","no_license":"Nessuna Licenza","see_terms_of_use":"Visualizza
+      le Condizioni d'Uso"},
+    bytes_inspected: 632362
+    outcome: reachable
+  checked_on: '2026-12-27'
+- id: arpa-lombardia-acque-sotterranee-analitico
+  name: ARPA Lombardia — analytical data for groundwater quality monitoring network
+    points
+  publisher: ARPA Lombardia
+  domain: water
+  catalogue_access_status: verified_headers
+  catalogue_license: CC0-1.0
+  landing_page: https://www.dati.lombardia.it/d/4fvy-q2d2
+  probe_candidate: https://www.dati.lombardia.it/d/4fvy-q2d2
+  candidate_source: catalogue
+  probe:
+    url: https://www.dati.lombardia.it/d/4fvy-q2d2
+    attempts: 1
+    status: 200
+    final_url: https://www.dati.lombardia.it/Ambiente/Dato-analitico-puntuale-relativo-a-ciascun-punto-d/4fvy-q2d2
+    content_type: text/html; charset=utf-8
+    content_length: null
+    title: Dato analitico puntuale relativo a ciascun punto della rete di monitoraggio
+      qualitativo delle acque sotterranee | Open Data Regione Lombardia
+    links:
+    - https://www.dati.lombardia.it/admin/assets
+    - https://www.dati.lombardia.it/socrata_site_chrome/themes/custom.css
+    - https://cdn.socrata.com/frontend/Y26/javascripts/build/style-packages/datasets-common.5bb64cd925af014ec899.css?2291a61b8b1f6adeaaac9a49a33e833a758ed691.52.1716942423
+    - https://www.dati.lombardia.it/Ambiente/Dato-analitico-puntuale-relativo-a-ciascun-punto-d/4fvy-q2d2
+    - https://cdn.socrata.com/frontend/Y26/javascripts/build/style-packages/dataset-landing-page.501041b6c6358ed189d5.css?2291a61b8b1f6adeaaac9a49a33e833a758ed691.52.1716942423
+    - https://www.dati.lombardia.it/api/assets/C0AF4C24-6255-47D0-A3E5-2A9B77A13086?favicon-32x32.png
+    - https://dati.lombardia.it/api/assets/B6972BD1-996B-48A9-8A54-41658563910D?region_lombardia_logo
+    - https://www.dati.lombardia.it/
+    - https://www.dati.lombardia.it/browse?sortBy=last_modified&utf8=%E2%9C%93
+    - https://www.dati.lombardia.it/login
+    license_hints:
+    - Campo obbligatorio"},"group_function":{"date_day":"Giorno","date_month":"Mese","date_year":"Anno"},"licenses":{"nbogl":"Licenza
+      New Brunswick Open Government","no_license":"Nessuna
+    - ',"group_function":{"date_day":"Giorno","date_month":"Mese","date_year":"Anno"},"licenses":{"nbogl":"Licenza
+      New Brunswick Open Government","no_license":"Nessuna Licenza","see_terms'
+    - e_month":"Mese","date_year":"Anno"},"licenses":{"nbogl":"Licenza New Brunswick
+      Open Government","no_license":"Nessuna Licenza","see_terms_of_use":"Visualizza
+      le Condizioni d'Uso"},
+    bytes_inspected: 660003
+    outcome: reachable
+  checked_on: '2026-12-27'
+- id: arpa-lombardia-catasto-impianti-rifiuti
+  name: ARPA Lombardia — georeferenced waste-facility register
+  publisher: ARPA Lombardia
+  domain: industrial
+  catalogue_access_status: verified_headers
+  catalogue_license: CC0-1.0
+  landing_page: https://www.dati.lombardia.it/d/epn7-g3jz
+  probe_candidate: https://www.dati.lombardia.it/d/epn7-g3jz
+  candidate_source: catalogue
+  probe:
+    url: https://www.dati.lombardia.it/d/epn7-g3jz
+    attempts: 1
+    status: 200
+    final_url: https://www.dati.lombardia.it/Ambiente/Catasto-Georeferenziato-impianti-Rifiuti/epn7-g3jz
+    content_type: text/html; charset=utf-8
+    content_length: null
+    title: Catasto Georeferenziato impianti Rifiuti | Open Data Regione Lombardia
+    links:
+    - https://www.dati.lombardia.it/admin/assets
+    - https://www.dati.lombardia.it/socrata_site_chrome/themes/custom.css
+    - https://cdn.socrata.com/frontend/Y26/javascripts/build/style-packages/datasets-common.5bb64cd925af014ec899.css?2291a61b8b1f6adeaaac9a49a33e833a758ed691.52.1716942423
+    - https://www.dati.lombardia.it/Ambiente/Catasto-Georeferenziato-impianti-Rifiuti/epn7-g3jz
+    - https://cdn.socrata.com/frontend/Y26/javascripts/build/style-packages/dataset-landing-page.501041b6c6358ed189d5.css?2291a61b8b1f6adeaaac9a49a33e833a758ed691.52.1716942423
+    - https://www.dati.lombardia.it/api/assets/C0AF4C24-6255-47D0-A3E5-2A9B77A13086?favicon-32x32.png
+    - https://dati.lombardia.it/api/assets/B6972BD1-996B-48A9-8A54-41658563910D?region_lombardia_logo
+    - https://www.dati.lombardia.it/
+    - https://www.dati.lombardia.it/browse?sortBy=last_modified&utf8=%E2%9C%93
+    - https://www.dati.lombardia.it/login
+    license_hints:
+    - Campo obbligatorio"},"group_function":{"date_day":"Giorno","date_month":"Mese","date_year":"Anno"},"licenses":{"nbogl":"Licenza
+      New Brunswick Open Government","no_license":"Nessuna
+    - ',"group_function":{"date_day":"Giorno","date_month":"Mese","date_year":"Anno"},"licenses":{"nbogl":"Licenza
+      New Brunswick Open Government","no_license":"Nessuna Licenza","see_terms'
+    - e_month":"Mese","date_year":"Anno"},"licenses":{"nbogl":"Licenza New Brunswick
+      Open Government","no_license":"Nessuna Licenza","see_terms_of_use":"Visualizza
+      le Condizioni d'Uso"},
+    bytes_inspected: 688781
+    outcome: reachable
+  checked_on: '2026-12-27'

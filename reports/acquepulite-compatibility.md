@@ -23,7 +23,7 @@ manifests kept outside Git.
 | ARPA Veneto LIMeco CSV | Direct CSV download | CC BY 4.0 | Dataset page states CC BY 4.0; 958,202-byte CSV; acquired (`arpa-veneto-limeco`) |
 | ARPA Lazio river status 2021–2023 | CKAN CSV and datastore API | CC BY 4.0 | CKAN `package_show` returns `license_id=cc-by`, issued 2026-01-14; CSV 10,198 bytes; acquired (`arpa-lazio-fiumi-2021-2023`) |
 | ARPA Piemonte Po basin classification | ArcGIS REST layer `MapServer/2` | ARPA attribution; see service metadata | Layer and GeoJSON query return 596 features; explicit open licence not stated; catalogued as documented pending licence review |
-| ARPA FVG classification tables | Official HTML tables | CC BY 4.0 | Official page reachable; HTML scraping not yet implemented/acquired |
+| ARPA FVG classification tables | Official HTML tables | CC BY 4.0 | Official page reachable; HTML scraping not implemented; structured FVG air, water, bathing, sediment and waste datasets acquired via the regional Socrata portal on 2026-12-27 (`catalog/datasets/socrata-regional.yaml`) |
 | ARPAE Emilia-Romagna surface water | CKAN/CSV/Google Sheets export, local adapter files | CC BY 4.0 | Cited dataset URL returns **404**; local files absent from clone; stale snapshot noted upstream |
 | ARPAT Toscana Arno/Serchio/Ombrone/Toscana Nord | Four direct CSVs | CC BY 4.0 | All four cited CSV URLs return **404** |
 | WISE WFD 2022 status + hydrography | ArcGIS REST layers `MapServer/2` and `/16` | EEA standard re-use / CC BY 4.0 | EEA discomap hosts return **403** from this environment; repo has 3.4 MB status snapshot and a hydrography manifest whose GeoJSON is missing |
@@ -82,6 +82,8 @@ manifests kept outside Git.
 - `catalog/datasets/expanded.yaml`: independent catalogue entries for acquired
   or verified leads (`arpa-lombardia-acque-superficiali`, `arpa-veneto-limeco`,
   `arpa-lazio-fiumi-2021-2023`, `arpa-piemonte-classificazione-acqua`).
+- `catalog/datasets/regional.yaml` and `catalog/datasets/socrata-regional.yaml`:
+  further official ARPA Veneto/Lazio and ARPA FVG/Lombardia acquisitions.
 - `reports/source-inventory.md` and `catalog/registries/source-inventory.yaml`:
   bounded probe status for every catalogue entry.
 - `reports/regional-coverage.md` and

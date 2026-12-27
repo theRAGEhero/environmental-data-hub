@@ -11,7 +11,7 @@ import yaml
 
 from edh.acquire import acquire, logical_content_digest, preflight, session, transfer
 from edh.catalog import Dataset, Distribution, FilteredExport, load_catalogue
-from edh.profile import profile_ods, profile_snapshot, profile_table
+from edh.profile import profile_ods, profile_snapshot, profile_table, profile_xlsx
 from edh.storage import digest, snapshots, write_json
 
 
@@ -233,7 +233,7 @@ def test_catalogue_loads():
 def test_expansion_registries_are_consistent():
     inventory = yaml.safe_load(Path("catalog/registries/source-inventory.yaml").read_text())
     catalogue = load_catalogue(Path("catalog/datasets"))
-    assert inventory["total_catalogue_entries"] == len(catalogue) == 64
+    assert inventory["total_catalogue_entries"] == len(catalogue) == 75
     assert {entry["id"] for entry in inventory["entries"]} == set(catalogue)
     matrix = yaml.safe_load(
         Path("catalog/registries/italian-regional-coverage.yaml").read_text())
@@ -241,7 +241,12 @@ def test_expansion_registries_are_consistent():
     assert len(matrix["domain_order"]) == 10
     assert all(set(row["domains"]) == set(matrix["domain_order"]) for row in matrix["entities"])
     reviews = yaml.safe_load(Path("decisions/methodology.yaml").read_text())
-    assert len(reviews["requests"]) == 12
+    assert len(reviews["requests"]) == 13
+    assert {request["category"] for request in reviews["requests"]} <= {
+        "technical_issue", "documentary_clarification", "semantic_interoperability_issue",
+        "scientific_methodology", "regulatory_interpretation", "specialist_review_requirement",
+    }
+    assert all(request["category"] for request in reviews["requests"])
     acque = yaml.safe_load(
         Path("catalog/registries/acquepulite-sources.yaml").read_text())
     assert acque["repository"]["inspected_commit"] == "8295e58b9aee05137cae8c88098d1eacfb4bf348"
@@ -280,6 +285,36 @@ def test_ods_profile_preserves_qualifiers_and_repeated_columns(tmp_path):
     assert [column["name"] for column in profile["columns"]] == ["site", "result"]
     assert profile["duplicate_rows_after_first"] == 0
     assert profile["columns"][1]["distinct_non_null_count"] == 2
+
+
+def test_xlsx_profile_reads_shared_strings_and_cell_gaps(tmp_path):
+    workbook = """<workbook xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main"
+ xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships">
+ <sheets><sheet name="Sheet1" sheetId="1" r:id="rId1"/></sheets></workbook>"""
+    rels = """<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">
+ <Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/worksheet"
+ Target="worksheets/sheet1.xml"/></Relationships>"""
+    shared = """<sst xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main">
+ <si><t>site</t></si><si><t>result</t></si><si><t>A</t></si><si><t>&lt; LOQ</t></si><si><t>B</t></si></sst>"""
+    sheet = """<worksheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main">
+ <sheetData>
+  <row r="1"><c r="A1" t="s"><v>0</v></c><c r="B1" t="s"><v>1</v></c></row>
+  <row r="2"><c r="A2" t="s"><v>2</v></c><c r="B2" t="s"><v>3</v></c></row>
+  <row r="3"><c r="A3" t="s"><v>4</v></c><c r="B3" t="n"><v>1.5</v></c>
+   <c r="D3" t="s"><v>3</v></c></row>
+ </sheetData></worksheet>"""
+    path = tmp_path / "sample.xlsx"
+    with zipfile.ZipFile(path, "w") as archive:
+        archive.writestr("xl/workbook.xml", workbook)
+        archive.writestr("xl/_rels/workbook.xml.rels", rels)
+        archive.writestr("xl/sharedStrings.xml", shared)
+        archive.writestr("xl/worksheets/sheet1.xml", sheet)
+    profile = profile_xlsx(path, tmp_path, 10_000_000, "fixture")
+    assert profile["record_count"] == 2
+    assert [column["name"] for column in profile["columns"]] == [
+        "site", "result", "column_3", "column_4"]
+    assert profile["columns"][1]["distinct_non_null_count"] == 2
+    assert profile["columns"][3]["distinct_non_null_count"] == 1
 
 
 def test_latin1_csv_profile_fallback_preserves_columns(tmp_path):

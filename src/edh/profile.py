@@ -1,6 +1,8 @@
 import csv
 import hashlib
 import json
+import posixpath
+import re
 import shutil
 import tempfile
 import xml.etree.ElementTree as ET
@@ -22,6 +24,9 @@ ODS_NS = {
     "table": "urn:oasis:names:tc:opendocument:xmlns:table:1.0",
     "text": "urn:oasis:names:tc:opendocument:xmlns:text:1.0",
 }
+XLSX_MAIN = "http://schemas.openxmlformats.org/spreadsheetml/2006/main"
+XLSX_REL = "http://schemas.openxmlformats.org/officeDocument/2006/relationships"
+XLSX_PKG = "http://schemas.openxmlformats.org/package/2006/relationships"
 
 
 def quote_identifier(value: str) -> str:
@@ -187,6 +192,11 @@ def profile_snapshot(dataset: Dataset, directory: Path, manifest: dict, root: Pa
                 members = [{"name": payload.name, "size_bytes": payload.stat().st_size,
                             "format": "ods",
                             **profile_ods(payload, work, budget, dataset.id)}]
+            elif payload.suffix.lower() == ".xlsx":
+                budget = workspace_budget(root, cap)
+                members = [{"name": payload.name, "size_bytes": payload.stat().st_size,
+                            "format": "xlsx",
+                            **profile_xlsx(payload, work, budget, dataset.id)}]
             elif payload.suffix.lower() in {".geojson", ".json"}:
                 members = [profile_geojson(payload, dataset.id, manifest.get("crs"))]
             else:
@@ -261,25 +271,118 @@ def profile_ods(path: Path, work: Path, disk_budget: int, dataset_id: str,
         rows.extend([list(cells) for _ in range(repeated_rows)])
     if not rows:
         raise ValueError("ODS table has no records")
+    return profile_materialized_rows(rows, work, disk_budget, dataset_id, "ods")
 
+
+def profile_materialized_rows(rows: list[list[str]], work: Path, disk_budget: int,
+                              dataset_id: str, prefix: str) -> dict:
+    """Materialize raw cell text as CSV in the work area and run the tabular profile."""
     width = max(len(row) for row in rows)
-    header = (rows[0] + [""] * (width - len(rows[0])))
+    header = rows[0] + [""] * (width - len(rows[0]))
     seen: Counter[str] = Counter()
     names: list[str] = []
     for index, value in enumerate(header):
         name = value.strip() or f"column_{index + 1}"
         seen[name] += 1
         names.append(name if seen[name] == 1 else f"{name}_{seen[name]}")
-    materialized = work / "ods-table.csv"
-    with materialized.open("w", encoding="utf-8", newline="") as file:
-        writer = csv.writer(file)
-        writer.writerow(names)
-        for row in rows[1:]:
-            writer.writerow(row + [""] * (width - len(row)))
+    with tempfile.NamedTemporaryFile(mode="w", encoding="utf-8", newline="",
+                                     dir=work, prefix=f"{prefix}-", suffix=".csv",
+                                     delete=False) as temporary:
+        materialized = Path(temporary.name)
     try:
+        with materialized.open("w", encoding="utf-8", newline="") as file:
+            writer = csv.writer(file)
+            writer.writerow(names)
+            for row in rows[1:]:
+                writer.writerow(row + [""] * (width - len(row)))
         return profile_table(materialized, work, disk_budget, dataset_id)
     finally:
         materialized.unlink(missing_ok=True)
+
+
+def profile_xlsx(path: Path, work: Path, disk_budget: int, dataset_id: str,
+                 max_rows: int = 250_000) -> dict:
+    """Profile the first worksheet of an XLSX workbook without converting cell types."""
+    with zipfile.ZipFile(path) as archive:
+        names = set(archive.namelist())
+        try:
+            workbook = ET.fromstring(archive.read("xl/workbook.xml"))
+            relationships = ET.fromstring(archive.read("xl/_rels/workbook.xml.rels"))
+        except KeyError as error:
+            raise ValueError("XLSX archive lacks workbook metadata") from error
+        sheet = workbook.find(f".//{{{XLSX_MAIN}}}sheet")
+        if sheet is None:
+            raise ValueError("XLSX workbook contains no worksheets")
+        sheet_path = None
+        relationship_id = sheet.get(f"{{{XLSX_REL}}}id")
+        for relationship in relationships.findall(f"{{{XLSX_PKG}}}Relationship"):
+            if relationship.get("Id") == relationship_id:
+                target = relationship.get("Target", "")
+                sheet_path = (target.lstrip("/") if target.startswith("/")
+                              else posixpath.normpath("xl/" + target))
+                break
+        if not sheet_path and relationship_id:
+            raise ValueError("XLSX worksheet relationship not found")
+        if not sheet_path or sheet_path not in names:
+            candidates = sorted(name for name in names
+                                if name.startswith("xl/worksheets/sheet") and name.endswith(".xml"))
+            if not candidates:
+                raise ValueError("XLSX workbook contains no worksheet XML")
+            sheet_path = candidates[0]
+        shared_strings: list[str] = []
+        if "xl/sharedStrings.xml" in names:
+            shared_root = ET.fromstring(archive.read("xl/sharedStrings.xml"))
+            for item in shared_root.findall(f"{{{XLSX_MAIN}}}si"):
+                shared_strings.append("".join(
+                    node.text or "" for node in item.iter(f"{{{XLSX_MAIN}}}t")))
+        sheet_root = ET.fromstring(archive.read(sheet_path))
+
+    def column_index(reference: str) -> int:
+        match = re.match(r"([A-Z]+)", reference.upper())
+        if not match:
+            raise ValueError(f"invalid XLSX cell reference: {reference!r}")
+        index = 0
+        for letter in match.group(1):
+            index = index * 26 + ord(letter) - ord("A") + 1
+        return index - 1
+
+    def cell_text(cell: ET.Element) -> str:
+        kind = cell.get("t", "n")
+        if kind == "inlineStr":
+            inline = cell.find(f"{{{XLSX_MAIN}}}is")
+            return "".join(node.text or "" for node in inline.iter(f"{{{XLSX_MAIN}}}t")) if inline is not None else ""
+        value = cell.find(f"{{{XLSX_MAIN}}}v")
+        raw = value.text if value is not None and value.text is not None else ""
+        if kind == "s" and raw:
+            try:
+                return shared_strings[int(raw)]
+            except (ValueError, IndexError) as error:
+                raise ValueError(f"invalid XLSX shared string index: {raw!r}") from error
+        return raw
+
+    rows: list[list[str]] = []
+    for row in sheet_root.findall(f".//{{{XLSX_MAIN}}}sheetData/{{{XLSX_MAIN}}}row"):
+        cells: dict[int, str] = {}
+        next_column = 0
+        for cell in row.findall(f"{{{XLSX_MAIN}}}c"):
+            reference = cell.get("r")
+            column = column_index(reference) if reference else next_column
+            next_column = column + 1
+            if column > 1024:
+                raise ValueError("XLSX row exceeds 1024 columns")
+            cells[column] = cell_text(cell)
+        if not cells:
+            continue
+        values = [cells.get(index, "") for index in range(max(cells) + 1)]
+        while values and values[-1] == "":
+            values.pop()
+        if values:
+            rows.append(values)
+        if len(rows) > max_rows:
+            raise ValueError("XLSX sheet exceeds row limit")
+    if not rows:
+        raise ValueError("XLSX sheet has no records")
+    return profile_materialized_rows(rows, work, disk_budget, dataset_id, "xlsx")
 
 
 def profile_geojson(path: Path, dataset_id: str, manifest_crs: str | None) -> dict:

@@ -40,8 +40,8 @@ operational state. Status and coverage also save JSON in external `metadata/`.
 
 Acquisition handles public direct HTTP files with verified metadata, bounded
 EEA Air Quality API exports, and WFS GeoJSON layers. Profiling covers CSV,
-Parquet (including ZIP members), ODS spreadsheets and GeoJSON, with exact
-record, all-null-row, null, distinct, duplicate, geometry, and
+Parquet (including ZIP members), ODS and XLSX spreadsheets and GeoJSON, with
+exact record, all-null-row, null, distinct, duplicate, geometry, and
 native-coordinate bounds counts. CSV columns are read as text by design;
 legacy non-UTF-8 CSV is decoded to a temporary UTF-8 copy for profiling while
 the raw bytes remain unchanged. Semantic typing and equivalence require

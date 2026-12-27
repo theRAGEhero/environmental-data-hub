@@ -76,7 +76,7 @@ upstream_sources:
     dataset_url: https://www.arpa.fvg.it/temi/temi/acqua/sezioni-principali/acque-interne/qualita-delle-acque/
     license_claim: CC BY 4.0
     license_url: https://www.arpa.fvg.it/link-footer/link-in-basso-cookie-privacy/note-legali/
-    independent_check: Official page reachable; AcquePulite parses HTML table rows (regional code, river, municipality, ecological/chemical status, European code); classification vintage 2014-2019.
+    independent_check: Official page reachable; AcquePulite parses HTML table rows (regional code, river, municipality, ecological/chemical status, European code); classification vintage 2014-2019. Structured FVG datasets were acquired via the regional Socrata portal on 2026-12-27.
     status: documented
   - id: arpae-emilia-romagna
     name: ARPAE Emilia-Romagna surface-water quality dataset
@@ -141,7 +141,7 @@ arpa_agencies:
   - {code: PIE, name: Piemonte, agency: ARPA Piemonte, portal: https://www.dati.piemonte.it, portal_verified_on: 2026-12-26, water_status: verified_endpoint_license_unresolved, water_ref: arpa-piemonte-classificazione-acqua, notes: "ArcGIS classification endpoint returns 596 features; explicit licence unresolved; not acquired."}
   - {code: VEN, name: Veneto, agency: ARPA Veneto (ARPAV), portal: https://www.arpa.veneto.it, portal_verified_on: 2026-12-26, water_status: acquired_classification, water_ref: arpa-veneto-limeco, notes: "LIMeco indicator acquired; not complete WFD ecological status."}
   - {code: TAA, name: Trentino-Alto Adige/Südtirol, agency: APPA Trento and APPA Bolzano, portal: https://www.appa.tn.it, portal_verified_on: null, water_status: lead_only, water_ref: null, notes: "AcquePulite lists two provincial agencies and PDF/CSV reports; not independently verified."}
-  - {code: FVG, name: Friuli-Venezia Giulia, agency: ARPA FVG, portal: https://www.arpa.fvg.it, portal_verified_on: 2026-12-26, water_status: reachable_official_html_tables, water_ref: null, notes: "Official classification tables reachable; HTML tables not yet acquired; licence page linked."}
+  - {code: FVG, name: Friuli-Venezia Giulia, agency: ARPA FVG, portal: https://www.arpa.fvg.it, portal_verified_on: 2026-12-26, water_status: reachable_official_html_tables, water_ref: null, notes: "Official classification HTML tables reachable; structured FVG air, water, bathing, sediment and waste datasets acquired via the regional Socrata portal on 2026-12-27 (see socrata-regional.yaml)."}
   - {code: LIG, name: Liguria, agency: ARPAL, portal: https://www.arpalge.net, portal_verified_on: null, water_status: lead_only, water_ref: null, notes: "AcquePulite reports PDF reports and no structured API; not verified."}
   - {code: EMR, name: Emilia-Romagna, agency: ARPAE, portal: https://dati.arpae.it, portal_verified_on: 2026-12-26, water_status: blocked_source_url_404, water_ref: null, notes: "Cited dataset URL returns 404; local adapter snapshot absent and stale according to upstream README."}
   - {code: TOS, name: Toscana, agency: ARPAT, portal: https://dati.toscana.it, portal_verified_on: null, water_status: blocked_source_url_404, water_ref: null, notes: "Four cited basin CSV URLs return 404; update needed before acquisition."}

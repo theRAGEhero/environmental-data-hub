@@ -1,4 +1,4 @@
-generated_on: '2026-12-26'
+generated_on: '2026-12-27'
 scope: 20 Italian regions plus the autonomous provinces of Bolzano/Bozen and Trento
 method: Independent bounded portal probes plus AcquePulite discovery leads; no regional
   dataset is claimed acquired/verified unless it appears in the catalogue and snapshot
@@ -24,6 +24,8 @@ status_definitions:
     and profiled; not pollutant measurements.
   acquired_wastewater_register: Official regional treatment-plant register acquired
     and profiled; not treatment performance.
+  acquired_facility_register: Official regional facility register acquired and profiled;
+    not emissions or performance measurements.
   acquired_historical_measurements: Official historical analytical series acquired
     and profiled; not current monitoring.
   verified_endpoint_license_unresolved: Official endpoint independently verified but
@@ -64,33 +66,38 @@ entities:
       notes: Acquired series ends 2016; historical measurements only, no current WFD
         classification.
     groundwater:
-      status: not_assessed
-      refs: &id002 []
+      status: acquired_measurements
+      refs:
+      - arpa-lombardia-acque-sotterranee-qualita-2013
+      - arpa-lombardia-acque-sotterranee-analitico
+      notes: Historical 2013 analytical values and long-format groundwater analytical
+        data; not current status.
     drinking_water:
       status: blocked_or_unverified_national
-      refs: &id003
+      refs: &id002
       - wise-drinking-water-legacy-it
       - wise-drinking-water-recast-it
     soil_contamination:
       status: national_source_only
-      refs: &id004
+      refs: &id003
       - ispra-mosaico
     industrial_emissions:
-      status: blocked_national_source
-      refs: &id005
-      - eea-industrial-reporting
+      status: acquired_facility_register
+      refs:
+      - arpa-lombardia-catasto-impianti-rifiuti
+      notes: Georeferenced waste-facility register; not emission measurements.
     wastewater:
       status: not_assessed
-      refs: &id006 []
+      refs: &id004 []
     pfas:
       status: not_assessed
-      refs: &id007 []
+      refs: &id005 []
     pesticides:
       status: not_assessed
-      refs: &id008 []
+      refs: &id006 []
     contaminated_sites:
       status: national_source_only
-      refs: &id009
+      refs: &id007
       - ispra-mosaico
 - code: PIE
   name: Piemonte
@@ -114,28 +121,29 @@ entities:
         unresolved; not acquired.
     groundwater:
       status: not_assessed
-      refs: *id002
+      refs: &id009 []
     drinking_water:
       status: blocked_or_unverified_national
-      refs: *id003
+      refs: *id002
     soil_contamination:
       status: national_source_only
-      refs: *id004
+      refs: *id003
     industrial_emissions:
       status: blocked_national_source
-      refs: *id005
+      refs: &id008
+      - eea-industrial-reporting
     wastewater:
       status: not_assessed
-      refs: *id006
+      refs: *id004
     pfas:
       status: not_assessed
-      refs: *id007
+      refs: *id005
     pesticides:
       status: not_assessed
-      refs: *id008
+      refs: *id006
     contaminated_sites:
       status: national_source_only
-      refs: *id009
+      refs: *id007
 - code: VEN
   name: Veneto
   type: region
@@ -166,13 +174,13 @@ entities:
         parameters.
     drinking_water:
       status: blocked_or_unverified_national
-      refs: *id003
+      refs: *id002
     soil_contamination:
       status: national_source_only
-      refs: *id004
+      refs: *id003
     industrial_emissions:
       status: blocked_national_source
-      refs: *id005
+      refs: *id008
     wastewater:
       status: acquired_wastewater_register
       refs:
@@ -194,7 +202,7 @@ entities:
         rows.
     contaminated_sites:
       status: national_source_only
-      refs: *id009
+      refs: *id007
 - code: TAA
   name: Trentino-Alto Adige/Südtirol
   type: region
@@ -216,28 +224,28 @@ entities:
         verified.
     groundwater:
       status: not_assessed
-      refs: *id002
+      refs: *id009
     drinking_water:
       status: blocked_or_unverified_national
-      refs: *id003
+      refs: *id002
     soil_contamination:
       status: national_source_only
-      refs: *id004
+      refs: *id003
     industrial_emissions:
       status: blocked_national_source
-      refs: *id005
+      refs: *id008
     wastewater:
       status: not_assessed
-      refs: *id006
+      refs: *id004
     pfas:
       status: not_assessed
-      refs: *id007
+      refs: *id005
     pesticides:
       status: not_assessed
-      refs: *id008
+      refs: *id006
     contaminated_sites:
       status: national_source_only
-      refs: *id009
+      refs: *id007
 - code: FVG
   name: Friuli-Venezia Giulia
   type: region
@@ -250,37 +258,46 @@ entities:
     outcome: reachable
   domains:
     air_quality:
-      status: national_source_only
-      refs: *id001
+      status: acquired_measurements
+      refs:
+      - arpa-fvg-aria-no2
+      - arpa-fvg-aria-pm10
+      notes: NO2 maximum hourly averages and PM10 daily averages; other pollutants
+        not yet acquired.
     rivers_lakes:
-      status: reachable_official_html_tables
-      refs: []
-      notes: Official classification tables reachable; HTML tables not yet acquired;
-        licence page linked.
+      status: acquired_measurements
+      refs:
+      - arpa-fvg-acque-superficiali-interne
+      notes: Inland surface-water classification monitoring data; plus bathing-water
+        and sediment datasets outside this cell taxonomy.
     groundwater:
-      status: not_assessed
-      refs: *id002
+      status: acquired_measurements
+      refs:
+      - arpa-fvg-acque-sotterranee
+      notes: Groundwater classification monitoring data in long format.
     drinking_water:
       status: blocked_or_unverified_national
-      refs: *id003
+      refs: *id002
     soil_contamination:
       status: national_source_only
-      refs: *id004
+      refs: *id003
     industrial_emissions:
-      status: blocked_national_source
-      refs: *id005
+      status: acquired_facility_register
+      refs:
+      - fvg-impianti-trattamento-rifiuti-2020
+      notes: 2020 active waste-treatment facility census; not emission measurements.
     wastewater:
       status: not_assessed
-      refs: *id006
+      refs: *id004
     pfas:
       status: not_assessed
-      refs: *id007
+      refs: *id005
     pesticides:
       status: not_assessed
-      refs: *id008
+      refs: *id006
     contaminated_sites:
       status: national_source_only
-      refs: *id009
+      refs: *id007
 - code: LIG
   name: Liguria
   type: region
@@ -302,28 +319,28 @@ entities:
       notes: AcquePulite reports PDF reports and no structured API; not verified.
     groundwater:
       status: not_assessed
-      refs: *id002
+      refs: *id009
     drinking_water:
       status: blocked_or_unverified_national
-      refs: *id003
+      refs: *id002
     soil_contamination:
       status: national_source_only
-      refs: *id004
+      refs: *id003
     industrial_emissions:
       status: blocked_national_source
-      refs: *id005
+      refs: *id008
     wastewater:
       status: not_assessed
-      refs: *id006
+      refs: *id004
     pfas:
       status: not_assessed
-      refs: *id007
+      refs: *id005
     pesticides:
       status: not_assessed
-      refs: *id008
+      refs: *id006
     contaminated_sites:
       status: national_source_only
-      refs: *id009
+      refs: *id007
 - code: EMR
   name: Emilia-Romagna
   type: region
@@ -345,28 +362,28 @@ entities:
         according to upstream README.
     groundwater:
       status: not_assessed
-      refs: *id002
+      refs: *id009
     drinking_water:
       status: blocked_or_unverified_national
-      refs: *id003
+      refs: *id002
     soil_contamination:
       status: national_source_only
-      refs: *id004
+      refs: *id003
     industrial_emissions:
       status: blocked_national_source
-      refs: *id005
+      refs: *id008
     wastewater:
       status: not_assessed
-      refs: *id006
+      refs: *id004
     pfas:
       status: not_assessed
-      refs: *id007
+      refs: *id005
     pesticides:
       status: not_assessed
-      refs: *id008
+      refs: *id006
     contaminated_sites:
       status: national_source_only
-      refs: *id009
+      refs: *id007
 - code: TOS
   name: Toscana
   type: region
@@ -387,28 +404,28 @@ entities:
       notes: Four cited basin CSV URLs return 404; update needed before acquisition.
     groundwater:
       status: not_assessed
-      refs: *id002
+      refs: *id009
     drinking_water:
       status: blocked_or_unverified_national
-      refs: *id003
+      refs: *id002
     soil_contamination:
       status: national_source_only
-      refs: *id004
+      refs: *id003
     industrial_emissions:
       status: blocked_national_source
-      refs: *id005
+      refs: *id008
     wastewater:
       status: not_assessed
-      refs: *id006
+      refs: *id004
     pfas:
       status: not_assessed
-      refs: *id007
+      refs: *id005
     pesticides:
       status: not_assessed
-      refs: *id008
+      refs: *id006
     contaminated_sites:
       status: national_source_only
-      refs: *id009
+      refs: *id007
 - code: UMB
   name: Umbria
   type: region
@@ -430,28 +447,28 @@ entities:
         verified.
     groundwater:
       status: not_assessed
-      refs: *id002
+      refs: *id009
     drinking_water:
       status: blocked_or_unverified_national
-      refs: *id003
+      refs: *id002
     soil_contamination:
       status: national_source_only
-      refs: *id004
+      refs: *id003
     industrial_emissions:
       status: blocked_national_source
-      refs: *id005
+      refs: *id008
     wastewater:
       status: not_assessed
-      refs: *id006
+      refs: *id004
     pfas:
       status: not_assessed
-      refs: *id007
+      refs: *id005
     pesticides:
       status: not_assessed
-      refs: *id008
+      refs: *id006
     contaminated_sites:
       status: national_source_only
-      refs: *id009
+      refs: *id007
 - code: LAZ
   name: Lazio
   type: region
@@ -490,22 +507,22 @@ entities:
         qualifier fields require review.
     soil_contamination:
       status: national_source_only
-      refs: *id004
+      refs: *id003
     industrial_emissions:
       status: blocked_national_source
-      refs: *id005
+      refs: *id008
     wastewater:
       status: not_assessed
-      refs: *id006
+      refs: *id004
     pfas:
       status: not_assessed
-      refs: *id007
+      refs: *id005
     pesticides:
       status: not_assessed
-      refs: *id008
+      refs: *id006
     contaminated_sites:
       status: national_source_only
-      refs: *id009
+      refs: *id007
 - code: MAR
   name: Marche
   type: region
@@ -527,28 +544,28 @@ entities:
       notes: AcquePulite reports CSV data from monitoring section; not verified.
     groundwater:
       status: not_assessed
-      refs: *id002
+      refs: *id009
     drinking_water:
       status: blocked_or_unverified_national
-      refs: *id003
+      refs: *id002
     soil_contamination:
       status: national_source_only
-      refs: *id004
+      refs: *id003
     industrial_emissions:
       status: blocked_national_source
-      refs: *id005
+      refs: *id008
     wastewater:
       status: not_assessed
-      refs: *id006
+      refs: *id004
     pfas:
       status: not_assessed
-      refs: *id007
+      refs: *id005
     pesticides:
       status: not_assessed
-      refs: *id008
+      refs: *id006
     contaminated_sites:
       status: national_source_only
-      refs: *id009
+      refs: *id007
 - code: ABR
   name: Abruzzo
   type: region
@@ -570,28 +587,28 @@ entities:
       notes: AcquePulite reports PDF reports; not verified.
     groundwater:
       status: not_assessed
-      refs: *id002
+      refs: *id009
     drinking_water:
       status: blocked_or_unverified_national
-      refs: *id003
+      refs: *id002
     soil_contamination:
       status: national_source_only
-      refs: *id004
+      refs: *id003
     industrial_emissions:
       status: blocked_national_source
-      refs: *id005
+      refs: *id008
     wastewater:
       status: not_assessed
-      refs: *id006
+      refs: *id004
     pfas:
       status: not_assessed
-      refs: *id007
+      refs: *id005
     pesticides:
       status: not_assessed
-      refs: *id008
+      refs: *id006
     contaminated_sites:
       status: national_source_only
-      refs: *id009
+      refs: *id007
 - code: MOL
   name: Molise
   type: region
@@ -612,28 +629,28 @@ entities:
       notes: AcquePulite reports limited online PDF data; not verified.
     groundwater:
       status: not_assessed
-      refs: *id002
+      refs: *id009
     drinking_water:
       status: blocked_or_unverified_national
-      refs: *id003
+      refs: *id002
     soil_contamination:
       status: national_source_only
-      refs: *id004
+      refs: *id003
     industrial_emissions:
       status: blocked_national_source
-      refs: *id005
+      refs: *id008
     wastewater:
       status: not_assessed
-      refs: *id006
+      refs: *id004
     pfas:
       status: not_assessed
-      refs: *id007
+      refs: *id005
     pesticides:
       status: not_assessed
-      refs: *id008
+      refs: *id006
     contaminated_sites:
       status: national_source_only
-      refs: *id009
+      refs: *id007
 - code: CAM
   name: Campania
   type: region
@@ -654,28 +671,28 @@ entities:
       notes: AcquePulite reports some CSV data; not verified.
     groundwater:
       status: not_assessed
-      refs: *id002
+      refs: *id009
     drinking_water:
       status: blocked_or_unverified_national
-      refs: *id003
+      refs: *id002
     soil_contamination:
       status: national_source_only
-      refs: *id004
+      refs: *id003
     industrial_emissions:
       status: blocked_national_source
-      refs: *id005
+      refs: *id008
     wastewater:
       status: not_assessed
-      refs: *id006
+      refs: *id004
     pfas:
       status: not_assessed
-      refs: *id007
+      refs: *id005
     pesticides:
       status: not_assessed
-      refs: *id008
+      refs: *id006
     contaminated_sites:
       status: national_source_only
-      refs: *id009
+      refs: *id007
 - code: PUG
   name: Puglia
   type: region
@@ -697,28 +714,28 @@ entities:
       notes: AcquePulite reports regional open-data portal; not verified.
     groundwater:
       status: not_assessed
-      refs: *id002
+      refs: *id009
     drinking_water:
       status: blocked_or_unverified_national
-      refs: *id003
+      refs: *id002
     soil_contamination:
       status: national_source_only
-      refs: *id004
+      refs: *id003
     industrial_emissions:
       status: blocked_national_source
-      refs: *id005
+      refs: *id008
     wastewater:
       status: not_assessed
-      refs: *id006
+      refs: *id004
     pfas:
       status: not_assessed
-      refs: *id007
+      refs: *id005
     pesticides:
       status: not_assessed
-      refs: *id008
+      refs: *id006
     contaminated_sites:
       status: national_source_only
-      refs: *id009
+      refs: *id007
 - code: BAS
   name: Basilicata
   type: region
@@ -739,28 +756,28 @@ entities:
       notes: AcquePulite reports PDF reports; not verified.
     groundwater:
       status: not_assessed
-      refs: *id002
+      refs: *id009
     drinking_water:
       status: blocked_or_unverified_national
-      refs: *id003
+      refs: *id002
     soil_contamination:
       status: national_source_only
-      refs: *id004
+      refs: *id003
     industrial_emissions:
       status: blocked_national_source
-      refs: *id005
+      refs: *id008
     wastewater:
       status: not_assessed
-      refs: *id006
+      refs: *id004
     pfas:
       status: not_assessed
-      refs: *id007
+      refs: *id005
     pesticides:
       status: not_assessed
-      refs: *id008
+      refs: *id006
     contaminated_sites:
       status: national_source_only
-      refs: *id009
+      refs: *id007
 - code: CAL
   name: Calabria
   type: region
@@ -781,28 +798,28 @@ entities:
       notes: AcquePulite reports limited online data; not verified.
     groundwater:
       status: not_assessed
-      refs: *id002
+      refs: *id009
     drinking_water:
       status: blocked_or_unverified_national
-      refs: *id003
+      refs: *id002
     soil_contamination:
       status: national_source_only
-      refs: *id004
+      refs: *id003
     industrial_emissions:
       status: blocked_national_source
-      refs: *id005
+      refs: *id008
     wastewater:
       status: not_assessed
-      refs: *id006
+      refs: *id004
     pfas:
       status: not_assessed
-      refs: *id007
+      refs: *id005
     pesticides:
       status: not_assessed
-      refs: *id008
+      refs: *id006
     contaminated_sites:
       status: national_source_only
-      refs: *id009
+      refs: *id007
 - code: SIC
   name: Sicilia
   type: region
@@ -824,28 +841,28 @@ entities:
       notes: AcquePulite reports some regional open-data; not verified.
     groundwater:
       status: not_assessed
-      refs: *id002
+      refs: *id009
     drinking_water:
       status: blocked_or_unverified_national
-      refs: *id003
+      refs: *id002
     soil_contamination:
       status: national_source_only
-      refs: *id004
+      refs: *id003
     industrial_emissions:
       status: blocked_national_source
-      refs: *id005
+      refs: *id008
     wastewater:
       status: not_assessed
-      refs: *id006
+      refs: *id004
     pfas:
       status: not_assessed
-      refs: *id007
+      refs: *id005
     pesticides:
       status: not_assessed
-      refs: *id008
+      refs: *id006
     contaminated_sites:
       status: national_source_only
-      refs: *id009
+      refs: *id007
 - code: SAR
   name: Sardegna
   type: region
@@ -866,28 +883,28 @@ entities:
       notes: AcquePulite reports Sardegna Ambiente/WMS; not verified.
     groundwater:
       status: not_assessed
-      refs: *id002
+      refs: *id009
     drinking_water:
       status: blocked_or_unverified_national
-      refs: *id003
+      refs: *id002
     soil_contamination:
       status: national_source_only
-      refs: *id004
+      refs: *id003
     industrial_emissions:
       status: blocked_national_source
-      refs: *id005
+      refs: *id008
     wastewater:
       status: not_assessed
-      refs: *id006
+      refs: *id004
     pfas:
       status: not_assessed
-      refs: *id007
+      refs: *id005
     pesticides:
       status: not_assessed
-      refs: *id008
+      refs: *id006
     contaminated_sites:
       status: national_source_only
-      refs: *id009
+      refs: *id007
 - code: VDA
   name: Valle d'Aosta/Vallée d'Aoste
   type: region
@@ -909,28 +926,28 @@ entities:
       notes: AcquePulite reports CSV availability; not verified.
     groundwater:
       status: not_assessed
-      refs: *id002
+      refs: *id009
     drinking_water:
       status: blocked_or_unverified_national
-      refs: *id003
+      refs: *id002
     soil_contamination:
       status: national_source_only
-      refs: *id004
+      refs: *id003
     industrial_emissions:
       status: blocked_national_source
-      refs: *id005
+      refs: *id008
     wastewater:
       status: not_assessed
-      refs: *id006
+      refs: *id004
     pfas:
       status: not_assessed
-      refs: *id007
+      refs: *id005
     pesticides:
       status: not_assessed
-      refs: *id008
+      refs: *id006
     contaminated_sites:
       status: national_source_only
-      refs: *id009
+      refs: *id007
 - code: BOZ
   name: Bolzano/Bozen
   type: autonomous_province
@@ -952,28 +969,28 @@ entities:
         not independently verified.
     groundwater:
       status: not_assessed
-      refs: *id002
+      refs: *id009
     drinking_water:
       status: blocked_or_unverified_national
-      refs: *id003
+      refs: *id002
     soil_contamination:
       status: national_source_only
-      refs: *id004
+      refs: *id003
     industrial_emissions:
       status: blocked_national_source
-      refs: *id005
+      refs: *id008
     wastewater:
       status: not_assessed
-      refs: *id006
+      refs: *id004
     pfas:
       status: not_assessed
-      refs: *id007
+      refs: *id005
     pesticides:
       status: not_assessed
-      refs: *id008
+      refs: *id006
     contaminated_sites:
       status: national_source_only
-      refs: *id009
+      refs: *id007
 - code: TRN
   name: Trento
   type: autonomous_province
@@ -995,25 +1012,25 @@ entities:
         not independently verified.
     groundwater:
       status: not_assessed
-      refs: *id002
+      refs: *id009
     drinking_water:
       status: blocked_or_unverified_national
-      refs: *id003
+      refs: *id002
     soil_contamination:
       status: national_source_only
-      refs: *id004
+      refs: *id003
     industrial_emissions:
       status: blocked_national_source
-      refs: *id005
+      refs: *id008
     wastewater:
       status: not_assessed
-      refs: *id006
+      refs: *id004
     pfas:
       status: not_assessed
-      refs: *id007
+      refs: *id005
     pesticides:
       status: not_assessed
-      refs: *id008
+      refs: *id006
     contaminated_sites:
       status: national_source_only
-      refs: *id009
+      refs: *id007

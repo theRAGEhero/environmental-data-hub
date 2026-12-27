@@ -1,154 +1,290 @@
 requests:
-  - id: food-pesticides-qualifiers
-    status: awaiting_human_review
-    affected_datasets: [efsa-pesticides-it]
-    problem: How should quantified, below-LOQ and missing results be represented across releases?
-    evidence:
-      - https://zenodo.org/records/20035740
-      - https://doi.org/10.2903/sp.efsa.2019.EN-1544
-    proposal: Preserve source values and qualifiers; require a reviewed code mapping before comparison.
-    alternatives:
-      - Treat all numeric cells as comparable, which risks conflating qualifiers with concentrations.
-      - Keep analyses release-specific until mappings are approved, which delays cross-release comparisons.
-    required_expertise: Food residue monitoring and EFSA SSD2 reporting
-  - id: food-pesticides-coverage
-    status: awaiting_human_review
-    affected_datasets: [efsa-pesticides-it]
-    problem: The release page lists 2011–2024 collections, but the acquired file only contains sampling year 2024.
-    evidence:
-      - https://zenodo.org/records/20035740
-      - Profile of snapshot 10c8192587a868daaf0b03a8283a3ca6cf88fe2c2433e36b5b4dfeeea870244f
-    proposal: Use measured 2024 sampling coverage for this snapshot; verify and record historical releases separately.
-    alternatives:
-      - Use publication metadata alone, which would overstate this file's observed coverage.
-      - Exclude the distribution until clarified, which would withhold the verified 2024 evidence.
-    required_expertise: EFSA data publication and SSD2 reporting
-  - id: air-eea-coverage
-    status: awaiting_human_review
-    affected_datasets: [eea-air-quality]
-    problem: The summary returns more files than the date-filtered export, cannot establish period completeness, and the matched extract contains negative raw values.
-    evidence:
-      - https://eeadmz1-downloads-webapp.azurewebsites.net/content/documentation/How_To_Downloads.pdf
-      - Profile of snapshot a8e653eacd0533f56f17ccf2a869c0d62f6565331a6652f7af134d85252ef599
-    proposal: Retain source flags and raw values; before analysis verify station coverage and the documented treatment of negative values and validity codes.
-    alternatives:
-      - Treat all numeric values as physical concentrations, despite observed -9999 entries and multiple validity codes.
-      - Use the unfiltered summary as a denominator, which mixes different date populations.
-      - Restrict use to source inspection until station coverage and flag semantics are verified.
-    required_expertise: EEA air quality reporting, station coverage and source data flags
-  - id: soil-mosaico-status-and-coverage
-    status: awaiting_human_review
-    affected_datasets: [ispra-mosaico]
-    problem: MOSAICO procedure and contamination statuses are administrative classifications, territorial coverage is non-homogeneous, no release date field is present, and no layer-specific licence field was found.
-    evidence:
-      - https://mosaicositicontaminati.isprambiente.it/docs/MOSAICO-Dataset2024-per-visualizzatore-pubblico1.0.pdf
-      - https://www.isprambiente.gov.it/it/copyright
-      - Profile of snapshot 6608932d8d618d880a04084341a4b18d587f34ada465ca496896ce4deca52272
-    proposal: Preserve Italian status labels and native EPSG:32632 coordinates; do not treat procedure records or contamination-status counts as confirmed sites or comparable prevalence until classification and territorial coverage are reviewed.
-    alternatives:
-      - Collapse status categories into contaminated/not contaminated, which would obscure administrative stages and non-homogeneous reporting.
-      - Present counts as national contamination statistics, which would ignore coverage and classification limitations.
-      - Restrict use to source inspection until the layer-specific release and licence are verified.
-    required_expertise: ISPRA contaminated-site administrative procedures, territorial coverage and licence review
-  - id: water-regional-classification-comparability
-    status: awaiting_human_review
-    affected_datasets: [arpa-veneto-limeco, arpa-lazio-fiumi-2021-2023, arpa-piemonte-classificazione-acqua, arpa-lazio-laghi-2021-2023, arpa-lazio-marino-costieri-2021-2023, arpa-lazio-acque-transizione-2021-2023, arpa-veneto-acque-sotterranee-qualita-chimica-2025, arpa-lazio-acque-sotterranee-2021-2023]
-    problem: Regional water statuses mix WFD ecological/chemical classifications, LIMeco indicators, different vintages and provisional assessments; they are not directly comparable.
-    evidence:
-      - https://www.arpa.veneto.it/dati-ambientali/open-data/idrosfera/corsi-dacqua/limeco-livello-di-inquinamento-espresso-dai-macrodescrittori-per-lo-stato-ecologico-dei-corsi-dacqua
-      - https://dati.lazio.it/dataset/stato-ecologico-e-stato-chimico-dei-corpi-idrici-di-acque-fluviali
-      - https://webgis.arpa.piemonte.it/ags/rest/services/acqua/Classificazione_ambientale_CI_PdGPO/MapServer/2
-    proposal: Preserve original regional labels and assessment periods and keep analyses release-specific until a reviewed classification crosswalk exists.
-    alternatives:
-      - Map every regional label to a single WFD class immediately, risking conflating LIMeco with full ecological status.
-      - Pool regions for national counts before verifying coverage and comparability.
-    required_expertise: Italian regional WFD/LIMeco reporting and classification crosswalks
-  - id: water-lombardia-qualifiers-units-and-limits
-    status: awaiting_human_review
-    affected_datasets: [arpa-lombardia-acque-superficiali]
-    problem: The historical 2016 analytical dataset mixes parameters and units and includes textual values, sign fields and numeric values whose below-limit or qualifier semantics are not documented in the catalogue.
-    evidence:
-      - https://www.dati.lombardia.it/api/views/ixjj-e763.json
-      - Profile of snapshot 11169a8a6299f9aa9e4dd9ca6300bc37724ff4a06cc661d27b809459527d9d73
-    proposal: Preserve raw textual and numeric fields and units; require reviewed parameter/unit/qualifier mappings before computing concentrations or comparisons.
-    alternatives:
-      - Drop non-numeric rows, which could discard below-quantification or qualified results.
-      - Treat all values as comparable across parameters and units.
-    required_expertise: ARPA Lombardia water-quality chemistry, analytical qualifiers and detection limits
-  - id: air-national-eea-units-and-sentinels
-    status: awaiting_human_review
-    affected_datasets: [eea-air-quality, eea-air-quality-it-2024-01]
-    problem: The national EEA extract mixes ug.m-3 and mg.m-3, contains 88,974 negative values including 87,663 -9999 sentinels, and uses multiple validity codes; pollutant identities use numeric codes.
-    evidence:
-      - https://eeadmz1-downloads-webapp.azurewebsites.net/content/documentation/How_To_Downloads.pdf
-      - Profile of snapshot 64715d53d565486f03775e5fb72dccf41419b719203937697f2d91c39f9ff866
-    proposal: Preserve raw values, units, pollutant codes, validity and verification flags; require a reviewed pollutant-code, unit and sentinel/flag mapping before aggregation or cross-pollutant comparison.
-    alternatives:
-      - Convert all values to one unit and drop negatives immediately, which would hide source sentinel and validity semantics.
-      - Aggregate all pollutants without confirming code identities and units.
-    required_expertise: EEA air quality vocabulary, units, validity flags and sentinel handling
-  - id: mosaic-and-piemonte-licence-scope
-    status: awaiting_human_review
-    affected_datasets: [ispra-mosaico, arpa-piemonte-classificazione-acqua]
-    problem: MOSAICO relies on an ISPRA site-wide legal notice rather than a layer-specific field, and the ARPA Piemonte ArcGIS service metadata does not state an explicit open licence.
-    evidence:
-      - https://www.isprambiente.gov.it/it/copyright
-      - https://webgis.arpa.piemonte.it/ags/rest/services/acqua/Classificazione_ambientale_CI_PdGPO/MapServer
-    proposal: Treat licence terms as unresolved for redistribution/commercial reuse until the publisher confirms layer-specific terms; preserve access notes and catalogue attribution.
-    alternatives:
-      - Assume a site-wide licence applies identically to every download and GIS layer.
-      - Exclude public data from local preservation while licence clarification is pending.
-    required_expertise: Italian public-sector data licensing and ISPRA/ARPA reuse terms
-  - id: cross-domain-identifiers-and-comparisons
-    status: awaiting_human_review
-    affected_datasets: [efsa-pesticides-it, eea-air-quality-it-2024-01, arpa-veneto-limeco, arpa-lazio-fiumi-2021-2023, arpa-lombardia-acque-superficiali, ispra-mosaico]
-    problem: Cross-domain joins between food residue substances, water parameters, air pollutants and contaminated-site procedures are not established; identifiers, units, matrices and reporting scopes differ.
-    evidence:
-      - reports/interoperability.md
-      - catalog/registries/source-inventory.yaml
-    proposal: Keep datasets independently queryable and propose relationships only as reviewed hypotheses; do not create crosswalks or composite indicators automatically.
-    alternatives:
-      - Join by substance or place name without verified vocabularies and scopes.
-      - Build a common observation model before Phase 2 review.
-    required_expertise: Environmental vocabularies, substance identities, administrative geographies and provenance modelling
-  - id: water-pesticides-and-pfas-qualifiers
-    status: awaiting_human_review
-    affected_datasets: [arpa-veneto-fiumi-pesticidi, arpa-veneto-laghi-pesticidi, arpa-veneto-pfas-acque-prelevate]
-    problem: ARPA Veneto pesticide files contain censored/textual values and the combined river file contains 47,151 all-empty comma rows alongside 16,902 populated rows; PFAS measurements mix compounds, matrices, units and qualifiers such as `< LOQ`, `<10` and `(-)`.
-    evidence:
-      - https://www.arpa.veneto.it/dati-ambientali/open-data/idrosfera/corsi-dacqua/fiumi-concentrazione-di-pesticidi
-      - https://www.arpa.veneto.it/dati-ambientali/open-data/idrosfera/laghi/laghi-concentrazione-di-pesticidi
-      - https://www.arpa.veneto.it/dati-ambientali/open-data/idrosfera/concentrazione-di-sostanze-perfluoroalchiliche-pfas-nelle-acque-prelevate-da-arpav
-      - Profile of snapshot 37e5362edfc4497bd293628bea07ef45c82b10e69ef42e17f455525ac8d6320e
-      - Profile of snapshot da580843c6daea1a2344c97e73d58713be585c41b957dd80bc24ab83c8b1dbfa
-    proposal: Preserve raw values, qualifiers, units, sample matrix and empty rows; treat only reviewed numeric values as concentrations and document any rule for excluding empty records before analysis.
-    alternatives:
-      - Coerce non-numeric qualifiers or empty rows to zero/missing silently, which would lose censoring and file-shape information.
-      - Concatenate compounds across units or matrices, which would produce incomparable sums.
-    required_expertise: ARPA Veneto water chemistry, pesticide/PFAS analytical qualifiers, units and censoring conventions
-  - id: lazio-air-network-and-drinking-water-scope
-    status: awaiting_human_review
-    affected_datasets: [arpa-lazio-rete-monitoraggio-aria-2024, arpa-lazio-radioattivita-acque-potabili-2024]
-    problem: The Lazio 2024 air-quality CSV is a station registry (54 stations) without pollutant observations, while the drinking-water radioactivity CSV uses Latin-1 bytes, inequality/qualifier fields and sampling contexts that are not documented in the catalogue.
-    evidence:
-      - https://dati.lazio.it/dataset/rete-di-monitoraggio-della-qualita-dell-aria
-      - https://dati.lazio.it/dataset/radioattivita-acque-potabili
-      - Profile of snapshot 5fef7686035799d1dd7384def70f5b5852183c7b430d38f07435613845c38d65
-      - Profile of snapshot 6aed486378a9b082dc44cea511770979a9aee9d266251d4f05f78f095f2eca1a
-    proposal: Treat the air CSV as station metadata only, not air-quality measurements; preserve radioactivity raw values, units, uncertainty and inequality/qualifier fields until reviewed, and record the latin-1 profiling fallback without altering raw bytes.
-    alternatives:
-      - Interpret station counts as air-quality measurements or complete monitoring coverage.
-      - Treat all radioactivity rows as exact compliance values without checking qualifiers and context.
-    required_expertise: ARPA Lazio air monitoring network metadata and radiological drinking-water reporting
-  - id: wastewater-register-scope-and-licence
-    status: awaiting_human_review
-    affected_datasets: [arpa-veneto-depuratori-acque-reflue-urbane]
-    problem: The ARPA Veneto public wastewater-treatment-plant register is an administrative/technical January 2024 list under CC BY 3.0, not a measurement of treatment performance or compliance; status and classification fields have not been reviewed.
-    evidence:
-      - https://www.arpa.veneto.it/dati-ambientali/open-data/idrosfera/elenco-depuratori-pubblici
-      - Profile of snapshot f73a4d84d2ad42d96a4debea529101d425cc686f68607fe933003ff8cbf24d8b
-    proposal: Preserve the CC BY 3.0 attribution separately from newer CC BY 4.0 ARPAV datasets and treat the file as a plant register; do not infer treatment compliance or service coverage without reviewed definitions.
-    alternatives:
-      - Assume CC BY 4.0 applies to all ARPAV datasets, which would misstate the licence version.
-      - Interpret plant counts or design capacity as treatment performance.
-    required_expertise: ARPA Veneto wastewater treatment reporting, plant registers and licence attribution
+- id: food-pesticides-qualifiers
+  status: awaiting_human_review
+  category: scientific_methodology
+  affected_datasets:
+  - efsa-pesticides-it
+  problem: How should quantified, below-LOQ and missing results be represented across
+    releases?
+  evidence:
+  - https://zenodo.org/records/20035740
+  - https://doi.org/10.2903/sp.efsa.2019.EN-1544
+  proposal: Preserve source values and qualifiers; require a reviewed code mapping
+    before comparison.
+  alternatives:
+  - Treat all numeric cells as comparable, which risks conflating qualifiers with
+    concentrations.
+  - Keep analyses release-specific until mappings are approved, which delays cross-release
+    comparisons.
+  required_expertise: Food residue monitoring and EFSA SSD2 reporting
+- id: food-pesticides-coverage
+  status: awaiting_human_review
+  category: documentary_clarification
+  affected_datasets:
+  - efsa-pesticides-it
+  problem: The release page lists 2011–2024 collections, but the acquired file only
+    contains sampling year 2024.
+  evidence:
+  - https://zenodo.org/records/20035740
+  - Profile of snapshot 10c8192587a868daaf0b03a8283a3ca6cf88fe2c2433e36b5b4dfeeea870244f
+  proposal: Use measured 2024 sampling coverage for this snapshot; verify and record
+    historical releases separately.
+  alternatives:
+  - Use publication metadata alone, which would overstate this file's observed coverage.
+  - Exclude the distribution until clarified, which would withhold the verified 2024
+    evidence.
+  required_expertise: EFSA data publication and SSD2 reporting
+- id: air-eea-coverage
+  status: awaiting_human_review
+  category: technical_issue
+  affected_datasets:
+  - eea-air-quality
+  problem: The summary returns more files than the date-filtered export, cannot establish
+    period completeness, and the matched extract contains negative raw values.
+  evidence:
+  - https://eeadmz1-downloads-webapp.azurewebsites.net/content/documentation/How_To_Downloads.pdf
+  - Profile of snapshot a8e653eacd0533f56f17ccf2a869c0d62f6565331a6652f7af134d85252ef599
+  proposal: Retain source flags and raw values; before analysis verify station coverage
+    and the documented treatment of negative values and validity codes.
+  alternatives:
+  - Treat all numeric values as physical concentrations, despite observed -9999 entries
+    and multiple validity codes.
+  - Use the unfiltered summary as a denominator, which mixes different date populations.
+  - Restrict use to source inspection until station coverage and flag semantics are
+    verified.
+  required_expertise: EEA air quality reporting, station coverage and source data
+    flags
+- id: soil-mosaico-status-and-coverage
+  status: awaiting_human_review
+  category: specialist_review_requirement
+  affected_datasets:
+  - ispra-mosaico
+  problem: MOSAICO procedure and contamination statuses are administrative classifications,
+    territorial coverage is non-homogeneous, no release date field is present, and
+    no layer-specific licence field was found.
+  evidence:
+  - https://mosaicositicontaminati.isprambiente.it/docs/MOSAICO-Dataset2024-per-visualizzatore-pubblico1.0.pdf
+  - https://www.isprambiente.gov.it/it/copyright
+  - Profile of snapshot 6608932d8d618d880a04084341a4b18d587f34ada465ca496896ce4deca52272
+  proposal: Preserve Italian status labels and native EPSG:32632 coordinates; do not
+    treat procedure records or contamination-status counts as confirmed sites or comparable
+    prevalence until classification and territorial coverage are reviewed.
+  alternatives:
+  - Collapse status categories into contaminated/not contaminated, which would obscure
+    administrative stages and non-homogeneous reporting.
+  - Present counts as national contamination statistics, which would ignore coverage
+    and classification limitations.
+  - Restrict use to source inspection until the layer-specific release and licence
+    are verified.
+  required_expertise: ISPRA contaminated-site administrative procedures, territorial
+    coverage and licence review
+- id: water-regional-classification-comparability
+  status: awaiting_human_review
+  category: semantic_interoperability_issue
+  affected_datasets:
+  - arpa-veneto-limeco
+  - arpa-lazio-fiumi-2021-2023
+  - arpa-piemonte-classificazione-acqua
+  - arpa-lazio-laghi-2021-2023
+  - arpa-lazio-marino-costieri-2021-2023
+  - arpa-lazio-acque-transizione-2021-2023
+  - arpa-veneto-acque-sotterranee-qualita-chimica-2025
+  - arpa-lazio-acque-sotterranee-2021-2023
+  problem: Regional water statuses mix WFD ecological/chemical classifications, LIMeco
+    indicators, different vintages and provisional assessments; they are not directly
+    comparable.
+  evidence:
+  - https://www.arpa.veneto.it/dati-ambientali/open-data/idrosfera/corsi-dacqua/limeco-livello-di-inquinamento-espresso-dai-macrodescrittori-per-lo-stato-ecologico-dei-corsi-dacqua
+  - https://dati.lazio.it/dataset/stato-ecologico-e-stato-chimico-dei-corpi-idrici-di-acque-fluviali
+  - https://webgis.arpa.piemonte.it/ags/rest/services/acqua/Classificazione_ambientale_CI_PdGPO/MapServer/2
+  proposal: Preserve original regional labels and assessment periods and keep analyses
+    release-specific until a reviewed classification crosswalk exists.
+  alternatives:
+  - Map every regional label to a single WFD class immediately, risking conflating
+    LIMeco with full ecological status.
+  - Pool regions for national counts before verifying coverage and comparability.
+  required_expertise: Italian regional WFD/LIMeco reporting and classification crosswalks
+- id: water-lombardia-qualifiers-units-and-limits
+  status: awaiting_human_review
+  category: semantic_interoperability_issue
+  affected_datasets:
+  - arpa-lombardia-acque-superficiali
+  problem: The historical 2016 analytical dataset mixes parameters and units and includes
+    textual values, sign fields and numeric values whose below-limit or qualifier
+    semantics are not documented in the catalogue.
+  evidence:
+  - https://www.dati.lombardia.it/api/views/ixjj-e763.json
+  - Profile of snapshot 11169a8a6299f9aa9e4dd9ca6300bc37724ff4a06cc661d27b809459527d9d73
+  proposal: Preserve raw textual and numeric fields and units; require reviewed parameter/unit/qualifier
+    mappings before computing concentrations or comparisons.
+  alternatives:
+  - Drop non-numeric rows, which could discard below-quantification or qualified results.
+  - Treat all values as comparable across parameters and units.
+  required_expertise: ARPA Lombardia water-quality chemistry, analytical qualifiers
+    and detection limits
+- id: air-national-eea-units-and-sentinels
+  status: awaiting_human_review
+  category: semantic_interoperability_issue
+  affected_datasets:
+  - eea-air-quality
+  - eea-air-quality-it-2024-01
+  problem: The national EEA extract mixes ug.m-3 and mg.m-3, contains 88,974 negative
+    values including 87,663 -9999 sentinels, and uses multiple validity codes; pollutant
+    identities use numeric codes.
+  evidence:
+  - https://eeadmz1-downloads-webapp.azurewebsites.net/content/documentation/How_To_Downloads.pdf
+  - Profile of snapshot 64715d53d565486f03775e5fb72dccf41419b719203937697f2d91c39f9ff866
+  proposal: Preserve raw values, units, pollutant codes, validity and verification
+    flags; require a reviewed pollutant-code, unit and sentinel/flag mapping before
+    aggregation or cross-pollutant comparison.
+  alternatives:
+  - Convert all values to one unit and drop negatives immediately, which would hide
+    source sentinel and validity semantics.
+  - Aggregate all pollutants without confirming code identities and units.
+  required_expertise: EEA air quality vocabulary, units, validity flags and sentinel
+    handling
+- id: mosaic-and-piemonte-licence-scope
+  status: awaiting_human_review
+  category: regulatory_interpretation
+  affected_datasets:
+  - ispra-mosaico
+  - arpa-piemonte-classificazione-acqua
+  problem: MOSAICO relies on an ISPRA site-wide legal notice rather than a layer-specific
+    field, and the ARPA Piemonte ArcGIS service metadata does not state an explicit
+    open licence.
+  evidence:
+  - https://www.isprambiente.gov.it/it/copyright
+  - https://webgis.arpa.piemonte.it/ags/rest/services/acqua/Classificazione_ambientale_CI_PdGPO/MapServer
+  proposal: Treat licence terms as unresolved for redistribution/commercial reuse
+    until the publisher confirms layer-specific terms; preserve access notes and catalogue
+    attribution.
+  alternatives:
+  - Assume a site-wide licence applies identically to every download and GIS layer.
+  - Exclude public data from local preservation while licence clarification is pending.
+  required_expertise: Italian public-sector data licensing and ISPRA/ARPA reuse terms
+- id: cross-domain-identifiers-and-comparisons
+  status: awaiting_human_review
+  category: semantic_interoperability_issue
+  affected_datasets:
+  - efsa-pesticides-it
+  - eea-air-quality-it-2024-01
+  - arpa-veneto-limeco
+  - arpa-lazio-fiumi-2021-2023
+  - arpa-lombardia-acque-superficiali
+  - ispra-mosaico
+  problem: Cross-domain joins between food residue substances, water parameters, air
+    pollutants and contaminated-site procedures are not established; identifiers,
+    units, matrices and reporting scopes differ.
+  evidence:
+  - reports/interoperability.md
+  - catalog/registries/source-inventory.yaml
+  proposal: Keep datasets independently queryable and propose relationships only as
+    reviewed hypotheses; do not create crosswalks or composite indicators automatically.
+  alternatives:
+  - Join by substance or place name without verified vocabularies and scopes.
+  - Build a common observation model before Phase 2 review.
+  required_expertise: Environmental vocabularies, substance identities, administrative
+    geographies and provenance modelling
+- id: water-pesticides-and-pfas-qualifiers
+  status: awaiting_human_review
+  category: scientific_methodology
+  affected_datasets:
+  - arpa-veneto-fiumi-pesticidi
+  - arpa-veneto-laghi-pesticidi
+  - arpa-veneto-pfas-acque-prelevate
+  problem: ARPA Veneto pesticide files contain censored/textual values and the combined
+    river file contains 47,151 all-empty comma rows alongside 16,902 populated rows;
+    PFAS measurements mix compounds, matrices, units and qualifiers such as `< LOQ`,
+    `<10` and `(-)`.
+  evidence:
+  - https://www.arpa.veneto.it/dati-ambientali/open-data/idrosfera/corsi-dacqua/fiumi-concentrazione-di-pesticidi
+  - https://www.arpa.veneto.it/dati-ambientali/open-data/idrosfera/laghi/laghi-concentrazione-di-pesticidi
+  - https://www.arpa.veneto.it/dati-ambientali/open-data/idrosfera/concentrazione-di-sostanze-perfluoroalchiliche-pfas-nelle-acque-prelevate-da-arpav
+  - Profile of snapshot 37e5362edfc4497bd293628bea07ef45c82b10e69ef42e17f455525ac8d6320e
+  - Profile of snapshot da580843c6daea1a2344c97e73d58713be585c41b957dd80bc24ab83c8b1dbfa
+  proposal: Preserve raw values, qualifiers, units, sample matrix and empty rows;
+    treat only reviewed numeric values as concentrations and document any rule for
+    excluding empty records before analysis.
+  alternatives:
+  - Coerce non-numeric qualifiers or empty rows to zero/missing silently, which would
+    lose censoring and file-shape information.
+  - Concatenate compounds across units or matrices, which would produce incomparable
+    sums.
+  required_expertise: ARPA Veneto water chemistry, pesticide/PFAS analytical qualifiers,
+    units and censoring conventions
+- id: lazio-air-network-and-drinking-water-scope
+  status: awaiting_human_review
+  category: documentary_clarification
+  affected_datasets:
+  - arpa-lazio-rete-monitoraggio-aria-2024
+  - arpa-lazio-radioattivita-acque-potabili-2024
+  problem: The Lazio 2024 air-quality CSV is a station registry (54 stations) without
+    pollutant observations, while the drinking-water radioactivity CSV uses Latin-1
+    bytes, inequality/qualifier fields and sampling contexts that are not documented
+    in the catalogue.
+  evidence:
+  - https://dati.lazio.it/dataset/rete-di-monitoraggio-della-qualita-dell-aria
+  - https://dati.lazio.it/dataset/radioattivita-acque-potabili
+  - Profile of snapshot 5fef7686035799d1dd7384def70f5b5852183c7b430d38f07435613845c38d65
+  - Profile of snapshot 6aed486378a9b082dc44cea511770979a9aee9d266251d4f05f78f095f2eca1a
+  proposal: Treat the air CSV as station metadata only, not air-quality measurements;
+    preserve radioactivity raw values, units, uncertainty and inequality/qualifier
+    fields until reviewed, and record the latin-1 profiling fallback without altering
+    raw bytes.
+  alternatives:
+  - Interpret station counts as air-quality measurements or complete monitoring coverage.
+  - Treat all radioactivity rows as exact compliance values without checking qualifiers
+    and context.
+  required_expertise: ARPA Lazio air monitoring network metadata and radiological
+    drinking-water reporting
+- id: wastewater-register-scope-and-licence
+  status: awaiting_human_review
+  category: regulatory_interpretation
+  affected_datasets:
+  - arpa-veneto-depuratori-acque-reflue-urbane
+  problem: The ARPA Veneto public wastewater-treatment-plant register is an administrative/technical
+    January 2024 list under CC BY 3.0, not a measurement of treatment performance
+    or compliance; status and classification fields have not been reviewed.
+  evidence:
+  - https://www.arpa.veneto.it/dati-ambientali/open-data/idrosfera/elenco-depuratori-pubblici
+  - Profile of snapshot f73a4d84d2ad42d96a4debea529101d425cc686f68607fe933003ff8cbf24d8b
+  proposal: Preserve the CC BY 3.0 attribution separately from newer CC BY 4.0 ARPAV
+    datasets and treat the file as a plant register; do not infer treatment compliance
+    or service coverage without reviewed definitions.
+  alternatives:
+  - Assume CC BY 4.0 applies to all ARPAV datasets, which would misstate the licence
+    version.
+  - Interpret plant counts or design capacity as treatment performance.
+  required_expertise: ARPA Veneto wastewater treatment reporting, plant registers
+    and licence attribution
+- id: regional-socrata-duplicates-and-long-format
+  status: awaiting_human_review
+  category: semantic_interoperability_issue
+  affected_datasets:
+  - arpa-fvg-aria-no2
+  - arpa-lombardia-acque-sotterranee-qualita-2013
+  - arpa-lombardia-acque-sotterranee-analitico
+  - arpa-fvg-acque-sotterranee
+  - arpa-fvg-acque-superficiali-interne
+  - arpa-fvg-acque-marino-costiere-transizione
+  - arpa-fvg-acque-sedimenti
+  problem: 'Exact duplicate rows occur in some Socrata resources (FVG NO2: 113,458
+    of 311,169 rows; Lombardia groundwater 2013: 39; Lombardia analytical groundwater:
+    89), and FVG water resources are long-format chemical results mixing parameters,
+    CAS numbers, units, matrices and result values whose duplication and qualifier
+    semantics require review.'
+  evidence:
+  - https://www.dati.friuliveneziagiulia.it/d/ke9b-p6z2
+  - https://www.dati.lombardia.it/d/48pe-a97y
+  - https://www.dati.lombardia.it/d/4fvy-q2d2
+  - https://www.dati.friuliveneziagiulia.it/d/wthn-aebz
+  proposal: Preserve raw duplicate rows and long-format rows; report duplicate counts
+    in profiles and catalogue notes; do not drop duplicates or aggregate/pivot concentrations
+    until source duplication and parameter/unit/qualifier mappings are reviewed.
+  alternatives:
+  - Drop exact duplicate rows automatically, which could hide source publication errors
+    or repeated legitimate records.
+  - Aggregate or pivot long-format results without reviewed parameter/unit/qualifier
+    mappings.
+  required_expertise: ARPA FVG and ARPA Lombardia monitoring data management and analytical
+    chemistry

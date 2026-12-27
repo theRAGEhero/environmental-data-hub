@@ -30,7 +30,7 @@ class Distribution(CatalogueModel):
     url: str
     filename: str
     version: str | None = None
-    format: Literal["zip", "csv", "parquet", "json", "geojson", "xlsx", "ods", "sqlite", "gpkg"]
+    format: Literal["zip", "csv", "parquet", "json", "geojson", "xlsx", "xls", "ods", "sqlite", "gpkg"]
     size_bytes: int | None = Field(default=None, gt=0)
     publisher_md5: str | None = Field(default=None, pattern=r"^[a-f0-9]{32}$")
     authentication: Literal["none", "required", "unknown"] = "unknown"

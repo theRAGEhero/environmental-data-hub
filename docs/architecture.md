@@ -22,8 +22,8 @@
   `all_null_rows` count for tabular files; bounded ZIP expansion and DuckDB
   spilling use external staging. GeoJSON profiling reports feature counts,
   property nulls/distinct values, geometry types and native CRS bounds without
-  reprojecting. ODS profiling reads the first spreadsheet table and
-  materializes raw cell text as a temporary UTF-8 CSV for the same tabular
+  reprojecting. ODS and XLSX profiling read the first spreadsheet table/sheet
+  and materialize raw cell text as a temporary UTF-8 CSV for the same tabular
   checks. Legacy non-UTF-8 CSV falls back to a temporary Latin-1 decoding for
   profiling only; raw snapshot bytes are unchanged and checked before
   profiling.
@@ -59,5 +59,9 @@ dependency on AcquePulite.it.
   `reports/regional-coverage.md`. Portal reachability is not treated as proof
   that a dataset exists or is complete.
 - Regional acquisitions and licences are described in
-  `catalog/datasets/regional.yaml`; human interpretation questions are queued
-  in `decisions/methodology.yaml` rather than resolved by automation.
+  `catalog/datasets/regional.yaml` and `catalog/datasets/socrata-regional.yaml`;
+  human interpretation questions are queued in `decisions/methodology.yaml`
+  rather than resolved by automation. Each request carries a `category`
+  (technical, documentary, semantic, scientific, regulatory or
+  specialist-review) and remains non-blocking for acquisition and technical
+  development.

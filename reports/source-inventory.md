@@ -1,6 +1,6 @@
 # Source inventory
 
-Generated 2026-12-26 by `scripts/source_inventory.py`.
+Generated 2026-12-27 by `scripts/source_inventory.py`.
 
 This is a bounded HTTP landing-page probe, not a claim that every linked file is
 accessible, complete or reusable. `reachable` means a page answered without HTTP
@@ -73,6 +73,17 @@ and `edh status`; unresolved entries remain explicit.
 | `arpa-lazio-acque-transizione-2021-2023` | water | verified_headers | reachable | 200 | https://dati.lazio.it/dataset/stato-ecologico-e-stato-chimico-dei-corpi-idrici-delle-acque-di-transizione |
 | `arpa-lazio-radioattivita-acque-potabili-2024` | water | verified_headers | reachable | 200 | https://dati.lazio.it/dataset/radioattivita-acque-potabili |
 | `arpa-lazio-acque-sotterranee-2021-2023` | water | verified_headers | reachable | 200 | https://dati.lazio.it/dataset/stato-chimico-acque-sotterranee |
+| `arpa-fvg-aria-no2` | air | verified_headers | reachable | 200 | https://www.dati.friuliveneziagiulia.it/Ambiente/Aria-Biossido-d-Azoto/ke9b-p6z2 |
+| `arpa-fvg-aria-pm10` | air | verified_headers | reachable | 200 | https://www.dati.friuliveneziagiulia.it/Ambiente/Aria-Particelle-Sospese-PM10/qp5k-6pvm |
+| `arpa-fvg-acque-balneazione` | water | verified_headers | reachable | 200 | https://www.dati.friuliveneziagiulia.it/Ambiente/Acqua-Acque-di-Balneazione/fpj6-y9vk |
+| `arpa-fvg-acque-sotterranee` | water | verified_headers | reachable | 200 | https://www.dati.friuliveneziagiulia.it/Ambiente/Acqua-Acque-di-classificazione-Sotterranee/wthn-aebz |
+| `arpa-fvg-acque-superficiali-interne` | water | verified_headers | reachable | 200 | https://www.dati.friuliveneziagiulia.it/Ambiente/Acqua-Acque-di-classificazione-Superficiali-intern/q8d6-8b5n |
+| `arpa-fvg-acque-marino-costiere-transizione` | water | verified_headers | reachable | 200 | https://www.dati.friuliveneziagiulia.it/Ambiente/Acqua-Acque-di-classificazione-Superficiali-marino/qcsf-bwk5 |
+| `arpa-fvg-acque-sedimenti` | water | verified_headers | reachable | 200 | https://www.dati.friuliveneziagiulia.it/Ambiente/Acqua-Acque-di-classificazione-Sedimenti/f68q-kif9 |
+| `fvg-impianti-trattamento-rifiuti-2020` | industrial | verified_headers | reachable | 200 | https://www.dati.friuliveneziagiulia.it/Ambiente/Impianti-attivi-trattamento-rifiuti-2020/q58c-v69s |
+| `arpa-lombardia-acque-sotterranee-qualita-2013` | water | verified_headers | reachable | 200 | https://www.dati.lombardia.it/Ambiente/QUALITA-ACQUE-SOTTERRANEE/48pe-a97y |
+| `arpa-lombardia-acque-sotterranee-analitico` | water | verified_headers | reachable | 200 | https://www.dati.lombardia.it/Ambiente/Dato-analitico-puntuale-relativo-a-ciascun-punto-d/4fvy-q2d2 |
+| `arpa-lombardia-catasto-impianti-rifiuti` | industrial | verified_headers | reachable | 200 | https://www.dati.lombardia.it/Ambiente/Catasto-Georeferenziato-impianti-Rifiuti/epn7-g3jz |
 
 ## Outcome counts
 
@@ -82,5 +93,5 @@ and `edh status`; unresolved entries remain explicit.
 - `http_502`: 3
 - `http_503`: 1
 - `no_verified_candidate_url`: 3
-- `reachable`: 46
+- `reachable`: 57
 - `request_failed`: 4

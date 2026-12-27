@@ -1,0 +1,284 @@
+# Regional Socrata open-data acquisitions, verified 2026-12-27.
+# Socrata CSV resources here are chunked and expose weak ETags that can differ
+# between HEAD and GET, so each entry explicitly uses etag_policy: allow_change
+# while still checking payload integrity after transfer.
+- id: arpa-fvg-aria-no2
+  name: ARPA FVG — nitrogen dioxide air-quality measurements
+  publisher: ARPA FVG (Friuli-Venezia Giulia)
+  landing_page: https://www.dati.friuliveneziagiulia.it/d/ke9b-p6z2
+  domain: air
+  matrix: ambient air
+  dataset_type: observed measurements
+  geographic_coverage: Friuli-Venezia Giulia air-quality monitoring stations in the Socrata resource
+  formats: [CSV]
+  license: IODL-2.0
+  attribution: Arpa FVG — Aria - Biossido d'Azoto (Italian Open Data License 2.0 per Socrata metadata)
+  access_status: verified_headers
+  last_verified: 2026-12-27
+  human_review_required: true
+  access_notes: Socrata view ke9b-p6z2 metadata returned attribution Arpa FVG and Italian Open Data License 2.0 terms link. Resource count query returned 311,169 rows; CSV response is chunked with a weak ETag differing between HEAD and GET, so etag_policy is explicitly allow_change and transfer is bounded by the operator cap.
+  limitations:
+    - Socrata metadata describes maximum hourly averages; verify units, station coverage, flags and aggregation semantics before comparisons.
+    - Raw values are preserved as published; no conversion, filtering or station matching is applied during acquisition.
+    - Profile of the acquired CSV finds 113,458 exact duplicate rows among 311,169 rows; duplicates are retained pending source clarification.
+  distribution:
+    url: https://www.dati.friuliveneziagiulia.it/resource/ke9b-p6z2.csv?$limit=311169
+    filename: ARPAFVG_aria_NO2.csv
+    format: csv
+    authentication: none
+    etag_policy: allow_change
+    subset: Socrata view ke9b-p6z2 complete CSV resource, 311,169 rows per Socrata count query
+- id: arpa-fvg-aria-pm10
+  name: ARPA FVG — PM10 air-quality measurements
+  publisher: ARPA FVG (Friuli-Venezia Giulia)
+  landing_page: https://www.dati.friuliveneziagiulia.it/d/qp5k-6pvm
+  domain: air
+  matrix: ambient air
+  dataset_type: observed measurements
+  geographic_coverage: Friuli-Venezia Giulia air-quality monitoring stations in the Socrata resource
+  formats: [CSV]
+  license: IODL-2.0
+  attribution: Arpa FVG — Aria - Particelle Sospese PM10 (Italian Open Data License 2.0 per Socrata metadata)
+  access_status: verified_headers
+  last_verified: 2026-12-27
+  human_review_required: true
+  access_notes: Socrata view qp5k-6pvm metadata returned attribution Arpa FVG and Italian Open Data License 2.0 terms link. Resource count query returned 197,266 rows; CSV response is chunked with a weak ETag differing between HEAD and GET, so etag_policy is explicitly allow_change and transfer is bounded by the operator cap.
+  limitations:
+    - Socrata metadata describes daily averages; verify units, station coverage, flags and aggregation semantics before comparisons.
+    - Raw values are preserved as published; no conversion, filtering or station matching is applied during acquisition.
+  distribution:
+    url: https://www.dati.friuliveneziagiulia.it/resource/qp5k-6pvm.csv?$limit=197266
+    filename: ARPAFVG_aria_PM10.csv
+    format: csv
+    authentication: none
+    etag_policy: allow_change
+    subset: Socrata view qp5k-6pvm complete CSV resource, 197,266 rows per Socrata count query
+- id: arpa-fvg-acque-balneazione
+  name: ARPA FVG — bathing-water microbiological and environmental data
+  publisher: ARPA FVG (Friuli-Venezia Giulia)
+  landing_page: https://www.dati.friuliveneziagiulia.it/d/fpj6-y9vk
+  domain: water
+  matrix: bathing water
+  dataset_type: observed measurements
+  geographic_coverage: Friuli-Venezia Giulia bathing-water sampling points
+  formats: [CSV]
+  license: IODL-2.0
+  attribution: ARPA FVG — Acqua - Acque di Balneazione (Italian Open Data License 2.0 per Socrata metadata)
+  access_status: verified_headers
+  last_verified: 2026-12-27
+  human_review_required: true
+  access_notes: Socrata view fpj6-y9vk metadata returned attribution ARPA FVG and Italian Open Data License 2.0 terms link. Resource count query returned 6,826 rows; CSV response is chunked with a weak ETag differing between HEAD and GET, so etag_policy is explicitly allow_change and transfer is bounded by the operator cap.
+  limitations:
+    - Contains microbiological faecal indicators and environmental observations; preserve original fields and units.
+    - Bathing-water classifications and sampling frequency require review before deriving compliance or health statements.
+  distribution:
+    url: https://www.dati.friuliveneziagiulia.it/resource/fpj6-y9vk.csv?$limit=6826
+    filename: ARPAFVG_acque_balneazione.csv
+    format: csv
+    authentication: none
+    etag_policy: allow_change
+    subset: Socrata view fpj6-y9vk complete CSV resource, 6,826 rows per Socrata count query
+- id: arpa-fvg-acque-sotterranee
+  name: ARPA FVG — groundwater classification monitoring data
+  publisher: ARPA FVG (Friuli-Venezia Giulia)
+  landing_page: https://www.dati.friuliveneziagiulia.it/d/wthn-aebz
+  domain: water
+  matrix: groundwater
+  dataset_type: observed measurements
+  geographic_coverage: Friuli-Venezia Giulia groundwater classification sampling points
+  formats: [CSV]
+  license: IODL-2.0
+  attribution: "ARPA FVG — Acqua - Acque di classificazione: Sotterranee (Italian Open Data License 2.0 per Socrata metadata)"
+  access_status: verified_headers
+  last_verified: 2026-12-27
+  human_review_required: true
+  access_notes: Socrata view wthn-aebz metadata returned attribution ARPA FVG and Italian Open Data License 2.0 terms link. Resource count query returned 518,643 rows; CSV response is chunked with a weak ETag differing between HEAD and GET, so etag_policy is explicitly allow_change and transfer is bounded by the operator cap.
+  limitations:
+    - Long-format analytical concentrations across parameters and units; preserve CAS, unit, matrix and raw result fields.
+    - Classifications or threshold comparisons require reviewed parameter/unit/qualifier mappings.
+  distribution:
+    url: https://www.dati.friuliveneziagiulia.it/resource/wthn-aebz.csv?$limit=518643
+    filename: ARPAFVG_acque_sotterranee.csv
+    format: csv
+    authentication: none
+    etag_policy: allow_change
+    subset: Socrata view wthn-aebz complete CSV resource, 518,643 rows per Socrata count query
+- id: arpa-fvg-acque-superficiali-interne
+  name: ARPA FVG — inland surface-water classification monitoring data
+  publisher: ARPA FVG (Friuli-Venezia Giulia)
+  landing_page: https://www.dati.friuliveneziagiulia.it/d/q8d6-8b5n
+  domain: water
+  matrix: rivers and lakes
+  dataset_type: observed measurements
+  geographic_coverage: Friuli-Venezia Giulia inland surface-water classification sampling points
+  formats: [CSV]
+  license: IODL-2.0
+  attribution: "ARPA FVG — Acqua - Acque di classificazione: Superficiali interne (Italian Open Data License 2.0 per Socrata metadata)"
+  access_status: verified_headers
+  last_verified: 2026-12-27
+  human_review_required: true
+  access_notes: Socrata view q8d6-8b5n metadata returned attribution ARPA FVG and Italian Open Data License 2.0 terms link. Resource count query returned 959,573 rows; CSV response is chunked with a weak ETag differing between HEAD and GET, so etag_policy is explicitly allow_change and transfer is bounded by the operator cap.
+  limitations:
+    - Long-format analytical concentrations across parameters and units; preserve CAS, unit, matrix and raw result fields.
+    - Classification or threshold comparisons require reviewed parameter/unit/qualifier mappings and coverage checks.
+  distribution:
+    url: https://www.dati.friuliveneziagiulia.it/resource/q8d6-8b5n.csv?$limit=959573
+    filename: ARPAFVG_acque_superficiali_interne.csv
+    format: csv
+    authentication: none
+    etag_policy: allow_change
+    subset: Socrata view q8d6-8b5n complete CSV resource, 959,573 rows per Socrata count query
+- id: arpa-fvg-acque-marino-costiere-transizione
+  name: ARPA FVG — coastal and transitional water classification monitoring data
+  publisher: ARPA FVG (Friuli-Venezia Giulia)
+  landing_page: https://www.dati.friuliveneziagiulia.it/d/qcsf-bwk5
+  domain: water
+  matrix: marine and coastal waters
+  dataset_type: observed measurements
+  geographic_coverage: Friuli-Venezia Giulia coastal and transitional classification sampling points
+  formats: [CSV]
+  license: IODL-2.0
+  attribution: "ARPA FVG — Acqua - Acque di classificazione: Superficiali marino-costiere e di transizione (Italian Open Data License 2.0 per Socrata metadata)"
+  access_status: verified_headers
+  last_verified: 2026-12-27
+  human_review_required: true
+  access_notes: Socrata view qcsf-bwk5 metadata returned attribution ARPA FVG and Italian Open Data License 2.0 terms link. Resource count query returned 277,147 rows; CSV response is chunked with a weak ETag differing between HEAD and GET, so etag_policy is explicitly allow_change and transfer is bounded by the operator cap.
+  limitations:
+    - Long-format analytical concentrations across parameters and units; preserve CAS, unit, matrix and raw result fields.
+    - Classification or threshold comparisons require reviewed parameter/unit/qualifier mappings and coverage checks.
+  distribution:
+    url: https://www.dati.friuliveneziagiulia.it/resource/qcsf-bwk5.csv?$limit=277147
+    filename: ARPAFVG_acque_marino_costiere_transizione.csv
+    format: csv
+    authentication: none
+    etag_policy: allow_change
+    subset: Socrata view qcsf-bwk5 complete CSV resource, 277,147 rows per Socrata count query
+- id: arpa-fvg-acque-sedimenti
+  name: ARPA FVG — sediment classification monitoring data
+  publisher: ARPA FVG (Friuli-Venezia Giulia)
+  landing_page: https://www.dati.friuliveneziagiulia.it/d/f68q-kif9
+  domain: water
+  matrix: sediments
+  dataset_type: observed measurements
+  geographic_coverage: Friuli-Venezia Giulia sediment classification sampling points
+  formats: [CSV]
+  license: IODL-2.0
+  attribution: "ARPA FVG — Acqua - Acque di classificazione: Sedimenti (Italian Open Data License 2.0 per Socrata metadata)"
+  access_status: verified_headers
+  last_verified: 2026-12-27
+  human_review_required: true
+  access_notes: Socrata view f68q-kif9 metadata returned attribution ARPA FVG and Italian Open Data License 2.0 terms link. Resource count query returned 5,577 rows; CSV response is chunked with a weak ETag differing between HEAD and GET, so etag_policy is explicitly allow_change and transfer is bounded by the operator cap.
+  limitations:
+    - Long-format sediment concentrations across parameters and units; preserve matrix, grain-size and raw result fields.
+    - Sediment data should not be treated as water-column concentrations without review.
+  distribution:
+    url: https://www.dati.friuliveneziagiulia.it/resource/f68q-kif9.csv?$limit=5577
+    filename: ARPAFVG_acque_sedimenti.csv
+    format: csv
+    authentication: none
+    etag_policy: allow_change
+    subset: Socrata view f68q-kif9 complete CSV resource, 5,577 rows per Socrata count query
+- id: fvg-impianti-trattamento-rifiuti-2020
+  name: Friuli-Venezia Giulia — active waste treatment facilities, 2020
+  publisher: Regione Autonoma Friuli Venezia Giulia
+  landing_page: https://www.dati.friuliveneziagiulia.it/d/q58c-v69s
+  domain: industrial
+  matrix: waste facilities
+  dataset_type: administrative and technical register
+  geographic_coverage: Friuli-Venezia Giulia active waste treatment and recovery facilities in the 2020 census
+  temporal_coverage: "2020 census (dataset title)"
+  formats: [CSV]
+  license: IODL-2.0
+  attribution: Regione Autonoma Friuli Venezia Giulia — Impianti attivi trattamento rifiuti 2020 (Italian Open Data License 2.0 per Socrata metadata)
+  access_status: verified_headers
+  last_verified: 2026-12-27
+  human_review_required: true
+  access_notes: Socrata view q58c-v69s metadata returned Regione Autonoma Friuli Venezia Giulia attribution and Italian Open Data License 2.0 terms link. Resource count query returned 389 rows; CSV response is chunked with a weak ETag differing between HEAD and GET, so etag_policy is explicitly allow_change and transfer is bounded by the operator cap.
+  limitations:
+    - Facility census is administrative and dated 2020; it is not a measure of emissions or treatment performance.
+    - Preserve authorization, operator, location and status fields; verify completeness and update frequency before current-status claims.
+  distribution:
+    url: https://www.dati.friuliveneziagiulia.it/resource/q58c-v69s.csv?$limit=389
+    filename: FVG_impianti_trattamento_rifiuti_2020.csv
+    format: csv
+    authentication: none
+    etag_policy: allow_change
+    subset: Socrata view q58c-v69s complete CSV resource, 389 rows per Socrata count query
+- id: arpa-lombardia-acque-sotterranee-qualita-2013
+  name: ARPA Lombardia — groundwater quality analytical values, 2013
+  publisher: ARPA Lombardia
+  landing_page: https://www.dati.lombardia.it/d/48pe-a97y
+  domain: water
+  matrix: groundwater
+  dataset_type: observed measurements
+  geographic_coverage: Lombardia groundwater monitoring network points in the 2013 dataset
+  temporal_coverage: "2013 reference year (Socrata metadata description)"
+  formats: [CSV]
+  license: CC0-1.0
+  attribution: ARPA Lombardia — QUALITA' ACQUE SOTTERRANEE (CC0 1.0 per Socrata metadata)
+  access_status: verified_headers
+  last_verified: 2026-12-27
+  human_review_required: true
+  access_notes: Socrata view 48pe-a97y metadata returned attribution ARPA Lombardia and CC0 1.0 terms link; description states reference year 2013. Resource count query returned 81,605 rows; CSV response is chunked with a weak ETag differing between HEAD and GET, so etag_policy is explicitly allow_change and transfer is bounded by the operator cap.
+  limitations:
+    - Historical 2013 analytical series, not current monitoring; preserve raw sign, normalization, legal-limit and attention-limit fields.
+    - Parameter names, units, sign conventions and comparability with other regional datasets require review.
+    - Profile of the acquired CSV finds 39 exact duplicate rows among 81,605 rows; duplicates are retained pending source clarification.
+  distribution:
+    url: https://www.dati.lombardia.it/resource/48pe-a97y.csv?$limit=81605
+    filename: ARPALombardia_qualita_acque_sotterranee_2013.csv
+    format: csv
+    authentication: none
+    etag_policy: allow_change
+    subset: Socrata view 48pe-a97y complete CSV resource, 81,605 rows per Socrata count query
+- id: arpa-lombardia-acque-sotterranee-analitico
+  name: ARPA Lombardia — analytical data for groundwater quality monitoring network points
+  publisher: ARPA Lombardia
+  landing_page: https://www.dati.lombardia.it/d/4fvy-q2d2
+  domain: water
+  matrix: groundwater
+  dataset_type: observed measurements
+  geographic_coverage: Lombardia groundwater quality monitoring network points
+  formats: [CSV]
+  license: CC0-1.0
+  attribution: ARPA Lombardia — Dato analitico puntuale relativo a ciascun punto della rete di monitoraggio qualitativo delle acque sotterranee (CC0 1.0 per Socrata metadata)
+  access_status: verified_headers
+  last_verified: 2026-12-27
+  human_review_required: true
+  access_notes: Socrata view 4fvy-q2d2 metadata returned attribution ARPA Lombardia and CC0 1.0 terms link; description says the data are validated. Resource count query returned 64,536 rows; CSV response is chunked with a weak ETag differing between HEAD and GET, so etag_policy is explicitly allow_change and transfer is bounded by the operator cap.
+  limitations:
+    - Analytical data are long-format and mix parameters, units, point descriptors and monitoring metadata; preserve all original fields.
+    - Validation by the publisher does not establish comparability with other regional or national datasets without reviewed mappings.
+    - Profile of the acquired CSV finds 89 exact duplicate rows among 64,536 rows; duplicates are retained pending source clarification.
+  distribution:
+    url: https://www.dati.lombardia.it/resource/4fvy-q2d2.csv?$limit=64536
+    filename: ARPALombardia_acque_sotterranee_analitico.csv
+    format: csv
+    authentication: none
+    etag_policy: allow_change
+    subset: Socrata view 4fvy-q2d2 complete CSV resource, 64,536 rows per Socrata count query
+- id: arpa-lombardia-catasto-impianti-rifiuti
+  name: ARPA Lombardia — georeferenced waste-facility register
+  publisher: ARPA Lombardia
+  landing_page: https://www.dati.lombardia.it/d/epn7-g3jz
+  domain: industrial
+  matrix: waste facilities
+  dataset_type: administrative and technical register
+  geographic_coverage: Lombardia waste management plants, including mobile plants, in the regional C.G.R.-Web register
+  formats: [CSV]
+  license: CC0-1.0
+  attribution: Regione Lombardia — Catasto Georeferenziato impianti Rifiuti (CC0 1.0 per Socrata metadata)
+  access_status: verified_headers
+  last_verified: 2026-12-27
+  human_review_required: true
+  access_notes: Socrata view epn7-g3jz metadata returned Regione Lombardia attribution and CC0 1.0 terms link. Resource count query returned 3,959 rows; CSV response is chunked with a weak ETag differing between HEAD and GET, so etag_policy is explicitly allow_change and transfer is bounded by the operator cap.
+  limitations:
+    - Administrative facility register; it does not establish emissions, treatment performance or compliance.
+    - Preserve operator, authorization, facility-type and location fields; verify update date and coverage before current-status claims.
+  distribution:
+    url: https://www.dati.lombardia.it/resource/epn7-g3jz.csv?$limit=3959
+    filename: ARPALombardia_catasto_impianti_rifiuti.csv
+    format: csv
+    authentication: none
+    etag_policy: allow_change
+    subset: Socrata view epn7-g3jz complete CSV resource, 3,959 rows per Socrata count query

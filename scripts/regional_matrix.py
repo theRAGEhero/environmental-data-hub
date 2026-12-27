@@ -51,6 +51,41 @@ DEFAULTS = {
 }
 
 ACQUIRED = {
+    "LOM": {
+        "groundwater": {
+            "status": "acquired_measurements",
+            "refs": ["arpa-lombardia-acque-sotterranee-qualita-2013",
+                     "arpa-lombardia-acque-sotterranee-analitico"],
+            "notes": "Historical 2013 analytical values and long-format groundwater analytical data; not current status.",
+        },
+        "industrial_emissions": {
+            "status": "acquired_facility_register",
+            "refs": ["arpa-lombardia-catasto-impianti-rifiuti"],
+            "notes": "Georeferenced waste-facility register; not emission measurements.",
+        },
+    },
+    "FVG": {
+        "air_quality": {
+            "status": "acquired_measurements",
+            "refs": ["arpa-fvg-aria-no2", "arpa-fvg-aria-pm10"],
+            "notes": "NO2 maximum hourly averages and PM10 daily averages; other pollutants not yet acquired.",
+        },
+        "rivers_lakes": {
+            "status": "acquired_measurements",
+            "refs": ["arpa-fvg-acque-superficiali-interne"],
+            "notes": "Inland surface-water classification monitoring data; plus bathing-water and sediment datasets outside this cell taxonomy.",
+        },
+        "groundwater": {
+            "status": "acquired_measurements",
+            "refs": ["arpa-fvg-acque-sotterranee"],
+            "notes": "Groundwater classification monitoring data in long format.",
+        },
+        "industrial_emissions": {
+            "status": "acquired_facility_register",
+            "refs": ["fvg-impianti-trattamento-rifiuti-2020"],
+            "notes": "2020 active waste-treatment facility census; not emission measurements.",
+        },
+    },
     "VEN": {
         "rivers_lakes": {
             "status": "acquired_classification_and_measurements",
@@ -162,6 +197,7 @@ def main() -> None:
             "acquired_measurements": "Official regional analytical measurements acquired and profiled; scope and qualifiers require review.",
             "acquired_station_metadata": "Official regional air-monitoring station metadata acquired and profiled; not pollutant measurements.",
             "acquired_wastewater_register": "Official regional treatment-plant register acquired and profiled; not treatment performance.",
+            "acquired_facility_register": "Official regional facility register acquired and profiled; not emissions or performance measurements.",
             "acquired_historical_measurements": "Official historical analytical series acquired and profiled; not current monitoring.",
             "verified_endpoint_license_unresolved": "Official endpoint independently verified but reuse licence unresolved; not acquired.",
             "reachable_official_html_tables": "Official tables page reachable; structured extraction/acquisition not implemented.",
@@ -229,9 +265,9 @@ def main() -> None:
         "",
         "- `air_quality`: national bounded EEA E1a extract acquired for seven pollutants (January 2024); only Lazio station metadata acquired regionally, no regional pollutant time series.",
         "- `contaminated_sites` / `soil_contamination`: national ISPRA MOSAICO remediation-procedure layer acquired; procedures are not confirmed contamination and territorial coverage is non-homogeneous.",
-        "- `industrial_emissions`: EEA industrial reporting is documented but EEA endpoints returned 403/503; regional industrial sources not assessed.",
+        "- `industrial_emissions`: EEA industrial reporting is documented but EEA endpoints returned 403/503; regional sources are waste-facility registers only, not emission measurements.",
         "- `drinking_water`: legacy WISE drinking-water endpoint returned 503 and recast Italian reporting is unverified; Veneto drinking-water leads are not assessed, while Lazio has 2024 radioactivity measurements only.",
-        "- `groundwater`, `wastewater`, `pfas`, `pesticides`: only Veneto/Lazio regional sources listed above are acquired; other regions remain not assessed in this pass.",
+        "- `groundwater`, `wastewater`, `pfas`, `pesticides`: only regional sources listed above are acquired; other regions remain not assessed in this pass.",
     ])
     OUT_MD.write_text("\n".join(lines) + "\n", encoding="utf-8")
 
