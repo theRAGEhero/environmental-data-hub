@@ -13,22 +13,36 @@
   <header class="site-header">
     <p class="eyebrow">Environmental Data Hub · Prototipo UI</p>
     <h1>Atlante dei dataset</h1>
-    <p class="subtitle">Consultazione testuale dei metadati, con ricerca e filtro per dominio.</p>
+    <p class="subtitle">Consultazione testuale dei metadati, con ricerca e filtro per dominio, editore e famiglia.</p>
   </header>
 
-  <div class="synthetic-banner" role="note" aria-labelledby="synthetic-title">
+  <div class="synthetic-banner" id="source-banner" data-mode="synthetic" role="note" aria-labelledby="synthetic-title">
     <strong id="synthetic-title">Anteprima con dati sintetici di esempio.</strong>
-    <span>Nessun dato reale, nessuna misura scientifica, nessun collegamento al catalogo interno o a fonti esterne in fase di caricamento. Tutti i record mostrati sono segnaposto inventati per verificare l'interfaccia.</span>
+    <span id="synthetic-text">Nessun dato reale, nessuna misura scientifica, nessun collegamento al catalogo interno o a fonti esterne in fase di caricamento. Tutti i record mostrati sono segnaposto inventati per verificare l'interfaccia.</span>
   </div>
 
   <main id="contenuto">
+    <section class="panel loader" aria-labelledby="loader-title">
+      <h2 id="loader-title">Carica anteprima metadati interna</h2>
+      <div class="loader-grid">
+        <div class="field">
+          <label for="preview-file">File JSON di anteprima (solo metadati allowlisted)</label>
+          <input id="preview-file" name="preview-file" type="file" accept=".json,application/json"
+                 aria-describedby="preview-file-hint preview-error preview-info">
+          <p id="preview-file-hint" class="hint">Il file viene letto solo nel browser, senza richieste di rete. Dimensione massima 5 MiB. Sono accettati solo envelope di anteprima con <code>visibility</code> <code>internal_metadata_preview</code> e <code>source_cut</code> testuale; l'atlante interno completo, strutture errate o campi non previsti vengono rifiutati. La fixture sintetica resta attiva finché non si carica un file valido.</p>
+        </div>
+      </div>
+      <p id="preview-error" class="preview-error" role="alert" hidden></p>
+      <p id="preview-info" class="preview-status" role="status" aria-live="polite" hidden></p>
+    </section>
+
     <section class="panel filters" aria-labelledby="filters-title">
       <h2 id="filters-title">Filtri</h2>
       <div class="filter-grid">
         <div class="field">
           <label for="q">Cerca nei dataset</label>
           <input id="q" name="q" type="search" autocomplete="off" spellcheck="false"
-                 placeholder="Titolo, editore, ID, dominio, famiglia…"
+                 placeholder="Titolo, editore, famiglia, dominio, ID…"
                  aria-describedby="search-hint">
           <p id="search-hint" class="hint">La ricerca non distingue maiuscole e accenti e considera tutti i campi mostrati, comprese le etichette di stato.</p>
         </div>
@@ -38,6 +52,20 @@
             <option value="__all__">Tutti i domini</option>
           </select>
           <p class="hint">Il filtro usa il valore dichiarato nel campo <code>domain</code>.</p>
+        </div>
+        <div class="field">
+          <label for="publisher">Editore</label>
+          <select id="publisher" name="publisher">
+            <option value="__all__">Tutti gli editori</option>
+          </select>
+          <p class="hint">Il filtro usa il valore dichiarato nel campo <code>publisher</code>.</p>
+        </div>
+        <div class="field">
+          <label for="family">Famiglia</label>
+          <select id="family" name="family">
+            <option value="__all__">Tutte le famiglie</option>
+          </select>
+          <p class="hint">Il filtro usa il valore dichiarato nel campo <code>family_id</code>.</p>
         </div>
         <div class="field field-action">
           <button id="reset-filters" type="button">Azzera filtri</button>
@@ -51,9 +79,9 @@
         <p id="summary" class="summary" role="status" aria-live="polite" aria-atomic="true">Caricamento dei dati sintetici…</p>
       </div>
 
-      <div class="table-wrap" role="region" aria-label="Tabella dei dataset sintetici, scorrevole orizzontalmente" tabindex="0">
+      <div class="table-wrap" role="region" aria-label="Tabella dei dataset, scorrevole orizzontalmente" tabindex="0">
         <table id="datasets-table">
-          <caption>Dataset sintetici di esempio: nessun dato scientifico o reale è contenuto in questa tabella.</caption>
+          <caption id="table-caption">Dataset sintetici di esempio: nessun dato scientifico o reale è contenuto in questa tabella.</caption>
           <thead>
             <tr>
               <th scope="col">ID</th>
@@ -69,11 +97,12 @@
               <th scope="col">Profilazione</th>
               <th scope="col">Pubblicazione e diritti</th>
               <th scope="col">Fonte</th>
+              <th scope="col">Dettagli</th>
             </tr>
           </thead>
           <tbody id="datasets-body">
             <tr>
-              <td colspan="13">Caricamento dei dati sintetici…</td>
+              <td colspan="14">Caricamento dei dati sintetici…</td>
             </tr>
           </tbody>
         </table>
@@ -82,11 +111,20 @@
       <p id="no-results" class="no-results" hidden>Nessun dataset corrisponde ai filtri selezionati. Modifica il testo di ricerca oppure scegli un altro dominio, quindi riprova.</p>
     </section>
 
+    <section class="panel detail-panel" id="detail-panel" aria-labelledby="detail-title" hidden>
+      <div class="detail-heading">
+        <h2 id="detail-title" tabindex="-1">Dettagli dataset</h2>
+        <button id="close-details" type="button">Chiudi dettagli</button>
+      </div>
+      <div id="detail-content"></div>
+    </section>
+
     <section class="panel legend" aria-labelledby="legend-title">
       <h2 id="legend-title">Come leggere questa tabella</h2>
       <ul>
-        <li><strong>Dati sintetici:</strong> ogni riga è un esempio fittizio. Non sono presenti misure, valori scientifici, confini o luoghi reali.</li>
-        <li><strong>Periodi distinti:</strong> il <em>periodo dichiarato</em> è la dichiarazione della fonte; il <em>periodo osservato</em> riporta estremi separati. Le due colonne non vengono unite e possono mancare o essere discordanti.</li>
+        <li><strong>Dati sintetici:</strong> all'avvio ogni riga è un esempio fittizio. Non sono presenti misure, valori scientifici, confini o luoghi reali.</li>
+        <li><strong>Anteprima caricata:</strong> il caricamento manuale di un file di anteprima metadati interno allowlisted sostituisce la fixture e mostra un avviso distinto. I file con struttura errata o l'atlante interno completo vengono rifiutati e i dati precedenti restano invariati.</li>
+        <li><strong>Periodi distinti:</strong> il <em>periodo dichiarato</em> è la dichiarazione della fonte; il <em>periodo osservato</em> riporta estremi separati, etichettati come valori analizzati/euristici (parsed/heuristic). Le due colonne non vengono unite e possono mancare o essere discordanti.</li>
         <li><strong>Luogo:</strong> la colonna relativa alla copertura riporta solo l'ambito territoriale <em>dichiarato</em>, senza dedurre confini o coordinate osservate.</li>
         <li><strong>Stati:</strong> disponibilità, profilazione e pubblicazione/diritti sono mostrati come testo leggibile con il valore originale accanto; nessuno stato dipende soltanto dal colore.</li>
         <li><strong>Campi mancanti:</strong> un campo assente o nullo mostra una spiegazione esplicita e non viene sostituito con valori inventati.</li>
@@ -98,8 +136,12 @@
       <h2 id="release-title">Provenienza e limiti del prototipo</h2>
       <dl class="release-meta">
         <div>
-          <dt>Rilascio sintetico</dt>
+          <dt id="release-kind-label">Rilascio sintetico</dt>
           <dd id="product-release">—</dd>
+        </div>
+        <div>
+          <dt>Taglio sorgente (source_cut)</dt>
+          <dd id="source-cut">Non applicabile (fixture sintetica)</dd>
         </div>
         <div>
           <dt>Versione schema</dt>
@@ -114,7 +156,7 @@
   </main>
 
   <footer class="site-footer">
-    <p>Prototipo statico con fixture sintetica inline. Nessuna connessione all'atlante interno, nessuna raccolta di dati e nessuna richiesta a fonti esterne.</p>
+    <p id="footer-text">Prototipo statico con fixture sintetica inline. Nessuna connessione all'atlante interno, nessuna raccolta di dati e nessuna richiesta a fonti esterne.</p>
   </footer>
 
   <noscript>

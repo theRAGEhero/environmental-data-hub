@@ -12,6 +12,9 @@
   --banner-bg: #fff4d6;
   --banner-border: #8a5a00;
   --banner-text: #3d2c00;
+  --preview-bg: #e8f1fb;
+  --preview-border: #0b4f8a;
+  --preview-text: #0c2740;
   --state-bg: #eef1f4;
 }
 
@@ -29,6 +32,9 @@
     --banner-bg: #3a2f12;
     --banner-border: #e0b44c;
     --banner-text: #fff3cf;
+    --preview-bg: #0f2a3d;
+    --preview-border: #9ccaff;
+    --preview-text: #e6f2ff;
     --state-bg: #263240;
   }
 }
@@ -151,6 +157,42 @@ main,
   color: var(--banner-text);
 }
 
+.synthetic-banner.preview-banner {
+  border-color: var(--preview-border);
+  background: var(--preview-bg);
+  color: var(--preview-text);
+}
+
+.loader-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 0.75rem;
+}
+
+.preview-error,
+.preview-status {
+  margin: 0.75rem 0 0;
+  padding: 0.75rem 0.9rem;
+  border-radius: 0.25rem;
+  border: 2px solid var(--border);
+  background: var(--surface-muted);
+  font-weight: 700;
+}
+
+.preview-error {
+  border-color: #9b1c1c;
+  color: #7f1d1d;
+  background: #fee2e2;
+}
+
+@media (prefers-color-scheme: dark) {
+  .preview-error {
+    border-color: #fca5a5;
+    color: #ffe4e6;
+    background: #4c1d24;
+  }
+}
+
 .panel {
   margin-bottom: 1rem;
   padding: 1rem;
@@ -161,7 +203,7 @@ main,
 
 .filter-grid {
   display: grid;
-  grid-template-columns: minmax(0, 2fr) minmax(0, 1fr) auto;
+  grid-template-columns: repeat(auto-fit, minmax(13rem, 1fr));
   gap: 0.75rem 1rem;
   align-items: start;
 }
@@ -317,6 +359,64 @@ td code,
   font-size: 0.82rem;
 }
 
+.extrema-list {
+  margin: 0.35rem 0 0;
+  padding-left: 1rem;
+  font-size: 0.82rem;
+}
+
+.details-button,
+#close-details {
+  min-height: 2.5rem;
+  padding: 0.45rem 0.65rem;
+  border: 1px solid var(--border);
+  border-radius: 0.25rem;
+  background: var(--surface-muted);
+  color: var(--text);
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.details-button:hover,
+#close-details:hover {
+  border-color: var(--accent);
+}
+
+.detail-heading {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 1rem;
+  align-items: baseline;
+  justify-content: space-between;
+  margin-bottom: 0.5rem;
+}
+
+.detail-heading h2 {
+  margin: 0;
+}
+
+.detail-list {
+  display: grid;
+  grid-template-columns: minmax(0, 16rem) minmax(0, 1fr);
+  gap: 0.3rem 0.75rem;
+  margin: 0;
+}
+
+.detail-list dt {
+  color: var(--muted);
+  font-weight: 700;
+}
+
+.detail-list dd {
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+
+.detail-panel h3 {
+  margin-top: 1rem;
+}
+
 .no-results {
   margin: 1rem 0 0;
   padding: 0.85rem 1rem;
@@ -385,6 +485,10 @@ td code,
 
   .field-action button {
     width: 100%;
+  }
+
+  .detail-list {
+    grid-template-columns: 1fr;
   }
 
   .panel {

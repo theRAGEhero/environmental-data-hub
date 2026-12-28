@@ -7,16 +7,135 @@
 <script>
 const frame = document.querySelector("iframe");
 const status = document.querySelector("#result");
+const PREVIEW_COMMIT = "f2c824fc23379c754d70a1116d46fa1ddbb1e283";
 
 function check(condition, name) {
   if (!condition) throw new Error(name);
 }
 
-frame.addEventListener("load", () => {
+function waitFor(predicate, label) {
+  return new Promise((resolve, reject) => {
+    const started = Date.now();
+    (function poll() {
+      try {
+        if (predicate()) return resolve();
+      } catch (error) {
+        return reject(error);
+      }
+      if (Date.now() - started > 4000) {
+        return reject(new Error("timeout: " + label));
+      }
+      setTimeout(poll, 25);
+    })();
+  });
+}
+
+function previewRow(overrides) {
+  const base = {
+    id: "preview-aria-001",
+    title: "Anteprima metadati — Aria",
+    publisher: "Editore Anteprima Alfa",
+    source_documented_attribution: "Avviso di attribuzione di esempio",
+    family_id: "fam-preview-aria",
+    domain: "aria",
+    product_kind: "serie temporale",
+    grain: "giornaliero",
+    availability: "available",
+    declared_geography: "Regione di Esempio",
+    declared_period: "2021",
+    observed_period: "2021-01/2021-12",
+    observed_extrema: [
+      { field: "data", role: "start", precision: "day", min: "2021-01-01", max: "2021-12-31" }
+    ],
+    profiling_status: "profiled",
+    publication_state: "withheld",
+    source_url: "https://example.org/preview/aria-001",
+    licence_claim: "Licenza di esempio",
+    rights_evidence: "Evidenza diritti di esempio",
+    source_completeness: "unverified",
+    review_ids: ["REV-1"],
+    snapshots: [
+      { snapshot_id: "snap-aria-1", retrieved_at: "2026-01-01", version: "v1" }
+    ],
+    inventory_scope: {
+      snapshot_count: 1,
+      member_count: 2,
+      worksheet_count: 3,
+      selected_worksheet_count: 1
+    },
+    limitations: ["Limite di esempio"]
+  };
+  return Object.assign({}, base, overrides);
+}
+
+function previewEnvelope() {
+  return {
+    schema_version: 1,
+    visibility: "internal_metadata_preview",
+    source_cut: PREVIEW_COMMIT,
+    data: [
+      previewRow({}),
+      previewRow({
+        id: "preview-aria-002",
+        title: "Anteprima metadati — Aria Beta",
+        publisher: "Editore Anteprima Beta",
+        source_documented_attribution: null,
+        family_id: "fam-preview-aria",
+        domain: "aria",
+        observed_period: null,
+        observed_extrema: [],
+        source_url: null,
+        licence_claim: null,
+        rights_evidence: null,
+        review_ids: [],
+        snapshots: [],
+        inventory_scope: {
+          snapshot_count: 0,
+          member_count: 0,
+          worksheet_count: 0,
+          selected_worksheet_count: 0
+        },
+        limitations: []
+      }),
+      previewRow({
+        id: "preview-acqua-003",
+        title: "Anteprima metadati — Acqua",
+        publisher: "Editore Anteprima Alfa",
+        family_id: "fam-preview-acqua",
+        domain: "acqua",
+        source_url: "https://example.org/preview/acqua-003"
+      })
+    ]
+  };
+}
+
+function loadFile(doc, content, name) {
+  const win = frame.contentWindow;
+  const input = doc.querySelector("#preview-file");
+  const file = new win.File([content], name || "preview.json", { type: "application/json" });
+  const transfer = new win.DataTransfer();
+  transfer.items.add(file);
+  input.files = transfer.files;
+  input.dispatchEvent(new win.Event("change", { bubbles: true }));
+}
+
+async function expectRejection(doc, content, expectedText, expectedRows) {
+  loadFile(doc, content, "rejected.json");
+  await waitFor(() => {
+    const error = doc.querySelector("#preview-error");
+    return !error.hidden && error.textContent.includes(expectedText);
+  }, "rejection: " + expectedText);
+  check(doc.querySelector("#datasets-body").rows.length === expectedRows, "rejection preserves rows");
+  check(doc.querySelector("#source-banner").getAttribute("data-mode") === "preview", "rejection preserves mode");
+}
+
+frame.addEventListener("load", async () => {
   try {
     const doc = frame.contentDocument;
     const q = doc.querySelector("#q");
     const domain = doc.querySelector("#domain");
+    const publisher = doc.querySelector("#publisher");
+    const family = doc.querySelector("#family");
     const results = doc.querySelector("#datasets-body");
     const table = doc.querySelector(".table-wrap");
     check(results.rows.length === 6, "six fixture rows");
@@ -24,9 +143,13 @@ frame.addEventListener("load", () => {
     check(!doc.querySelector("a[href^='javascript:']"), "unsafe link omitted");
     check(doc.querySelector("#schema-version").textContent === "1", "release metadata");
     check(doc.querySelector("#summary").getAttribute("role") === "status", "live summary");
-    check(doc.querySelector("label[for='q']") && doc.querySelector("label[for='domain']"), "labelled filters");
+    check(doc.querySelector("label[for='q']") && doc.querySelector("label[for='domain']") &&
+      doc.querySelector("label[for='publisher']") && doc.querySelector("label[for='family']") &&
+      doc.querySelector("label[for='preview-file']"), "labelled filters and picker");
     check(doc.documentElement.scrollWidth <= doc.documentElement.clientWidth, "no page overflow at 390px");
     check(table.scrollWidth > table.clientWidth, "table overflow contained");
+    check(doc.querySelector("#source-banner").getAttribute("data-mode") === "synthetic", "synthetic mode by default");
+    check(doc.querySelector("#preview-info").hidden && doc.querySelector("#preview-error").hidden, "no preview messages initially");
     domain.value = "aria";
     domain.dispatchEvent(new Event("change"));
     check(results.rows.length === 2, "domain filter");
@@ -39,6 +162,80 @@ frame.addEventListener("load", () => {
     check(!doc.querySelector("#no-results").hidden && !results.rows.length, "empty state");
     doc.querySelector("#reset-filters").click();
     check(results.rows.length === 6 && doc.activeElement === q, "reset and keyboard focus");
+
+    loadFile(doc, JSON.stringify(previewEnvelope()), "preview.json");
+    await waitFor(() => results.rows.length === 3 &&
+      doc.querySelector("#source-banner").getAttribute("data-mode") === "preview", "preview loaded");
+    check(doc.querySelector("#source-banner").classList.contains("preview-banner"), "distinct preview banner");
+    check(doc.querySelector("#synthetic-title").textContent.includes("Anteprima metadati interni"), "preview banner title");
+    check(doc.querySelector("#results-title").textContent.includes("Metadati interni"), "preview results heading");
+    check(doc.querySelector("#source-cut").textContent === PREVIEW_COMMIT, "preview source_cut shown");
+    check(doc.querySelector("#preview-error").hidden, "no error after valid load");
+    check(doc.querySelector("#preview-info").textContent.includes("3 dataset"), "preview loaded status");
+    check(!results.textContent.includes("Esempio sintetico — Rete idrica"), "synthetic rows replaced");
+    check(results.textContent.includes("Dettagli ritenuti") && results.textContent.includes("withheld"), "withheld state shown");
+    check(doc.querySelectorAll("table a").length === 2, "only valid preview source links");
+    check(results.textContent.includes("2021-01-01") && results.textContent.includes("parsed/heuristic"), "observed extrema labelled");
+
+    doc.querySelector("#datasets-body tr .details-button").click();
+    check(!doc.querySelector("#detail-panel").hidden, "details panel opens");
+    const details = doc.querySelector("#detail-content").textContent;
+    check(details.includes("Licenza di esempio") && details.includes("Evidenza diritti di esempio") &&
+      details.includes("snap-aria-1") && details.includes("Limite di esempio") &&
+      details.includes("REV-1") && details.includes("giornaliero") &&
+      details.includes("parsed/heuristic"), "details show acquisition, rights, snapshots, limitations");
+    check(!details.includes("sha256"), "details omit non-allowlisted fields");
+    doc.querySelector("#close-details").click();
+    check(doc.querySelector("#detail-panel").hidden, "details panel closes");
+
+    publisher.value = "Editore Anteprima Alfa";
+    publisher.dispatchEvent(new Event("change"));
+    check(results.rows.length === 2 && doc.querySelector("#summary").textContent.includes("editore Editore Anteprima Alfa"), "publisher filter");
+    publisher.value = "__all__";
+    publisher.dispatchEvent(new Event("change"));
+    family.value = "fam-preview-aria";
+    family.dispatchEvent(new Event("change"));
+    check(results.rows.length === 2 && doc.querySelector("#summary").textContent.includes("famiglia fam-preview-aria"), "family filter");
+    family.value = "__all__";
+    family.dispatchEvent(new Event("change"));
+    domain.value = "acqua";
+    domain.dispatchEvent(new Event("change"));
+    check(results.rows.length === 1 && results.textContent.includes("Anteprima metadati — Acqua"), "preview domain filter");
+    q.value = "fam-preview-acqua";
+    q.dispatchEvent(new Event("input"));
+    check(results.rows.length === 1, "preview search by family");
+    doc.querySelector("#reset-filters").click();
+    check(results.rows.length === 3 && doc.activeElement === q, "preview reset and focus");
+
+    const fullAtlas = {
+      schema_version: 1,
+      visibility: "internal_only",
+      source_cut: { ws2_commit: PREVIEW_COMMIT },
+      summary: { dataset_count: 1 },
+      datasets: [previewRow({})]
+    };
+    await expectRejection(doc, JSON.stringify(fullAtlas), "visibilità non consentita", 3);
+
+    const extraField = previewEnvelope();
+    extraField.data[0].sha256 = "not-allowed";
+    await expectRejection(doc, JSON.stringify(extraField), "campi mancanti o non consentiti", 3);
+
+    const relativeUrl = previewEnvelope();
+    relativeUrl.data[0].source_url = "/relative/path";
+    await expectRejection(doc, JSON.stringify(relativeUrl), "source_url non valido", 3);
+
+    const oversized = new frame.contentWindow.Uint8Array(5 * 1024 * 1024 + 1);
+    await expectRejection(doc, oversized, "dimensione supera", 3);
+
+    const emptyEnvelope = previewEnvelope();
+    emptyEnvelope.data = [];
+    loadFile(doc, JSON.stringify(emptyEnvelope), "empty.json");
+    await waitFor(() => results.rows.length === 0 && !doc.querySelector("#no-results").hidden, "empty preview loaded");
+    check(doc.querySelector("#no-results").textContent.includes("Nessun dataset presente"), "empty preview message");
+    check(doc.querySelector("#summary").textContent.includes("0 di 0"), "empty preview summary");
+    check(doc.querySelector("#source-banner").getAttribute("data-mode") === "preview", "empty preview preserves loaded mode");
+    check(doc.querySelector("#preview-error").hidden, "no error for empty preview");
+
     const resources = frame.contentWindow.performance.getEntriesByType("resource");
     check(resources.every(({name}) => name.startsWith("file:")), "only local resources");
     status.textContent = "PASS: atlas browser checks";
@@ -48,3 +245,4 @@ frame.addEventListener("load", () => {
 }, {once: true});
 frame.src = "../../web/atlas/index.html";
 </script>
+</html>
