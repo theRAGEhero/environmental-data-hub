@@ -9,6 +9,8 @@ and `edh status`; unresolved entries remain explicit.
 
 | Dataset | Domain | Catalogue route | Probe outcome | HTTP | Verified/candidate page |
 |---|---|---|---|---:|---|
+| `comune-firenze-controlli-rumore-2013` | cross-domain | verified_headers | reachable | 200 | https://dati.toscana.it/dataset/controlli-del-rumore-per-tipo-di-sorgente-controllata-anno-2013 |
+| `comune-firenze-superamenti-rumore-2013` | cross-domain | verified_headers | reachable | 200 | https://dati.toscana.it/dataset/controlli-del-rumore-con-almeno-un-superamento-dei-limiti-per-sorgente-controllata-anno-2013 |
 | `eea-air-quality-portal` | air | discovered | reachable | 200 | https://www.eea.europa.eu/en/datahub/datahubitem-view/778ef9f5-6293-4846-badd-56a29c70880d |
 | `eea-waterbase-emissions` | water | discovered | no_verified_candidate_url |  |  |
 | `wise-wfd` | water | discovered | http_502 | 502 | https://water.europa.eu/freshwater/europe-freshwater/water-framework-directive |
@@ -82,9 +84,36 @@ and `edh status`; unresolved entries remain explicit.
 | `ispra-mosaico` | soil | verified_wfs | reachable | 200 | https://mosaicositicontaminati.isprambiente.it/ |
 | `wise-drinking-water-legacy-it` | water | documented | http_503 | 503 | https://rod.eionet.europa.eu/obligations/171/deliveries |
 | `wise-drinking-water-recast-it` | water | discovered | no_verified_candidate_url |  |  |
+| `arpa-toscana-qualita-aria-2025-02` | air | verified_headers | reachable | 200 | https://dati.toscana.it/dataset/dati-qualita-dell-aria-febbraio-2025 |
+| `arpa-toscana-qualita-aria-2025-03` | air | verified_headers | reachable | 200 | https://dati.toscana.it/dataset/dati-qualita-dell-aria-marzo-2025 |
+| `arpa-toscana-qualita-aria-2025-04` | air | verified_headers | reachable | 200 | https://dati.toscana.it/dataset/dati-qualita-dell-aria-aprile-2025 |
+| `arpa-toscana-qualita-aria-2025-05` | air | verified_headers | reachable | 200 | https://dati.toscana.it/dataset/qualita-aria-mese-di-maggio-2025 |
+| `arpa-toscana-qualita-aria-2025-06` | air | verified_headers | reachable | 200 | https://dati.toscana.it/dataset/qualita-dell-aria-mese-di-giugno-2025 |
+| `arpa-lombardia-acque-potabili-campionamenti` | water | verified_headers | reachable | 200 | https://www.dati.lombardia.it/Sanit-/Qualit-delle-acque-destinate-al-consumo-umano-camp/9sn6-a9kr |
+| `arpa-puglia-qualita-aria-2023-01` | air | verified_headers | reachable | 200 | https://dati.puglia.it/v2/dataset/dati-qualita-aria-2023 |
+| `arpa-puglia-qualita-aria-2023-02` | air | verified_headers | reachable | 200 | https://dati.puglia.it/v2/dataset/dati-qualita-aria-2023 |
+| `arpa-puglia-qualita-aria-2023-03` | air | verified_headers | reachable | 200 | https://dati.puglia.it/v2/dataset/dati-qualita-aria-2023 |
+| `arpa-puglia-qualita-aria-2023-04` | air | verified_headers | reachable | 200 | https://dati.puglia.it/v2/dataset/dati-qualita-aria-2023 |
+| `arpa-puglia-qualita-aria-2023-05` | air | verified_headers | reachable | 200 | https://dati.puglia.it/v2/dataset/dati-qualita-aria-2023 |
+| `arpa-puglia-qualita-aria-2023-06` | air | verified_headers | reachable | 200 | https://dati.puglia.it/v2/dataset/dati-qualita-aria-2023 |
+| `arpa-puglia-qualita-aria-2023-07` | air | verified_headers | reachable | 200 | https://dati.puglia.it/v2/dataset/dati-qualita-aria-2023 |
+| `arpa-puglia-qualita-aria-2023-08` | air | verified_headers | reachable | 200 | https://dati.puglia.it/v2/dataset/dati-qualita-aria-2023 |
+| `arpa-puglia-qualita-aria-2023-09` | air | verified_headers | reachable | 200 | https://dati.puglia.it/v2/dataset/dati-qualita-aria-2023 |
+| `arpa-puglia-qualita-aria-2023-10` | air | verified_headers | reachable | 200 | https://dati.puglia.it/v2/dataset/dati-qualita-aria-2023 |
+| `arpa-puglia-qualita-aria-2023-11` | air | verified_headers | reachable | 200 | https://dati.puglia.it/v2/dataset/dati-qualita-aria-2023 |
+| `arpa-puglia-qualita-aria-2023-12` | air | verified_headers | reachable | 200 | https://dati.puglia.it/v2/dataset/dati-qualita-aria-2023 |
+| `arpa-puglia-balneazione-classificazione-2024` | water | verified_headers | reachable | 200 | https://dati.puglia.it/v2/dataset/classificazione-delle-acque-di-balneazione-per-la-stagione-balneare-qualita-2024 |
+| `arpa-puglia-aree-balneazione` | water | verified_headers | reachable | 200 | https://dati.puglia.it/v2/dataset/aree-balneazione |
+| `arpa-puglia-radon` | cross-domain | verified_headers | reachable | 200 | https://dati.puglia.it/v2/dataset/rilevazioni-gas-radon |
+| `iss-lago-albano-2018-2019` | water | verified_headers | reachable | 200 | https://www.iss.it/-/corpi-acqua-dolce-open-data-albano-2018-2019 |
+| `iss-lago-bolsena-2019` | water | verified_headers | request_failed |  | https://www.iss.it/-/corpi-acqua-dolce-open-data-bolsena-2019 |
+| `iss-lago-trasimeno-2019` | water | verified_headers | reachable | 200 | https://www.iss.it/-/corpi-acqua-dolce-open-data-trasimeno-2019 |
+| `iss-lago-trasimeno-2020` | water | verified_headers | reachable | 200 | https://www.iss.it/-/corpi-acqua-dolce-open-data-trasimeno-2020 |
+| `iss-lago-vico-2005-2019` | water | verified_headers | reachable | 200 | https://www.iss.it/-/corpi-acqua-dolce-open-data-vico-2005-2019 |
 | `arpa-puglia-acque-potabili-2023` | water | verified_headers | reachable | 200 | https://dati.puglia.it/v2/dataset/dati-controlli-qualita-acque-destinate-al-consumo-umano |
 | `arpa-puglia-acque-potabili-2024` | water | verified_headers | reachable | 200 | https://dati.puglia.it/v2/dataset/dati-controlli-qualita-acque-destinate-al-consumo-umano |
 | `arpa-puglia-acque-potabili-2025` | water | verified_headers | reachable | 200 | https://dati.puglia.it/v2/dataset/dati-controlli-qualita-acque-destinate-al-consumo-umano |
+| `appa-trento-qualita-aria-last` | air | verified_headers | reachable | 200 | https://dati.trentino.it/dataset/qualita-dell-aria-rilevazioni-delle-stazioni-monitoraggio |
 | `arpa-veneto-fiumi-pesticidi` | water | verified_headers | reachable | 200 | https://www.arpa.veneto.it/dati-ambientali/open-data/idrosfera/corsi-dacqua/fiumi-concentrazione-di-pesticidi |
 | `arpa-veneto-laghi-pesticidi` | water | verified_headers | reachable | 200 | https://www.arpa.veneto.it/dati-ambientali/open-data/idrosfera/laghi/laghi-concentrazione-di-pesticidi |
 | `arpa-veneto-acque-sotterranee-qualita-chimica-2025` | water | verified_headers | reachable | 200 | https://www.arpa.veneto.it/dati-ambientali/open-data/idrosfera/acque-sotterranee/acque-sotterranee-qualita-chimica |
@@ -116,5 +145,5 @@ and `edh status`; unresolved entries remain explicit.
 - `http_502`: 3
 - `http_503`: 1
 - `no_verified_candidate_url`: 3
-- `reachable`: 80
-- `request_failed`: 4
+- `reachable`: 108
+- `request_failed`: 5

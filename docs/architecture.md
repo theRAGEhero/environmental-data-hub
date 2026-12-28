@@ -29,10 +29,11 @@
   and materialize raw cell text as a temporary UTF-8 CSV for the same tabular
   checks; multi-sheet XLSX workbooks select the first non-index data worksheet
   while recording all worksheet names; DBF attribute tables are profiled as
-  raw text while shapefile geometry companions remain preserved but not
-  geometrically profiled. CSV with documented preamble/delimiter options can
-  be read via a profiler-only
-  CSV representation. Legacy non-UTF-8 CSV falls back to a temporary Latin-1
+  raw text and SHP geometry headers, record counts, shape types and native
+  bounds are profiled with CRS names from `.prj`, while SHX/PRJ/CPG companions
+  and TXT/PDF/XML/CSS metadata are recognized as supporting files. CSV with
+  documented preamble/delimiter options can be read via a profiler-only CSV
+  representation. Legacy non-UTF-8 CSV falls back to a temporary Latin-1
   decoding for profiling only; raw snapshot bytes are unchanged and checked
   before profiling.
 - `src/edh/cli.py`: operator entry points, status/coverage and catalogue export.
@@ -67,9 +68,12 @@ dependency on AcquePulite.it.
   acquisitions; writes `catalog/registries/italian-regional-coverage.yaml` and
   `reports/regional-coverage.md`. Portal reachability is not treated as proof
   that a dataset exists or is complete.
-- Regional acquisitions and licences are described in
-  `catalog/datasets/regional.yaml` and `catalog/datasets/socrata-regional.yaml`;
-  human interpretation questions are queued in `decisions/methodology.yaml`
+- Acquisitions and licences are described in `catalog/datasets/` files
+  (`regional.yaml`, `socrata-regional.yaml`, `regional-expansion-2.yaml`,
+  `regional-puglia.yaml`, `regional-trentino.yaml`, `national.yaml`,
+  `additional-domains.yaml`); additional-domain leads are in
+  `catalog/registries/additional-domains.yaml`; human interpretation questions
+  are queued in `decisions/methodology.yaml`
   rather than resolved by automation. Each request carries a `category`
   (technical, documentary, semantic, scientific, regulatory or
   specialist-review), relevant academic `disciplines`, affected datasets,

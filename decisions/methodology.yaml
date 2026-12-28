@@ -557,3 +557,49 @@ requests:
     and what evidence distinguishes them?
   - What preprocessing and aggregation rules are valid for FVG/Lombardia long-format
     chemistry?
+- id: puglia-air-duplicate-rows
+  status: awaiting_human_review
+  category: documentary_clarification
+  disciplines:
+  - atmospheric_science
+  - environmental_statistics
+  affected_datasets:
+  - arpa-puglia-qualita-aria-2023-01
+  - arpa-puglia-qualita-aria-2023-02
+  - arpa-puglia-qualita-aria-2023-03
+  - arpa-puglia-qualita-aria-2023-04
+  - arpa-puglia-qualita-aria-2023-05
+  - arpa-puglia-qualita-aria-2023-06
+  - arpa-puglia-qualita-aria-2023-07
+  - arpa-puglia-qualita-aria-2023-08
+  - arpa-puglia-qualita-aria-2023-09
+  - arpa-puglia-qualita-aria-2023-10
+  - arpa-puglia-qualita-aria-2023-11
+  - arpa-puglia-qualita-aria-2023-12
+  problem: 'The Puglia 2023 monthly air-quality endpoints return exact duplicate rows
+    (e.g., January: 21,917 rows, 10,788 distinct, 11,129 duplicates, multiplicities
+    up to 11) and a CSV body labeled application/json without Content-Length; the
+    duplication mechanism is unexplained.'
+  evidence:
+  - https://dati.puglia.it/v2/dataset/dati-qualita-aria-2023
+  - Profile of snapshot f838897d1c1f649a8dbe1bfdce64512277808f4d193fd5b70a6aad3e565fbf67
+  representative_examples:
+  - 'January 2023: 21,917 rows, 10,788 distinct exact rows, max multiplicity 11; Taranto
+    CISI CO rows for early January 2023 repeated up to 11 times.'
+  potential_interpretations:
+  - Treat repeated rows as source publication artifacts requiring provider clarification
+    before deduplication.
+  - Treat them as repeated observations only if documentation supports that interpretation.
+  proposal: Preserve all raw rows and duplicate counts; do not deduplicate raw data
+    or weight visualisations by duplicated rows until the provider explains the mechanism.
+  alternatives:
+  - Silently deduplicate exact rows, risking loss of legitimate repeated records or
+    hiding source publication problems.
+  - Treat raw row counts as independent observations without review.
+  visualisation_consequences:
+  - Show raw and distinct row counts or quality notes; avoid duplicate-inflated station/date
+    weights.
+  questions_for_experts:
+  - Are repeated rows in the Puglia monthly air-quality endpoint genuine repeated
+    records or an API export artifact?
+  required_expertise: ARPA Puglia air-quality data management and environmental statistics

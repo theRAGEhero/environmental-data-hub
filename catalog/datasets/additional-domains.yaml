@@ -1,0 +1,69 @@
+- id: comune-firenze-controlli-rumore-2013
+  name: Comune di Firenze — noise control inspections by source type, 2013
+  publisher: Comune di Firenze
+  landing_page: https://dati.toscana.it/dataset/controlli-del-rumore-per-tipo-di-sorgente-controllata-anno-2013
+  domain: cross-domain
+  matrix: environmental noise
+  dataset_type: noise control inspection records
+  geographic_coverage: Comune di Firenze
+  temporal_coverage: '2013'
+  formats:
+  - ZIP
+  - CSV
+  - XML
+  license: CC-BY-4.0
+  attribution: Comune di Firenze — Controlli del rumore per tipo di sorgente controllata,
+    anno 2013
+  access_status: verified_headers
+  last_verified: '2026-12-28'
+  human_review_required: true
+  access_notes: Toscana CKAN metadata returned CC-BY-4.0. The datastore endpoint named
+    format=csv returns a ZIP archive (5,620 bytes) containing a CSV and metadata/licence
+    XML; raw ZIP preserved and CSV member profiled.
+  limitations:
+  - Municipal noise-inspection records, not continuous sound-level measurements or
+    a regional noise map.
+  - Preserve source categories and counts; do not infer exposure without reviewed
+    acoustics methodology.
+  distribution:
+    url: https://data.comune.fi.it/datastore/download.php?id=5180&type=1&format=csv
+    filename: Firenze_controlli_rumore_2013.zip
+    format: zip
+    size_bytes: 5620
+    authentication: none
+    subset: Noise control inspections by source type, year 2013 ZIP bundle
+- id: comune-firenze-superamenti-rumore-2013
+  name: Comune di Firenze — noise control inspections with limit exceedances, 2013
+  publisher: Comune di Firenze
+  landing_page: https://dati.toscana.it/dataset/controlli-del-rumore-con-almeno-un-superamento-dei-limiti-per-sorgente-controllata-anno-2013
+  domain: cross-domain
+  matrix: environmental noise
+  dataset_type: noise control inspection records with exceedances
+  geographic_coverage: Comune di Firenze
+  temporal_coverage: '2013'
+  formats:
+  - ZIP
+  - CSV
+  - XML
+  license: CC-BY-4.0
+  attribution: Comune di Firenze — Controlli del rumore con almeno un superamento
+    dei limiti per sorgente controllata, anno 2013
+  access_status: verified_headers
+  last_verified: '2026-12-28'
+  human_review_required: true
+  access_notes: Toscana CKAN metadata returned CC-BY-4.0. The datastore endpoint named
+    format=csv returns a ZIP archive (6,192 bytes) containing a CSV and metadata/licence
+    XML; raw ZIP preserved and CSV member profiled.
+  limitations:
+  - Municipal noise-inspection exceedance records, not continuous sound-level measurements
+    or a regional compliance dataset.
+  - Preserve source categories and counts; do not infer population exposure or legal
+    compliance without reviewed definitions.
+  distribution:
+    url: https://data.comune.fi.it/datastore/download.php?id=5171&type=1&format=csv
+    filename: Firenze_superamenti_rumore_2013.zip
+    format: zip
+    size_bytes: 6192
+    authentication: none
+    subset: Noise controls with at least one limit exceedance by source type, 2013
+      ZIP bundle

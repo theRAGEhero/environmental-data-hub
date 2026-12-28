@@ -51,7 +51,28 @@ DEFAULTS = {
 }
 
 ACQUIRED = {
+    "TRN": {
+        "air_quality": {
+            "status": "acquired_measurements",
+            "refs": ["appa-trento-qualita-aria-last"],
+            "notes": "Rolling latest-bulletin CSV snapshot; not a historical archive.",
+        },
+    },
+    "TOS": {
+        "air_quality": {
+            "status": "acquired_measurements",
+            "refs": ["arpa-toscana-qualita-aria-2025-02", "arpa-toscana-qualita-aria-2025-03",
+                     "arpa-toscana-qualita-aria-2025-04", "arpa-toscana-qualita-aria-2025-05",
+                     "arpa-toscana-qualita-aria-2025-06"],
+            "notes": "Five monthly 2025 air-quality files from dati.toscana.it; ARPAT-hosted water CSVs still resolve to HTTP 404.",
+        },
+    },
     "LOM": {
+        "drinking_water": {
+            "status": "acquired_measurements",
+            "refs": ["arpa-lombardia-acque-potabili-campionamenti"],
+            "notes": "Regional drinking-water control sampling summary (23,648 rows); not raw analytical results for all parameters.",
+        },
         "groundwater": {
             "status": "acquired_measurements",
             "refs": ["arpa-lombardia-acque-sotterranee-qualita-2013",
@@ -114,6 +135,11 @@ ACQUIRED = {
         },
     },
     "PUG": {
+        "air_quality": {
+            "status": "acquired_measurements",
+            "refs": [f"arpa-puglia-qualita-aria-2023-{month:02d}" for month in range(1, 13)],
+            "notes": "Twelve monthly 2023 air-quality files; duplicate rows retained and documented.",
+        },
         "drinking_water": {
             "status": "acquired_measurements",
             "refs": ["arpa-puglia-acque-potabili-2023", "arpa-puglia-acque-potabili-2024",
@@ -271,10 +297,10 @@ def main() -> None:
         "",
         "## National context cells",
         "",
-        "- `air_quality`: national bounded EEA E1a extract acquired for seven pollutants (January 2024); only Lazio station metadata acquired regionally, no regional pollutant time series.",
+        "- `air_quality`: national bounded EEA E1a extract plus GRINS derived daily statistics 2013–2023; regional measurements include FVG NO2/PM10, Puglia 2023 monthly files, Toscana 2025 monthly files and an APPA Trentino rolling bulletin; Lazio has station metadata only.",
         "- `contaminated_sites` / `soil_contamination`: national ISPRA MOSAICO remediation-procedure layer acquired; procedures are not confirmed contamination and territorial coverage is non-homogeneous.",
-        "- `industrial_emissions`: EEA industrial reporting is documented but EEA endpoints returned 403/503; regional sources are waste-facility registers only, not emission measurements.",
-        "- `drinking_water`: legacy WISE drinking-water endpoint returned 503 and recast Italian reporting is unverified; Veneto drinking-water leads are not assessed, while Lazio has 2024 radioactivity measurements only.",
+        "- `industrial_emissions`: EEA industrial reporting is documented but EEA endpoints returned 403/503; regional sources are waste-facility registers only, not facility emission measurements. ISPRA POL/GHG inventories are national aggregates.",
+        "- `drinking_water`: legacy WISE drinking-water endpoint returned 503 and recast Italian reporting is unverified; Puglia 2023–2025 controls, Lombardia control sampling summary and Lazio 2024 radioactivity measurements are acquired; other regions are not assessed.",
         "- `groundwater`, `wastewater`, `pfas`, `pesticides`: only regional sources listed above are acquired; other regions remain not assessed in this pass.",
     ])
     OUT_MD.write_text("\n".join(lines) + "\n", encoding="utf-8")

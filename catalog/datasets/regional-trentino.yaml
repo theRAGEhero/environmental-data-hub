@@ -1,0 +1,35 @@
+- id: appa-trento-qualita-aria-last
+  name: APPA Trentino — latest air-quality station measurements (rolling snapshot)
+  publisher: APPA Trentino / Provincia Autonoma di Trento
+  landing_page: https://dati.trentino.it/dataset/qualita-dell-aria-rilevazioni-delle-stazioni-monitoraggio
+  domain: air
+  matrix: ambient air
+  dataset_type: observed measurements
+  geographic_coverage: Trentino — APPA air-quality monitoring stations in the latest
+    bulletin
+  temporal_coverage: Rolling latest observations (snapshot acquisition 2026-12-28;
+    timestamps in file)
+  formats:
+  - CSV
+  license: CC-BY-4.0
+  attribution: APPA Trentino / Provincia Autonoma di Trento — Qualità dell'aria, rilevazioni
+    delle stazioni di monitoraggio (CC BY 4.0)
+  access_status: verified_headers
+  last_verified: '2026-12-28'
+  human_review_required: true
+  access_notes: CKAN package metadata returned CC-BY-4.0 and resource URL bollettino.appa.tn.it/aria/opendata/csv/last/.
+    This is a rolling latest-bulletin endpoint rather than an immutable historical
+    release; raw bytes captured at acquisition time and snapshot manifests preserve
+    the observed snapshot. Source bytes use legacy encoding for unit notation; profiler
+    decodes temporarily if needed.
+  limitations:
+  - Rolling endpoint content changes over time; do not treat a re-download as the
+    same historical release without snapshot comparison.
+  - Latest bulletin covers APPA Trentino stations; timestamps, units and station coverage
+    must be checked before comparisons.
+  distribution:
+    url: https://bollettino.appa.tn.it/aria/opendata/csv/last/
+    filename: APPATrentino_qualita_aria_last.csv
+    format: csv
+    authentication: none
+    subset: Latest air-quality bulletin CSV at snapshot time

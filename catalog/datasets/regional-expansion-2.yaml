@@ -1,0 +1,907 @@
+- id: arpa-toscana-qualita-aria-2025-02
+  name: ARPA Toscana — air-quality measurements, Febbraio 2025
+  publisher: ARPA Toscana
+  landing_page: https://dati.toscana.it/dataset/ff7793f1-f911-48b2-977b-6b22b7f2fa07
+  domain: air
+  matrix: ambient air
+  dataset_type: observed measurements
+  geographic_coverage: Toscana — monitoring data in the monthly resource (station
+    scope not stated in resource metadata)
+  temporal_coverage: Febbraio 2025 (monthly file; hourly rows)
+  formats:
+  - CSV
+  license: CC-BY-4.0
+  attribution: ARPA Toscana — Febbraio 2025 air-quality data, dati.toscana.it (CC
+    BY 4.0 per CKAN metadata)
+  access_status: verified_headers
+  last_verified: '2026-12-28'
+  human_review_required: true
+  access_notes: CKAN package ff7793f1-f911-48b2-977b-6b22b7f2fa07 metadata returned
+    license_id cc-by; resource size 106,989 bytes. Host returned HTTP 503 to HEAD
+    but HTTP 206 to bounded Range GET, so preflight_mode is range_get. CSV uses semicolon
+    delimiter and comma decimals.
+  limitations:
+  - Monthly files contain hourly air-quality rows from the monitoring source; verify
+    station identity, units, flags and spatial coverage before regional comparisons.
+  - Preserve raw decimals/commas and flags; no averaging or air-quality index interpretation
+    is applied during acquisition.
+  distribution:
+    url: https://dati.toscana.it/dataset/ff7793f1-f911-48b2-977b-6b22b7f2fa07/resource/aed0ae65-47c9-436e-be9f-17fe418f9b19/download/c_f384_dati_qualita_aria_febbraio_2025.csv
+    filename: ARPAToscana_aria_2025-02.csv
+    format: csv
+    size_bytes: 106989
+    authentication: none
+    preflight_mode: range_get
+    subset: c_f384_dati_qualita_aria_febbraio_2025.csv — ARPA Toscana air-quality
+      data, Febbraio 2025
+- id: arpa-toscana-qualita-aria-2025-03
+  name: ARPA Toscana — air-quality measurements, Marzo 2025
+  publisher: ARPA Toscana
+  landing_page: https://dati.toscana.it/dataset/d1d6c376-4ad7-484e-a591-1f0f85623f23
+  domain: air
+  matrix: ambient air
+  dataset_type: observed measurements
+  geographic_coverage: Toscana — monitoring data in the monthly resource (station
+    scope not stated in resource metadata)
+  temporal_coverage: Marzo 2025 (monthly file; hourly rows)
+  formats:
+  - CSV
+  license: CC-BY-4.0
+  attribution: ARPA Toscana — Marzo 2025 air-quality data, dati.toscana.it (CC BY
+    4.0 per CKAN metadata)
+  access_status: verified_headers
+  last_verified: '2026-12-28'
+  human_review_required: true
+  access_notes: CKAN package d1d6c376-4ad7-484e-a591-1f0f85623f23 metadata returned
+    license_id cc-by; resource size 89,639 bytes. Host returned HTTP 503 to HEAD but
+    HTTP 206 to bounded Range GET, so preflight_mode is range_get. CSV uses semicolon
+    delimiter and comma decimals.
+  limitations:
+  - Monthly files contain hourly air-quality rows from the monitoring source; verify
+    station identity, units, flags and spatial coverage before regional comparisons.
+  - Preserve raw decimals/commas and flags; no averaging or air-quality index interpretation
+    is applied during acquisition.
+  distribution:
+    url: https://dati.toscana.it/dataset/d1d6c376-4ad7-484e-a591-1f0f85623f23/resource/6734ed85-8e37-4ac5-ae8b-ba3c440c9f06/download/c_f384_dati_qualita_aria_marzo_2025.csv
+    filename: ARPAToscana_aria_2025-03.csv
+    format: csv
+    size_bytes: 89639
+    authentication: none
+    preflight_mode: range_get
+    subset: c_f384_dati_qualita_aria_marzo_2025.csv — ARPA Toscana air-quality data,
+      Marzo 2025
+- id: arpa-toscana-qualita-aria-2025-04
+  name: ARPA Toscana — air-quality measurements, Aprile 2025
+  publisher: ARPA Toscana
+  landing_page: https://dati.toscana.it/dataset/74464103-3cf6-4db0-afdd-0bbdf0694ffb
+  domain: air
+  matrix: ambient air
+  dataset_type: observed measurements
+  geographic_coverage: Toscana — monitoring data in the monthly resource (station
+    scope not stated in resource metadata)
+  temporal_coverage: Aprile 2025 (monthly file; hourly rows)
+  formats:
+  - CSV
+  license: CC-BY-4.0
+  attribution: ARPA Toscana — Aprile 2025 air-quality data, dati.toscana.it (CC BY
+    4.0 per CKAN metadata)
+  access_status: verified_headers
+  last_verified: '2026-12-28'
+  human_review_required: true
+  access_notes: CKAN package 74464103-3cf6-4db0-afdd-0bbdf0694ffb metadata returned
+    license_id cc-by; resource size 107,307 bytes. Host returned HTTP 503 to HEAD
+    but HTTP 206 to bounded Range GET, so preflight_mode is range_get. CSV uses semicolon
+    delimiter and comma decimals.
+  limitations:
+  - Monthly files contain hourly air-quality rows from the monitoring source; verify
+    station identity, units, flags and spatial coverage before regional comparisons.
+  - Preserve raw decimals/commas and flags; no averaging or air-quality index interpretation
+    is applied during acquisition.
+  distribution:
+    url: https://dati.toscana.it/dataset/74464103-3cf6-4db0-afdd-0bbdf0694ffb/resource/396dc83f-e115-4d44-bff6-0689a3684005/download/c_f384_dati_qualita_aria_aprile_2025.csv
+    filename: ARPAToscana_aria_2025-04.csv
+    format: csv
+    size_bytes: 107307
+    authentication: none
+    preflight_mode: range_get
+    subset: c_f384_dati_qualita_aria_aprile_2025.csv — ARPA Toscana air-quality data,
+      Aprile 2025
+- id: arpa-toscana-qualita-aria-2025-05
+  name: ARPA Toscana — air-quality measurements, Maggio 2025
+  publisher: ARPA Toscana
+  landing_page: https://dati.toscana.it/dataset/df8d334b-1a5d-4daf-8da9-cb7036087a34
+  domain: air
+  matrix: ambient air
+  dataset_type: observed measurements
+  geographic_coverage: Toscana — monitoring data in the monthly resource (station
+    scope not stated in resource metadata)
+  temporal_coverage: Maggio 2025 (monthly file; hourly rows)
+  formats:
+  - CSV
+  license: CC-BY-4.0
+  attribution: ARPA Toscana — Maggio 2025 air-quality data, dati.toscana.it (CC BY
+    4.0 per CKAN metadata)
+  access_status: verified_headers
+  last_verified: '2026-12-28'
+  human_review_required: true
+  access_notes: CKAN package df8d334b-1a5d-4daf-8da9-cb7036087a34 metadata returned
+    license_id cc-by; resource size 118,769 bytes. Host returned HTTP 503 to HEAD
+    but HTTP 206 to bounded Range GET, so preflight_mode is range_get. CSV uses semicolon
+    delimiter and comma decimals.
+  limitations:
+  - Monthly files contain hourly air-quality rows from the monitoring source; verify
+    station identity, units, flags and spatial coverage before regional comparisons.
+  - Preserve raw decimals/commas and flags; no averaging or air-quality index interpretation
+    is applied during acquisition.
+  distribution:
+    url: https://dati.toscana.it/dataset/df8d334b-1a5d-4daf-8da9-cb7036087a34/resource/bec12427-bfce-4a58-87af-79bdf1b02828/download/qualita-aria-maggio-2025.csv
+    filename: ARPAToscana_aria_2025-05.csv
+    format: csv
+    size_bytes: 118769
+    authentication: none
+    preflight_mode: range_get
+    subset: qualita-aria-maggio-2025.csv — ARPA Toscana air-quality data, Maggio 2025
+- id: arpa-toscana-qualita-aria-2025-06
+  name: ARPA Toscana — air-quality measurements, Giugno 2025
+  publisher: ARPA Toscana
+  landing_page: https://dati.toscana.it/dataset/1f179cac-70bd-4522-b877-d563633415dc
+  domain: air
+  matrix: ambient air
+  dataset_type: observed measurements
+  geographic_coverage: Toscana — monitoring data in the monthly resource (station
+    scope not stated in resource metadata)
+  temporal_coverage: Giugno 2025 (monthly file; hourly rows)
+  formats:
+  - CSV
+  license: CC-BY-4.0
+  attribution: ARPA Toscana — Giugno 2025 air-quality data, dati.toscana.it (CC BY
+    4.0 per CKAN metadata)
+  access_status: verified_headers
+  last_verified: '2026-12-28'
+  human_review_required: true
+  access_notes: CKAN package 1f179cac-70bd-4522-b877-d563633415dc metadata returned
+    license_id cc-by; resource size 10,046 bytes. Host returned HTTP 503 to HEAD but
+    HTTP 206 to bounded Range GET, so preflight_mode is range_get. CSV uses semicolon
+    delimiter and comma decimals.
+  limitations:
+  - Monthly files contain hourly air-quality rows from the monitoring source; verify
+    station identity, units, flags and spatial coverage before regional comparisons.
+  - Preserve raw decimals/commas and flags; no averaging or air-quality index interpretation
+    is applied during acquisition.
+  distribution:
+    url: https://dati.toscana.it/dataset/1f179cac-70bd-4522-b877-d563633415dc/resource/42177fba-7ad0-427d-b835-986e9004274a/download/qualita-dellaria-mese-di-giugno-2025.csv
+    filename: ARPAToscana_aria_2025-06.csv
+    format: csv
+    size_bytes: 10046
+    authentication: none
+    preflight_mode: range_get
+    subset: qualita-dellaria-mese-di-giugno-2025.csv — ARPA Toscana air-quality data,
+      Giugno 2025
+- id: arpa-lombardia-acque-potabili-campionamenti
+  name: ARPA Lombardia / Regione Lombardia — drinking-water control sampling summary
+  publisher: ARPA Lombardia / Regione Lombardia
+  landing_page: https://www.dati.lombardia.it/d/9sn6-a9kr
+  domain: water
+  matrix: drinking water
+  dataset_type: drinking-water control sampling records
+  geographic_coverage: Lombardia — sampling points and ATS/SIAN control records in
+    the regional dataset
+  formats:
+  - CSV
+  license: CC0-1.0
+  attribution: ARPA Lombardia / Regione Lombardia — Qualità delle acque destinate
+    al consumo umano - campionamenti (CC0 1.0 per Socrata metadata)
+  access_status: verified_headers
+  last_verified: '2026-12-28'
+  human_review_required: true
+  access_notes: Socrata view 9sn6-a9kr metadata returned CC0 1.0; resource count query
+    returned 23,648 rows. CSV is chunked with weak ETag, so etag_policy is explicitly
+    allow_change and transfer is bounded by the operator cap.
+  limitations:
+  - Dataset description calls this a synthesis of periodic drinking-water controls
+    by ATS/SIAN structures; verify whether it contains individual analytical results
+    or summary control fields before analysis.
+  - Sampling points, dates, report references and municipality fields must be preserved;
+    do not infer supply-zone or population exposure without review.
+  distribution:
+    url: https://www.dati.lombardia.it/resource/9sn6-a9kr.csv?$limit=23648
+    filename: ARPALombardia_acque_potabili_campionamenti.csv
+    format: csv
+    authentication: none
+    etag_policy: allow_change
+    subset: Socrata view 9sn6-a9kr complete CSV resource, 23,648 rows per Socrata
+      count query
+- id: arpa-puglia-qualita-aria-2023-01
+  name: ARPA Puglia — air-quality monitoring data, 2023-01
+  publisher: ARPA Puglia / Regione Puglia
+  landing_page: https://dati.puglia.it/v2/dataset/dati-qualita-aria-2023
+  domain: air
+  matrix: ambient air
+  dataset_type: observed measurements
+  geographic_coverage: Puglia — air-quality monitoring stations in the monthly resource
+  temporal_coverage: 2023-01 (monthly resource)
+  formats:
+  - CSV
+  license: CC-BY-4.0
+  attribution: ARPA Puglia — Monitoraggio dati qualità dell'aria, 2023 month 01 (CC
+    BY 4.0 per CKAN metadata)
+  access_status: verified_headers
+  last_verified: '2026-12-28'
+  human_review_required: true
+  access_notes: CKAN package dati-qualita-aria-2023 returned CC-BY-4.0 and monthly
+    CSV endpoints. Endpoint returns comma-separated text with Content-Type application/json
+    and no Content-Length; acquisition uses the bounded unknown-length transfer path
+    and validates the payload as CSV.
+  limitations:
+  - Monthly files report station/pollutant measurements with limits and units; preserve
+    raw values and verify station coverage, flags and aggregation before comparisons.
+  - The endpoint's Content-Type is application/json despite CSV body; rely on validated
+    payload content and document source content-type as observed.
+  - 'Profiled monthly files contain large numbers of exact duplicate rows (e.g., January:
+    21,917 rows, 10,788 distinct); duplicates are retained raw pending provider clarification.'
+  distribution:
+    url: https://dati.arpa.puglia.it/ARPA_ARIA/dati.jsp?year=2023&month=1
+    filename: ARPAPuglia_qualita_aria_2023_01.csv
+    format: csv
+    authentication: none
+    subset: Monthly 2023 air-quality resource (month 01)
+- id: arpa-puglia-qualita-aria-2023-02
+  name: ARPA Puglia — air-quality monitoring data, 2023-02
+  publisher: ARPA Puglia / Regione Puglia
+  landing_page: https://dati.puglia.it/v2/dataset/dati-qualita-aria-2023
+  domain: air
+  matrix: ambient air
+  dataset_type: observed measurements
+  geographic_coverage: Puglia — air-quality monitoring stations in the monthly resource
+  temporal_coverage: 2023-02 (monthly resource)
+  formats:
+  - CSV
+  license: CC-BY-4.0
+  attribution: ARPA Puglia — Monitoraggio dati qualità dell'aria, 2023 month 02 (CC
+    BY 4.0 per CKAN metadata)
+  access_status: verified_headers
+  last_verified: '2026-12-28'
+  human_review_required: true
+  access_notes: CKAN package dati-qualita-aria-2023 returned CC-BY-4.0 and monthly
+    CSV endpoints. Endpoint returns comma-separated text with Content-Type application/json
+    and no Content-Length; acquisition uses the bounded unknown-length transfer path
+    and validates the payload as CSV.
+  limitations:
+  - Monthly files report station/pollutant measurements with limits and units; preserve
+    raw values and verify station coverage, flags and aggregation before comparisons.
+  - The endpoint's Content-Type is application/json despite CSV body; rely on validated
+    payload content and document source content-type as observed.
+  - 'Profiled monthly files contain large numbers of exact duplicate rows (e.g., January:
+    21,917 rows, 10,788 distinct); duplicates are retained raw pending provider clarification.'
+  distribution:
+    url: https://dati.arpa.puglia.it/ARPA_ARIA/dati.jsp?year=2023&month=2
+    filename: ARPAPuglia_qualita_aria_2023_02.csv
+    format: csv
+    authentication: none
+    subset: Monthly 2023 air-quality resource (month 02)
+- id: arpa-puglia-qualita-aria-2023-03
+  name: ARPA Puglia — air-quality monitoring data, 2023-03
+  publisher: ARPA Puglia / Regione Puglia
+  landing_page: https://dati.puglia.it/v2/dataset/dati-qualita-aria-2023
+  domain: air
+  matrix: ambient air
+  dataset_type: observed measurements
+  geographic_coverage: Puglia — air-quality monitoring stations in the monthly resource
+  temporal_coverage: 2023-03 (monthly resource)
+  formats:
+  - CSV
+  license: CC-BY-4.0
+  attribution: ARPA Puglia — Monitoraggio dati qualità dell'aria, 2023 month 03 (CC
+    BY 4.0 per CKAN metadata)
+  access_status: verified_headers
+  last_verified: '2026-12-28'
+  human_review_required: true
+  access_notes: CKAN package dati-qualita-aria-2023 returned CC-BY-4.0 and monthly
+    CSV endpoints. Endpoint returns comma-separated text with Content-Type application/json
+    and no Content-Length; acquisition uses the bounded unknown-length transfer path
+    and validates the payload as CSV.
+  limitations:
+  - Monthly files report station/pollutant measurements with limits and units; preserve
+    raw values and verify station coverage, flags and aggregation before comparisons.
+  - The endpoint's Content-Type is application/json despite CSV body; rely on validated
+    payload content and document source content-type as observed.
+  - 'Profiled monthly files contain large numbers of exact duplicate rows (e.g., January:
+    21,917 rows, 10,788 distinct); duplicates are retained raw pending provider clarification.'
+  distribution:
+    url: https://dati.arpa.puglia.it/ARPA_ARIA/dati.jsp?year=2023&month=3
+    filename: ARPAPuglia_qualita_aria_2023_03.csv
+    format: csv
+    authentication: none
+    subset: Monthly 2023 air-quality resource (month 03)
+- id: arpa-puglia-qualita-aria-2023-04
+  name: ARPA Puglia — air-quality monitoring data, 2023-04
+  publisher: ARPA Puglia / Regione Puglia
+  landing_page: https://dati.puglia.it/v2/dataset/dati-qualita-aria-2023
+  domain: air
+  matrix: ambient air
+  dataset_type: observed measurements
+  geographic_coverage: Puglia — air-quality monitoring stations in the monthly resource
+  temporal_coverage: 2023-04 (monthly resource)
+  formats:
+  - CSV
+  license: CC-BY-4.0
+  attribution: ARPA Puglia — Monitoraggio dati qualità dell'aria, 2023 month 04 (CC
+    BY 4.0 per CKAN metadata)
+  access_status: verified_headers
+  last_verified: '2026-12-28'
+  human_review_required: true
+  access_notes: CKAN package dati-qualita-aria-2023 returned CC-BY-4.0 and monthly
+    CSV endpoints. Endpoint returns comma-separated text with Content-Type application/json
+    and no Content-Length; acquisition uses the bounded unknown-length transfer path
+    and validates the payload as CSV.
+  limitations:
+  - Monthly files report station/pollutant measurements with limits and units; preserve
+    raw values and verify station coverage, flags and aggregation before comparisons.
+  - The endpoint's Content-Type is application/json despite CSV body; rely on validated
+    payload content and document source content-type as observed.
+  - 'Profiled monthly files contain large numbers of exact duplicate rows (e.g., January:
+    21,917 rows, 10,788 distinct); duplicates are retained raw pending provider clarification.'
+  distribution:
+    url: https://dati.arpa.puglia.it/ARPA_ARIA/dati.jsp?year=2023&month=4
+    filename: ARPAPuglia_qualita_aria_2023_04.csv
+    format: csv
+    authentication: none
+    subset: Monthly 2023 air-quality resource (month 04)
+- id: arpa-puglia-qualita-aria-2023-05
+  name: ARPA Puglia — air-quality monitoring data, 2023-05
+  publisher: ARPA Puglia / Regione Puglia
+  landing_page: https://dati.puglia.it/v2/dataset/dati-qualita-aria-2023
+  domain: air
+  matrix: ambient air
+  dataset_type: observed measurements
+  geographic_coverage: Puglia — air-quality monitoring stations in the monthly resource
+  temporal_coverage: 2023-05 (monthly resource)
+  formats:
+  - CSV
+  license: CC-BY-4.0
+  attribution: ARPA Puglia — Monitoraggio dati qualità dell'aria, 2023 month 05 (CC
+    BY 4.0 per CKAN metadata)
+  access_status: verified_headers
+  last_verified: '2026-12-28'
+  human_review_required: true
+  access_notes: CKAN package dati-qualita-aria-2023 returned CC-BY-4.0 and monthly
+    CSV endpoints. Endpoint returns comma-separated text with Content-Type application/json
+    and no Content-Length; acquisition uses the bounded unknown-length transfer path
+    and validates the payload as CSV.
+  limitations:
+  - Monthly files report station/pollutant measurements with limits and units; preserve
+    raw values and verify station coverage, flags and aggregation before comparisons.
+  - The endpoint's Content-Type is application/json despite CSV body; rely on validated
+    payload content and document source content-type as observed.
+  - 'Profiled monthly files contain large numbers of exact duplicate rows (e.g., January:
+    21,917 rows, 10,788 distinct); duplicates are retained raw pending provider clarification.'
+  distribution:
+    url: https://dati.arpa.puglia.it/ARPA_ARIA/dati.jsp?year=2023&month=5
+    filename: ARPAPuglia_qualita_aria_2023_05.csv
+    format: csv
+    authentication: none
+    subset: Monthly 2023 air-quality resource (month 05)
+- id: arpa-puglia-qualita-aria-2023-06
+  name: ARPA Puglia — air-quality monitoring data, 2023-06
+  publisher: ARPA Puglia / Regione Puglia
+  landing_page: https://dati.puglia.it/v2/dataset/dati-qualita-aria-2023
+  domain: air
+  matrix: ambient air
+  dataset_type: observed measurements
+  geographic_coverage: Puglia — air-quality monitoring stations in the monthly resource
+  temporal_coverage: 2023-06 (monthly resource)
+  formats:
+  - CSV
+  license: CC-BY-4.0
+  attribution: ARPA Puglia — Monitoraggio dati qualità dell'aria, 2023 month 06 (CC
+    BY 4.0 per CKAN metadata)
+  access_status: verified_headers
+  last_verified: '2026-12-28'
+  human_review_required: true
+  access_notes: CKAN package dati-qualita-aria-2023 returned CC-BY-4.0 and monthly
+    CSV endpoints. Endpoint returns comma-separated text with Content-Type application/json
+    and no Content-Length; acquisition uses the bounded unknown-length transfer path
+    and validates the payload as CSV.
+  limitations:
+  - Monthly files report station/pollutant measurements with limits and units; preserve
+    raw values and verify station coverage, flags and aggregation before comparisons.
+  - The endpoint's Content-Type is application/json despite CSV body; rely on validated
+    payload content and document source content-type as observed.
+  - 'Profiled monthly files contain large numbers of exact duplicate rows (e.g., January:
+    21,917 rows, 10,788 distinct); duplicates are retained raw pending provider clarification.'
+  distribution:
+    url: https://dati.arpa.puglia.it/ARPA_ARIA/dati.jsp?year=2023&month=6
+    filename: ARPAPuglia_qualita_aria_2023_06.csv
+    format: csv
+    authentication: none
+    subset: Monthly 2023 air-quality resource (month 06)
+- id: arpa-puglia-qualita-aria-2023-07
+  name: ARPA Puglia — air-quality monitoring data, 2023-07
+  publisher: ARPA Puglia / Regione Puglia
+  landing_page: https://dati.puglia.it/v2/dataset/dati-qualita-aria-2023
+  domain: air
+  matrix: ambient air
+  dataset_type: observed measurements
+  geographic_coverage: Puglia — air-quality monitoring stations in the monthly resource
+  temporal_coverage: 2023-07 (monthly resource)
+  formats:
+  - CSV
+  license: CC-BY-4.0
+  attribution: ARPA Puglia — Monitoraggio dati qualità dell'aria, 2023 month 07 (CC
+    BY 4.0 per CKAN metadata)
+  access_status: verified_headers
+  last_verified: '2026-12-28'
+  human_review_required: true
+  access_notes: CKAN package dati-qualita-aria-2023 returned CC-BY-4.0 and monthly
+    CSV endpoints. Endpoint returns comma-separated text with Content-Type application/json
+    and no Content-Length; acquisition uses the bounded unknown-length transfer path
+    and validates the payload as CSV.
+  limitations:
+  - Monthly files report station/pollutant measurements with limits and units; preserve
+    raw values and verify station coverage, flags and aggregation before comparisons.
+  - The endpoint's Content-Type is application/json despite CSV body; rely on validated
+    payload content and document source content-type as observed.
+  - 'Profiled monthly files contain large numbers of exact duplicate rows (e.g., January:
+    21,917 rows, 10,788 distinct); duplicates are retained raw pending provider clarification.'
+  distribution:
+    url: https://dati.arpa.puglia.it/ARPA_ARIA/dati.jsp?year=2023&month=7
+    filename: ARPAPuglia_qualita_aria_2023_07.csv
+    format: csv
+    authentication: none
+    subset: Monthly 2023 air-quality resource (month 07)
+- id: arpa-puglia-qualita-aria-2023-08
+  name: ARPA Puglia — air-quality monitoring data, 2023-08
+  publisher: ARPA Puglia / Regione Puglia
+  landing_page: https://dati.puglia.it/v2/dataset/dati-qualita-aria-2023
+  domain: air
+  matrix: ambient air
+  dataset_type: observed measurements
+  geographic_coverage: Puglia — air-quality monitoring stations in the monthly resource
+  temporal_coverage: 2023-08 (monthly resource)
+  formats:
+  - CSV
+  license: CC-BY-4.0
+  attribution: ARPA Puglia — Monitoraggio dati qualità dell'aria, 2023 month 08 (CC
+    BY 4.0 per CKAN metadata)
+  access_status: verified_headers
+  last_verified: '2026-12-28'
+  human_review_required: true
+  access_notes: CKAN package dati-qualita-aria-2023 returned CC-BY-4.0 and monthly
+    CSV endpoints. Endpoint returns comma-separated text with Content-Type application/json
+    and no Content-Length; acquisition uses the bounded unknown-length transfer path
+    and validates the payload as CSV.
+  limitations:
+  - Monthly files report station/pollutant measurements with limits and units; preserve
+    raw values and verify station coverage, flags and aggregation before comparisons.
+  - The endpoint's Content-Type is application/json despite CSV body; rely on validated
+    payload content and document source content-type as observed.
+  - 'Profiled monthly files contain large numbers of exact duplicate rows (e.g., January:
+    21,917 rows, 10,788 distinct); duplicates are retained raw pending provider clarification.'
+  distribution:
+    url: https://dati.arpa.puglia.it/ARPA_ARIA/dati.jsp?year=2023&month=8
+    filename: ARPAPuglia_qualita_aria_2023_08.csv
+    format: csv
+    authentication: none
+    subset: Monthly 2023 air-quality resource (month 08)
+- id: arpa-puglia-qualita-aria-2023-09
+  name: ARPA Puglia — air-quality monitoring data, 2023-09
+  publisher: ARPA Puglia / Regione Puglia
+  landing_page: https://dati.puglia.it/v2/dataset/dati-qualita-aria-2023
+  domain: air
+  matrix: ambient air
+  dataset_type: observed measurements
+  geographic_coverage: Puglia — air-quality monitoring stations in the monthly resource
+  temporal_coverage: 2023-09 (monthly resource)
+  formats:
+  - CSV
+  license: CC-BY-4.0
+  attribution: ARPA Puglia — Monitoraggio dati qualità dell'aria, 2023 month 09 (CC
+    BY 4.0 per CKAN metadata)
+  access_status: verified_headers
+  last_verified: '2026-12-28'
+  human_review_required: true
+  access_notes: CKAN package dati-qualita-aria-2023 returned CC-BY-4.0 and monthly
+    CSV endpoints. Endpoint returns comma-separated text with Content-Type application/json
+    and no Content-Length; acquisition uses the bounded unknown-length transfer path
+    and validates the payload as CSV.
+  limitations:
+  - Monthly files report station/pollutant measurements with limits and units; preserve
+    raw values and verify station coverage, flags and aggregation before comparisons.
+  - The endpoint's Content-Type is application/json despite CSV body; rely on validated
+    payload content and document source content-type as observed.
+  - 'Profiled monthly files contain large numbers of exact duplicate rows (e.g., January:
+    21,917 rows, 10,788 distinct); duplicates are retained raw pending provider clarification.'
+  distribution:
+    url: https://dati.arpa.puglia.it/ARPA_ARIA/dati.jsp?year=2023&month=9
+    filename: ARPAPuglia_qualita_aria_2023_09.csv
+    format: csv
+    authentication: none
+    subset: Monthly 2023 air-quality resource (month 09)
+- id: arpa-puglia-qualita-aria-2023-10
+  name: ARPA Puglia — air-quality monitoring data, 2023-10
+  publisher: ARPA Puglia / Regione Puglia
+  landing_page: https://dati.puglia.it/v2/dataset/dati-qualita-aria-2023
+  domain: air
+  matrix: ambient air
+  dataset_type: observed measurements
+  geographic_coverage: Puglia — air-quality monitoring stations in the monthly resource
+  temporal_coverage: 2023-10 (monthly resource)
+  formats:
+  - CSV
+  license: CC-BY-4.0
+  attribution: ARPA Puglia — Monitoraggio dati qualità dell'aria, 2023 month 10 (CC
+    BY 4.0 per CKAN metadata)
+  access_status: verified_headers
+  last_verified: '2026-12-28'
+  human_review_required: true
+  access_notes: CKAN package dati-qualita-aria-2023 returned CC-BY-4.0 and monthly
+    CSV endpoints. Endpoint returns comma-separated text with Content-Type application/json
+    and no Content-Length; acquisition uses the bounded unknown-length transfer path
+    and validates the payload as CSV.
+  limitations:
+  - Monthly files report station/pollutant measurements with limits and units; preserve
+    raw values and verify station coverage, flags and aggregation before comparisons.
+  - The endpoint's Content-Type is application/json despite CSV body; rely on validated
+    payload content and document source content-type as observed.
+  - 'Profiled monthly files contain large numbers of exact duplicate rows (e.g., January:
+    21,917 rows, 10,788 distinct); duplicates are retained raw pending provider clarification.'
+  distribution:
+    url: https://dati.arpa.puglia.it/ARPA_ARIA/dati.jsp?year=2023&month=10
+    filename: ARPAPuglia_qualita_aria_2023_10.csv
+    format: csv
+    authentication: none
+    subset: Monthly 2023 air-quality resource (month 10)
+- id: arpa-puglia-qualita-aria-2023-11
+  name: ARPA Puglia — air-quality monitoring data, 2023-11
+  publisher: ARPA Puglia / Regione Puglia
+  landing_page: https://dati.puglia.it/v2/dataset/dati-qualita-aria-2023
+  domain: air
+  matrix: ambient air
+  dataset_type: observed measurements
+  geographic_coverage: Puglia — air-quality monitoring stations in the monthly resource
+  temporal_coverage: 2023-11 (monthly resource)
+  formats:
+  - CSV
+  license: CC-BY-4.0
+  attribution: ARPA Puglia — Monitoraggio dati qualità dell'aria, 2023 month 11 (CC
+    BY 4.0 per CKAN metadata)
+  access_status: verified_headers
+  last_verified: '2026-12-28'
+  human_review_required: true
+  access_notes: CKAN package dati-qualita-aria-2023 returned CC-BY-4.0 and monthly
+    CSV endpoints. Endpoint returns comma-separated text with Content-Type application/json
+    and no Content-Length; acquisition uses the bounded unknown-length transfer path
+    and validates the payload as CSV.
+  limitations:
+  - Monthly files report station/pollutant measurements with limits and units; preserve
+    raw values and verify station coverage, flags and aggregation before comparisons.
+  - The endpoint's Content-Type is application/json despite CSV body; rely on validated
+    payload content and document source content-type as observed.
+  - 'Profiled monthly files contain large numbers of exact duplicate rows (e.g., January:
+    21,917 rows, 10,788 distinct); duplicates are retained raw pending provider clarification.'
+  distribution:
+    url: https://cloud.arpa.puglia.it/QualitaAria?year=2023&month=11
+    filename: ARPAPuglia_qualita_aria_2023_11.csv
+    format: csv
+    authentication: none
+    subset: Monthly 2023 air-quality resource (month 11)
+- id: arpa-puglia-qualita-aria-2023-12
+  name: ARPA Puglia — air-quality monitoring data, 2023-12
+  publisher: ARPA Puglia / Regione Puglia
+  landing_page: https://dati.puglia.it/v2/dataset/dati-qualita-aria-2023
+  domain: air
+  matrix: ambient air
+  dataset_type: observed measurements
+  geographic_coverage: Puglia — air-quality monitoring stations in the monthly resource
+  temporal_coverage: 2023-12 (monthly resource)
+  formats:
+  - CSV
+  license: CC-BY-4.0
+  attribution: ARPA Puglia — Monitoraggio dati qualità dell'aria, 2023 month 12 (CC
+    BY 4.0 per CKAN metadata)
+  access_status: verified_headers
+  last_verified: '2026-12-28'
+  human_review_required: true
+  access_notes: CKAN package dati-qualita-aria-2023 returned CC-BY-4.0 and monthly
+    CSV endpoints. Endpoint returns comma-separated text with Content-Type application/json
+    and no Content-Length; acquisition uses the bounded unknown-length transfer path
+    and validates the payload as CSV.
+  limitations:
+  - Monthly files report station/pollutant measurements with limits and units; preserve
+    raw values and verify station coverage, flags and aggregation before comparisons.
+  - The endpoint's Content-Type is application/json despite CSV body; rely on validated
+    payload content and document source content-type as observed.
+  - 'Profiled monthly files contain large numbers of exact duplicate rows (e.g., January:
+    21,917 rows, 10,788 distinct); duplicates are retained raw pending provider clarification.'
+  distribution:
+    url: https://cloud.arpa.puglia.it/QualitaAria?year=2023&month=12
+    filename: ARPAPuglia_qualita_aria_2023_12.csv
+    format: csv
+    authentication: none
+    subset: Monthly 2023 air-quality resource (month 12)
+- id: arpa-puglia-balneazione-classificazione-2024
+  name: ARPA Puglia — bathing-water season classification dataset
+  publisher: ARPA Puglia / Regione Puglia
+  landing_page: https://dati.puglia.it/v2/dataset/classificazione-delle-acque-di-balneazione-per-la-stagione-balneare-qualita-2024
+  domain: water
+  matrix: bathing water
+  dataset_type: official bathing-water classification table
+  geographic_coverage: Puglia — bathing-water points in the classification resource
+  temporal_coverage: Package slug indicates 2024 season; file column labels reference
+    QUALITÀ 2025 — verify release before comparison
+  formats:
+  - CSV
+  license: CC-BY-4.0
+  attribution: ARPA Puglia / Regione Puglia — classificazione delle acque di balneazione
+    (CC BY 4.0)
+  access_status: verified_headers
+  last_verified: '2026-12-28'
+  human_review_required: true
+  access_notes: CKAN package and resource returned CC-BY-4.0; resource size 103,406
+    bytes. The downloaded header starts with BOM and columns include NOME PUNTO BALNEAZIONE,
+    ID_AREA_BALNEAZIONE, REGIONE, PROVINCIA, COMUNE, QUALITÀ 2025 and coordinate-limit
+    fields.
+  limitations:
+  - Package slug says quality 2024 while file column labels include QUALITÀ 2025;
+    preserve the discrepancy and verify season before analyses.
+  - Classifications are regulatory bathing-water labels; do not infer health risk
+    or water quality for other uses.
+  distribution:
+    url: https://dati.puglia.it/ckan/dataset/192104b9-9a7f-4cee-81ff-b8e788125a95/resource/20b0381b-7356-4fd3-b369-e5a659dd56bb/download/dati-qualita-delle-acque-di-balneazione-regione-puglia.csv
+    filename: ARPAPuglia_balneazione_classificazione.csv
+    format: csv
+    size_bytes: 103406
+    authentication: none
+    subset: Classification table resource for bathing-water points
+- id: arpa-puglia-aree-balneazione
+  name: ARPA Puglia — bathing-water areas GeoJSON
+  publisher: ARPA Puglia / Regione Puglia
+  landing_page: https://dati.puglia.it/v2/dataset/aree-balneazione
+  domain: water
+  matrix: bathing water
+  dataset_type: geographic bathing-water areas
+  geographic_coverage: Puglia — bathing-water area polygons/features
+  formats:
+  - GeoJSON
+  license: CC-BY-4.0
+  attribution: ARPA Puglia / Regione Puglia — Aree di Balneazione (CC BY 4.0)
+  access_status: verified_headers
+  last_verified: '2026-12-28'
+  human_review_required: true
+  access_notes: CKAN package aree-balneazione returned CC-BY-4.0; GeoJSON resource
+    size 1,888,825 bytes; header declares CRS OGC:1.3:CRS84. Raw geometry is preserved
+    without simplification.
+  limitations:
+  - Geographic area definitions are administrative/monitoring boundaries, not water-quality
+    measurements.
+  - CRS and geometry should be checked against the source service before overlaying
+    with other coastal datasets.
+  distribution:
+    url: https://dati.puglia.it/ckan/dataset/66a1e6f6-3ee5-4edf-9d64-b95a324522cd/resource/18766b46-5bfd-4972-8dca-1ef41cd86823/download/areebalneazione_v2.geojson
+    filename: ARPAPuglia_aree_balneazione.geojson
+    format: geojson
+    size_bytes: 1888825
+    crs: OGC:CRS84
+    authentication: none
+    subset: Aree di Balneazione v2 GeoJSON resource
+- id: arpa-puglia-radon
+  name: ARPA Puglia — indoor radon measurement summary
+  publisher: ARPA Puglia / Regione Puglia
+  landing_page: https://dati.puglia.it/v2/dataset/rilevazioni-gas-radon
+  domain: cross-domain
+  matrix: indoor radon and radioactivity
+  dataset_type: radon measurement summary
+  geographic_coverage: Puglia — indoor radon summary resource (scope to verify in
+    file)
+  temporal_coverage: Year 2018 indicated in tiny resource; verify before use
+  formats:
+  - CSV
+  license: CC-BY-4.0
+  attribution: ARPA Puglia / Regione Puglia — Rilevazioni gas radon (CC BY 4.0)
+  access_status: verified_headers
+  last_verified: '2026-12-28'
+  human_review_required: true
+  access_notes: CKAN package rilevazioni-gas-radon returned CC-BY-4.0; resource is
+    only 73 bytes and appears to contain a tiny summary table with columns Denominazione,
+    N misurazioni, Media, tipo and anno.
+  limitations:
+  - Tiny resource contains aggregated radon summary values, not raw dwelling measurements;
+    do not treat as a comprehensive regional radon survey.
+  - Check field layout and whether the single row is a placeholder or summary before
+    visualisation.
+  distribution:
+    url: https://dati.puglia.it/ckan/dataset/de76af8d-deb1-482c-9f98-1df92285f8af/resource/a0fa2c72-f22a-4c95-af30-54c137dcd850/download/dati-radon.csv
+    filename: ARPAPuglia_radon.csv
+    format: csv
+    size_bytes: 73
+    authentication: none
+    subset: Rilevazioni gas radon CSV resource
+- id: iss-lago-albano-2018-2019
+  name: ISS — Lago di Albano — chemical, physical, biological and toxin observations
+    2018–2019
+  publisher: Istituto Superiore di Sanità (ISS)
+  landing_page: https://www.iss.it/-/corpi-acqua-dolce-open-data-albano-2018-2019
+  domain: water
+  matrix: lakes
+  dataset_type: observed measurements
+  geographic_coverage: Lago di Albano
+  temporal_coverage: 2018–2019
+  formats:
+  - ZIP
+  - XLSX
+  - CSV
+  - TXT
+  license: CC-BY-4.0
+  attribution: Istituto Superiore di Sanità (ISS) — Stato dei corpi di acqua dolce
+    - Lago di Albano - Rilevazioni chimico fisico biologiche 2018-2019 - ISS (CC BY
+    4.0 per ISS Open Data licence statement)
+  access_status: verified_headers
+  last_verified: '2026-12-28'
+  human_review_required: true
+  access_notes: ISS Open Data page states CC BY 4.0. ZIP bundle size 31,356 bytes
+    contains one XLSX workbook plus two TXT readme/metadata files; profiling selects
+    the first non-cover worksheet and records worksheet names.
+  limitations:
+  - ZIP contains a workbook and metadata text files; verify worksheet names, sampling
+    depths, units and analytical qualifiers before comparisons.
+  - Specific lake monitoring data are not a national lake census and should not be
+    aggregated across lakes without reviewed methods.
+  distribution:
+    url: https://www.iss.it/documents/20126/9839509/Albano+CHI+FISIC+TOX+20182019+per+open+data.zip/297c2991-86d5-8a68-7896-6fb9135272e6?t=1734611698434
+    filename: iss_albano_2018_2019.zip
+    format: zip
+    size_bytes: 31356
+    authentication: none
+    subset: Stato dei corpi di acqua dolce - Lago di Albano - Rilevazioni chimico
+      fisico biologiche 2018-2019 - ISS — ISS Open Data ZIP bundle
+- id: iss-lago-bolsena-2019
+  name: ISS — Lago di Bolsena — chemical-physical and biological observations 2019
+  publisher: Istituto Superiore di Sanità (ISS)
+  landing_page: https://www.iss.it/-/corpi-acqua-dolce-open-data-bolsena-2019
+  domain: water
+  matrix: lakes
+  dataset_type: observed measurements
+  geographic_coverage: Lago di Bolsena
+  temporal_coverage: '2019'
+  formats:
+  - ZIP
+  - XLSX
+  - CSV
+  - TXT
+  license: CC-BY-4.0
+  attribution: Istituto Superiore di Sanità (ISS) — Stato dei corpi di acqua dolce
+    - Lago di Bolsena - Rilevazioni chimico-fisiche 2019 - ISS (CC BY 4.0 per ISS
+    Open Data licence statement)
+  access_status: verified_headers
+  last_verified: '2026-12-28'
+  human_review_required: true
+  access_notes: ISS Open Data page states CC BY 4.0. ZIP bundle size 19,729 bytes
+    contains one XLSX workbook plus two TXT readme/metadata files; profiling selects
+    the first non-cover worksheet and records worksheet names.
+  limitations:
+  - ZIP contains a workbook and metadata text files; verify worksheet names, sampling
+    depths, units and analytical qualifiers before comparisons.
+  - Specific lake monitoring data are not a national lake census and should not be
+    aggregated across lakes without reviewed methods.
+  distribution:
+    url: https://www.iss.it/documents/20126/9840272/Bolsena+2019+per+open+data.zip/4f9e22b5-cc0d-9e6e-03b7-f54c892c4ea1?t=1734615981619
+    filename: iss_bolsena_2019.zip
+    format: zip
+    size_bytes: 19729
+    authentication: none
+    subset: Stato dei corpi di acqua dolce - Lago di Bolsena - Rilevazioni chimico-fisiche
+      2019 - ISS — ISS Open Data ZIP bundle
+- id: iss-lago-trasimeno-2019
+  name: ISS — Lago Trasimeno — chemical-physical and biological observations May–September
+    2019
+  publisher: Istituto Superiore di Sanità (ISS)
+  landing_page: https://www.iss.it/-/corpi-acqua-dolce-open-data-trasimeno-2019
+  domain: water
+  matrix: lakes
+  dataset_type: observed measurements
+  geographic_coverage: Lago Trasimeno
+  temporal_coverage: 2019 (May–September)
+  formats:
+  - ZIP
+  - XLSX
+  - CSV
+  - TXT
+  license: CC-BY-4.0
+  attribution: Istituto Superiore di Sanità (ISS) — Stato dei corpi di acqua dolce
+    - Lago Trasimeno - Rilevazioni chimico fisico biologiche maggio-settembre 2019
+    - ISS (CC BY 4.0 per ISS Open Data licence statement)
+  access_status: verified_headers
+  last_verified: '2026-12-28'
+  human_review_required: true
+  access_notes: ISS Open Data page states CC BY 4.0. ZIP bundle size 1,048,823 bytes
+    contains one XLSX workbook plus two TXT readme/metadata files; profiling selects
+    the first non-cover worksheet and records worksheet names.
+  limitations:
+  - ZIP contains a workbook and metadata text files; verify worksheet names, sampling
+    depths, units and analytical qualifiers before comparisons.
+  - Specific lake monitoring data are not a national lake census and should not be
+    aggregated across lakes without reviewed methods.
+  distribution:
+    url: https://www.iss.it/documents/20126/9841184/TRASIMENO+MAG-SETT+2019+OPEN+DATA.xls.zip/7a8673ca-e117-2462-980b-75886c3bc67a?t=1734619972246
+    filename: iss_trasimeno_2019.zip
+    format: zip
+    size_bytes: 1048823
+    authentication: none
+    subset: Stato dei corpi di acqua dolce - Lago Trasimeno - Rilevazioni chimico
+      fisico biologiche maggio-settembre 2019 - ISS — ISS Open Data ZIP bundle
+- id: iss-lago-trasimeno-2020
+  name: ISS — Lago Trasimeno — chemical-physical and biological observations August–September
+    2020
+  publisher: Istituto Superiore di Sanità (ISS)
+  landing_page: https://www.iss.it/-/corpi-acqua-dolce-open-data-trasimeno-2020
+  domain: water
+  matrix: lakes
+  dataset_type: observed measurements
+  geographic_coverage: Lago Trasimeno
+  temporal_coverage: 2020 (August–September)
+  formats:
+  - ZIP
+  - XLSX
+  - CSV
+  - TXT
+  license: CC-BY-4.0
+  attribution: Istituto Superiore di Sanità (ISS) — Stato dei corpi di acqua dolce
+    - Lago Trasimeno - Rilevazioni chimico fisico biologiche agosto-settembre 2020
+    - ISS (CC BY 4.0 per ISS Open Data licence statement)
+  access_status: verified_headers
+  last_verified: '2026-12-28'
+  human_review_required: true
+  access_notes: ISS Open Data page states CC BY 4.0. ZIP bundle size 726,947 bytes
+    contains one XLSX workbook plus two TXT readme/metadata files; profiling selects
+    the first non-cover worksheet and records worksheet names.
+  limitations:
+  - ZIP contains a workbook and metadata text files; verify worksheet names, sampling
+    depths, units and analytical qualifiers before comparisons.
+  - Specific lake monitoring data are not a national lake census and should not be
+    aggregated across lakes without reviewed methods.
+  distribution:
+    url: https://www.iss.it/documents/20126/9840838/TRASIMENO+agosto+e+settembre+2020++OPEN+DATA.xls.zip/d0883948-e109-9af9-e402-e5ee9114b0bd?t=1734618628863
+    filename: iss_trasimeno_2020.zip
+    format: zip
+    size_bytes: 726947
+    authentication: none
+    subset: Stato dei corpi di acqua dolce - Lago Trasimeno - Rilevazioni chimico
+      fisico biologiche agosto-settembre 2020 - ISS — ISS Open Data ZIP bundle
+- id: iss-lago-vico-2005-2019
+  name: ISS — Lago di Vico — chemical-physical, phytoplankton and toxin observations
+    2005–2019
+  publisher: Istituto Superiore di Sanità (ISS)
+  landing_page: https://www.iss.it/-/corpi-acqua-dolce-open-data-vico-2005-2019
+  domain: water
+  matrix: lakes
+  dataset_type: observed measurements
+  geographic_coverage: Lago di Vico
+  temporal_coverage: 2005–2019
+  formats:
+  - ZIP
+  - XLSX
+  - CSV
+  - TXT
+  license: CC-BY-4.0
+  attribution: Istituto Superiore di Sanità (ISS) — Stato dei corpi di acqua dolce
+    - Lago di Vico - Rilevazioni chimico fisico biologiche 2005-2019 - ISS (CC BY
+    4.0 per ISS Open Data licence statement)
+  access_status: verified_headers
+  last_verified: '2026-12-28'
+  human_review_required: true
+  access_notes: ISS Open Data page states CC BY 4.0. ZIP bundle size 28,216 bytes
+    contains one XLSX workbook plus two TXT readme/metadata files; profiling selects
+    the first non-cover worksheet and records worksheet names.
+  limitations:
+  - ZIP contains a workbook and metadata text files; verify worksheet names, sampling
+    depths, units and analytical qualifiers before comparisons.
+  - Specific lake monitoring data are not a national lake census and should not be
+    aggregated across lakes without reviewed methods.
+  distribution:
+    url: https://www.iss.it/documents/20126/9841389/VICO+chim+fis+P+rub+e+tossine+2005-2019+OPEN+DATA.zip/d94574ca-50a3-4a14-6286-acc0d63a74dd?t=1734622235480
+    filename: iss_vico_2005_2019.zip
+    format: zip
+    size_bytes: 28216
+    authentication: none
+    subset: Stato dei corpi di acqua dolce - Lago di Vico - Rilevazioni chimico fisico
+      biologiche 2005-2019 - ISS — ISS Open Data ZIP bundle

@@ -12,7 +12,7 @@ import yaml
 from edh.acquire import acquire, logical_content_digest, preflight, session, transfer
 from edh.catalog import Dataset, Distribution, FilteredExport, load_catalogue
 from edh.profile import (profile_csv_with_options, profile_dbf, profile_ods,
-                         profile_snapshot, profile_table, profile_xlsx)
+                         profile_shp, profile_snapshot, profile_table, profile_xlsx)
 from edh.storage import digest, snapshots, write_json
 
 
@@ -124,6 +124,25 @@ def test_csv_profile_options_skip_preamble_and_handle_ragged_rows(tmp_path):
     assert profile["record_count"] == 2
     assert [column["name"] for column in profile["columns"]] == ["id", "result", "extra"]
     assert profile["all_null_rows"] == 0
+
+
+def test_shp_profile_reads_header_and_record_types(tmp_path):
+    import struct as struct_module
+    header = bytearray(100)
+    struct_module.pack_into(">i", header, 0, 9994)
+    struct_module.pack_into(">i", header, 24, 64)
+    struct_module.pack_into("<i", header, 28, 1000)
+    struct_module.pack_into("<i", header, 32, 1)
+    struct_module.pack_into("<4d", header, 36, 10.0, 20.0, 10.0, 20.0)
+    content = struct_module.pack("<i", 1) + struct_module.pack("<2d", 10.0, 20.0)
+    record = struct_module.pack(">ii", 1, len(content) // 2) + content
+    path = tmp_path / "sample.shp"
+    path.write_bytes(bytes(header) + record)
+    profile = profile_shp(path, 'PROJCS["WGS_1984_UTM_Zone_32N",GEOGCS["WGS 84"]]')
+    assert profile["record_count"] == 1
+    assert profile["geometry_types"] == {"1": 1}
+    assert profile["geometry"]["bounds_native_coordinates"]["x"] == [10.0, 10.0]
+    assert profile["geometry"]["crs"] == "WGS_1984_UTM_Zone_32N"
 
 
 def test_dbf_profile_reads_attribute_table_as_text(tmp_path):

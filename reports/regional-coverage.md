@@ -9,28 +9,28 @@ acquired regional sources.
 
 | Entity | Portal probe | air_quality | rivers_lakes | groundwater | drinking_water | soil_contamination | industrial_emissions | wastewater | pfas | pesticides | contaminated_sites |
 |---|---|---|---|---|---|---|---|---|---|---|---|
-| Lombardia | 200 | national_source_only | acquired_historical_measurements | acquired_measurements | blocked_or_unverified_national | national_source_only | acquired_facility_register | not_assessed | not_assessed | not_assessed | national_source_only |
+| Lombardia | 200 | national_source_only | acquired_historical_measurements | acquired_measurements | acquired_measurements | national_source_only | acquired_facility_register | not_assessed | not_assessed | not_assessed | national_source_only |
 | Piemonte | 200 | national_source_only | verified_endpoint_license_unresolved | not_assessed | blocked_or_unverified_national | national_source_only | blocked_national_source | not_assessed | not_assessed | not_assessed | national_source_only |
 | Veneto | 200 | national_source_only | acquired_classification_and_measurements | acquired_classification | blocked_or_unverified_national | national_source_only | blocked_national_source | acquired_wastewater_register | acquired_measurements | acquired_measurements | national_source_only |
 | Trentino-Alto Adige/Südtirol | 200 | national_source_only | lead_only | not_assessed | blocked_or_unverified_national | national_source_only | blocked_national_source | not_assessed | not_assessed | not_assessed | national_source_only |
 | Friuli-Venezia Giulia | 200 | acquired_measurements | acquired_measurements | acquired_measurements | blocked_or_unverified_national | national_source_only | acquired_facility_register | not_assessed | not_assessed | not_assessed | national_source_only |
 | Liguria | request_failed | national_source_only | lead_only | not_assessed | blocked_or_unverified_national | national_source_only | blocked_national_source | not_assessed | not_assessed | not_assessed | national_source_only |
 | Emilia-Romagna | 200 | national_source_only | blocked_source_url_404 | not_assessed | blocked_or_unverified_national | national_source_only | blocked_national_source | not_assessed | not_assessed | not_assessed | national_source_only |
-| Toscana | 200 | national_source_only | blocked_source_url_404 | not_assessed | blocked_or_unverified_national | national_source_only | blocked_national_source | not_assessed | not_assessed | not_assessed | national_source_only |
+| Toscana | 200 | acquired_measurements | blocked_source_url_404 | not_assessed | blocked_or_unverified_national | national_source_only | blocked_national_source | not_assessed | not_assessed | not_assessed | national_source_only |
 | Umbria | 200 | national_source_only | lead_only | not_assessed | blocked_or_unverified_national | national_source_only | blocked_national_source | not_assessed | not_assessed | not_assessed | national_source_only |
 | Lazio | 200 | acquired_station_metadata | acquired_classification | acquired_classification | acquired_measurements | national_source_only | blocked_national_source | not_assessed | not_assessed | not_assessed | national_source_only |
 | Marche | request_failed | national_source_only | lead_only | not_assessed | blocked_or_unverified_national | national_source_only | blocked_national_source | not_assessed | not_assessed | not_assessed | national_source_only |
 | Abruzzo | request_failed | national_source_only | lead_only | not_assessed | blocked_or_unverified_national | national_source_only | blocked_national_source | not_assessed | not_assessed | not_assessed | national_source_only |
 | Molise | 200 | national_source_only | lead_only | not_assessed | blocked_or_unverified_national | national_source_only | blocked_national_source | not_assessed | not_assessed | not_assessed | national_source_only |
 | Campania | 200 | national_source_only | lead_only | not_assessed | blocked_or_unverified_national | national_source_only | blocked_national_source | not_assessed | not_assessed | not_assessed | national_source_only |
-| Puglia | request_failed | national_source_only | lead_only | not_assessed | acquired_measurements | national_source_only | blocked_national_source | not_assessed | not_assessed | not_assessed | national_source_only |
+| Puglia | request_failed | acquired_measurements | lead_only | not_assessed | acquired_measurements | national_source_only | blocked_national_source | not_assessed | not_assessed | not_assessed | national_source_only |
 | Basilicata | 200 | national_source_only | lead_only | not_assessed | blocked_or_unverified_national | national_source_only | blocked_national_source | not_assessed | not_assessed | not_assessed | national_source_only |
 | Calabria | 200 | national_source_only | lead_only | not_assessed | blocked_or_unverified_national | national_source_only | blocked_national_source | not_assessed | not_assessed | not_assessed | national_source_only |
 | Sicilia | request_failed | national_source_only | lead_only | not_assessed | blocked_or_unverified_national | national_source_only | blocked_national_source | not_assessed | not_assessed | not_assessed | national_source_only |
 | Sardegna | 200 | national_source_only | lead_only | not_assessed | blocked_or_unverified_national | national_source_only | blocked_national_source | not_assessed | not_assessed | not_assessed | national_source_only |
 | Valle d'Aosta/Vallée d'Aoste | request_failed | national_source_only | lead_only | not_assessed | blocked_or_unverified_national | national_source_only | blocked_national_source | not_assessed | not_assessed | not_assessed | national_source_only |
 | Bolzano/Bozen | 200 | national_source_only | lead_only | not_assessed | blocked_or_unverified_national | national_source_only | blocked_national_source | not_assessed | not_assessed | not_assessed | national_source_only |
-| Trento | 200 | national_source_only | lead_only | not_assessed | blocked_or_unverified_national | national_source_only | blocked_national_source | not_assessed | not_assessed | not_assessed | national_source_only |
+| Trento | 200 | acquired_measurements | lead_only | not_assessed | blocked_or_unverified_national | national_source_only | blocked_national_source | not_assessed | not_assessed | not_assessed | national_source_only |
 
 ## Regional water leads and evidence
 
@@ -65,6 +65,7 @@ acquired regional sources.
 |---|---|---|---|---|
 | Lombardia | rivers_lakes | acquired_historical_measurements | arpa-lombardia-acque-superficiali | Acquired series ends 2016; historical measurements only, no current WFD classification. |
 | Lombardia | groundwater | acquired_measurements | arpa-lombardia-acque-sotterranee-qualita-2013, arpa-lombardia-acque-sotterranee-analitico | Historical 2013 analytical values and long-format groundwater analytical data; not current status. |
+| Lombardia | drinking_water | acquired_measurements | arpa-lombardia-acque-potabili-campionamenti | Regional drinking-water control sampling summary (23,648 rows); not raw analytical results for all parameters. |
 | Lombardia | industrial_emissions | acquired_facility_register | arpa-lombardia-catasto-impianti-rifiuti | Georeferenced waste-facility register; not emission measurements. |
 | Piemonte | rivers_lakes | verified_endpoint_license_unresolved | arpa-piemonte-classificazione-acqua | ArcGIS classification endpoint returns 596 features; explicit licence unresolved; not acquired. |
 | Veneto | rivers_lakes | acquired_classification_and_measurements | arpa-veneto-limeco, arpa-veneto-fiumi-pesticidi, arpa-veneto-laghi-pesticidi | LIMeco indicator plus 2010–2025 river and lake pesticide series; LIMeco is not full ecological status. |
@@ -76,16 +77,19 @@ acquired regional sources.
 | Friuli-Venezia Giulia | rivers_lakes | acquired_measurements | arpa-fvg-acque-superficiali-interne | Inland surface-water classification monitoring data; plus bathing-water and sediment datasets outside this cell taxonomy. |
 | Friuli-Venezia Giulia | groundwater | acquired_measurements | arpa-fvg-acque-sotterranee | Groundwater classification monitoring data in long format. |
 | Friuli-Venezia Giulia | industrial_emissions | acquired_facility_register | fvg-impianti-trattamento-rifiuti-2020 | 2020 active waste-treatment facility census; not emission measurements. |
+| Toscana | air_quality | acquired_measurements | arpa-toscana-qualita-aria-2025-02, arpa-toscana-qualita-aria-2025-03, arpa-toscana-qualita-aria-2025-04, arpa-toscana-qualita-aria-2025-05, arpa-toscana-qualita-aria-2025-06 | Five monthly 2025 air-quality files from dati.toscana.it; ARPAT-hosted water CSVs still resolve to HTTP 404. |
 | Lazio | air_quality | acquired_station_metadata | arpa-lazio-rete-monitoraggio-aria-2024 | 54-station registry only; no pollutant concentration time series acquired. |
 | Lazio | rivers_lakes | acquired_classification | arpa-lazio-fiumi-2021-2023, arpa-lazio-laghi-2021-2023, arpa-lazio-marino-costieri-2021-2023, arpa-lazio-acque-transizione-2021-2023 | Provisional 2021–2023 WFD river, lake, coastal and transitional classifications. |
 | Lazio | groundwater | acquired_classification | arpa-lazio-acque-sotterranee-2021-2023 | Provisional 2021–2023 groundwater chemical status; 209 rows incl. 13 all-null rows, labels include ND. |
 | Lazio | drinking_water | acquired_measurements | arpa-lazio-radioattivita-acque-potabili-2024 | 2024 radioactivity in drinking water; Latin-1 profiling fallback and qualifier fields require review. |
+| Puglia | air_quality | acquired_measurements | arpa-puglia-qualita-aria-2023-01, arpa-puglia-qualita-aria-2023-02, arpa-puglia-qualita-aria-2023-03, arpa-puglia-qualita-aria-2023-04, arpa-puglia-qualita-aria-2023-05, arpa-puglia-qualita-aria-2023-06, arpa-puglia-qualita-aria-2023-07, arpa-puglia-qualita-aria-2023-08, arpa-puglia-qualita-aria-2023-09, arpa-puglia-qualita-aria-2023-10, arpa-puglia-qualita-aria-2023-11, arpa-puglia-qualita-aria-2023-12 | Twelve monthly 2023 air-quality files; duplicate rows retained and documented. |
 | Puglia | drinking_water | acquired_measurements | arpa-puglia-acque-potabili-2023, arpa-puglia-acque-potabili-2024, arpa-puglia-acque-potabili-2025 | 2023 analytical results plus 2024–2025 control/compliance records; other Puglia domains not acquired. |
+| Trento | air_quality | acquired_measurements | appa-trento-qualita-aria-last | Rolling latest-bulletin CSV snapshot; not a historical archive. |
 
 ## National context cells
 
-- `air_quality`: national bounded EEA E1a extract acquired for seven pollutants (January 2024); only Lazio station metadata acquired regionally, no regional pollutant time series.
+- `air_quality`: national bounded EEA E1a extract plus GRINS derived daily statistics 2013–2023; regional measurements include FVG NO2/PM10, Puglia 2023 monthly files, Toscana 2025 monthly files and an APPA Trentino rolling bulletin; Lazio has station metadata only.
 - `contaminated_sites` / `soil_contamination`: national ISPRA MOSAICO remediation-procedure layer acquired; procedures are not confirmed contamination and territorial coverage is non-homogeneous.
-- `industrial_emissions`: EEA industrial reporting is documented but EEA endpoints returned 403/503; regional sources are waste-facility registers only, not emission measurements.
-- `drinking_water`: legacy WISE drinking-water endpoint returned 503 and recast Italian reporting is unverified; Veneto drinking-water leads are not assessed, while Lazio has 2024 radioactivity measurements only.
+- `industrial_emissions`: EEA industrial reporting is documented but EEA endpoints returned 403/503; regional sources are waste-facility registers only, not facility emission measurements. ISPRA POL/GHG inventories are national aggregates.
+- `drinking_water`: legacy WISE drinking-water endpoint returned 503 and recast Italian reporting is unverified; Puglia 2023–2025 controls, Lombardia control sampling summary and Lazio 2024 radioactivity measurements are acquired; other regions are not assessed.
 - `groundwater`, `wastewater`, `pfas`, `pesticides`: only regional sources listed above are acquired; other regions remain not assessed in this pass.

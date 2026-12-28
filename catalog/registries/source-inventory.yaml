@@ -1,8 +1,84 @@
 generated_on: '2026-12-28'
 method: Bounded GET probe of catalogued or candidate official landing pages; max 1.5
   MB body inspected; no dataset download; at most 2 attempts for 403/503.
-total_catalogue_entries: 98
+total_catalogue_entries: 127
 entries:
+- id: comune-firenze-controlli-rumore-2013
+  name: Comune di Firenze — noise control inspections by source type, 2013
+  publisher: Comune di Firenze
+  domain: cross-domain
+  catalogue_access_status: verified_headers
+  catalogue_license: CC-BY-4.0
+  landing_page: https://dati.toscana.it/dataset/controlli-del-rumore-per-tipo-di-sorgente-controllata-anno-2013
+  probe_candidate: https://dati.toscana.it/dataset/controlli-del-rumore-per-tipo-di-sorgente-controllata-anno-2013
+  candidate_source: catalogue
+  probe:
+    url: https://dati.toscana.it/dataset/controlli-del-rumore-per-tipo-di-sorgente-controllata-anno-2013
+    attempts: 1
+    status: 200
+    final_url: https://dati.toscana.it/dataset/controlli-del-rumore-per-tipo-di-sorgente-controllata-anno-2013
+    content_type: text/html; charset=utf-8
+    content_length: '50608'
+    title: Controlli del rumore per tipo di sorgente controllata. Anno 2013 - Dataset
+      - OpenData - Regione Toscana
+    links:
+    - https://dati.toscana.it/favicon/favicon.ico
+    - https://dati.toscana.it/dataset/controlli-del-rumore-per-tipo-di-sorgente-controllata-anno-2013.n3
+    - https://dati.toscana.it/dataset/controlli-del-rumore-per-tipo-di-sorgente-controllata-anno-2013.ttl
+    - https://dati.toscana.it/dataset/controlli-del-rumore-per-tipo-di-sorgente-controllata-anno-2013.xml
+    - https://dati.toscana.it/dataset/controlli-del-rumore-per-tipo-di-sorgente-controllata-anno-2013.jsonld
+    - https://dati.toscana.it/css/multilang.css
+    - https://dati.toscana.it/webassets/base/f7794699_main.css
+    - https://dati.toscana.it/webassets/opendata-theme/fddb2253-font.css
+    - https://dati.toscana.it/webassets/opendata-theme/41589f02-opendata_theme.css
+    - https://dati.toscana.it/webassets/vendor/f3b8236b_select2.css
+    license_hints:
+    - -4 rtds-grid rtds-gap-4 rtds-pr-16"> Licenza cc-by-4.0
+    - cc-by-4.0 <
+    - 'erritorio", "Ambiente", "rumore" ], "schema:license": "cc-by-4.0", "schema:name":
+      "Controlli del rumore per tipo di sorgente controllata. Anno 2013", "schema:publisher":
+      { "@id": "'
+    bytes_inspected: 50608
+    outcome: reachable
+  checked_on: '2026-12-28'
+- id: comune-firenze-superamenti-rumore-2013
+  name: Comune di Firenze — noise control inspections with limit exceedances, 2013
+  publisher: Comune di Firenze
+  domain: cross-domain
+  catalogue_access_status: verified_headers
+  catalogue_license: CC-BY-4.0
+  landing_page: https://dati.toscana.it/dataset/controlli-del-rumore-con-almeno-un-superamento-dei-limiti-per-sorgente-controllata-anno-2013
+  probe_candidate: https://dati.toscana.it/dataset/controlli-del-rumore-con-almeno-un-superamento-dei-limiti-per-sorgente-controllata-anno-2013
+  candidate_source: catalogue
+  probe:
+    url: https://dati.toscana.it/dataset/controlli-del-rumore-con-almeno-un-superamento-dei-limiti-per-sorgente-controllata-anno-2013
+    attempts: 1
+    status: 200
+    final_url: https://dati.toscana.it/dataset/controlli-del-rumore-con-almeno-un-superamento-dei-limiti-per-sorgente-controllata-anno-2013
+    content_type: text/html; charset=utf-8
+    content_length: '51495'
+    title: Controlli del rumore con almeno un superamento dei limiti, per sorgente
+      controllata. Anno 2013 - Dataset - OpenData - Regione Toscana
+    links:
+    - https://dati.toscana.it/favicon/favicon.ico
+    - https://dati.toscana.it/dataset/controlli-del-rumore-con-almeno-un-superamento-dei-limiti-per-sorgente-controllata-anno-2013.n3
+    - https://dati.toscana.it/dataset/controlli-del-rumore-con-almeno-un-superamento-dei-limiti-per-sorgente-controllata-anno-2013.ttl
+    - https://dati.toscana.it/dataset/controlli-del-rumore-con-almeno-un-superamento-dei-limiti-per-sorgente-controllata-anno-2013.xml
+    - https://dati.toscana.it/dataset/controlli-del-rumore-con-almeno-un-superamento-dei-limiti-per-sorgente-controllata-anno-2013.jsonld
+    - https://dati.toscana.it/css/multilang.css
+    - https://dati.toscana.it/webassets/base/f7794699_main.css
+    - https://dati.toscana.it/webassets/opendata-theme/fddb2253-font.css
+    - https://dati.toscana.it/webassets/opendata-theme/41589f02-opendata_theme.css
+    - https://dati.toscana.it/webassets/vendor/f3b8236b_select2.css
+    license_hints:
+    - -4 rtds-grid rtds-gap-4 rtds-pr-16"> Licenza cc-by-4.0
+    - cc-by-4.0 <
+    - 'renze", "territorio", "Ambiente" ], "schema:license": "cc-by-4.0", "schema:name":
+      "Controlli del rumore con almeno un superamento dei limiti, per sorgente controllata.
+      Anno 2013", '
+    bytes_inspected: 51495
+    outcome: reachable
+  checked_on: '2026-12-28'
 - id: eea-air-quality-portal
   name: European Air Quality Portal
   publisher: European Environment Agency
@@ -40,7 +116,7 @@ entries:
     - ', "description": "©: contains modified Copernicus Sentinel data (2018), processed
       by ESA, CC BY-SA 3.0 IGO", "effective": "1969-12-30T22:00:00+00:00", "end":
       null, "getObjSize": "4'
-    bytes_inspected: 718131
+    bytes_inspected: 714057
     outcome: reachable
   checked_on: '2026-12-28'
 - id: eea-waterbase-emissions
@@ -209,7 +285,7 @@ entries:
     attempts: 2
     error: 'ConnectTimeout: HTTPSConnectionPool(host=''annuario.isprambiente.it'',
       port=443): Max retries exceeded with url: / (Caused by ConnectTimeoutError(<HTTPSConnection(host=''annuario.isprambiente.it'',
-      port=443) at 0x78d61759fed0>, ''Connection '
+      port=443) at 0x7204094b8a50>, ''Connection '
     outcome: request_failed
   checked_on: '2026-12-28'
 - id: ispra-waste-registry
@@ -648,7 +724,7 @@ entries:
     status: 200
     final_url: https://environment.ec.europa.eu/topics/water/nitrates_en
     content_type: text/html; charset=utf-8
-    content_length: '96456'
+    content_length: '96464'
     title: Nitrates - Environment - European Commission
     links: []
     license_hints:
@@ -656,7 +732,7 @@ entries:
       name="form_i
     - r7m3hwxscc0m" type="hidden" name="form_build_id" value="form-SJARn4dvHPIzCysjkLcSYwcefiBmvOWr7m3HWxSCC0M"
       /> </di
-    bytes_inspected: 96456
+    bytes_inspected: 96464
     outcome: reachable
   checked_on: '2026-12-28'
 - id: efsa-pesticides-eu
@@ -715,7 +791,7 @@ entries:
     status: 429
     final_url: https://www.efsa.europa.eu/en/data/data-standards
     content_type: null
-    content_length: '40646'
+    content_length: '40644'
     outcome: http_429
   checked_on: '2026-12-28'
 - id: iss-antea
@@ -767,7 +843,7 @@ entries:
     title: Gcore
     links: []
     license_hints: []
-    bytes_inspected: 12828
+    bytes_inspected: 12829
     outcome: reachable
   checked_on: '2026-12-28'
 - id: health-bathing-water
@@ -789,7 +865,7 @@ entries:
     title: Gcore
     links: []
     license_hints: []
-    bytes_inspected: 12830
+    bytes_inspected: 12829
     outcome: reachable
   checked_on: '2026-12-28'
 - id: health-recalls
@@ -907,7 +983,7 @@ entries:
     - https://www.istat.it/storage/cartografia/confini_amministrativi/generalizzati/2023/Limiti01012023_g.zip
     - https://www.istat.it/storage/cartografia/confini_amministrativi/non_generalizzati/2023/Limiti01012023.zip
     license_hints: []
-    bytes_inspected: 132804
+    bytes_inspected: 132803
     outcome: reachable
   checked_on: '2026-12-28'
 - id: official-hydrography
@@ -1581,7 +1657,7 @@ entries:
     - https://www.istat.it/storage/cartografia/confini_amministrativi/generalizzati/2023/Limiti01012023_g.zip
     - https://www.istat.it/storage/cartografia/confini_amministrativi/non_generalizzati/2023/Limiti01012023.zip
     license_hints: []
-    bytes_inspected: 132804
+    bytes_inspected: 132803
     outcome: reachable
   checked_on: '2026-12-28'
 - id: efsa-chemical-contaminants-it-2019
@@ -1969,7 +2045,7 @@ entries:
     status: 200
     final_url: https://www.eea.europa.eu/en/datahub/datahubitem-view/fbf3717c-cd7b-4785-933a-d0cf510542e1
     content_type: text/html; charset=utf-8
-    content_length: '2861461'
+    content_length: null
     title: Waterbase - Water Quality ICM
     links:
     - https://sdi.eea.europa.eu/catalogue/datahub/api/records/82e194cc-2506-411c-b341-9eb50b6ad5e0/formatters/xsl-view?output=pdf&language=eng&approved=true
@@ -1986,7 +2062,7 @@ entries:
     - ', "description": "©: contains modified Copernicus Sentinel data (2018), processed
       by ESA, CC BY-SA 3.0 IGO", "effective": "1969-12-30T22:00:00+00:00", "end":
       null, "getObjSize": "4'
-    bytes_inspected: 720896
+    bytes_inspected: 722441
     outcome: reachable
   checked_on: '2026-12-28'
 - id: eea-industrial-reporting
@@ -2004,7 +2080,7 @@ entries:
     status: 200
     final_url: https://www.eea.europa.eu/en/datahub/datahubitem-view/9405f714-8015-4b5b-a63c-280b82861b3d
     content_type: text/html; charset=utf-8
-    content_length: '13237534'
+    content_length: null
     title: Industrial Reporting under the Industrial Emissions Directive 2010/75/EU
       and European Pollutant Release and Transfer Register Regulation (EC) No 166/2006
     links:
@@ -2028,7 +2104,7 @@ entries:
     - ', "description": "©: contains modified Copernicus Sentinel data (2018), processed
       by ESA, CC BY-SA 3.0 IGO", "effective": "1969-12-30T22:00:00+00:00", "end":
       null, "getObjSize": "4'
-    bytes_inspected: 720896
+    bytes_inspected: 703246
     outcome: reachable
   checked_on: '2026-12-28'
 - id: ispra-mosaico
@@ -2084,6 +2160,946 @@ entries:
     outcome: no_verified_candidate_url
     note: Discovery lead has no catalogued URL and no verified official page was resolved
       in this bounded pass.
+- id: arpa-toscana-qualita-aria-2025-02
+  name: ARPA Toscana — air-quality measurements, Febbraio 2025
+  publisher: ARPA Toscana
+  domain: air
+  catalogue_access_status: verified_headers
+  catalogue_license: CC-BY-4.0
+  landing_page: https://dati.toscana.it/dataset/ff7793f1-f911-48b2-977b-6b22b7f2fa07
+  probe_candidate: https://dati.toscana.it/dataset/ff7793f1-f911-48b2-977b-6b22b7f2fa07
+  candidate_source: catalogue
+  probe:
+    url: https://dati.toscana.it/dataset/ff7793f1-f911-48b2-977b-6b22b7f2fa07
+    attempts: 1
+    status: 200
+    final_url: https://dati.toscana.it/dataset/dati-qualita-dell-aria-febbraio-2025
+    content_type: text/html; charset=utf-8
+    content_length: '38372'
+    title: Dati qualità dell'aria Febbraio 2025 - Dataset - OpenData - Regione Toscana
+    links:
+    - https://dati.toscana.it/favicon/favicon.ico
+    - https://dati.toscana.it/dataset/ff7793f1-f911-48b2-977b-6b22b7f2fa07.n3
+    - https://dati.toscana.it/dataset/ff7793f1-f911-48b2-977b-6b22b7f2fa07.ttl
+    - https://dati.toscana.it/dataset/ff7793f1-f911-48b2-977b-6b22b7f2fa07.xml
+    - https://dati.toscana.it/dataset/ff7793f1-f911-48b2-977b-6b22b7f2fa07.jsonld
+    - https://dati.toscana.it/css/multilang.css
+    - https://dati.toscana.it/webassets/base/f7794699_main.css
+    - https://dati.toscana.it/webassets/opendata-theme/fddb2253-font.css
+    - https://dati.toscana.it/webassets/opendata-theme/41589f02-opendata_theme.css
+    - https://dati.toscana.it/webassets/vendor/f3b8236b_select2.css
+    license_hints:
+    - -4 rtds-grid rtds-gap-4 rtds-pr-16"> Licenza Creative Commons Attributi
+    - Creative Commons Attribution
+    - 'c869d993415913f4d" }, "schema:keywords": "Air quality", "schema:license": "http://www.opendefinition.org/licenses/cc-by",
+      "schema:name": "Dati qualit\u00e0 dell''aria Febbraio 2025"'
+    bytes_inspected: 38372
+    outcome: reachable
+  checked_on: '2026-12-28'
+- id: arpa-toscana-qualita-aria-2025-03
+  name: ARPA Toscana — air-quality measurements, Marzo 2025
+  publisher: ARPA Toscana
+  domain: air
+  catalogue_access_status: verified_headers
+  catalogue_license: CC-BY-4.0
+  landing_page: https://dati.toscana.it/dataset/d1d6c376-4ad7-484e-a591-1f0f85623f23
+  probe_candidate: https://dati.toscana.it/dataset/d1d6c376-4ad7-484e-a591-1f0f85623f23
+  candidate_source: catalogue
+  probe:
+    url: https://dati.toscana.it/dataset/d1d6c376-4ad7-484e-a591-1f0f85623f23
+    attempts: 1
+    status: 200
+    final_url: https://dati.toscana.it/dataset/dati-qualita-dell-aria-marzo-2025
+    content_type: text/html; charset=utf-8
+    content_length: '38309'
+    title: Dati qualità dell'aria Marzo 2025 - Dataset - OpenData - Regione Toscana
+    links:
+    - https://dati.toscana.it/favicon/favicon.ico
+    - https://dati.toscana.it/dataset/d1d6c376-4ad7-484e-a591-1f0f85623f23.n3
+    - https://dati.toscana.it/dataset/d1d6c376-4ad7-484e-a591-1f0f85623f23.ttl
+    - https://dati.toscana.it/dataset/d1d6c376-4ad7-484e-a591-1f0f85623f23.xml
+    - https://dati.toscana.it/dataset/d1d6c376-4ad7-484e-a591-1f0f85623f23.jsonld
+    - https://dati.toscana.it/css/multilang.css
+    - https://dati.toscana.it/webassets/base/f7794699_main.css
+    - https://dati.toscana.it/webassets/opendata-theme/fddb2253-font.css
+    - https://dati.toscana.it/webassets/opendata-theme/41589f02-opendata_theme.css
+    - https://dati.toscana.it/webassets/vendor/f3b8236b_select2.css
+    license_hints:
+    - -4 rtds-grid rtds-gap-4 rtds-pr-16"> Licenza Creative Commons Attributi
+    - Creative Commons Attribution
+    - 'd871b1a14190b16e0" }, "schema:keywords": "Air quality", "schema:license": "http://www.opendefinition.org/licenses/cc-by",
+      "schema:name": "Dati qualit\u00e0 dell''aria Marzo 2025", "'
+    bytes_inspected: 38309
+    outcome: reachable
+  checked_on: '2026-12-28'
+- id: arpa-toscana-qualita-aria-2025-04
+  name: ARPA Toscana — air-quality measurements, Aprile 2025
+  publisher: ARPA Toscana
+  domain: air
+  catalogue_access_status: verified_headers
+  catalogue_license: CC-BY-4.0
+  landing_page: https://dati.toscana.it/dataset/74464103-3cf6-4db0-afdd-0bbdf0694ffb
+  probe_candidate: https://dati.toscana.it/dataset/74464103-3cf6-4db0-afdd-0bbdf0694ffb
+  candidate_source: catalogue
+  probe:
+    url: https://dati.toscana.it/dataset/74464103-3cf6-4db0-afdd-0bbdf0694ffb
+    attempts: 1
+    status: 200
+    final_url: https://dati.toscana.it/dataset/dati-qualita-dell-aria-aprile-2025
+    content_type: text/html; charset=utf-8
+    content_length: '38330'
+    title: Dati qualità dell'aria Aprile 2025 - Dataset - OpenData - Regione Toscana
+    links:
+    - https://dati.toscana.it/favicon/favicon.ico
+    - https://dati.toscana.it/dataset/74464103-3cf6-4db0-afdd-0bbdf0694ffb.n3
+    - https://dati.toscana.it/dataset/74464103-3cf6-4db0-afdd-0bbdf0694ffb.ttl
+    - https://dati.toscana.it/dataset/74464103-3cf6-4db0-afdd-0bbdf0694ffb.xml
+    - https://dati.toscana.it/dataset/74464103-3cf6-4db0-afdd-0bbdf0694ffb.jsonld
+    - https://dati.toscana.it/css/multilang.css
+    - https://dati.toscana.it/webassets/base/f7794699_main.css
+    - https://dati.toscana.it/webassets/opendata-theme/fddb2253-font.css
+    - https://dati.toscana.it/webassets/opendata-theme/41589f02-opendata_theme.css
+    - https://dati.toscana.it/webassets/vendor/f3b8236b_select2.css
+    license_hints:
+    - -4 rtds-grid rtds-gap-4 rtds-pr-16"> Licenza Creative Commons Attributi
+    - Creative Commons Attribution
+    - 'ab8089ef310b1d469" }, "schema:keywords": "Air quality", "schema:license": "http://www.opendefinition.org/licenses/cc-by",
+      "schema:name": "Dati qualit\u00e0 dell''aria Aprile 2025", '
+    bytes_inspected: 38330
+    outcome: reachable
+  checked_on: '2026-12-28'
+- id: arpa-toscana-qualita-aria-2025-05
+  name: ARPA Toscana — air-quality measurements, Maggio 2025
+  publisher: ARPA Toscana
+  domain: air
+  catalogue_access_status: verified_headers
+  catalogue_license: CC-BY-4.0
+  landing_page: https://dati.toscana.it/dataset/df8d334b-1a5d-4daf-8da9-cb7036087a34
+  probe_candidate: https://dati.toscana.it/dataset/df8d334b-1a5d-4daf-8da9-cb7036087a34
+  candidate_source: catalogue
+  probe:
+    url: https://dati.toscana.it/dataset/df8d334b-1a5d-4daf-8da9-cb7036087a34
+    attempts: 1
+    status: 200
+    final_url: https://dati.toscana.it/dataset/qualita-aria-mese-di-maggio-2025
+    content_type: text/html; charset=utf-8
+    content_length: '38891'
+    title: Qualità dell'aria mese di Maggio 2025 - Dataset - OpenData - Regione Toscana
+    links:
+    - https://dati.toscana.it/favicon/favicon.ico
+    - https://dati.toscana.it/dataset/df8d334b-1a5d-4daf-8da9-cb7036087a34.n3
+    - https://dati.toscana.it/dataset/df8d334b-1a5d-4daf-8da9-cb7036087a34.ttl
+    - https://dati.toscana.it/dataset/df8d334b-1a5d-4daf-8da9-cb7036087a34.xml
+    - https://dati.toscana.it/dataset/df8d334b-1a5d-4daf-8da9-cb7036087a34.jsonld
+    - https://dati.toscana.it/css/multilang.css
+    - https://dati.toscana.it/webassets/base/f7794699_main.css
+    - https://dati.toscana.it/webassets/opendata-theme/fddb2253-font.css
+    - https://dati.toscana.it/webassets/opendata-theme/41589f02-opendata_theme.css
+    - https://dati.toscana.it/webassets/vendor/f3b8236b_select2.css
+    license_hints:
+    - -4 rtds-grid rtds-gap-4 rtds-pr-16"> Licenza Creative Commons Attributi
+    - Creative Commons Attribution
+    - 'aria", "Air quality", "Ambiente" ], "schema:license": "http://www.opendefinition.org/licenses/cc-by",
+      "schema:name": "Qualit\u00e0 dell''aria mese di Maggio 2025", "schema:publisher'
+    bytes_inspected: 38891
+    outcome: reachable
+  checked_on: '2026-12-28'
+- id: arpa-toscana-qualita-aria-2025-06
+  name: ARPA Toscana — air-quality measurements, Giugno 2025
+  publisher: ARPA Toscana
+  domain: air
+  catalogue_access_status: verified_headers
+  catalogue_license: CC-BY-4.0
+  landing_page: https://dati.toscana.it/dataset/1f179cac-70bd-4522-b877-d563633415dc
+  probe_candidate: https://dati.toscana.it/dataset/1f179cac-70bd-4522-b877-d563633415dc
+  candidate_source: catalogue
+  probe:
+    url: https://dati.toscana.it/dataset/1f179cac-70bd-4522-b877-d563633415dc
+    attempts: 1
+    status: 200
+    final_url: https://dati.toscana.it/dataset/qualita-dell-aria-mese-di-giugno-2025
+    content_type: text/html; charset=utf-8
+    content_length: '38747'
+    title: Qualità dell'aria mese di Giugno 2025 - Dataset - OpenData - Regione Toscana
+    links:
+    - https://dati.toscana.it/favicon/favicon.ico
+    - https://dati.toscana.it/dataset/1f179cac-70bd-4522-b877-d563633415dc.n3
+    - https://dati.toscana.it/dataset/1f179cac-70bd-4522-b877-d563633415dc.ttl
+    - https://dati.toscana.it/dataset/1f179cac-70bd-4522-b877-d563633415dc.xml
+    - https://dati.toscana.it/dataset/1f179cac-70bd-4522-b877-d563633415dc.jsonld
+    - https://dati.toscana.it/css/multilang.css
+    - https://dati.toscana.it/webassets/base/f7794699_main.css
+    - https://dati.toscana.it/webassets/opendata-theme/fddb2253-font.css
+    - https://dati.toscana.it/webassets/opendata-theme/41589f02-opendata_theme.css
+    - https://dati.toscana.it/webassets/vendor/f3b8236b_select2.css
+    license_hints:
+    - -4 rtds-grid rtds-gap-4 rtds-pr-16"> Licenza Creative Commons Attributi
+    - Creative Commons Attribution
+    - 'ds": [ "Air quality", "Ambiente" ], "schema:license": "http://www.opendefinition.org/licenses/cc-by",
+      "schema:name": "Qualit\u00e0 dell''aria mese di Giugno 2025", "schema:publisher'
+    bytes_inspected: 38747
+    outcome: reachable
+  checked_on: '2026-12-28'
+- id: arpa-lombardia-acque-potabili-campionamenti
+  name: ARPA Lombardia / Regione Lombardia — drinking-water control sampling summary
+  publisher: ARPA Lombardia / Regione Lombardia
+  domain: water
+  catalogue_access_status: verified_headers
+  catalogue_license: CC0-1.0
+  landing_page: https://www.dati.lombardia.it/d/9sn6-a9kr
+  probe_candidate: https://www.dati.lombardia.it/d/9sn6-a9kr
+  candidate_source: catalogue
+  probe:
+    url: https://www.dati.lombardia.it/d/9sn6-a9kr
+    attempts: 1
+    status: 200
+    final_url: https://www.dati.lombardia.it/Sanit-/Qualit-delle-acque-destinate-al-consumo-umano-camp/9sn6-a9kr
+    content_type: text/html; charset=utf-8
+    content_length: null
+    title: Qualità delle acque destinate al consumo umano - campionamenti | Open Data
+      Regione Lombardia
+    links:
+    - https://www.dati.lombardia.it/admin/assets
+    - https://www.dati.lombardia.it/socrata_site_chrome/themes/custom.css
+    - https://cdn.socrata.com/frontend/Y26/javascripts/build/style-packages/datasets-common.5bb64cd925af014ec899.css?2291a61b8b1f6adeaaac9a49a33e833a758ed691.52.1716942423
+    - https://www.dati.lombardia.it/Sanit-/Qualit-delle-acque-destinate-al-consumo-umano-camp/9sn6-a9kr
+    - https://cdn.socrata.com/frontend/Y26/javascripts/build/style-packages/dataset-landing-page.501041b6c6358ed189d5.css?2291a61b8b1f6adeaaac9a49a33e833a758ed691.52.1716942423
+    - https://www.dati.lombardia.it/api/assets/C0AF4C24-6255-47D0-A3E5-2A9B77A13086?favicon-32x32.png
+    - https://dati.lombardia.it/api/assets/B6972BD1-996B-48A9-8A54-41658563910D?region_lombardia_logo
+    - https://www.dati.lombardia.it/
+    - https://www.dati.lombardia.it/browse?sortBy=last_modified&utf8=%E2%9C%93
+    - https://www.dati.lombardia.it/login
+    license_hints:
+    - Campo obbligatorio"},"group_function":{"date_day":"Giorno","date_month":"Mese","date_year":"Anno"},"licenses":{"nbogl":"Licenza
+      New Brunswick Open Government","no_license":"Nessuna
+    - ',"group_function":{"date_day":"Giorno","date_month":"Mese","date_year":"Anno"},"licenses":{"nbogl":"Licenza
+      New Brunswick Open Government","no_license":"Nessuna Licenza","see_terms'
+    - e_month":"Mese","date_year":"Anno"},"licenses":{"nbogl":"Licenza New Brunswick
+      Open Government","no_license":"Nessuna Licenza","see_terms_of_use":"Visualizza
+      le Condizioni d'Uso"},
+    bytes_inspected: 635648
+    outcome: reachable
+  checked_on: '2026-12-28'
+- id: arpa-puglia-qualita-aria-2023-01
+  name: ARPA Puglia — air-quality monitoring data, 2023-01
+  publisher: ARPA Puglia / Regione Puglia
+  domain: air
+  catalogue_access_status: verified_headers
+  catalogue_license: CC-BY-4.0
+  landing_page: https://dati.puglia.it/v2/dataset/dati-qualita-aria-2023
+  probe_candidate: https://dati.puglia.it/v2/dataset/dati-qualita-aria-2023
+  candidate_source: catalogue
+  probe:
+    url: https://dati.puglia.it/v2/dataset/dati-qualita-aria-2023
+    attempts: 1
+    status: 200
+    final_url: https://dati.puglia.it/v2/dataset/dati-qualita-aria-2023
+    content_type: text/html;charset=UTF-8
+    content_length: null
+    title: Aria - Monitoraggio dati qualità dell'aria - anno 2023 | Catalogo dati
+      Regione Puglia
+    links:
+    - https://dati.puglia.it/v2/
+    - https://dati.puglia.it/v2/dataset/favicon.ico
+    - https://dati.puglia.it/v2/dataset/styles-DBHFEUEL.css
+    - https://dati.puglia.it
+    - https://dati.puglia.it/
+    - https://dati.puglia.it/dataset
+    - https://dati.puglia.it/organizzazioni
+    - https://dati.puglia.it/temi
+    - https://dati.puglia.it/ckan/dataset/0d7d9f2a-2621-491d-a1b7-8019590f94d1/resource/ec0dec7c-3164-4d04-862d-002a1cdc806d/download/linea-guida-interoperabilita-arpap-api-qualitaaria-ita.pdf
+    - https://dati.puglia.it/ckan/dataset/stazioni-qualita-aria
+    license_hints:
+    - sile Licenza CC-BY-4.0 Lingua <td role="cell" cla
+    - ="row" role="rowheader" class="typography-card">Licenza CC-BY-4.0 Lingua italiano
+      </
+    bytes_inspected: 187925
+    outcome: reachable
+  checked_on: '2026-12-28'
+- id: arpa-puglia-qualita-aria-2023-02
+  name: ARPA Puglia — air-quality monitoring data, 2023-02
+  publisher: ARPA Puglia / Regione Puglia
+  domain: air
+  catalogue_access_status: verified_headers
+  catalogue_license: CC-BY-4.0
+  landing_page: https://dati.puglia.it/v2/dataset/dati-qualita-aria-2023
+  probe_candidate: https://dati.puglia.it/v2/dataset/dati-qualita-aria-2023
+  candidate_source: catalogue
+  probe:
+    url: https://dati.puglia.it/v2/dataset/dati-qualita-aria-2023
+    attempts: 1
+    status: 200
+    final_url: https://dati.puglia.it/v2/dataset/dati-qualita-aria-2023
+    content_type: text/html;charset=UTF-8
+    content_length: null
+    title: Aria - Monitoraggio dati qualità dell'aria - anno 2023 | Catalogo dati
+      Regione Puglia
+    links:
+    - https://dati.puglia.it/v2/
+    - https://dati.puglia.it/v2/dataset/favicon.ico
+    - https://dati.puglia.it/v2/dataset/styles-DBHFEUEL.css
+    - https://dati.puglia.it
+    - https://dati.puglia.it/
+    - https://dati.puglia.it/dataset
+    - https://dati.puglia.it/organizzazioni
+    - https://dati.puglia.it/temi
+    - https://dati.puglia.it/ckan/dataset/0d7d9f2a-2621-491d-a1b7-8019590f94d1/resource/ec0dec7c-3164-4d04-862d-002a1cdc806d/download/linea-guida-interoperabilita-arpap-api-qualitaaria-ita.pdf
+    - https://dati.puglia.it/ckan/dataset/stazioni-qualita-aria
+    license_hints:
+    - sile Licenza CC-BY-4.0 Lingua <td role="cell" cla
+    - ="row" role="rowheader" class="typography-card">Licenza CC-BY-4.0 Lingua italiano
+      </
+    bytes_inspected: 187885
+    outcome: reachable
+  checked_on: '2026-12-28'
+- id: arpa-puglia-qualita-aria-2023-03
+  name: ARPA Puglia — air-quality monitoring data, 2023-03
+  publisher: ARPA Puglia / Regione Puglia
+  domain: air
+  catalogue_access_status: verified_headers
+  catalogue_license: CC-BY-4.0
+  landing_page: https://dati.puglia.it/v2/dataset/dati-qualita-aria-2023
+  probe_candidate: https://dati.puglia.it/v2/dataset/dati-qualita-aria-2023
+  candidate_source: catalogue
+  probe:
+    url: https://dati.puglia.it/v2/dataset/dati-qualita-aria-2023
+    attempts: 1
+    status: 200
+    final_url: https://dati.puglia.it/v2/dataset/dati-qualita-aria-2023
+    content_type: text/html;charset=UTF-8
+    content_length: null
+    title: Aria - Monitoraggio dati qualità dell'aria - anno 2023 | Catalogo dati
+      Regione Puglia
+    links:
+    - https://dati.puglia.it/v2/
+    - https://dati.puglia.it/v2/dataset/favicon.ico
+    - https://dati.puglia.it/v2/dataset/styles-DBHFEUEL.css
+    - https://dati.puglia.it
+    - https://dati.puglia.it/
+    - https://dati.puglia.it/dataset
+    - https://dati.puglia.it/organizzazioni
+    - https://dati.puglia.it/temi
+    - https://dati.puglia.it/ckan/dataset/0d7d9f2a-2621-491d-a1b7-8019590f94d1/resource/ec0dec7c-3164-4d04-862d-002a1cdc806d/download/linea-guida-interoperabilita-arpap-api-qualitaaria-ita.pdf
+    - https://dati.puglia.it/ckan/dataset/stazioni-qualita-aria
+    license_hints:
+    - sile Licenza CC-BY-4.0 Lingua <td role="cell" cla
+    - ="row" role="rowheader" class="typography-card">Licenza CC-BY-4.0 Lingua italiano
+      </
+    bytes_inspected: 187871
+    outcome: reachable
+  checked_on: '2026-12-28'
+- id: arpa-puglia-qualita-aria-2023-04
+  name: ARPA Puglia — air-quality monitoring data, 2023-04
+  publisher: ARPA Puglia / Regione Puglia
+  domain: air
+  catalogue_access_status: verified_headers
+  catalogue_license: CC-BY-4.0
+  landing_page: https://dati.puglia.it/v2/dataset/dati-qualita-aria-2023
+  probe_candidate: https://dati.puglia.it/v2/dataset/dati-qualita-aria-2023
+  candidate_source: catalogue
+  probe:
+    url: https://dati.puglia.it/v2/dataset/dati-qualita-aria-2023
+    attempts: 1
+    status: 200
+    final_url: https://dati.puglia.it/v2/dataset/dati-qualita-aria-2023
+    content_type: text/html;charset=UTF-8
+    content_length: null
+    title: Aria - Monitoraggio dati qualità dell'aria - anno 2023 | Catalogo dati
+      Regione Puglia
+    links:
+    - https://dati.puglia.it/v2/
+    - https://dati.puglia.it/v2/dataset/favicon.ico
+    - https://dati.puglia.it/v2/dataset/styles-DBHFEUEL.css
+    - https://dati.puglia.it
+    - https://dati.puglia.it/
+    - https://dati.puglia.it/dataset
+    - https://dati.puglia.it/organizzazioni
+    - https://dati.puglia.it/temi
+    - https://dati.puglia.it/ckan/dataset/0d7d9f2a-2621-491d-a1b7-8019590f94d1/resource/ec0dec7c-3164-4d04-862d-002a1cdc806d/download/linea-guida-interoperabilita-arpap-api-qualitaaria-ita.pdf
+    - https://dati.puglia.it/ckan/dataset/stazioni-qualita-aria
+    license_hints:
+    - sile Licenza CC-BY-4.0 Lingua <td role="cell" cla
+    - ="row" role="rowheader" class="typography-card">Licenza CC-BY-4.0 Lingua italiano
+      </
+    bytes_inspected: 187885
+    outcome: reachable
+  checked_on: '2026-12-28'
+- id: arpa-puglia-qualita-aria-2023-05
+  name: ARPA Puglia — air-quality monitoring data, 2023-05
+  publisher: ARPA Puglia / Regione Puglia
+  domain: air
+  catalogue_access_status: verified_headers
+  catalogue_license: CC-BY-4.0
+  landing_page: https://dati.puglia.it/v2/dataset/dati-qualita-aria-2023
+  probe_candidate: https://dati.puglia.it/v2/dataset/dati-qualita-aria-2023
+  candidate_source: catalogue
+  probe:
+    url: https://dati.puglia.it/v2/dataset/dati-qualita-aria-2023
+    attempts: 1
+    status: 200
+    final_url: https://dati.puglia.it/v2/dataset/dati-qualita-aria-2023
+    content_type: text/html;charset=UTF-8
+    content_length: null
+    title: Aria - Monitoraggio dati qualità dell'aria - anno 2023 | Catalogo dati
+      Regione Puglia
+    links:
+    - https://dati.puglia.it/v2/
+    - https://dati.puglia.it/v2/dataset/favicon.ico
+    - https://dati.puglia.it/v2/dataset/styles-DBHFEUEL.css
+    - https://dati.puglia.it
+    - https://dati.puglia.it/
+    - https://dati.puglia.it/dataset
+    - https://dati.puglia.it/organizzazioni
+    - https://dati.puglia.it/temi
+    - https://dati.puglia.it/ckan/dataset/0d7d9f2a-2621-491d-a1b7-8019590f94d1/resource/ec0dec7c-3164-4d04-862d-002a1cdc806d/download/linea-guida-interoperabilita-arpap-api-qualitaaria-ita.pdf
+    - https://dati.puglia.it/ckan/dataset/stazioni-qualita-aria
+    license_hints:
+    - sile Licenza CC-BY-4.0 Lingua <td role="cell" cla
+    - ="row" role="rowheader" class="typography-card">Licenza CC-BY-4.0 Lingua italiano
+      </
+    bytes_inspected: 187901
+    outcome: reachable
+  checked_on: '2026-12-28'
+- id: arpa-puglia-qualita-aria-2023-06
+  name: ARPA Puglia — air-quality monitoring data, 2023-06
+  publisher: ARPA Puglia / Regione Puglia
+  domain: air
+  catalogue_access_status: verified_headers
+  catalogue_license: CC-BY-4.0
+  landing_page: https://dati.puglia.it/v2/dataset/dati-qualita-aria-2023
+  probe_candidate: https://dati.puglia.it/v2/dataset/dati-qualita-aria-2023
+  candidate_source: catalogue
+  probe:
+    url: https://dati.puglia.it/v2/dataset/dati-qualita-aria-2023
+    attempts: 1
+    status: 200
+    final_url: https://dati.puglia.it/v2/dataset/dati-qualita-aria-2023
+    content_type: text/html;charset=UTF-8
+    content_length: null
+    title: Aria - Monitoraggio dati qualità dell'aria - anno 2023 | Catalogo dati
+      Regione Puglia
+    links:
+    - https://dati.puglia.it/v2/
+    - https://dati.puglia.it/v2/dataset/favicon.ico
+    - https://dati.puglia.it/v2/dataset/styles-DBHFEUEL.css
+    - https://dati.puglia.it
+    - https://dati.puglia.it/
+    - https://dati.puglia.it/dataset
+    - https://dati.puglia.it/organizzazioni
+    - https://dati.puglia.it/temi
+    - https://dati.puglia.it/ckan/dataset/0d7d9f2a-2621-491d-a1b7-8019590f94d1/resource/ec0dec7c-3164-4d04-862d-002a1cdc806d/download/linea-guida-interoperabilita-arpap-api-qualitaaria-ita.pdf
+    - https://dati.puglia.it/ckan/dataset/stazioni-qualita-aria
+    license_hints:
+    - sile Licenza CC-BY-4.0 Lingua <td role="cell" cla
+    - ="row" role="rowheader" class="typography-card">Licenza CC-BY-4.0 Lingua italiano
+      </
+    bytes_inspected: 187925
+    outcome: reachable
+  checked_on: '2026-12-28'
+- id: arpa-puglia-qualita-aria-2023-07
+  name: ARPA Puglia — air-quality monitoring data, 2023-07
+  publisher: ARPA Puglia / Regione Puglia
+  domain: air
+  catalogue_access_status: verified_headers
+  catalogue_license: CC-BY-4.0
+  landing_page: https://dati.puglia.it/v2/dataset/dati-qualita-aria-2023
+  probe_candidate: https://dati.puglia.it/v2/dataset/dati-qualita-aria-2023
+  candidate_source: catalogue
+  probe:
+    url: https://dati.puglia.it/v2/dataset/dati-qualita-aria-2023
+    attempts: 1
+    status: 200
+    final_url: https://dati.puglia.it/v2/dataset/dati-qualita-aria-2023
+    content_type: text/html;charset=UTF-8
+    content_length: null
+    title: Aria - Monitoraggio dati qualità dell'aria - anno 2023 | Catalogo dati
+      Regione Puglia
+    links:
+    - https://dati.puglia.it/v2/
+    - https://dati.puglia.it/v2/dataset/favicon.ico
+    - https://dati.puglia.it/v2/dataset/styles-DBHFEUEL.css
+    - https://dati.puglia.it
+    - https://dati.puglia.it/
+    - https://dati.puglia.it/dataset
+    - https://dati.puglia.it/organizzazioni
+    - https://dati.puglia.it/temi
+    - https://dati.puglia.it/ckan/dataset/0d7d9f2a-2621-491d-a1b7-8019590f94d1/resource/ec0dec7c-3164-4d04-862d-002a1cdc806d/download/linea-guida-interoperabilita-arpap-api-qualitaaria-ita.pdf
+    - https://dati.puglia.it/ckan/dataset/stazioni-qualita-aria
+    license_hints:
+    - sile Licenza CC-BY-4.0 Lingua <td role="cell" cla
+    - ="row" role="rowheader" class="typography-card">Licenza CC-BY-4.0 Lingua italiano
+      </
+    bytes_inspected: 187901
+    outcome: reachable
+  checked_on: '2026-12-28'
+- id: arpa-puglia-qualita-aria-2023-08
+  name: ARPA Puglia — air-quality monitoring data, 2023-08
+  publisher: ARPA Puglia / Regione Puglia
+  domain: air
+  catalogue_access_status: verified_headers
+  catalogue_license: CC-BY-4.0
+  landing_page: https://dati.puglia.it/v2/dataset/dati-qualita-aria-2023
+  probe_candidate: https://dati.puglia.it/v2/dataset/dati-qualita-aria-2023
+  candidate_source: catalogue
+  probe:
+    url: https://dati.puglia.it/v2/dataset/dati-qualita-aria-2023
+    attempts: 1
+    status: 200
+    final_url: https://dati.puglia.it/v2/dataset/dati-qualita-aria-2023
+    content_type: text/html;charset=UTF-8
+    content_length: null
+    title: Aria - Monitoraggio dati qualità dell'aria - anno 2023 | Catalogo dati
+      Regione Puglia
+    links:
+    - https://dati.puglia.it/v2/
+    - https://dati.puglia.it/v2/dataset/favicon.ico
+    - https://dati.puglia.it/v2/dataset/styles-DBHFEUEL.css
+    - https://dati.puglia.it
+    - https://dati.puglia.it/
+    - https://dati.puglia.it/dataset
+    - https://dati.puglia.it/organizzazioni
+    - https://dati.puglia.it/temi
+    - https://dati.puglia.it/ckan/dataset/0d7d9f2a-2621-491d-a1b7-8019590f94d1/resource/ec0dec7c-3164-4d04-862d-002a1cdc806d/download/linea-guida-interoperabilita-arpap-api-qualitaaria-ita.pdf
+    - https://dati.puglia.it/ckan/dataset/stazioni-qualita-aria
+    license_hints:
+    - sile Licenza CC-BY-4.0 Lingua <td role="cell" cla
+    - ="row" role="rowheader" class="typography-card">Licenza CC-BY-4.0 Lingua italiano
+      </
+    bytes_inspected: 187871
+    outcome: reachable
+  checked_on: '2026-12-28'
+- id: arpa-puglia-qualita-aria-2023-09
+  name: ARPA Puglia — air-quality monitoring data, 2023-09
+  publisher: ARPA Puglia / Regione Puglia
+  domain: air
+  catalogue_access_status: verified_headers
+  catalogue_license: CC-BY-4.0
+  landing_page: https://dati.puglia.it/v2/dataset/dati-qualita-aria-2023
+  probe_candidate: https://dati.puglia.it/v2/dataset/dati-qualita-aria-2023
+  candidate_source: catalogue
+  probe:
+    url: https://dati.puglia.it/v2/dataset/dati-qualita-aria-2023
+    attempts: 1
+    status: 200
+    final_url: https://dati.puglia.it/v2/dataset/dati-qualita-aria-2023
+    content_type: text/html;charset=UTF-8
+    content_length: null
+    title: Aria - Monitoraggio dati qualità dell'aria - anno 2023 | Catalogo dati
+      Regione Puglia
+    links:
+    - https://dati.puglia.it/v2/
+    - https://dati.puglia.it/v2/dataset/favicon.ico
+    - https://dati.puglia.it/v2/dataset/styles-DBHFEUEL.css
+    - https://dati.puglia.it
+    - https://dati.puglia.it/
+    - https://dati.puglia.it/dataset
+    - https://dati.puglia.it/organizzazioni
+    - https://dati.puglia.it/temi
+    - https://dati.puglia.it/ckan/dataset/0d7d9f2a-2621-491d-a1b7-8019590f94d1/resource/ec0dec7c-3164-4d04-862d-002a1cdc806d/download/linea-guida-interoperabilita-arpap-api-qualitaaria-ita.pdf
+    - https://dati.puglia.it/ckan/dataset/stazioni-qualita-aria
+    license_hints:
+    - sile Licenza CC-BY-4.0 Lingua <td role="cell" cla
+    - ="row" role="rowheader" class="typography-card">Licenza CC-BY-4.0 Lingua italiano
+      </
+    bytes_inspected: 187901
+    outcome: reachable
+  checked_on: '2026-12-28'
+- id: arpa-puglia-qualita-aria-2023-10
+  name: ARPA Puglia — air-quality monitoring data, 2023-10
+  publisher: ARPA Puglia / Regione Puglia
+  domain: air
+  catalogue_access_status: verified_headers
+  catalogue_license: CC-BY-4.0
+  landing_page: https://dati.puglia.it/v2/dataset/dati-qualita-aria-2023
+  probe_candidate: https://dati.puglia.it/v2/dataset/dati-qualita-aria-2023
+  candidate_source: catalogue
+  probe:
+    url: https://dati.puglia.it/v2/dataset/dati-qualita-aria-2023
+    attempts: 1
+    status: 200
+    final_url: https://dati.puglia.it/v2/dataset/dati-qualita-aria-2023
+    content_type: text/html;charset=UTF-8
+    content_length: null
+    title: Aria - Monitoraggio dati qualità dell'aria - anno 2023 | Catalogo dati
+      Regione Puglia
+    links:
+    - https://dati.puglia.it/v2/
+    - https://dati.puglia.it/v2/dataset/favicon.ico
+    - https://dati.puglia.it/v2/dataset/styles-DBHFEUEL.css
+    - https://dati.puglia.it
+    - https://dati.puglia.it/
+    - https://dati.puglia.it/dataset
+    - https://dati.puglia.it/organizzazioni
+    - https://dati.puglia.it/temi
+    - https://dati.puglia.it/ckan/dataset/0d7d9f2a-2621-491d-a1b7-8019590f94d1/resource/ec0dec7c-3164-4d04-862d-002a1cdc806d/download/linea-guida-interoperabilita-arpap-api-qualitaaria-ita.pdf
+    - https://dati.puglia.it/ckan/dataset/stazioni-qualita-aria
+    license_hints:
+    - sile Licenza CC-BY-4.0 Lingua <td role="cell" cla
+    - ="row" role="rowheader" class="typography-card">Licenza CC-BY-4.0 Lingua italiano
+      </
+    bytes_inspected: 187871
+    outcome: reachable
+  checked_on: '2026-12-28'
+- id: arpa-puglia-qualita-aria-2023-11
+  name: ARPA Puglia — air-quality monitoring data, 2023-11
+  publisher: ARPA Puglia / Regione Puglia
+  domain: air
+  catalogue_access_status: verified_headers
+  catalogue_license: CC-BY-4.0
+  landing_page: https://dati.puglia.it/v2/dataset/dati-qualita-aria-2023
+  probe_candidate: https://dati.puglia.it/v2/dataset/dati-qualita-aria-2023
+  candidate_source: catalogue
+  probe:
+    url: https://dati.puglia.it/v2/dataset/dati-qualita-aria-2023
+    attempts: 1
+    status: 200
+    final_url: https://dati.puglia.it/v2/dataset/dati-qualita-aria-2023
+    content_type: text/html;charset=UTF-8
+    content_length: null
+    title: Aria - Monitoraggio dati qualità dell'aria - anno 2023 | Catalogo dati
+      Regione Puglia
+    links:
+    - https://dati.puglia.it/v2/
+    - https://dati.puglia.it/v2/dataset/favicon.ico
+    - https://dati.puglia.it/v2/dataset/styles-DBHFEUEL.css
+    - https://dati.puglia.it
+    - https://dati.puglia.it/
+    - https://dati.puglia.it/dataset
+    - https://dati.puglia.it/organizzazioni
+    - https://dati.puglia.it/temi
+    - https://dati.puglia.it/ckan/dataset/0d7d9f2a-2621-491d-a1b7-8019590f94d1/resource/ec0dec7c-3164-4d04-862d-002a1cdc806d/download/linea-guida-interoperabilita-arpap-api-qualitaaria-ita.pdf
+    - https://dati.puglia.it/ckan/dataset/stazioni-qualita-aria
+    license_hints:
+    - sile Licenza CC-BY-4.0 Lingua <td role="cell" cla
+    - ="row" role="rowheader" class="typography-card">Licenza CC-BY-4.0 Lingua italiano
+      </
+    bytes_inspected: 187871
+    outcome: reachable
+  checked_on: '2026-12-28'
+- id: arpa-puglia-qualita-aria-2023-12
+  name: ARPA Puglia — air-quality monitoring data, 2023-12
+  publisher: ARPA Puglia / Regione Puglia
+  domain: air
+  catalogue_access_status: verified_headers
+  catalogue_license: CC-BY-4.0
+  landing_page: https://dati.puglia.it/v2/dataset/dati-qualita-aria-2023
+  probe_candidate: https://dati.puglia.it/v2/dataset/dati-qualita-aria-2023
+  candidate_source: catalogue
+  probe:
+    url: https://dati.puglia.it/v2/dataset/dati-qualita-aria-2023
+    attempts: 1
+    status: 200
+    final_url: https://dati.puglia.it/v2/dataset/dati-qualita-aria-2023
+    content_type: text/html;charset=UTF-8
+    content_length: null
+    title: Aria - Monitoraggio dati qualità dell'aria - anno 2023 | Catalogo dati
+      Regione Puglia
+    links:
+    - https://dati.puglia.it/v2/
+    - https://dati.puglia.it/v2/dataset/favicon.ico
+    - https://dati.puglia.it/v2/dataset/styles-DBHFEUEL.css
+    - https://dati.puglia.it
+    - https://dati.puglia.it/
+    - https://dati.puglia.it/dataset
+    - https://dati.puglia.it/organizzazioni
+    - https://dati.puglia.it/temi
+    - https://dati.puglia.it/ckan/dataset/0d7d9f2a-2621-491d-a1b7-8019590f94d1/resource/ec0dec7c-3164-4d04-862d-002a1cdc806d/download/linea-guida-interoperabilita-arpap-api-qualitaaria-ita.pdf
+    - https://dati.puglia.it/ckan/dataset/stazioni-qualita-aria
+    license_hints:
+    - sile Licenza CC-BY-4.0 Lingua <td role="cell" cla
+    - ="row" role="rowheader" class="typography-card">Licenza CC-BY-4.0 Lingua italiano
+      </
+    bytes_inspected: 187901
+    outcome: reachable
+  checked_on: '2026-12-28'
+- id: arpa-puglia-balneazione-classificazione-2024
+  name: ARPA Puglia — bathing-water season classification dataset
+  publisher: ARPA Puglia / Regione Puglia
+  domain: water
+  catalogue_access_status: verified_headers
+  catalogue_license: CC-BY-4.0
+  landing_page: https://dati.puglia.it/v2/dataset/classificazione-delle-acque-di-balneazione-per-la-stagione-balneare-qualita-2024
+  probe_candidate: https://dati.puglia.it/v2/dataset/classificazione-delle-acque-di-balneazione-per-la-stagione-balneare-qualita-2024
+  candidate_source: catalogue
+  probe:
+    url: https://dati.puglia.it/v2/dataset/classificazione-delle-acque-di-balneazione-per-la-stagione-balneare-qualita-2024
+    attempts: 1
+    status: 200
+    final_url: https://dati.puglia.it/v2/dataset/classificazione-delle-acque-di-balneazione-per-la-stagione-balneare-qualita-2024
+    content_type: text/html;charset=UTF-8
+    content_length: null
+    title: Classificazione delle acque di balneazione per la stagione balneare - Qualità
+      2024 | Catalogo dati Regione Puglia
+    links:
+    - https://dati.puglia.it/v2/
+    - https://dati.puglia.it/v2/dataset/favicon.ico
+    - https://dati.puglia.it/v2/dataset/styles-DBHFEUEL.css
+    - https://dati.puglia.it
+    - https://dati.puglia.it/
+    - https://dati.puglia.it/dataset
+    - https://dati.puglia.it/organizzazioni
+    - https://dati.puglia.it/temi
+    - https://dati.puglia.it/dataset/classificazione-delle-acque-di-balneazione-per-la-stagione-balneare-qualita-2024/risorsa/20b0381b-7356-4fd3-b369-e5a659dd56bb
+    - https://dati.puglia.it/ckan/dataset/192104b9-9a7f-4cee-81ff-b8e788125a95/resource/20b0381b-7356-4fd3-b369-e5a659dd56bb/download/dati-qualita-delle-acque-di-balneazione-regione-puglia.csv
+    license_hints:
+    - uale Licenza CC-BY-4.0 Lingua <td role="cell" cla
+    - ="row" role="rowheader" class="typography-card">Licenza CC-BY-4.0 Lingua italiano
+      </
+    bytes_inspected: 133833
+    outcome: reachable
+  checked_on: '2026-12-28'
+- id: arpa-puglia-aree-balneazione
+  name: ARPA Puglia — bathing-water areas GeoJSON
+  publisher: ARPA Puglia / Regione Puglia
+  domain: water
+  catalogue_access_status: verified_headers
+  catalogue_license: CC-BY-4.0
+  landing_page: https://dati.puglia.it/v2/dataset/aree-balneazione
+  probe_candidate: https://dati.puglia.it/v2/dataset/aree-balneazione
+  candidate_source: catalogue
+  probe:
+    url: https://dati.puglia.it/v2/dataset/aree-balneazione
+    attempts: 1
+    status: 200
+    final_url: https://dati.puglia.it/v2/dataset/aree-balneazione
+    content_type: text/html;charset=UTF-8
+    content_length: null
+    title: Mare - Aree di balneazione | Catalogo dati Regione Puglia
+    links:
+    - https://dati.puglia.it/v2/
+    - https://dati.puglia.it/v2/dataset/favicon.ico
+    - https://dati.puglia.it/v2/dataset/styles-DBHFEUEL.css
+    - https://dati.puglia.it
+    - https://dati.puglia.it/
+    - https://dati.puglia.it/dataset
+    - https://dati.puglia.it/organizzazioni
+    - https://dati.puglia.it/temi
+    - https://dati.puglia.it/dataset/aree-balneazione/risorsa/18766b46-5bfd-4972-8dca-1ef41cd86823
+    - https://dati.puglia.it/ckan/dataset/66a1e6f6-3ee5-4edf-9d64-b95a324522cd/resource/18766b46-5bfd-4972-8dca-1ef41cd86823/download/areebalneazione_v2.geojson
+    license_hints:
+    - ltro Licenza CC-BY-4.0 Lingua <td role="cell" cla
+    - ="row" role="rowheader" class="typography-card">Licenza CC-BY-4.0 Lingua italiano
+      </
+    bytes_inspected: 128196
+    outcome: reachable
+  checked_on: '2026-12-28'
+- id: arpa-puglia-radon
+  name: ARPA Puglia — indoor radon measurement summary
+  publisher: ARPA Puglia / Regione Puglia
+  domain: cross-domain
+  catalogue_access_status: verified_headers
+  catalogue_license: CC-BY-4.0
+  landing_page: https://dati.puglia.it/v2/dataset/rilevazioni-gas-radon
+  probe_candidate: https://dati.puglia.it/v2/dataset/rilevazioni-gas-radon
+  candidate_source: catalogue
+  probe:
+    url: https://dati.puglia.it/v2/dataset/rilevazioni-gas-radon
+    attempts: 1
+    status: 200
+    final_url: https://dati.puglia.it/v2/dataset/rilevazioni-gas-radon
+    content_type: text/html;charset=UTF-8
+    content_length: null
+    title: Rilevazioni gas radon | Catalogo dati Regione Puglia
+    links:
+    - https://dati.puglia.it/v2/
+    - https://dati.puglia.it/v2/dataset/favicon.ico
+    - https://dati.puglia.it/v2/dataset/styles-DBHFEUEL.css
+    - https://dati.puglia.it
+    - https://dati.puglia.it/
+    - https://dati.puglia.it/dataset
+    - https://dati.puglia.it/organizzazioni
+    - https://dati.puglia.it/temi
+    - https://dati.puglia.it/dataset/rilevazioni-gas-radon/risorsa/a0fa2c72-f22a-4c95-af30-54c137dcd850
+    - https://dati.puglia.it/ckan/dataset/de76af8d-deb1-482c-9f98-1df92285f8af/resource/a0fa2c72-f22a-4c95-af30-54c137dcd850/download/dati-radon.csv
+    license_hints:
+    - uale Licenza CC-BY-4.0 Lingua <td role="cell" cla
+    - ="row" role="rowheader" class="typography-card">Licenza CC-BY-4.0 Lingua italiano
+      </
+    bytes_inspected: 128272
+    outcome: reachable
+  checked_on: '2026-12-28'
+- id: iss-lago-albano-2018-2019
+  name: ISS — Lago di Albano — chemical, physical, biological and toxin observations
+    2018–2019
+  publisher: Istituto Superiore di Sanità (ISS)
+  domain: water
+  catalogue_access_status: verified_headers
+  catalogue_license: CC-BY-4.0
+  landing_page: https://www.iss.it/-/corpi-acqua-dolce-open-data-albano-2018-2019
+  probe_candidate: https://www.iss.it/-/corpi-acqua-dolce-open-data-albano-2018-2019
+  candidate_source: catalogue
+  probe:
+    url: https://www.iss.it/-/corpi-acqua-dolce-open-data-albano-2018-2019
+    attempts: 1
+    status: 200
+    final_url: https://www.iss.it/-/corpi-acqua-dolce-open-data-albano-2018-2019
+    content_type: text/html;charset=UTF-8
+    content_length: null
+    title: Stato dei corpi di acqua dolce - Lago di Albano - Rilevazioni chimico fisico
+      biologiche 2018-2019 - ISS
+    links:
+    - https://www.iss.it/-/corpi-acqua-dolce-open-data-albano-2018-2019
+    - https://www.iss.it/en/-/corpi-acqua-dolce-open-data-albano-2018-2019
+    - https://www.iss.it/c/portal/update_language?redirect=%2F-%2Fcorpi-acqua-dolce-open-data-albano-2018-2019&groupId=20126&privateLayout=false&layoutId=2401&languageId=en_US
+    - https://www.iss.it/at_map.json
+    - https://www.iss.it/opendata-atterraggio/-/asset_publisher/7k8X6HYSSxAE/?p_r_p_assetEntryId=9816692
+    - https://www.iss.it/documents/20126/9839509/Albano+CHI+FISIC+TOX+20182019+per+open+data.zip/297c2991-86d5-8a68-7896-6fb9135272e6?t=1734611698434
+    - https://www.iss.it/documents/20126/9839509/Albano_fitoplancton_Albano+CHI+FISIC+TOX+20182019+per+open+data.csv/0d7736dd-13ba-1a27-de4a-27a63cc49bb9?t=1741968075989
+    - https://www.iss.it/documents/20126/9839509/Chl.a_microg_L-1_Albano+CHI+FISIC+TOX+20182019+per+open+data.csv/1a2d7b06-860c-7717-b631-3d513c785a2c?t=1741968032828
+    - https://www.iss.it/documents/20126/9839509/Cond_Albano+CHI+FISIC+TOX+20182019+per+open+data.csv/f628a223-211a-34df-38c6-a6c53b5e0874?t=1741967939696
+    - https://www.iss.it/documents/20126/9839509/O2_Albano+CHI+FISIC+TOX+20182019+per+open+data.csv/48338def-2a8b-3e81-0e81-f961192e9251?t=1741967887689
+    license_hints:
+    - '''/o/calendar-web'';/** * SPDX-FileCopyrightText: (c) 2000 Liferay, Inc. https://liferay.com
+      * SPDX-License-Identifier: LGPL-2.1-or-later OR LicenseRef-Liferay-DXP-EULA-2.0.0-2023-06'
+    - 'htText: (c) 2000 Liferay, Inc. https://liferay.com * SPDX-License-Identifier:
+      LGPL-2.1-or-later OR LicenseRef-Liferay-DXP-EULA-2.0.0-2023-06 */ (function
+      () { AUI().applyConfig({ g'
+    - '''/o/contacts-web'';/** * SPDX-FileCopyrightText: (c) 2000 Liferay, Inc. https://liferay.com
+      * SPDX-License-Identifier: LGPL-2.1-or-later OR LicenseRef-Liferay-DXP-EULA-2.0.0-2023-06'
+    bytes_inspected: 175270
+    outcome: reachable
+  checked_on: '2026-12-28'
+- id: iss-lago-bolsena-2019
+  name: ISS — Lago di Bolsena — chemical-physical and biological observations 2019
+  publisher: Istituto Superiore di Sanità (ISS)
+  domain: water
+  catalogue_access_status: verified_headers
+  catalogue_license: CC-BY-4.0
+  landing_page: https://www.iss.it/-/corpi-acqua-dolce-open-data-bolsena-2019
+  probe_candidate: https://www.iss.it/-/corpi-acqua-dolce-open-data-bolsena-2019
+  candidate_source: catalogue
+  probe:
+    url: https://www.iss.it/-/corpi-acqua-dolce-open-data-bolsena-2019
+    attempts: 2
+    error: 'ConnectionError: (''Connection aborted.'', ConnectionResetError(104, ''Connection
+      reset by peer''))'
+    outcome: request_failed
+  checked_on: '2026-12-28'
+- id: iss-lago-trasimeno-2019
+  name: ISS — Lago Trasimeno — chemical-physical and biological observations May–September
+    2019
+  publisher: Istituto Superiore di Sanità (ISS)
+  domain: water
+  catalogue_access_status: verified_headers
+  catalogue_license: CC-BY-4.0
+  landing_page: https://www.iss.it/-/corpi-acqua-dolce-open-data-trasimeno-2019
+  probe_candidate: https://www.iss.it/-/corpi-acqua-dolce-open-data-trasimeno-2019
+  candidate_source: catalogue
+  probe:
+    url: https://www.iss.it/-/corpi-acqua-dolce-open-data-trasimeno-2019
+    attempts: 1
+    status: 200
+    final_url: https://www.iss.it/-/corpi-acqua-dolce-open-data-trasimeno-2019
+    content_type: text/html;charset=UTF-8
+    content_length: null
+    title: Stato dei corpi di acqua dolce - Lago Trasimeno - Rilevazioni chimico fisico
+      biologiche maggio-settembre 2019 - ISS
+    links:
+    - https://www.iss.it/-/corpi-acqua-dolce-open-data-trasimeno-2019
+    - https://www.iss.it/en/-/corpi-acqua-dolce-open-data-trasimeno-2019
+    - https://www.iss.it/c/portal/update_language?redirect=%2F-%2Fcorpi-acqua-dolce-open-data-trasimeno-2019&groupId=20126&privateLayout=false&layoutId=2401&languageId=en_US
+    - https://www.iss.it/at_map.json
+    - https://www.iss.it/opendata-atterraggio/-/asset_publisher/7k8X6HYSSxAE/?p_r_p_assetEntryId=9817553
+    - https://www.iss.it/documents/20126/9841184/TRASIMENO+MAG-SETT+2019+OPEN+DATA.xls.zip/7a8673ca-e117-2462-980b-75886c3bc67a?t=1734619972246
+    - https://www.iss.it/documents/20126/9841184/campioniSpecie_giu_TRASIMENO+MAG-SETT+2019+OPEN+DATA.csv/c828be52-5b2c-758b-3d40-1e74cc4b654e?t=1742287263335
+    - https://www.iss.it/documents/20126/9841184/campioniSpecie_lug_TRASIMENO+MAG-SETT+2019+OPEN+DATA.csv/b6b8350e-09f9-10b0-3837-6e7c99ceaab1?t=1742287229473
+    - https://www.iss.it/documents/20126/9841184/campioniSpecie_mag_TRASIMENO+MAG-SETT+2019+OPEN+DATA.csv/f63a500c-5a68-1a0a-71d1-f540493f872a?t=1742287205900
+    - https://www.iss.it/documents/20126/9841184/chim_fis_ago_TRASIMENO+MAG-SETT+2019+OPEN+DATA.csv/c623e86b-c79a-2a5b-0e0a-5e8c3d6df9b1?t=1742287179717
+    license_hints:
+    - '''/o/calendar-web'';/** * SPDX-FileCopyrightText: (c) 2000 Liferay, Inc. https://liferay.com
+      * SPDX-License-Identifier: LGPL-2.1-or-later OR LicenseRef-Liferay-DXP-EULA-2.0.0-2023-06'
+    - 'htText: (c) 2000 Liferay, Inc. https://liferay.com * SPDX-License-Identifier:
+      LGPL-2.1-or-later OR LicenseRef-Liferay-DXP-EULA-2.0.0-2023-06 */ (function
+      () { AUI().applyConfig({ g'
+    - '''/o/contacts-web'';/** * SPDX-FileCopyrightText: (c) 2000 Liferay, Inc. https://liferay.com
+      * SPDX-License-Identifier: LGPL-2.1-or-later OR LicenseRef-Liferay-DXP-EULA-2.0.0-2023-06'
+    bytes_inspected: 175079
+    outcome: reachable
+  checked_on: '2026-12-28'
+- id: iss-lago-trasimeno-2020
+  name: ISS — Lago Trasimeno — chemical-physical and biological observations August–September
+    2020
+  publisher: Istituto Superiore di Sanità (ISS)
+  domain: water
+  catalogue_access_status: verified_headers
+  catalogue_license: CC-BY-4.0
+  landing_page: https://www.iss.it/-/corpi-acqua-dolce-open-data-trasimeno-2020
+  probe_candidate: https://www.iss.it/-/corpi-acqua-dolce-open-data-trasimeno-2020
+  candidate_source: catalogue
+  probe:
+    url: https://www.iss.it/-/corpi-acqua-dolce-open-data-trasimeno-2020
+    attempts: 1
+    status: 200
+    final_url: https://www.iss.it/-/corpi-acqua-dolce-open-data-trasimeno-2020
+    content_type: text/html;charset=UTF-8
+    content_length: null
+    title: Stato dei corpi di acqua dolce - Lago Trasimeno - Rilevazioni chimico fisico
+      biologiche agosto-settembre 2020 - ISS
+    links:
+    - https://www.iss.it/-/corpi-acqua-dolce-open-data-trasimeno-2020
+    - https://www.iss.it/en/-/corpi-acqua-dolce-open-data-trasimeno-2020
+    - https://www.iss.it/c/portal/update_language?redirect=%2F-%2Fcorpi-acqua-dolce-open-data-trasimeno-2020&groupId=20126&privateLayout=false&layoutId=2401&languageId=en_US
+    - https://www.iss.it/at_map.json
+    - https://www.iss.it/opendata-atterraggio/-/asset_publisher/7k8X6HYSSxAE/?p_r_p_assetEntryId=9817421
+    - https://www.iss.it/documents/20126/9840838/TRASIMENO+agosto+e+settembre+2020++OPEN+DATA.xls.zip/d0883948-e109-9af9-e402-e5ee9114b0bd?t=1734618628863
+    - https://www.iss.it/documents/20126/9840838/campioniSpecie-TRASIMENO+agosto+e+settembre+2020++OPEN+DATA.csv/00bad857-18b3-d3ff-7a05-8c21215c1878?t=1742225993100
+    - https://www.iss.it/documents/20126/9840838/o2-TRASIMENO+agosto+e+settembre+2020++OPEN+DATA.csv/6d92a6dc-6c03-3f15-5357-a331b3a1d63b?t=1742225968546
+    - https://www.iss.it/documents/20126/9840838/ph-TRASIMENO+agosto+e+settembre+2020++OPEN+DATA.csv/01e09123-72bf-d795-e60d-f1a1a719ae74?t=1742225944523
+    - https://www.iss.it/documents/20126/9840838/temperatura-TRASIMENO+agosto+e+settembre+2020++OPEN+DATA.csv/e06ade78-8f9b-4843-9452-258c182d1408?t=1742225916694
+    license_hints:
+    - '''/o/calendar-web'';/** * SPDX-FileCopyrightText: (c) 2000 Liferay, Inc. https://liferay.com
+      * SPDX-License-Identifier: LGPL-2.1-or-later OR LicenseRef-Liferay-DXP-EULA-2.0.0-2023-06'
+    - 'htText: (c) 2000 Liferay, Inc. https://liferay.com * SPDX-License-Identifier:
+      LGPL-2.1-or-later OR LicenseRef-Liferay-DXP-EULA-2.0.0-2023-06 */ (function
+      () { AUI().applyConfig({ g'
+    - '''/o/contacts-web'';/** * SPDX-FileCopyrightText: (c) 2000 Liferay, Inc. https://liferay.com
+      * SPDX-License-Identifier: LGPL-2.1-or-later OR LicenseRef-Liferay-DXP-EULA-2.0.0-2023-06'
+    bytes_inspected: 170994
+    outcome: reachable
+  checked_on: '2026-12-28'
+- id: iss-lago-vico-2005-2019
+  name: ISS — Lago di Vico — chemical-physical, phytoplankton and toxin observations
+    2005–2019
+  publisher: Istituto Superiore di Sanità (ISS)
+  domain: water
+  catalogue_access_status: verified_headers
+  catalogue_license: CC-BY-4.0
+  landing_page: https://www.iss.it/-/corpi-acqua-dolce-open-data-vico-2005-2019
+  probe_candidate: https://www.iss.it/-/corpi-acqua-dolce-open-data-vico-2005-2019
+  candidate_source: catalogue
+  probe:
+    url: https://www.iss.it/-/corpi-acqua-dolce-open-data-vico-2005-2019
+    attempts: 2
+    error: 'ConnectionError: (''Connection aborted.'', ConnectionResetError(104, ''Connection
+      reset by peer''))'
+    status: 200
+    final_url: https://www.iss.it/-/corpi-acqua-dolce-open-data-vico-2005-2019
+    content_type: text/html;charset=UTF-8
+    content_length: null
+    title: Stato dei corpi di acqua dolce - Lago di Vico - Rilevazioni chimico fisico
+      biologiche 2005-2019 - ISS
+    links:
+    - https://www.iss.it/-/corpi-acqua-dolce-open-data-vico-2005-2019
+    - https://www.iss.it/en/-/corpi-acqua-dolce-open-data-vico-2005-2019
+    - https://www.iss.it/c/portal/update_language?redirect=%2F-%2Fcorpi-acqua-dolce-open-data-vico-2005-2019&groupId=20126&privateLayout=false&layoutId=2401&languageId=en_US
+    - https://www.iss.it/at_map.json
+    - https://www.iss.it/opendata-atterraggio/-/asset_publisher/7k8X6HYSSxAE/?p_r_p_assetEntryId=9817595
+    - https://www.iss.it/documents/20126/9841389/VICO+chim+fis+P+rub+e+tossine+2005-2019+OPEN+DATA.zip/d94574ca-50a3-4a14-6286-acc0d63a74dd?t=1734622235480
+    - https://www.iss.it/documents/20126/9841389/chla_VICO+chim+fis+P+rub+e+tossine+2005-2019+OPEN+DATA.csv/8a2ff510-5cbf-e2a2-af09-6fa41e10bb83?t=1742288992972
+    - https://www.iss.it/documents/20126/9841389/cilindrospermopsine_VICO+chim+fis+P+rub+e+tossine+2005-2019+OPEN+DATA.csv/47caa7af-ac66-cf36-d694-eddecfd88e41?t=1742288971116
+    - https://www.iss.it/documents/20126/9841389/conducibilita_VICO+chim+fis+P+rub+e+tossine+2005-2019+OPEN+DATA.csv/2913688d-17cd-a7e5-6c87-cae8cf6c631c?t=1742288944479
+    - https://www.iss.it/documents/20126/9841389/microcistine_VICO+chim+fis+P+rub+e+tossine+2005-2019+OPEN+DATA.csv/d4b62a8d-1b5a-942e-4bd1-fba52c71fe02?t=1742288921662
+    license_hints:
+    - '''/o/calendar-web'';/** * SPDX-FileCopyrightText: (c) 2000 Liferay, Inc. https://liferay.com
+      * SPDX-License-Identifier: LGPL-2.1-or-later OR LicenseRef-Liferay-DXP-EULA-2.0.0-2023-06'
+    - 'htText: (c) 2000 Liferay, Inc. https://liferay.com * SPDX-License-Identifier:
+      LGPL-2.1-or-later OR LicenseRef-Liferay-DXP-EULA-2.0.0-2023-06 */ (function
+      () { AUI().applyConfig({ g'
+    - '''/o/contacts-web'';/** * SPDX-FileCopyrightText: (c) 2000 Liferay, Inc. https://liferay.com
+      * SPDX-License-Identifier: LGPL-2.1-or-later OR LicenseRef-Liferay-DXP-EULA-2.0.0-2023-06'
+    bytes_inspected: 176332
+    outcome: reachable
+  checked_on: '2026-12-28'
 - id: arpa-puglia-acque-potabili-2023
   name: ARPA Puglia — drinking-water analytical controls, 2023
   publisher: Regione Puglia — ARPA Puglia / Servizio Sanitario Regionale
@@ -2117,7 +3133,7 @@ entries:
     - uale Licenza CC-BY-4.0 Lingua <td role="cell" cla
     - ="row" role="rowheader" class="typography-card">Licenza CC-BY-4.0 Lingua italiano
       </
-    bytes_inspected: 136143
+    bytes_inspected: 136932
     outcome: reachable
   checked_on: '2026-12-28'
 - id: arpa-puglia-acque-potabili-2024
@@ -2153,7 +3169,7 @@ entries:
     - uale Licenza CC-BY-4.0 Lingua <td role="cell" cla
     - ="row" role="rowheader" class="typography-card">Licenza CC-BY-4.0 Lingua italiano
       </
-    bytes_inspected: 136188
+    bytes_inspected: 136932
     outcome: reachable
   checked_on: '2026-12-28'
 - id: arpa-puglia-acque-potabili-2025
@@ -2189,7 +3205,45 @@ entries:
     - uale Licenza CC-BY-4.0 Lingua <td role="cell" cla
     - ="row" role="rowheader" class="typography-card">Licenza CC-BY-4.0 Lingua italiano
       </
-    bytes_inspected: 136172
+    bytes_inspected: 136899
+    outcome: reachable
+  checked_on: '2026-12-28'
+- id: appa-trento-qualita-aria-last
+  name: APPA Trentino — latest air-quality station measurements (rolling snapshot)
+  publisher: APPA Trentino / Provincia Autonoma di Trento
+  domain: air
+  catalogue_access_status: verified_headers
+  catalogue_license: CC-BY-4.0
+  landing_page: https://dati.trentino.it/dataset/qualita-dell-aria-rilevazioni-delle-stazioni-monitoraggio
+  probe_candidate: https://dati.trentino.it/dataset/qualita-dell-aria-rilevazioni-delle-stazioni-monitoraggio
+  candidate_source: catalogue
+  probe:
+    url: https://dati.trentino.it/dataset/qualita-dell-aria-rilevazioni-delle-stazioni-monitoraggio
+    attempts: 1
+    status: 200
+    final_url: https://dati.trentino.it/dataset/qualita-dell-aria-rilevazioni-delle-stazioni-monitoraggio
+    content_type: text/html; charset=utf-8
+    content_length: '35364'
+    title: Qualita dell'aria - rilevazioni delle stazioni monitoraggio - Dataset -
+      Open Data Trentino
+    links:
+    - https://dati.trentino.it/revision/list?format=atom
+    - https://dati.trentino.it/images/icons/icon.png
+    - https://dati.trentino.it/dataset/b43a5ec2-ea3b-43c6-9fee-588f59598ae5.n3
+    - https://dati.trentino.it/dataset/b43a5ec2-ea3b-43c6-9fee-588f59598ae5.ttl
+    - https://dati.trentino.it/dataset/b43a5ec2-ea3b-43c6-9fee-588f59598ae5.xml
+    - https://dati.trentino.it/dataset/b43a5ec2-ea3b-43c6-9fee-588f59598ae5.jsonld
+    - https://dati.trentino.it/css/multilang.css
+    - https://dati.trentino.it/webassets/base/348cde69_main.css
+    - https://dati.trentino.it/webassets/datitrentinoit/318ea548_datitrentinoit.css
+    - https://dati.trentino.it/webassets/ckanext-harvest/c95a0af2_harvest_css.css
+    license_hints:
+    - Licenza
+    - dule-shallow license"> Licenza <a href="https://creativecommons.org/licenses/by/4.0/deed.it"
+      rel="dc:righ
+    - class="module-content"> Creative Commons Attribution 4.0 <a href="http://opendefinition.org/okd/"
+      title="Questo dataset è confo
+    bytes_inspected: 35364
     outcome: reachable
   checked_on: '2026-12-28'
 - id: arpa-veneto-fiumi-pesticidi

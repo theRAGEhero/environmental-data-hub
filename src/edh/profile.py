@@ -225,8 +225,12 @@ def profile_snapshot(dataset: Dataset, directory: Path, manifest: dict, root: Pa
             "files": members,
             "technical_validation": {
                 "checksum_verified": True,
-                "nonempty_supported_tables": True,
-                "all_files_profiled": all("record_count" in member for member in members),
+                "nonempty_supported_tables": any("record_count" in member for member in members),
+                "all_files_profiled": all(
+                    "record_count" in member
+                    or member.get("profile_status") in {
+                        "shapefile_companion_metadata", "supporting_metadata_file"}
+                    for member in members),
             },
             "scientific_validation": "not_performed",
         }
@@ -333,6 +337,56 @@ def profile_csv_with_options(path: Path, work: Path, disk_budget: int, dataset_i
     while len(rows[0]) < width:
         rows[0].append("")
     return profile_materialized_rows(rows, work, disk_budget, dataset_id, "csv")
+
+
+def profile_shp(path: Path, prj_text: str | None = None) -> dict:
+    """Profile shapefile geometry header, record counts and geometry types without simplifying geometry."""
+    with path.open("rb") as file:
+        header = file.read(100)
+        if len(header) < 100:
+            raise ValueError("SHP file is shorter than its 100-byte header")
+        file_code = int.from_bytes(header[0:4], "big")
+        if file_code != 9994:
+            raise ValueError("invalid SHP file code")
+        file_length_bytes = int.from_bytes(header[24:28], "big") * 2
+        shape_type = struct.unpack_from("<i", header, 32)[0]
+        xmin, ymin, xmax, ymax = struct.unpack_from("<4d", header, 36)
+        zmin, zmax, mmin, mmax = struct.unpack_from("<4d", header, 68)
+        types: Counter[str] = Counter()
+        records = 0
+        null_shapes = 0
+        while file.tell() + 8 <= file_length_bytes:
+            record_header = file.read(8)
+            if len(record_header) < 8:
+                break
+            _, content_words = struct.unpack(">ii", record_header)
+            content_length = content_words * 2
+            content = file.read(content_length)
+            if len(content) < content_length or content_length < 4:
+                raise ValueError("truncated SHP record")
+            record_type = struct.unpack_from("<i", content, 0)[0]
+            types[str(record_type)] += 1
+            records += 1
+            if record_type == 0:
+                null_shapes += 1
+        crs_name = None
+        if prj_text:
+            match = re.search(r'^(?:PROJCS|GEOGCS)\["([^"]+)"', prj_text.strip())
+            crs_name = match.group(1) if match else prj_text.strip().splitlines()[0][:120]
+    return {
+        "name": path.name, "size_bytes": path.stat().st_size, "format": "shp",
+        "record_count": records, "shape_type_code": shape_type,
+        "geometry_types": dict(types),
+        "geometry": {
+            "null_count": null_shapes, "types": dict(types),
+            "bounds_native_coordinates": {
+                "x": [xmin, xmax], "y": [ymin, ymax],
+                "z": [zmin, zmax] if zmin != 0 or zmax != 0 else [None, None],
+            },
+            "crs": crs_name or "unspecified",
+            "crs_source": "shapefile .prj" if prj_text else "unspecified",
+        },
+    }
 
 
 def profile_dbf(path: Path, work: Path, disk_budget: int, dataset_id: str,
@@ -630,11 +684,28 @@ def profile_archive(path: Path, work: Path, root: Path, cap: int, extraction_lim
         if expanded_size > extraction_limit:
             raise ValueError(f"archive declares {expanded_size:,} expanded bytes; limit is {extraction_limit:,}")
         check_space(root, expanded_size, cap)
+        archive_names = {member.filename.lower(): member.filename for member in files}
         for index, member in enumerate(files):
             suffix = Path(member.filename).suffix.lower()
             metadata = {"name": member.filename, "size_bytes": member.file_size,
                         "compressed_bytes": member.compress_size, "format": suffix[1:] or None}
-            if suffix in TABULAR or suffix in {".dbf", ".xlsx", ".ods"}:
+            if suffix == ".shp":
+                prj_name = archive_names.get(member.filename[:-4].lower() + ".prj")
+                prj_text = (archive.read(prj_name).decode("latin-1", "replace")
+                            if prj_name else None)
+                directory = work / str(index)
+                directory.mkdir()
+                extracted = directory / "data.shp"
+                with archive.open(member) as source, extracted.open("xb") as destination:
+                    shutil.copyfileobj(source, destination, length=1024 * 1024)
+                metadata.update(profile_shp(extracted, prj_text))
+                metadata["name"] = member.filename
+                extracted.unlink()
+            elif suffix in {".prj", ".shx", ".cpg"}:
+                metadata["profile_status"] = "shapefile_companion_metadata"
+            elif suffix in {".txt", ".pdf", ".xml", ".css"}:
+                metadata["profile_status"] = "supporting_metadata_file"
+            elif suffix in TABULAR or suffix in {".dbf", ".xlsx", ".ods"}:
                 # Never use an archive member path as a filesystem destination.
                 directory = work / str(index)
                 directory.mkdir()

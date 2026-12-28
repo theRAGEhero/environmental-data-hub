@@ -1,0 +1,84 @@
+generated_on: '2026-12-28'
+scope: Secondary environmental domains; discovery leads only, not a definitive taxonomy.
+domains:
+- id: environmental_noise
+  label: Environmental noise
+  status: partial_acquired
+  acquired_refs:
+  - comune-firenze-controlli-rumore-2013
+  - comune-firenze-superamenti-rumore-2013
+  leads:
+  - publisher: Comune di Firenze via dati.toscana.it
+    note: 2012–2013 municipal noise inspection counts; not continuous acoustics or
+      regional noise maps.
+    verified: true
+  gaps:
+  - Regional ARPA/APPA acoustic monitoring or noise-map datasets not yet verified.
+- id: radon
+  label: Radon
+  status: minimal_acquired
+  acquired_refs:
+  - arpa-puglia-radon
+  leads:
+  - publisher: ARPA Puglia via dati.puglia.it
+    note: Tiny summary CSV (1 row, 73 bytes); not dwelling-level measurements.
+    verified: true
+  gaps:
+  - National or regional dwelling-level radon measurement datasets and radon risk
+    maps not yet verified.
+- id: environmental_radioactivity
+  label: Environmental radioactivity
+  status: partial_acquired
+  acquired_refs:
+  - arpa-lazio-radioattivita-acque-potabili-2024
+  leads:
+  - publisher: ARPA Toscana via dati.toscana.it
+    url: https://www.arpat.toscana.it/datiemappe/dati/concentrazione-di-cesio-137-nelle-acque-superficiali/attachment_download/csv
+    note: CKAN metadata exists but endpoint redirected to HTTP 404 on 2026-12-28.
+    verified: false
+  - publisher: ARPA Toscana via dati.toscana.it
+    url: https://www.arpat.toscana.it/datiemappe/dati/concentrazione-di-attivita-alfa-totale-beta-totale-e-radon-222-acqua-destinata-consumo-umano/attachment_download/csv
+    note: CKAN metadata exists but endpoint redirected to HTTP 404 on 2026-12-28.
+    verified: false
+  gaps:
+  - National environmental radioactivity monitoring datasets not yet verified.
+- id: marine_litter
+  label: Marine litter
+  status: lead_only
+  leads:
+  - publisher: ARPA Toscana via dati.toscana.it
+    url: https://www.arpat.toscana.it/datiemappe/dati/rifiuti-spiaggiati/attachment_download/csv
+    note: CKAN metadata 'Rifiuti spiaggiati - anni 2015-2022' exists; endpoint redirected
+      to HTTP 404 on 2026-12-28.
+    verified: false
+  gaps:
+  - No accessible official marine-litter dataset acquired yet.
+- id: microplastics
+  label: Microplastics
+  status: discovered_no_verified_source
+  leads: []
+  gaps:
+  - Official Italian or EU microplastics monitoring dataset not yet identified/verified.
+- id: asbestos
+  label: Asbestos
+  status: discovered_no_verified_source
+  leads: []
+  gaps:
+  - Official Italian asbestos/contamination dataset not yet identified/verified.
+- id: electromagnetic_pollution
+  label: Electromagnetic pollution
+  status: discovered_no_verified_source
+  leads: []
+  gaps:
+  - Official Italian electromagnetic-field monitoring dataset not yet identified/verified.
+- id: sediment_contamination
+  label: Sediment contamination
+  status: partial_acquired
+  acquired_refs:
+  - arpa-fvg-acque-sedimenti
+  leads:
+  - publisher: ARPA FVG via Socrata
+    note: 5,577 long-format sediment analytical rows acquired.
+    verified: true
+  gaps:
+  - Other regional and national sediment monitoring datasets not yet verified.
