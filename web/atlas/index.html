@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="referrer" content="no-referrer">
+  <title>Atlante dei dataset — dati sintetici di esempio | Environmental Data Hub</title>
+  <link rel="stylesheet" href="atlas.css">
+</head>
+<body>
+  <a class="skip-link" href="#contenuto">Salta al contenuto principale</a>
+
+  <header class="site-header">
+    <p class="eyebrow">Environmental Data Hub · Prototipo UI</p>
+    <h1>Atlante dei dataset</h1>
+    <p class="subtitle">Consultazione testuale dei metadati, con ricerca e filtro per dominio.</p>
+  </header>
+
+  <div class="synthetic-banner" role="note" aria-labelledby="synthetic-title">
+    <strong id="synthetic-title">Anteprima con dati sintetici di esempio.</strong>
+    <span>Nessun dato reale, nessuna misura scientifica, nessun collegamento al catalogo interno o a fonti esterne in fase di caricamento. Tutti i record mostrati sono segnaposto inventati per verificare l'interfaccia.</span>
+  </div>
+
+  <main id="contenuto">
+    <section class="panel filters" aria-labelledby="filters-title">
+      <h2 id="filters-title">Filtri</h2>
+      <div class="filter-grid">
+        <div class="field">
+          <label for="q">Cerca nei dataset</label>
+          <input id="q" name="q" type="search" autocomplete="off" spellcheck="false"
+                 placeholder="Titolo, editore, ID, dominio, famiglia…"
+                 aria-describedby="search-hint">
+          <p id="search-hint" class="hint">La ricerca non distingue maiuscole e accenti e considera tutti i campi mostrati, comprese le etichette di stato.</p>
+        </div>
+        <div class="field">
+          <label for="domain">Dominio</label>
+          <select id="domain" name="domain">
+            <option value="__all__">Tutti i domini</option>
+          </select>
+          <p class="hint">Il filtro usa il valore dichiarato nel campo <code>domain</code>.</p>
+        </div>
+        <div class="field field-action">
+          <button id="reset-filters" type="button">Azzera filtri</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="panel results" aria-labelledby="results-title">
+      <div class="results-heading">
+        <h2 id="results-title">Dataset di esempio</h2>
+        <p id="summary" class="summary" role="status" aria-live="polite" aria-atomic="true">Caricamento dei dati sintetici…</p>
+      </div>
+
+      <div class="table-wrap" role="region" aria-label="Tabella dei dataset sintetici, scorrevole orizzontalmente" tabindex="0">
+        <table id="datasets-table">
+          <caption>Dataset sintetici di esempio: nessun dato scientifico o reale è contenuto in questa tabella.</caption>
+          <thead>
+            <tr>
+              <th scope="col">ID</th>
+              <th scope="col">Titolo</th>
+              <th scope="col">Editore</th>
+              <th scope="col">Famiglia</th>
+              <th scope="col">Dominio</th>
+              <th scope="col">Tipo di prodotto</th>
+              <th scope="col">Disponibilità</th>
+              <th scope="col">Copertura / ambito territoriale dichiarato</th>
+              <th scope="col">Periodo dichiarato</th>
+              <th scope="col">Periodo osservato (estremi)</th>
+              <th scope="col">Profilazione</th>
+              <th scope="col">Pubblicazione e diritti</th>
+              <th scope="col">Fonte</th>
+            </tr>
+          </thead>
+          <tbody id="datasets-body">
+            <tr>
+              <td colspan="13">Caricamento dei dati sintetici…</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <p id="no-results" class="no-results" hidden>Nessun dataset corrisponde ai filtri selezionati. Modifica il testo di ricerca oppure scegli un altro dominio, quindi riprova.</p>
+    </section>
+
+    <section class="panel legend" aria-labelledby="legend-title">
+      <h2 id="legend-title">Come leggere questa tabella</h2>
+      <ul>
+        <li><strong>Dati sintetici:</strong> ogni riga è un esempio fittizio. Non sono presenti misure, valori scientifici, confini o luoghi reali.</li>
+        <li><strong>Periodi distinti:</strong> il <em>periodo dichiarato</em> è la dichiarazione della fonte; il <em>periodo osservato</em> riporta estremi separati. Le due colonne non vengono unite e possono mancare o essere discordanti.</li>
+        <li><strong>Luogo:</strong> la colonna relativa alla copertura riporta solo l'ambito territoriale <em>dichiarato</em>, senza dedurre confini o coordinate osservate.</li>
+        <li><strong>Stati:</strong> disponibilità, profilazione e pubblicazione/diritti sono mostrati come testo leggibile con il valore originale accanto; nessuno stato dipende soltanto dal colore.</li>
+        <li><strong>Campi mancanti:</strong> un campo assente o nullo mostra una spiegazione esplicita e non viene sostituito con valori inventati.</li>
+        <li><strong>Collegamenti:</strong> si apre solo un collegamento alla fonte con protocollo HTTP o HTTPS, come sito esterno. Non avvengono richieste di rete automatiche.</li>
+      </ul>
+    </section>
+
+    <section class="panel release-info" aria-labelledby="release-title">
+      <h2 id="release-title">Provenienza e limiti del prototipo</h2>
+      <dl class="release-meta">
+        <div>
+          <dt>Rilascio sintetico</dt>
+          <dd id="product-release">—</dd>
+        </div>
+        <div>
+          <dt>Versione schema</dt>
+          <dd id="schema-version">—</dd>
+        </div>
+      </dl>
+      <h3>Provenienza dichiarata</h3>
+      <ul id="provenance-list"></ul>
+      <h3>Limiti dichiarati</h3>
+      <ul id="limitations-list"></ul>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p>Prototipo statico con fixture sintetica inline. Nessuna connessione all'atlante interno, nessuna raccolta di dati e nessuna richiesta a fonti esterne.</p>
+  </footer>
+
+  <noscript>
+    <p class="noscript">Questa pagina richiede JavaScript per mostrare la tabella dei dataset sintetici. I file sono locali e non vengono effettuate richieste di rete.</p>
+  </noscript>
+
+  <script src="atlas.js" defer></script>
+</body>
+</html>
