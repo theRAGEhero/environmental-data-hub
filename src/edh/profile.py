@@ -2,6 +2,7 @@ import csv
 import hashlib
 import io
 import json
+import math
 import posixpath
 import re
 import shutil
@@ -339,8 +340,86 @@ def profile_csv_with_options(path: Path, work: Path, disk_budget: int, dataset_i
     return profile_materialized_rows(rows, work, disk_budget, dataset_id, "csv")
 
 
-def profile_shp(path: Path, prj_text: str | None = None) -> dict:
+_SHP_MIN_CONTENT_BYTES = {
+    0: 4, 1: 20, 3: 44, 5: 44, 8: 40, 11: 36, 13: 44, 15: 44,
+    18: 40, 21: 28, 23: 44, 25: 44, 28: 40,
+}
+
+
+def _shapefile_companion(path: Path, suffix: str) -> Path | None:
+    candidate = path.with_suffix(suffix)
+    if candidate.is_file():
+        return candidate
+    try:
+        entries = sorted(path.parent.iterdir(), key=lambda item: item.name)
+    except OSError:
+        return None
+    for entry in entries:
+        if (entry != path and entry.is_file()
+                and entry.stem.casefold() == path.stem.casefold()
+                and entry.suffix.casefold() == suffix.casefold()):
+            return entry
+    return None
+
+
+def _validate_shx(path: Path, shape_type: int, shp_length: int,
+                  shp_records: list[tuple[int, int]]) -> dict:
+    size = path.stat().st_size
+    if size % 2:
+        raise ValueError("SHX file length is not even-byte aligned")
+    with path.open("rb") as file:
+        header = file.read(100)
+        if len(header) < 100:
+            raise ValueError("SHX file is shorter than its 100-byte header")
+        if int.from_bytes(header[0:4], "big") != 9994:
+            raise ValueError("invalid SHX file code")
+        file_length_words = int.from_bytes(header[24:28], "big")
+        declared_bytes = file_length_words * 2
+        if file_length_words < 50:
+            raise ValueError("SHX declared file length is shorter than its 100-byte header")
+        if declared_bytes != size:
+            raise ValueError(
+                f"SHX file length mismatch: header declares {declared_bytes} bytes, "
+                f"file has {size} bytes")
+        if (size - 100) % 8:
+            raise ValueError("SHX index section is not 8-byte aligned")
+        if struct.unpack_from("<i", header, 32)[0] != shape_type:
+            raise ValueError("SHX shape type does not match SHP")
+        count = (size - 100) // 8
+        if count != len(shp_records):
+            raise ValueError(
+                f"SHX index count {count} does not match SHP record count {len(shp_records)}")
+        for ordinal, (expected_offset, expected_content_words) in enumerate(shp_records, start=1):
+            pair = file.read(8)
+            if len(pair) < 8:
+                raise ValueError(f"truncated SHX index pair at record {ordinal}")
+            offset_words, content_words = struct.unpack(">ii", pair)
+            if offset_words < 50 or content_words < 2:
+                raise ValueError(f"invalid SHX index pair at record {ordinal}")
+            offset = offset_words * 2
+            content_length = content_words * 2
+            if offset + 8 + content_length > shp_length:
+                raise ValueError(f"SHX index pair at record {ordinal} exceeds SHP file length")
+            if offset != expected_offset or content_words != expected_content_words:
+                raise ValueError(
+                    f"SHX index pair at record {ordinal} does not match SHP record "
+                    "offset/content length")
+        if file.read(1):
+            raise ValueError("SHX file has trailing bytes")
+    return {
+        "present": True,
+        "status": "index_matches_shp_records",
+        "size_bytes": size,
+        "declared_length_bytes": declared_bytes,
+        "index_entry_count": count,
+        "index_matches_shp_records": True,
+    }
+
+
+def profile_shp(path: Path, prj_text: str | None = None, shx_path: Path | None = None,
+                component_presence: dict[str, bool] | None = None) -> dict:
     """Profile shapefile geometry header, record counts and geometry types without simplifying geometry."""
+    actual_size = path.stat().st_size
     with path.open("rb") as file:
         header = file.read(100)
         if len(header) < 100:
@@ -348,33 +427,82 @@ def profile_shp(path: Path, prj_text: str | None = None) -> dict:
         file_code = int.from_bytes(header[0:4], "big")
         if file_code != 9994:
             raise ValueError("invalid SHP file code")
-        file_length_bytes = int.from_bytes(header[24:28], "big") * 2
+        if actual_size % 2:
+            raise ValueError("SHP file length is not even-byte aligned")
+        file_length_words = int.from_bytes(header[24:28], "big")
+        file_length_bytes = file_length_words * 2
+        if file_length_words < 50:
+            raise ValueError("SHP declared file length is shorter than its 100-byte header")
+        if file_length_bytes != actual_size:
+            raise ValueError(
+                f"SHP file length mismatch: header declares {file_length_bytes} bytes, "
+                f"file has {actual_size} bytes")
         shape_type = struct.unpack_from("<i", header, 32)[0]
         xmin, ymin, xmax, ymax = struct.unpack_from("<4d", header, 36)
         zmin, zmax, mmin, mmax = struct.unpack_from("<4d", header, 68)
+        bounds = (xmin, ymin, xmax, ymax, zmin, zmax, mmin, mmax)
+        if not all(math.isfinite(value) for value in bounds):
+            raise ValueError("SHP header bounds are not finite")
+        if xmin > xmax or ymin > ymax or zmin > zmax or mmin > mmax:
+            raise ValueError("SHP header bounds are inconsistent")
         types: Counter[str] = Counter()
         records = 0
         null_shapes = 0
-        while file.tell() + 8 <= file_length_bytes:
+        record_index: list[tuple[int, int]] = []
+        while file.tell() < file_length_bytes:
+            position = file.tell()
+            remaining = file_length_bytes - position
+            if remaining < 8:
+                raise ValueError("truncated SHP record header")
             record_header = file.read(8)
             if len(record_header) < 8:
-                break
+                raise ValueError("truncated SHP record header")
             _, content_words = struct.unpack(">ii", record_header)
+            if content_words < 2:
+                raise ValueError("truncated SHP record: content length below minimum")
             content_length = content_words * 2
+            if position + 8 + content_length > file_length_bytes:
+                raise ValueError("truncated SHP record: record exceeds declared file length")
             content = file.read(content_length)
-            if len(content) < content_length or content_length < 4:
+            if len(content) < content_length:
                 raise ValueError("truncated SHP record")
             record_type = struct.unpack_from("<i", content, 0)[0]
+            minimum = _SHP_MIN_CONTENT_BYTES.get(record_type, 4)
+            if content_length < minimum:
+                raise ValueError(
+                    f"truncated SHP record: shape type {record_type} content is "
+                    f"shorter than {minimum} bytes")
             types[str(record_type)] += 1
             records += 1
             if record_type == 0:
                 null_shapes += 1
-        crs_name = None
-        if prj_text:
-            match = re.search(r'^(?:PROJCS|GEOGCS)\["([^"]+)"', prj_text.strip())
-            crs_name = match.group(1) if match else prj_text.strip().splitlines()[0][:120]
+            record_index.append((position, content_words))
+        if file.tell() != file_length_bytes:
+            raise ValueError("SHP file does not end at its declared file length")
+    if shx_path is None:
+        shx_path = _shapefile_companion(path, ".shx")
+    if shx_path is not None:
+        shx_evidence = _validate_shx(shx_path, shape_type, file_length_bytes, record_index)
+    else:
+        shx_evidence = {
+            "present": False, "status": "absent",
+            "index_matches_shp_records": None,
+        }
+    presence = {
+        "shp": True,
+        "shx": shx_path is not None,
+        "dbf": _shapefile_companion(path, ".dbf") is not None,
+        "prj": prj_text is not None or _shapefile_companion(path, ".prj") is not None,
+        "cpg": _shapefile_companion(path, ".cpg") is not None,
+    }
+    if component_presence:
+        presence.update({key: bool(value) for key, value in component_presence.items()})
+    crs_name = None
+    if prj_text:
+        match = re.search(r'^(?:PROJCS|GEOGCS)\["([^"]+)"', prj_text.strip())
+        crs_name = match.group(1) if match else prj_text.strip().splitlines()[0][:120]
     return {
-        "name": path.name, "size_bytes": path.stat().st_size, "format": "shp",
+        "name": path.name, "size_bytes": actual_size, "format": "shp",
         "record_count": records, "shape_type_code": shape_type,
         "geometry_types": dict(types),
         "geometry": {
@@ -385,6 +513,15 @@ def profile_shp(path: Path, prj_text: str | None = None) -> dict:
             },
             "crs": crs_name or "unspecified",
             "crs_source": "shapefile .prj" if prj_text else "unspecified",
+        },
+        "component_presence": presence,
+        "shx": shx_evidence,
+        "validation_scope": {
+            "header_and_record_bounds": "checked",
+            "shx_index": "checked" if shx_path is not None else "not_present",
+            "topology": "not_validated",
+            "crs": "not_validated",
+            "scientific": "not_performed",
         },
     }
 
@@ -712,7 +849,11 @@ def profile_archive(path: Path, work: Path, root: Path, cap: int, extraction_lim
             metadata = {"name": member.filename, "size_bytes": member.file_size,
                         "compressed_bytes": member.compress_size, "format": suffix[1:] or None}
             if suffix == ".shp":
-                prj_name = archive_names.get(member.filename[:-4].lower() + ".prj")
+                base = member.filename[:-4].lower()
+                prj_name = archive_names.get(base + ".prj")
+                shx_name = archive_names.get(base + ".shx")
+                dbf_name = archive_names.get(base + ".dbf")
+                cpg_name = archive_names.get(base + ".cpg")
                 prj_text = (archive.read(prj_name).decode("latin-1", "replace")
                             if prj_name else None)
                 directory = work / str(index)
@@ -720,9 +861,27 @@ def profile_archive(path: Path, work: Path, root: Path, cap: int, extraction_lim
                 extracted = directory / "data.shp"
                 with archive.open(member) as source, extracted.open("xb") as destination:
                     shutil.copyfileobj(source, destination, length=1024 * 1024)
-                metadata.update(profile_shp(extracted, prj_text))
+                shx_extracted = None
+                try:
+                    if shx_name:
+                        shx_extracted = directory / "data.shx"
+                        with archive.open(shx_name) as source, \
+                                shx_extracted.open("xb") as destination:
+                            shutil.copyfileobj(source, destination, length=1024 * 1024)
+                    metadata.update(profile_shp(
+                        extracted, prj_text, shx_path=shx_extracted,
+                        component_presence={
+                            "shp": True,
+                            "shx": shx_name is not None,
+                            "dbf": dbf_name is not None,
+                            "prj": prj_name is not None,
+                            "cpg": cpg_name is not None,
+                        }))
+                finally:
+                    extracted.unlink(missing_ok=True)
+                    if shx_extracted is not None:
+                        shx_extracted.unlink(missing_ok=True)
                 metadata["name"] = member.filename
-                extracted.unlink()
             elif suffix in {".prj", ".shx", ".cpg"}:
                 metadata["profile_status"] = "shapefile_companion_metadata"
             elif suffix in {".txt", ".pdf", ".xml", ".css"}:
