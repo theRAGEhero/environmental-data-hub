@@ -63,6 +63,7 @@ def catalogue_rows(catalogue: dict[str, Dataset], root: Path) -> list[dict]:
         "catalogue_temporal_coverage": item.temporal_coverage,
         "measured_sampling_year_min": None, "measured_sampling_year_max": None,
         "measured_observation_start": None, "measured_observation_end": None,
+        "measured_spatial_layers": [],
         "measured_spatial_bounds": None,
         "snapshot_count": 0, "profiled_snapshot_count": 0, "partial_profile_count": 0,
     } for dataset_id, item in catalogue.items()}
@@ -89,8 +90,12 @@ def catalogue_rows(catalogue: dict[str, Dataset], root: Path) -> list[dict]:
                     if (value := checks.get(field)) is not None:
                         row[key] = value if row[key] is None else combine(row[key], value)
                 if geometry := file.get("geometry"):
-                    row["measured_spatial_bounds"] = {"crs": geometry["crs"],
-                                                      "bounds": geometry["bounds_native_coordinates"]}
+                    row["measured_spatial_layers"].append({
+                        "snapshot_id": manifest["snapshot_id"],
+                        "member": file["name"],
+                        "crs": geometry["crs"],
+                        "bounds": geometry["bounds_native_coordinates"],
+                    })
             if profile["technical_validation"]["all_files_profiled"]:
                 row["profiled_snapshot_count"] += 1
                 row["profiling_status"] = "profiled"
@@ -98,6 +103,10 @@ def catalogue_rows(catalogue: dict[str, Dataset], root: Path) -> list[dict]:
                 row["partial_profile_count"] += 1
                 if row["profiling_status"] != "profiled":
                     row["profiling_status"] = "partial"
+    for row in rows.values():
+        if len(row["measured_spatial_layers"]) == 1:
+            layer = row["measured_spatial_layers"][0]
+            row["measured_spatial_bounds"] = {"crs": layer["crs"], "bounds": layer["bounds"]}
     return list(rows.values())
 
 
