@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<title>Atlas browser acceptance</title>
+<output id="result">PENDING</output>
+<iframe title="Atlas fixture" width="390" height="700"></iframe>
+<script>
+const frame = document.querySelector("iframe");
+const status = document.querySelector("#result");
+
+function check(condition, name) {
+  if (!condition) throw new Error(name);
+}
+
+frame.addEventListener("load", () => {
+  try {
+    const doc = frame.contentDocument;
+    const q = doc.querySelector("#q");
+    const domain = doc.querySelector("#domain");
+    const results = doc.querySelector("#datasets-body");
+    const table = doc.querySelector(".table-wrap");
+    check(results.rows.length === 6, "six fixture rows");
+    check(doc.querySelectorAll("table a").length === 4, "only valid HTTP links");
+    check(!doc.querySelector("a[href^='javascript:']"), "unsafe link omitted");
+    check(doc.querySelector("#schema-version").textContent === "1", "release metadata");
+    check(doc.querySelector("#summary").getAttribute("role") === "status", "live summary");
+    check(doc.querySelector("label[for='q']") && doc.querySelector("label[for='domain']"), "labelled filters");
+    check(doc.documentElement.scrollWidth <= doc.documentElement.clientWidth, "no page overflow at 390px");
+    check(table.scrollWidth > table.clientWidth, "table overflow contained");
+    domain.value = "aria";
+    domain.dispatchEvent(new Event("change"));
+    check(results.rows.length === 2, "domain filter");
+    q.value = "discordànti";
+    q.dispatchEvent(new Event("input"));
+    check(results.rows.length === 1 && results.textContent.includes("2015") &&
+      results.textContent.includes("2016-01"), "accent-insensitive search and scoped dates");
+    q.value = "nothing-to-show";
+    q.dispatchEvent(new Event("input"));
+    check(!doc.querySelector("#no-results").hidden && !results.rows.length, "empty state");
+    doc.querySelector("#reset-filters").click();
+    check(results.rows.length === 6 && doc.activeElement === q, "reset and keyboard focus");
+    const resources = frame.contentWindow.performance.getEntriesByType("resource");
+    check(resources.every(({name}) => name.startsWith("file:")), "only local resources");
+    status.textContent = "PASS: atlas browser checks";
+  } catch (error) {
+    status.textContent = "FAIL: " + error.message;
+  }
+}, {once: true});
+frame.src = "../../web/atlas/index.html";
+</script>
