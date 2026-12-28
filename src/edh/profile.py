@@ -551,6 +551,8 @@ def profile_xlsx(path: Path, work: Path, disk_budget: int, dataset_id: str,
 
 
 def profile_geojson(path: Path, dataset_id: str, manifest_crs: str | None) -> dict:
+    import math
+
     with path.open(encoding="utf-8-sig") as file:
         document = json.load(file)
     if document.get("type") != "FeatureCollection" or not isinstance(document.get("features"), list):
@@ -559,8 +561,9 @@ def profile_geojson(path: Path, dataset_id: str, manifest_crs: str | None) -> di
     if not features:
         raise ValueError("GeoJSON FeatureCollection has no features")
 
+    count = len(features)
     names: list[str] = []
-    nulls: Counter[str] = Counter()
+    non_null_counts: Counter[str] = Counter()
     distinct: dict[str, set[str]] = {}
     types: dict[str, set[str]] = {}
     frequencies: dict[str, Counter[str]] = {}
@@ -586,18 +589,39 @@ def profile_geojson(path: Path, dataset_id: str, manifest_crs: str | None) -> di
             return "array"
         return "object"
 
+    def finite_number(value) -> bool:
+        if isinstance(value, bool) or not isinstance(value, (int, float)):
+            return False
+        try:
+            return math.isfinite(value)
+        except OverflowError:
+            return False
+
     def update_bounds(value):
         if not isinstance(value, list):
             return
-        if value and all(isinstance(item, (int, float)) for item in value):
-            if 1 <= len(value) <= 3:
+        if value and all(finite_number(item) for item in value):
+            if 2 <= len(value) <= 3:
                 for axis, coordinate in zip(("x", "y", "z"), value):
                     low, high = bounds[axis]
                     bounds[axis] = [coordinate if low is None else min(low, coordinate),
                                     coordinate if high is None else max(high, coordinate)]
             return
+        if any(not isinstance(item, list) for item in value):
+            return
         for item in value:
             update_bounds(item)
+
+    def update_geometry_bounds(geometry):
+        if not isinstance(geometry, dict):
+            return
+        if geometry.get("type") == "GeometryCollection":
+            geometries = geometry.get("geometries")
+            if isinstance(geometries, list):
+                for child in geometries:
+                    update_geometry_bounds(child)
+            return
+        update_bounds(geometry.get("coordinates"))
 
     for feature in features:
         if not isinstance(feature, dict):
@@ -607,23 +631,20 @@ def profile_geojson(path: Path, dataset_id: str, manifest_crs: str | None) -> di
         geometry = feature.get("geometry")
         if isinstance(geometry, dict):
             geometry_types[str(geometry.get("type", "Unknown"))] += 1
-            update_bounds(geometry.get("coordinates"))
+            update_geometry_bounds(geometry)
         else:
             geometry_nulls += 1
         properties = feature.get("properties") or {}
         if not isinstance(properties, dict):
             raise ValueError("GeoJSON feature properties are not an object")
-        for name in properties:
+        for name, value in properties.items():
             if name not in distinct:
                 names.append(name)
                 distinct[name] = set()
                 types[name] = set()
                 frequencies[name] = Counter()
-        for name in names:
-            value = properties.get(name)
-            if value is None:
-                nulls[name] += 1
-            else:
+            if value is not None:
+                non_null_counts[name] += 1
                 encoded = canonical(value)
                 distinct[name].add(encoded)
                 types[name].add(observed(value))
@@ -632,11 +653,12 @@ def profile_geojson(path: Path, dataset_id: str, manifest_crs: str | None) -> di
         rows.add(hashlib.sha256(canonical(
             {"id": feature.get("id"), "geometry": geometry, "properties": properties}).encode()).hexdigest())
 
+    nulls = {name: count - non_null_counts[name] for name in names}
+
     columns = [{
         "name": name, "read_type": "|".join(sorted(types[name] | ({"null"} if nulls[name] else set()))),
         "null_count": nulls[name], "distinct_non_null_count": len(distinct[name]),
     } for name in names]
-    count = len(features)
     checks = {}
     if dataset_id == "ispra-mosaico":
         for role, name in {
