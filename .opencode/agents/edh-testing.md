@@ -1,7 +1,7 @@
 ---
 description: Tests EDH regressions, reproducibility, disclosure and contract acceptance.
 mode: subagent
-model: opencode/deepseek-v4.1-flash-free#low
+model: ollama-cloud/deepseek-v4.1-flash:1214#low
 permissions:
   - {action: subagent, resource: "*", effect: deny}
   - {action: execute, resource: "*", effect: deny}

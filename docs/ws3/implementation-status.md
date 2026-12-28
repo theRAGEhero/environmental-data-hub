@@ -60,11 +60,25 @@ opened directly as a local HTML file, with no server.
 ## Orchestrator handoff
 
 OpenCode 2.4.2 loads [six native roles](../../.opencode/agents/). The five
-implementation roles are pinned to `opencode/deepseek-v4.1-flash-free#low`.
-A `CONTRACT` probe and implementation sessions were verified from assistant
-execution metadata, separately from their self-reports. The reviewer
-definition pins `ollama-cloud/glm-5.3-flash#low`; no GLM or Astra session was
-used here. Astra requires explicit human approval for each targeted review.
+implementation roles now use `ollama-cloud/deepseek-v4.1-flash:1214#low`.
+The [implementation receipt](implementation-receipt.json) records the
+previous OpenCode Free runs; that historical evidence does not establish
+which provider executes subsequent runs. The provider-change check loaded all
+six roles with `opencode debug agents` and ran a read-only `SIGNOFF` check in
+session `ses_d430ee503ffeObRK03D5HwnHHO`. Its assistant execution metadata
+confirmed `ollama-cloud/deepseek-v4.1-flash:1214#low`; OpenCode reported
+approximately USD 0.0022 for the check.
+
+Use DeepSeek with fixture tests and lead review for routine implementation.
+Use the configured `edh-reviewer` (`ollama-cloud/glm-5.3-flash#low`) selectively
+for an independent, read-only review of a specific disputed or consequential
+diff, such as a publication filter, a provenance invariant or a possible
+misleading join. Ordinary refactors and changes with conclusive fixtures do
+not need a second model. Consider `ollama-cloud/glm-5.4` only for a short,
+consequential decision that remains unresolved after targeted checks and
+cheaper review. It is not configured for automatic invocation; using it or
+Astra requires explicit user approval for the specific review. Neither model
+can authorize scientific interpretations, data reuse or publication.
 Agents cannot start children; they received synthetic fixtures, no archive
 access, and disjoint path assignments on the integration worktree. The lead
 stages only reviewed paths and reruns acceptance tests in that worktree.

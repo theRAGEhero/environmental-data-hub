@@ -19,9 +19,11 @@
 - Resume from `docs/ws3/README.md` and `docs/ws3/backlog.yaml`. Use the existing
   package IDs and dependencies. Keep agent definitions project-local.
 - The orchestrator owns assignment, verification, commits and integration.
-  Use the configured DeepSeek Flash agent for implementation. No child
-  delegation, automatic model fallback, publication or production archive
-  changes. Astra is an explicit user-approved escalation only.
+  Use the configured Ollama Cloud DeepSeek Flash agent for implementation.
+  Use GLM 5.3 Flash only for a focused independent review when evidence or
+  routine checks are insufficient. GLM 5.4 and Astra require explicit user
+  approval for a targeted escalation. No child delegation, automatic model
+  fallback, publication or production archive changes.
 - An assignment names the package, objective, paths, input dataset and
   snapshot IDs (or synthetic-only), dependencies, editable paths, constraints,
   outputs, acceptance tests, evidence and worktree. Modify only those paths.
