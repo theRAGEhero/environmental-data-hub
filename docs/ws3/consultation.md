@@ -2,6 +2,21 @@
 
 The original 14 requests and WS2 dossiers remain pending. The [queue](../../decisions/methodology.yaml) also contains separate WS3 proposals for gaps whose scopes were too broad or absent. Technical corrections and metadata views can proceed after their own approvals, without waiting for unrelated science.
 
+Generate the academic handoff directly from the queue. From the repository
+root, write these files to the consolidated workspace, outside Git:
+
+```bash
+mkdir -p ../consultation-export
+python scripts/export_consultation.py --queue decisions/methodology.yaml --format markdown \
+  > ../consultation-export/methodology.md
+python scripts/export_consultation.py --queue decisions/methodology.yaml --format json \
+  > ../consultation-export/methodology.json
+```
+
+The export preserves the queue's original local references and source links.
+When sending a dossier outside the workspace, include any supporting local
+document that is cleared for sharing. Recorded proposals are not approvals.
+
 ## What to send and what to request back
 
 Send one ticket per scoped question, the appropriate WS2 dossier (`expert-review/consultation-dossiers/` at the pinned WS2 commit), release/distribution/member or field locator, minimal safe examples and the blocked UI field. Use publisher clarification first where a version, scope or field code can be documented. Treat inaccessible references as missing evidence and record an alternative source or a reason for deferral. No row-level evidence is sent outside its access policy.
