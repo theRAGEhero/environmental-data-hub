@@ -21,6 +21,7 @@ HTTP_METADATA = ("Content-Type", "Content-Length", "Content-Disposition", "ETag"
 MAGIC = {"zip": b"PK\x03\x04", "xlsx": b"PK\x03\x04", "ods": b"PK\x03\x04", "parquet": b"PAR1",
          "xls": b"\xd0\xcf\x11\xe0", "sqlite": b"SQLite format 3\0", "gpkg": b"SQLite format 3\0"}
 LOGICAL_CONTENT_DIGEST_VERSION = 2
+CSV_DETECTION_BYTES = 64 * 1024
 
 
 def session(delay: float) -> requests.Session:
@@ -163,11 +164,41 @@ def transfer_export(client: requests.Session, pending: Path, expected: dict) -> 
                 "http_post": {"status": response.status_code, **http}}
 
 
+def is_json_response(path: Path, distribution: Distribution) -> bool:
+    """Detect a short, complete JSON body in place of the requested CSV."""
+    with path.open("rb") as file:
+        sample = file.read(CSV_DETECTION_BYTES + 1)
+    if len(sample) > CSV_DETECTION_BYTES:
+        return False
+    try:
+        text = sample.decode("utf-8-sig")
+    except UnicodeDecodeError:
+        text = sample.decode("latin-1")
+    candidates = [text]
+    options = distribution.csv_profile
+    if options and options.skip_rows:
+        lines = text.splitlines(keepends=True)
+        if len(lines) > options.skip_rows:
+            candidates.append("".join(lines[options.skip_rows:]))
+    for candidate in candidates:
+        stripped = candidate.lstrip()
+        if not stripped.startswith(("{", "[")):
+            continue
+        try:
+            json.loads(stripped)
+        except (ValueError, RecursionError):
+            continue
+        return True
+    return False
+
+
 def validate_payload(path: Path, distribution: Distribution) -> None:
     with path.open("rb") as file:
         prefix = file.read(4096)
     if not prefix or re.search(rb"^\s*(?:\xef\xbb\xbf)?\s*<(?:!doctype\s+html|html\b)", prefix, re.I):
         raise ValueError("empty payload or HTML masquerading as data")
+    if distribution.format == "csv" and is_json_response(path, distribution):
+        raise ValueError("payload is a JSON document, not CSV")
     if distribution.format in MAGIC and not prefix.startswith(MAGIC[distribution.format]):
         raise ValueError(f"payload does not match expected {distribution.format} signature")
     if distribution.format in {"json", "geojson"} and prefix.lstrip()[:1] not in {b"{", b"["}:
