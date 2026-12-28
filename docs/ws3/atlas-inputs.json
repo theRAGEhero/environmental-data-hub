@@ -1,0 +1,13 @@
+{
+  "schema_version": 1,
+  "ws1_commit": "98d84eddb6f2394a3be406fc0df9aa1a85c7ad1e",
+  "ws2_commit": "f2c824fc23379c754d70a1116d46fa1ddbb1e283",
+  "files": [
+    {"name": "catalogue.csv", "bytes": 119227, "sha256": "688926dd32a59f9a37d820445cc2e1b15f55f84064d4d173ef2afc6bfef56640"},
+    {"name": "families.csv", "bytes": 15816, "sha256": "9b8bf10976cc858199a291e7761fd2e9c21b0e72666ff4df6e2178c062fb367f"},
+    {"name": "partitions.csv", "bytes": 47298, "sha256": "f38b7dc0e9b355798fe8b4091c7096ad24de44c0b39719508a60955ac3e7029f"},
+    {"name": "snapshot-lock.json", "bytes": 92694, "sha256": "8a6c66938eb48ed6f9b61e5ee0153a815873d9698cc73ab99da145e5cf99c899"},
+    {"name": "temporal-observed.csv", "bytes": 29207, "sha256": "ce0ec60900e554c45ca54764d303cd0fd4a7eab5cacba19cd208b44697bb1bbd"},
+    {"name": "worksheets.csv", "bytes": 496582, "sha256": "bd94b1f79423105972fd3f1988b90409e0fb1af4d50b6b4a593360029b9e9e5a"}
+  ]
+}

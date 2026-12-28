@@ -13,3 +13,19 @@
   interpretations to `decisions/methodology.yaml`. Agents may propose but must
   not approve these decisions. Missing, below-quantification and zero differ.
 - AcquePulite.it is a separate, read-only upstream reference during Phase 1.
+
+## Implementation and delegation
+
+- Resume from `docs/ws3/README.md` and `docs/ws3/backlog.yaml`. Use the existing
+  package IDs and dependencies. Keep agent definitions project-local.
+- The orchestrator owns assignment, verification, commits and integration.
+  Use the configured DeepSeek Flash agent for implementation. No child
+  delegation, automatic model fallback, publication or production archive
+  changes. Astra is an explicit user-approved escalation only.
+- An assignment names the package, objective, paths, input dataset and
+  snapshot IDs (or synthetic-only), dependencies, editable paths, constraints,
+  outputs, acceptance tests, evidence and worktree. Modify only those paths.
+  Do not read or write external worktrees, archives, secrets or operator logs.
+- Return: completed work; files; commands and results; evidence paths;
+  limitations; blockers; escalations; and commit ID or `uncommitted`.
+  The orchestrator reviews the diff and runs acceptance checks before landing it.
