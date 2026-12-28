@@ -23,10 +23,11 @@ extract-to-path operation, and no disk writes. Unknown fields remain null.
 Physical enumeration is independent of historical WS1 profile sidecars. Keep
 the old profiler and CLI behaviour until their migration is tested.
 
-`edh.geometry.geojson_summary(features)` returns deterministic native bounds
-(per axis, excluding non-finite or invalid positions), geometry type counts,
-null geometries and property null counts over the **entire** feature
-population. It traverses nested GeometryCollections. It does not resolve a
+`edh.profile.profile_geojson` returns deterministic native bounds
+(per axis, excluding non-finite or invalid positions), per-feature geometry
+type and null counts, and property null counts over the **entire** feature
+population. Bounds include nested GeometryCollections. Coverage exports
+keep each member's bounds and CRS separate. These checks do not resolve a
 CRS or create a geographic assertion from coordinates. SHP/SHX/DBF validators
 report explicit file shape/length, index offset, record/deletion and CRS
 evidence; do not silently repair or count a DBF and SHP as two objects.

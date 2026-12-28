@@ -1,0 +1,90 @@
+{
+  "schema_version": 1,
+  "branch": "integration/ws2-evidence",
+  "technical_baseline": "56cef756a80c33337e2b1821999f4c070110dc66",
+  "verified_code_commit": "eabac3b",
+  "delegation": {
+    "opencode_version": "2.4.2",
+    "configured_roles": 6,
+    "implementation_model": "opencode/deepseek-v4.1-flash-free#low",
+    "verification": "OpenCode sanitized session export assistant model metadata",
+    "probe_session": "ses_d43a3217affeDf53qwKepLqwQT",
+    "verified_protocol": "dependency walk, scoped implementation, orchestrator acceptance",
+    "reported_cost_for_verified_model_runs_usd": 0,
+    "strategic_model_invoked": false
+  },
+  "checks": [
+    {
+      "id": "pinned_evidence",
+      "status": "passed",
+      "sealed_files_equal_to_git_and_previous_replay": 6,
+      "raw_payload_sizes_match": 83,
+      "raw_manifest_profile_hashes_match": 249,
+      "unexpected_raw_manifests": 0,
+      "mode": "read-only filesystem, isolated network"
+    },
+    {
+      "id": "python_suite",
+      "status": "passed",
+      "passed": 108,
+      "failed": 0,
+      "scope": "current integration worktree, PYTHONPATH=src"
+    },
+    {
+      "id": "atlas_cli",
+      "status": "passed",
+      "byte_identical_builds": 2,
+      "code_input_count": 6,
+      "output_bytes": 1216477,
+      "output_sha256": "6b80f011396bfc4b6cdcd1263bfb75204bd6f9f6307921ca3de7fcece11a68cb",
+      "elapsed_seconds_each": 0.1,
+      "peak_rss_kib": [30808, 30892],
+      "catalogue_entries": 127,
+      "families": 49,
+      "acquired_entries": 81,
+      "snapshots": 83,
+      "members": 177,
+      "worksheet_and_table_entries": 2220,
+      "historical_ws1_selections": 44,
+      "parsed_extent_entries": 131,
+      "visibility": "internal_only",
+      "publication_withheld_for_every_entry": true,
+      "mode": "metadata only, two read-only builds with network isolated"
+    },
+    {
+      "id": "component_inventory",
+      "status": "passed",
+      "workbook_bearing_snapshots": 9,
+      "matching_xlsx_keys": 2219,
+      "matching_ods_keys": 1,
+      "unreadable_workbook_components": 0,
+      "retest_note": "The original in-memory cap excluded the 100,660,443-byte ARPAV PFAS ODS XML member; streamed version matched the pinned inventory."
+    },
+    {
+      "id": "geometry_cli",
+      "status": "passed",
+      "coverage_layers_on_istat": 4,
+      "legacy_merged_bounds": null,
+      "shp_records_by_layer": [5, 20, 110, 7896],
+      "scope": "coverage with isolated metadata output, separate ISTAT snapshot copy for profile; physical component checks, no topology or CRS interpretation"
+    },
+    {
+      "id": "browser_fixture",
+      "status": "passed",
+      "fixture": "tests/browser/atlas.html",
+      "mode": "Chromium headless, isolated network, file-only, 390 px iframe",
+      "scope": "synthetic input, search/filter, focus reset, width, link handling, declared/observed distinction; no screen-reader test"
+    },
+    {
+      "id": "methodology",
+      "status": "passed",
+      "pending": 22,
+      "approved": 0
+    },
+    {
+      "id": "live_acquisition_and_publication",
+      "status": "not_run",
+      "reason": "Synthetic connector tests and isolated reads only; distribution and public field decisions pending."
+    }
+  ]
+}

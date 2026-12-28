@@ -12,4 +12,6 @@
 
 The [WS3 architecture and implementation plan](docs/ws3/README.md) defines the
 review gate, proposed WS2 integration, P0 corrections and four first vertical
-slices. Its [backlog](docs/ws3/backlog.yaml) is pending architecture review.
+slices. Its [backlog](docs/ws3/backlog.yaml) and
+[implementation status](docs/ws3/implementation-status.md) track delivery on
+the dedicated integration branch.

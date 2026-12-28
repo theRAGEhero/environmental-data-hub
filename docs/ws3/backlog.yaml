@@ -1,5 +1,9 @@
 schema_version: 1
-status: proposed_architecture_review_required
+status: implementation_in_progress
+integration_branch: integration/ws2-evidence
+default_package_status: pending
+execution_evidence: implementation-status.md
+execution_receipt: implementation-receipt.json
 dependency_policy: All listed dependencies are required. Independent fixture work may run in parallel after REVIEW; public deployment additionally requires SIGNOFF.
 delivery_order:
   - Architecture sign-off and selective WS2 evidence integration.
@@ -14,6 +18,7 @@ delegation_policy: >
 packages:
   - id: REVIEW
     priority: P0
+    status: accepted_technical_baseline
     owner: architecture lead and reviewers
     delegation: human
     depends_on: []
@@ -24,6 +29,7 @@ packages:
       - No implementation or main integration is authorized by the presence of the plan alone.
   - id: EVIDENCE
     priority: P0
+    status: frozen_metadata_integrated_by_reference
     owner: maintainer and data steward
     delegation: lead
     depends_on: [REVIEW]
@@ -34,6 +40,7 @@ packages:
       - Frozen audit materials can be fetched by content reference and 23 generated files replay or a discrepancy is explicitly explained.
   - id: CONTRACT
     priority: P0
+    status: initial_contract_accepted
     owner: platform lead
     delegation: lead
     depends_on: [REVIEW]
@@ -44,6 +51,7 @@ packages:
       - Unknown rights and unknown completeness cannot validate a release or completeness claim respectively.
   - id: SEAL
     priority: P0
+    status: in_progress
     owner: platform engineer
     delegation: lead
     depends_on: [CONTRACT]
@@ -54,6 +62,7 @@ packages:
       - Reader pinned through interrupted build sees one complete version; forged/partial output never becomes current, prior bytes and failed receipt stay available.
   - id: ACQUISITION
     priority: P0
+    status: in_progress
     owner: WS1 acquisition maintainer
     delegation: lead
     depends_on: [CONTRACT]
@@ -64,6 +73,7 @@ packages:
       - Genuine CSV with JSON content type is accepted; JSON error body or truncated table/archive is rejected/quarantined; ambiguous fetch cannot upgrade historical assurance.
   - id: COMPONENTS
     priority: P0
+    status: inventory_verified_cell_materialization_pending
     owner: structural adapter developer
     delegation: cheap_model
     depends_on: [CONTRACT]
@@ -74,6 +84,7 @@ packages:
       - Listed/selected/processed counts and worksheet lineage are separately reproducible; 2,219 XLSX sheets and 43 historical selections can be reconciled in corpus checks.
   - id: GEOMETRY
     priority: P0
+    status: in_progress
     owner: geospatial developer with steward review
     delegation: cheap_model
     depends_on: [CONTRACT]
@@ -114,6 +125,7 @@ packages:
       - Test withdrawal/rollback with cached release, required attribution, text-safe handling and public process access only to approved output.
   - id: ATLAS
     priority: P1
+    status: internal_catalogue_verified
     owner: data product developer
     delegation: cheap_model
     depends_on: [CONTRACT, SEAL, EVIDENCE, COMPONENTS]
@@ -155,6 +167,7 @@ packages:
       - Exact and case/diacritic search return consistent stable pages and exclude all non-allowlisted fields and unapproved counts.
   - id: UI
     priority: P1
+    status: synthetic_atlas_verified
     owner: frontend developer
     delegation: cheap_model
     depends_on: [CONTRACT]
