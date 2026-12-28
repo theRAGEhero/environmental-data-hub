@@ -7,3 +7,9 @@
    observation, facility, administrative and provenance models.
 3. **Later:** Normalisation and registries; spatial storage and distribution;
    AcquePulite.it consumption; environmental portal; wider expansion.
+
+## WS3 proposal
+
+The [WS3 architecture and implementation plan](docs/ws3/README.md) defines the
+review gate, proposed WS2 integration, P0 corrections and four first vertical
+slices. Its [backlog](docs/ws3/backlog.yaml) is pending architecture review.

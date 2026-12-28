@@ -1,0 +1,225 @@
+schema_version: 1
+status: proposed_architecture_review_required
+dependency_policy: All listed dependencies are required. Independent fixture work may run in parallel after REVIEW; public deployment additionally requires SIGNOFF.
+delivery_order:
+  - Architecture sign-off and selective WS2 evidence integration.
+  - Sealed build contract, P0 controls and internal atlas; acquisition fixes run in parallel.
+  - Cleared public metadata atlas, then source-scoped municipality, station and term profiles as their individual gates close.
+  - New acquisitions and reviewed numeric interpretations are separate follow-on decisions.
+delegation_policy: >
+  A lower-cost coding model gets one cheap_model package, approved contracts, exact fixtures and allowed paths.
+  It returns a small PR, test output and anomalies. It cannot broaden scope, use live sources, modify raw or
+  sealed evidence, approve mappings or permissions, or deploy. A lead reviews every change.
+  Lead and human packages own irreversible operational behaviour, releases, methodology, authority links and rights.
+packages:
+  - id: REVIEW
+    priority: P0
+    owner: architecture lead and reviewers
+    delegation: human
+    depends_on: []
+    scope: Review this package, residual evidence gaps and proposed release boundaries.
+    output: Recorded approval or revision requests for architecture, integration list and first-slice scope.
+    acceptance:
+      - A named reviewer records an explicit decision against the WS3 commit and addresses each P0 release boundary.
+      - No implementation or main integration is authorized by the presence of the plan alone.
+  - id: EVIDENCE
+    priority: P0
+    owner: maintainer and data steward
+    delegation: lead
+    depends_on: [REVIEW]
+    scope: Selectively stage WS2 materials with errata and reviewed disclosure; R01 through R08.
+    output: Evidence-only integration tree and public/repository disclosure assessment.
+    acceptance:
+      - Git file list matches integration.md decisions; raw/archive byte inventory is unchanged, and dated evidence and unresolved assertions are labeled.
+      - Frozen audit materials can be fetched by content reference and 23 generated files replay or a discrepancy is explicitly explained.
+  - id: CONTRACT
+    priority: P0
+    owner: platform lead
+    delegation: lead
+    depends_on: [REVIEW]
+    scope: Freeze the minimum tables, keys, manifest, authority namespaces, compatibility and eligibility state schemas.
+    output: Approved contract fixtures for inputs, profile generations, exceptions, assertions and release outputs.
+    acceptance:
+      - Fixtures distinguish legacy snapshots, an unacquired lead, two attempts for one payload, two scoped matching tokens and conflicting dates.
+      - Unknown rights and unknown completeness cannot validate a release or completeness claim respectively.
+  - id: SEAL
+    priority: P0
+    owner: platform engineer
+    delegation: lead
+    depends_on: [CONTRACT]
+    scope: Implement offline release build, pinned environment, bounded archive reader and atomic outputs; R01, R08.
+    output: Validated input lock, provenance manifests, append-only derived versions and release promotion primitive.
+    acceptance:
+      - Synthetic archive demonstrates duplicate pin rejection, member discrepancy, stale profile and drift in recipe/tool version; first build and identical rerun give matching semantic digests.
+      - Reader pinned through interrupted build sees one complete version; forged/partial output never becomes current, prior bytes and failed receipt stay available.
+  - id: ACQUISITION
+    priority: P0
+    owner: WS1 acquisition maintainer
+    delegation: lead
+    depends_on: [CONTRACT]
+    scope: Implement C1 and C2 for Socrata, bounded EEA, WFS and direct transfers while preserving legacy entry points.
+    output: Versioned fetch evidence with source completeness, validators, safe restart and format/budget outcomes.
+    acceptance:
+      - Local mock HTTP tests cover same-count mutation, bounded/unverified EEA, WFS repeated/missing-page totals, weak/missing validators, stale pending bytes and correct range receipts.
+      - Genuine CSV with JSON content type is accepted; JSON error body or truncated table/archive is rejected/quarantined; ambiguous fetch cannot upgrade historical assurance.
+  - id: COMPONENTS
+    priority: P0
+    owner: structural adapter developer
+    delegation: cheap_model
+    depends_on: [CONTRACT]
+    scope: Build member and sheet inventory for fixture ZIP/XLSX/ODS and emit explicit parsed/skip status (C3).
+    output: Inventory reader and fixtures retaining order, locators, roles, formula/cache and failure reason.
+    acceptance:
+      - Fixtures cover unlisted member, same-name member, blank/index/hidden sheet, ODS secondary table, blank CSV row and repeated cell under budgets.
+      - Listed/selected/processed counts and worksheet lineage are separately reproducible; 2,219 XLSX sheets and 43 historical selections can be reconciled in corpus checks.
+  - id: GEOMETRY
+    priority: P0
+    owner: geospatial developer with steward review
+    delegation: cheap_model
+    depends_on: [CONTRACT]
+    scope: Implement structural shapefile fixture checks and GeoJSON bounds/null accounting (C3); handle CRS and axis per contract.
+    output: Geometry exception and component ledger plus per-layer native bounds.
+    acceptance:
+      - Tests cover truncated SHP, broken SHX offset, DBF deleted record, missing PRJ, late properties, GeometryCollection, two native CRSs and polygon validity.
+      - ISTAT cut retains 7,896 municipal IDs and four invalid geometry exceptions; invalid geometry cannot enter public feature bundle.
+  - id: SCOPE
+    priority: P0
+    owner: steward and authority contacts
+    delegation: human
+    depends_on: [REVIEW]
+    scope: Confirm or explicitly qualify Tuscany, bathing, source date/place roles and duplicate questions (C4).
+    output: Dated assertion/errata package and unresolved IDs with next evidence requests.
+    acceptance:
+      - Correct exact publisher/cadence provenance, retain conflicting bathing labels, and separate activation, reporting, observation and selection.
+      - Puglia/FVG repeats and suspicious dates remain in evidence; no deduplication/correction of source bytes or inference of undocumented field meaning.
+  - id: POLICY
+    priority: P0
+    owner: licensing and privacy stewards
+    delegation: human
+    depends_on: [REVIEW]
+    scope: Produce allowlists by distribution, edition, field, action and intended release (C5).
+    output: Signed decisions with attribution, inherited restrictions, review and expiry; unknown stays unresolved.
+    acceptance:
+      - Clear or withhold metadata separately from aggregates, records, location and downloads for candidate slices.
+      - Terms and denial cases for exact layer/site notice, address/small counts and derivative reuse are reviewable with no queue status inferred from licence metadata.
+  - id: PUBLISH
+    priority: P0
+    owner: service lead
+    delegation: lead
+    depends_on: [CONTRACT, SEAL]
+    scope: Build public projector and policy verifier independent of unreleased science; use signed decisions in deployment.
+    output: Immutable public bundle, safe provenance projection and revocation path.
+    acceptance:
+      - Synthetic rights matrix denies absent, expired, wrong-version and inherited restrictions across body, search, facets, tiles and exports.
+      - Test withdrawal/rollback with cached release, required attribution, text-safe handling and public process access only to approved output.
+  - id: ATLAS
+    priority: P1
+    owner: data product developer
+    delegation: cheap_model
+    depends_on: [CONTRACT, SEAL, EVIDENCE, COMPONENTS]
+    scope: Read sealed WS1/WS2 metadata into typed atlas; project documented versus parsed extent, distinct access/coverage dimensions and scoped relationship metadata.
+    output: Release catalogue views and fixture JSON with provenance, schema and filters.
+    acceptance:
+      - Validate 127 catalogue IDs, 81 acquired, 83 snapshots, 49 acquired families; independently count DBF/SHP without double-counting features.
+      - Fixture separates unacquired, inaccessible, partial-sheet, bounded, unspecified and conflicting states; origin and reporting country cannot stand for sampling country.
+      - Reject relationship projections with absent endpoint pins, implicit eligibility or mixed row/token denominators; preserve untested hypotheses internally.
+  - id: MUNICIPAL
+    priority: P1
+    owner: municipality adapter developer and data steward
+    delegation: cheap_model
+    depends_on: [CONTRACT, SEAL, GEOMETRY, COMPONENTS]
+    scope: Implement two source-specific ISPRA fact layouts and ISTAT context against approved fixture and pin contracts.
+    output: Municipality projection and traceable report on candidates, invalid geometry, referrals and unmatched rows.
+    acceptance:
+      - Reproduce 7,896 land code matches, 7,384 direct waste label suffix matches before actual link approval and the complete 7,897-row waste accounting.
+      - Unit tests isolate an irregular land interval, preserved leading zeros, blocked vintage mismatch and no aggregate value on any referral.
+  - id: STATIONS
+    priority: P1
+    owner: GRINS adapter developer and data steward
+    delegation: cheap_model
+    depends_on: [CONTRACT, SEAL, GEOMETRY]
+    scope: Registry/join within a single GRINS product; generate structural support counts per field, without numeric series.
+    output: Station profile and technical availability view plus private context exceptions.
+    acceptance:
+      - Full cut has 744 unique stations, zero orphaned station-day keys, 2,988,648 unique day keys and 4,017 dates.
+      - Golden fixtures differentiate grid, literal NA, numeric parse and review eligibility, block unapproved geographic/cross-network joins and keep AQ/CL types separate.
+  - id: TERMS
+    priority: P1
+    owner: lexical search developer and data steward
+    delegation: cheap_model
+    depends_on: [CONTRACT, SEAL]
+    scope: Build field-allowlisted term index for the four source contracts in products.md.
+    output: Source-term view with stable releases, exact code search and role/facet support.
+    acceptance:
+      - Coverage fixtures span water, food and air; identical token, invalid CAS syntax, source group, multi-label cell and header hint never merge into scientific identity.
+      - Exact and case/diacritic search return consistent stable pages and exclude all non-allowlisted fields and unapproved counts.
+  - id: UI
+    priority: P1
+    owner: frontend developer
+    delegation: cheap_model
+    depends_on: [CONTRACT]
+    scope: Implement public shells and associated text/map fallbacks against synthetic approved public bundle fixtures.
+    output: Italian-first interface, source drawer and deep links with metadata/profiles/terms states.
+    acceptance:
+      - Keyboard, screen-reader semantics, mobile layout and no-map alternative exercised; zero and all withholding/no-evidence states differ.
+      - One page can render on a public bundle while network access to publisher, raw archive and profiles is absent.
+  - id: PERF
+    priority: P1
+    owner: platform engineer
+    delegation: cheap_model
+    depends_on: [PUBLISH, ATLAS, UI]
+    scope: Benchmark approved metadata, optional service and representative synthetic profile fixtures; reuse against added slices.
+    output: Repeatable local benchmark and recorded environment, commands, bundle/geometry sizes and p95.
+    acceptance:
+      - Separate cold and warm runs with recorded pinned inputs; no acquisition or full-corpus scan at request time.
+      - Assess 500 KiB compressed overview and 300 ms local-service p95 targets where applicable; diagnose exceptions and keep simpler stack unless measurements require change.
+  - id: SIGNOFF
+    priority: P1
+    owner: release owner, steward and legal/privacy reviewer
+    delegation: human
+    depends_on: [SCOPE, POLICY, PUBLISH, ATLAS, UI, PERF]
+    scope: Approve or withhold initial metadata release and confirm no reliance on acquisition completeness or unresolved science.
+    output: First release and reviewed enablement record, or scoped hold with evidence.
+    acceptance:
+      - Any included dataset has approved metadata scope and attribution; smoke-test rendered disclosures, bundle and revocation.
+      - Scientific overlays and unreviewed content never appear even when queried by URL or direct file access.
+  - id: MUNICIPAL-RELEASE
+    priority: P1
+    owner: product lead and stewards
+    delegation: lead
+    depends_on: [SIGNOFF, MUNICIPAL]
+    scope: Review municipality profile scope, rights and approved vintage links.
+    output: Municipality product enablement or reasoned hold.
+    acceptance:
+      - Written acceptance includes corpus balance, false vintage-link tests and a re-run of profile performance and restricted endpoint checks.
+      - Permitted registry/indicator cards are enabled independently; any unresolved waste/geometry detail remains metadata-only or withheld.
+  - id: STATION-RELEASE
+    priority: P1
+    owner: product lead and stewards
+    delegation: lead
+    depends_on: [SIGNOFF, STATIONS]
+    scope: Review registry and technical availability, with or without a permitted point.
+    output: GRINS station product enablement or reasoned hold.
+    acceptance:
+      - Written acceptance includes station-grid balance, false cross-network joins, unavailable counts and a re-run of performance and restricted endpoint checks.
+      - A released profile cannot serve unreviewed day-level series, historic geography or unsupported uncertainty assertions.
+  - id: TERM-RELEASE
+    priority: P1
+    owner: product lead and stewards
+    delegation: lead
+    depends_on: [SIGNOFF, TERMS]
+    scope: Review terms by approved source and field and release a separately versioned lexical index.
+    output: Term discovery enablement or reasoned hold.
+    acceptance:
+      - Written acceptance includes false-identity tests, exact and token pagination, direct URL checks and a re-run of search performance.
+      - An unapproved field and its distinct terms and counts are absent from both listing and download.
+  - id: SCIENCE
+    priority: P2
+    owner: designated specialists and publisher stewards
+    delegation: human
+    depends_on: [REVIEW]
+    scope: Work the methodology queue with exact dictionary, temporal/geographic and scientific review dependencies.
+    output: Independently reviewed rules or evidence requests with accepted tests, no agent approvals.
+    acceptance:
+      - Topic-by-topic rejections and deferrals are recorded as well as approved scopes; absent approval cannot unlock a plot, comparison or download.
+      - A representative future product requires its own field, uncertainty, denominator, applicability and rights tests before eligibility.

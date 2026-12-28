@@ -1,0 +1,115 @@
+{
+  "date": "2026-12-28",
+  "ws1_commit": "98d84eddb6f2394a3be406fc0df9aa1a85c7ad1e",
+  "ws2_commit": "f2c824fc23379c754d70a1116d46fa1ddbb1e283",
+  "environment": {
+    "python": "3.14.4",
+    "duckdb": "1.5.6",
+    "pytest": "9.2.0",
+    "openpyxl": "3.1.5",
+    "pyyaml": "6.0.5",
+    "shapely": "2.2.0"
+  },
+  "checks": [
+    {
+      "check": "WS1 baseline and committed-equivalent WS2 application code: python -m pytest",
+      "outcome": "passed",
+      "passed_each": 23,
+      "scope": "WS1 from the clean WS3 base worktree; WS2 original worktree with pre-existing, report-only path updates."
+    },
+    {
+      "check": "WS3 plan after adding methodology proposals: python -m pytest",
+      "outcome": "passed",
+      "passed": 23,
+      "retry_note": "Initial run saw 22 passes and one registry consistency failure. Added the required visualisation_consequences to the eight new proposal records and reran the complete suite."
+    },
+    {
+      "check": "WS1 operator CLI",
+      "outcome": "passed",
+      "commands": ["list", "export --domain food --format csv", "status", "coverage", "reviews", "storage", "failures", "profile arpa-lazio-radioattivita-acque-potabili-2024"],
+      "scope": "Use python -m edh.cli, PYTHONPATH=src. Catalogue/coverage/reviews used an isolated metadata mirror with archive reads via links. Absolute storage count (2,023,185,871 bytes) and failures were read directly; a single copied Latin-1 snapshot was profiled in an isolated archive."
+    },
+    {
+      "check": "WS3 operator CLI: reviews",
+      "outcome": "passed",
+      "pending": 22,
+      "scope": "The original 14 records are byte-preserved as a prefix and the 8 appended records are pending."
+    },
+    {
+      "check": "Frozen WS2 replay",
+      "outcome": "passed",
+      "replay_from": "Inquinamento-ws2",
+      "commands": [
+        "PYTHONPATH=src .venv/bin/python scripts/ws2/atlas.py --archive ../environmental-data-storage --output ../ws3-review/rebuild --pin reports/atlas/snapshot-lock.json --scratch ../ws3-review/scratch",
+        "PYTHONPATH=src .venv/bin/python scripts/ws2/relations.py --archive ../environmental-data-storage --output ../ws3-review/rebuild --pin reports/atlas/snapshot-lock.json --scratch ../ws3-review/scratch",
+        "PYTHONPATH=src .venv/bin/python scripts/ws2/audit_checks.py --archive ../environmental-data-storage --output ../ws3-review/rebuild/audit-checks.json --pin reports/atlas/snapshot-lock.json --scratch ../ws3-review/scratch"
+      ],
+      "byte_identical_generated_files": 23,
+      "snapshots": 83,
+      "raw_payload_bytes": 2021523026,
+      "publisher_md5_pins": 16,
+      "note": "The 23 regenerated outputs match their WS2 counterparts byte-for-byte, including the recorded baseline and relationship and targeted-check statistics. All 26 atlas files (18 CSV, 7 JSON, 1 YAML) were inspected for parseability; source-probes.json, findings.yaml and verification.json are historical inputs."
+    },
+    {
+      "check": "Independent archive verification after replay",
+      "outcome": "passed",
+      "raw_sizes_verified": 83,
+      "sha256_verified": 249,
+      "scope": "Raw payload, manifest and profile bytes compared to every WS2 lock entry; all local raw manifests accounted for. No archive rewriting or live fetch."
+    },
+    {
+      "check": "Independent aggregation and relationship checks",
+      "outcome": "passed",
+      "waste_2024": {
+        "method": "Count exact source Dato riferito a prefixes in the semicolon CSV after skipping the title row; compare each trimmed code's six-character suffix against the pinned 2026 municipal DBF PRO_COM_T keys. Suffix match is a diagnostic only.",
+        "direct": {"rows": 7762, "suffix_matches": 7384},
+        "referral": {"rows": 114, "suffix_matches": 114},
+        "aggregate": {"rows": 20, "suffix_matches": 20},
+        "footer": {"rows": 1, "suffix_matches": 0}
+      },
+      "grins_geometry": {
+        "method": "Compute covered_by using source station longitude/latitude transformed CRS84 to pinned PRJ CRS always_xy; compare all shapes and only valid shapes.",
+        "invalid_municipalities": 4,
+        "agreements_each": 701,
+        "discrepancies_each": 41,
+        "outside_each": 2
+      },
+      "grins_daily": {
+        "method": "DuckDB all_varchar across pinned daily CSVs; count total rows, DISTINCT (AirQualityStation,time) and distinct date/station values; test finite TRY_CAST of selected tokens without assigning semantic meaning.",
+        "rows_and_distinct_station_day_keys": 2988648,
+        "station_codes": 744,
+        "distinct_date_tokens": 4017,
+        "first_day": "2013-01-01",
+        "last_day": "2023-12-31",
+        "aq_mean_no2_literal_na": 898834,
+        "aq_mean_nh3_literal_na": 2986930,
+        "aq_mean_co_non_finite_or_failed_parse": 2280167
+      }
+    },
+    {
+      "check": "Architecture static comparison",
+      "outcome": "passed",
+      "analyzed_python_files": 12,
+      "parse_errors": 0,
+      "seconds_elapsed": 3.766,
+      "scope": "Archify pinned commit comparison. Tests excluded by adapter role; no external dependency, runtime or boundary verification inferred."
+    },
+    {
+      "check": "Planning package structure and references",
+      "outcome": "passed",
+      "backlog_packages": 21,
+      "packages_for_lower_cost_models": 8,
+      "scope": "Unique backlog IDs, acyclic and complete dependency graph, machine-readable receipt, local document links and headings, catalogue refs for all queue entries, unchanged original entries."
+    },
+    {
+      "check": "Live publisher probes, verify/dry-run and download/resume",
+      "outcome": "skipped",
+      "reason": "Historical WS2 point-in-time probe evidence was reviewed. WS3 did not rerun network checks or download material; HTTP behaviours were exercised by offline fixtures."
+    },
+    {
+      "check": "Production data transformations, publication, scientific or legal approval, main integration",
+      "outcome": "skipped",
+      "reason": "Architecture proposal only. These require their own review and implementation gates."
+    }
+  ]
+}

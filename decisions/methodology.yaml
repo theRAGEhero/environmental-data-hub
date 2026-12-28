@@ -603,3 +603,117 @@ requests:
   - Are repeated rows in the Puglia monthly air-quality endpoint genuine repeated
     records or an API export artifact?
   required_expertise: ARPA Puglia air-quality data management and environmental statistics
+- id: ws3-municipality-vintage-links
+  status: awaiting_human_review
+  category: semantic_interoperability_issue
+  affected_datasets: [istat-limiti-amministrativi-2026-generalizzati, ispra-consumo-suolo-2026-dati-principali, ispra-catasto-rifiuti-urbani-comunale-2024]
+  problem: A code match to the 2026 geography does not identify historical territory support.
+  evidence: ['https://situas.istat.it/', 'docs/ws3/products.md#1-municipality-profile']
+  proposal: Keep boundary validity and indicator period independent; allow scoped context links only when evidenced.
+  alternatives: [Separate dated panels without a join, Link only unchanged codes with an official historical reference]
+  visualisation_consequences: [Label each panel with its source period and approved boundary vintage; withhold historical overlays without a documented link.]
+  questions_for_experts:
+  - Which geographic vintage applies to each ISPRA product and period, and what supported relation should be used for a split or merger?
+  - Provide one positive and one blocked link with authority evidence and valid dates.
+  required_expertise: ISTAT administrative geography and ISPRA territorial statistics
+  disciplines: [geoinformatics, environmental_statistics]
+- id: ws3-municipal-waste-reporting-scope
+  status: awaiting_human_review
+  category: documentary_clarification
+  affected_datasets: [ispra-catasto-rifiuti-urbani-comunale-2024]
+  problem: The 2024 CSV includes direct, aggregate and referral scopes that lexical municipality codes do not distinguish.
+  evidence: ['https://www.catasto-rifiuti.isprambiente.it/get/getDettaglioComunale.csv.php?aa=2024', 'docs/ws3/review.md']
+  proposal: Keep reporting row types separate and expose referrals without attributing aggregate values to a municipality.
+  alternatives: [Describe the entire release as metadata only, Publish approved direct reports with separately labelled aggregate detail]
+  visualisation_consequences: [Show aggregate referrals without copying aggregate totals or percentages into municipal cards.]
+  questions_for_experts:
+  - Define the reporting unit, referral target notation, percent denominator, and missing tokens for the 2024 file.
+  - Supply example direct, referral and aggregate cases, including what should be visible when a current territory code does not match.
+  required_expertise: ISPRA Catasto Rifiuti reporting steward
+  disciplines: [environmental_statistics]
+- id: ws3-grins-variable-support
+  status: awaiting_human_review
+  category: scientific_methodology
+  affected_datasets: [grins-aqclim-2013-2014, grins-aqclim-2015-2016, grins-aqclim-2017-2018, grins-aqclim-2019-2020, grins-aqclim-2021-2022, grins-aqclim-2023]
+  problem: A complete station-day grid is not complete observation or variable support; uncertainty companion data are not archived.
+  evidence: ['https://zenodo.org/records/17605148', 'https://doi.org/10.1038/s41597-026-07712-3', 'docs/ws3/products.md#2-monitoring-station-profile']
+  proposal: Show technical availability separately for source-processed air and climate covariates; withhold numeric series requiring unreviewed interpretation.
+  alternatives: [Registry only, Publish one qualified single-station series after scoped scientific validation]
+  visualisation_consequences:
+  - Separate calendar grid slots from populated and scientifically eligible values; withhold undecided daily series.
+  questions_for_experts:
+  - For a named AQ or CL field, what are units, daily statistic/time convention, non-value lexemes, and flags for modelled or imputed values?
+  - For one literal NA and one populated day, what evidence separates availability from eligibility and what uncertainty is mandatory?
+  required_expertise: GRINS product steward, atmospheric science and statistics
+  disciplines: [atmospheric_science, environmental_statistics]
+- id: ws3-grins-station-territory-context
+  status: awaiting_human_review
+  category: semantic_interoperability_issue
+  affected_datasets: [grins-aqclim-station-registry, grins-aqclim-lau-metadata, istat-limiti-amministrativi-2026-generalizzati]
+  problem: Registry codes and point containment can disagree across vintages; active location history is not established.
+  evidence: ['https://zenodo.org/records/17605148', 'https://situas.istat.it/', 'docs/ws3/review.md']
+  proposal: Preserve registry municipality and geometric candidate as separate claims.
+  alternatives: [Do not link across the two sources, Publish dated context only where documented and spatially checked]
+  visualisation_consequences: [Display the source registry association and spatial candidate separately where permitted.]
+  questions_for_experts:
+  - Which reference date, coordinate accuracy and relocation history apply to the station registry and LAU file?
+  - What evidence justifies displaying a municipality link for a boundary point or an unresolved code/geometry discrepancy?
+  required_expertise: Station registry stewardship and geoinformatics
+  disciplines: [geoinformatics, atmospheric_science]
+- id: ws3-toscana-sensor-publication-scope
+  status: awaiting_human_review
+  category: documentary_clarification
+  affected_datasets: [arpa-toscana-qualita-aria-2025-02, arpa-toscana-qualita-aria-2025-03, arpa-toscana-qualita-aria-2025-04, arpa-toscana-qualita-aria-2025-05, arpa-toscana-qualita-aria-2025-06]
+  problem: The municipal resources have sensor clocks and a modal 15-minute cadence but conflicting descriptions and no established regulated network mapping.
+  evidence: ['https://dati.toscana.it/dataset/df8d334b-1a5d-4daf-b9b9-cb7036087a34', 'docs/ws3/review.md']
+  proposal: Record exact CKAN ownership and distinct parsed/declared scope, with uncertainty preserved.
+  alternatives: [Metadata only, Source-specific sensor record preview after provider and rights confirmation]
+  visualisation_consequences: [Describe municipal sensor data and display the partial period; withhold regional validation claims.]
+  questions_for_experts:
+  - Who published and operated each resource and what measurement statistic, time convention and validation process apply?
+  - Which periods were expected, why is June partial, and which documentation states the exact resource licence?
+  required_expertise: Comune di Monsummano Terme data steward and air-monitoring specialist
+  disciplines: [atmospheric_science, environmental_law]
+- id: ws3-puglia-bathing-assessment-period
+  status: awaiting_human_review
+  category: documentary_clarification
+  affected_datasets: [arpa-puglia-balneazione-classificazione-2024, arpa-puglia-aree-balneazione]
+  problem: The assessment header and resource dictionary say QUALITÀ 2025 despite the 2024 package slug.
+  evidence: ['https://dati.puglia.it/v2/dataset/classificazione-delle-acque-di-balneazione-per-la-stagione-balneare-qualita-2024/risorsa/20b0381b-7356-4fd3-b369-e5a659dd56bb', 'docs/ws3/review.md']
+  proposal: Retain both source claims and withhold a class overlay until the periods and geometry association are documented.
+  alternatives: [Display the class release as metadata, Publish reviewed class and map with a precisely named season]
+  visualisation_consequences: [Display both source labels and withhold the mapped classification until season and geometry vintage are confirmed.]
+  questions_for_experts:
+  - What season, evaluation window, publication date and geometry version apply to this distribution?
+  - For one unmatched class ID, is there an authoritative replacement, omission or scope explanation?
+  required_expertise: Puglia bathing-water reporting and geographic data authority
+  disciplines: [aquatic_ecology, geoinformatics]
+- id: ws3-public-release-disclosure
+  status: awaiting_human_review
+  category: regulatory_interpretation
+  affected_datasets: [istat-limiti-amministrativi-2026-generalizzati, ispra-consumo-suolo-2026-dati-principali, ispra-catasto-rifiuti-urbani-comunale-2024, grins-aqclim-station-registry, arpa-lazio-radioattivita-acque-potabili-2024, arpa-puglia-radon]
+  problem: Source access and catalogue licence claims do not grant publication of every field, location or derived count.
+  evidence: ['docs/ws3/integration.md#p0-correction-contracts', 'docs/ws3/architecture.md']
+  proposal: Require a human decision per distribution, action, field and applicable derivative, with explicit defaults.
+  alternatives: [Only cleared metadata with citations, Add approved profile fields and geometries where release terms allow]
+  visualisation_consequences:
+  - Keep restricted fields out of maps, downloads, search snippets and small-cell facets.
+  questions_for_experts:
+  - Which fields, geometries, summaries and downloadable artifacts can be displayed under exact release terms and conditions?
+  - For samples, addresses or small cells, what retention and public disclosure constraints apply, including effects of search and combined exports?
+  required_expertise: Public-sector data licensing and privacy review
+  disciplines: [environmental_law, geoinformatics]
+- id: ws3-source-term-identity-evidence
+  status: awaiting_human_review
+  category: semantic_interoperability_issue
+  affected_datasets: [efsa-pesticides-it, eea-air-quality-it-2024-01, arpa-fvg-acque-sotterranee, arpa-veneto-fiumi-pesticidi]
+  problem: Shared strings and CAS check digits do not establish concept identity or compatible analytical results.
+  evidence: ['https://www.efsa.europa.eu/en/data/data-standardisation', 'https://dd.eionet.europa.eu/', 'docs/ws3/products.md#4-substance-and-parameter-discovery']
+  proposal: Publish permitted source-scoped lexical entries and leave canonical identity unresolved.
+  alternatives: [Index source terms only, Attach individual approved concept references with dictionary version and scope]
+  visualisation_consequences: [Show source-specific terms and approval state without a shared concentration plot.]
+  questions_for_experts:
+  - Which authority code and edition can substantiate one specific source-term mapping given matrix, fraction and residue/group definition?
+  - Provide a false-positive example involving a same-name or same-CAS candidate, and distinguish identity from result comparability.
+  required_expertise: Environmental analytical chemistry and controlled vocabularies
+  disciplines: [environmental_chemistry, food_toxicology]
