@@ -1,0 +1,291 @@
+{
+  "offline_fixtures": {
+    "csv_validator_accepted_json_message": true,
+    "default_etag_policy_cases": {
+      "changed_weak_to_weak": "accepted_by_default_policy",
+      "missing_get_validator_after_strong_head": "accepted_by_default_policy",
+      "changed_strong_to_weak": "ETag changed between preflight and download"
+    },
+    "shp_with_missing_tail_accepted": true,
+    "geojson_late_field_b_nulls_expected": 1,
+    "geojson_late_field_b_nulls_reported": 0
+  },
+  "measured": {
+    "puglia_water_2024_date_anomalies": [
+      [
+        "02/07/202",
+        "0202-07-02",
+        1
+      ],
+      [
+        "07/05/202",
+        "0202-05-07",
+        1
+      ],
+      [
+        "16/07/1905",
+        "1905-07-16",
+        1
+      ],
+      [
+        "28/10/024",
+        "0024-10-28",
+        4
+      ]
+    ],
+    "arpa-fvg-aria-no2": {
+      "example_fields": [
+        "data_misura",
+        "param_abbrev",
+        "ora_media_oraria_max",
+        "exact_multiplicity"
+      ],
+      "top_multiplicity_examples": [
+        [
+          "2023-09-29T00:00:00.000",
+          "NO2",
+          "16:00",
+          45
+        ],
+        [
+          "2023-09-29T00:00:00.000",
+          "NO2",
+          "17:00",
+          45
+        ],
+        [
+          "2023-09-29T00:00:00.000",
+          "NO2",
+          "18:00",
+          45
+        ]
+      ]
+    },
+    "arpa-puglia-qualita-aria-2023-01": {
+      "example_fields": [
+        "data_di_misurazione",
+        "inquinante_misurato",
+        "exact_multiplicity"
+      ],
+      "top_multiplicity_examples": [
+        [
+          "2023-01-01",
+          "CO",
+          11
+        ],
+        [
+          "2023-01-02",
+          "CO",
+          11
+        ],
+        [
+          "2023-01-03",
+          "CO",
+          11
+        ]
+      ]
+    },
+    "comune-firenze-controlli-rumore-2013": {
+      "member": "Controlli_del_rumore_per_tipo_di_sorgente_controllata_Anno_2013/CSV/controlli-del-rumore-per-tipo-di-sorgente-controllata-anno-2013.csv",
+      "row_labels": [
+        "Valori_assoluti",
+        "Composizione_percentuale"
+      ],
+      "sum_of_numeric_source_category_counts": 79,
+      "embedded_licence_file": true
+    },
+    "comune-firenze-superamenti-rumore-2013": {
+      "member": "Controlli_del_rumore_con_almeno_un_superamento_dei_limiti_per_sorgente_controllata_Anno_2013/CSV/controlli-del-rumore-con-almeno-un-superamento-dei-limiti-per-sorgente-controllata-anno-2013.csv",
+      "row_labels": [
+        "Valori_assoluti",
+        "Incidenza_percentuale_sul_totale_dei_controlli_effettuati"
+      ],
+      "sum_of_numeric_source_category_counts": 76,
+      "embedded_licence_file": true
+    },
+    "puglia_radon": [
+      {
+        "location_kind": "indoor",
+        "reported_count": "1",
+        "reported_mean": "282",
+        "reported_year": "2018"
+      }
+    ]
+  },
+  "spreadsheet_evidence": {
+    "nfr_2024": {
+      "edition_and_period_header": [
+        [
+          "COUNTRY:",
+          "IT",
+          "(as ISO2 code)"
+        ],
+        [
+          "DATE:",
+          "12.02.2026",
+          "(as DD.MM.YYYY)"
+        ],
+        [
+          "YEAR:",
+          2024,
+          "(as YYYY, year of emissions and activity data)"
+        ],
+        [
+          "Version:",
+          "v1.0",
+          "(as v1.0 for the initial submission)"
+        ]
+      ],
+      "pollutant_and_unit_headers": [
+        [
+          null,
+          null,
+          null,
+          null,
+          "NOx\n (as NO2)    ",
+          "NMVOC",
+          "SOx \n(as SO2)",
+          "NH3",
+          "PM2.5",
+          "PM10",
+          "TSP",
+          "BC ",
+          "CO",
+          "Pb",
+          "Cd",
+          "Hg",
+          "As",
+          "Cr",
+          "Cu",
+          "Ni",
+          "Se",
+          "Zn",
+          "PCDD/ PCDF\n(dioxins/ furans)",
+          "PAHs",
+          null,
+          null,
+          null,
+          null,
+          "HCB",
+          "PCBs",
+          null,
+          "Liquid Fuels",
+          "Solid Fuels"
+        ],
+        [
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          "benzo(a) pyrene ",
+          "benzo(b) fluoranthene ",
+          "benzo(k) fluoranthene ",
+          " Indeno (1,2,3-cd) pyrene",
+          "Total 1-4",
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        [
+          "NFR Aggregation for Gridding and LPS (GNFR)",
+          "NFR Code",
+          "Longname",
+          "Notes",
+          "kt ",
+          "kt",
+          "kt ",
+          "kt",
+          "kt",
+          "kt",
+          "kt",
+          "kt",
+          "kt",
+          "t",
+          "t",
+          "t",
+          "t",
+          "t",
+          "t",
+          "t",
+          "t",
+          "t",
+          "g I-TEQ",
+          "t",
+          "t",
+          "t",
+          "t",
+          "t",
+          "kg",
+          "kg",
+          null,
+          "TJ NCV",
+          "TJ NCV"
+        ]
+      ]
+    },
+    "crt_2024": {
+      "member": "Emissioni-GHG-CRT-2026/ITA-CRT-2026-V0.1-2024-20260310-121816_started.xlsx",
+      "sheet": "Table1",
+      "header_tokens": [
+        "TABLE 1 SECTORAL REPORT FOR ENERGY",
+        "2024",
+        "(Sheet 1 of 1)",
+        "ITA-CRT-2026-V0.1",
+        "Italy",
+        "Back to Index",
+        "GREENHOUSE GAS SOURCE AND SINK CATEGORIES",
+        "CO2",
+        "CH4",
+        "N2O",
+        "NOX",
+        "CO",
+        "NMVOC",
+        "SOX        ",
+        "Total GHG emissions (1) "
+      ]
+    },
+    "iss-lago-albano-2018-2019": {
+      "metadata_members": [
+        "COPYRIGHT.txt",
+        "README.txt"
+      ]
+    },
+    "iss-lago-trasimeno-2020": {
+      "metadata_members": [
+        "COPYRIGHT.txt",
+        "README.txt"
+      ]
+    },
+    "pfas": {
+      "example_sum_field": "Somma di 4 PFAS (PFOA PFOS PFNA PFHxS) (ng/L)",
+      "matched_header_fields": 46,
+      "exact_literal_cell_counts": {
+        "< LOQ": 7831,
+        "<10": 24476,
+        "(-)": 366038,
+        "null": 0
+      }
+    }
+  }
+}

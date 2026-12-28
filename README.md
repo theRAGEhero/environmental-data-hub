@@ -57,3 +57,12 @@ inventory and regional matrix can be regenerated with
 `reports/phase1-status.md`, `reports/acquepulite-compatibility.md`,
 `reports/source-inventory.md`, `reports/regional-coverage.md` and
 `reports/socrata-integrity.md`.
+
+## WS2 analytical review
+
+Start with the [independent audit](reports/independent-audit.md) and
+[environmental data atlas](reports/environmental-data-atlas.md) for frozen
+snapshot evidence and reproducible read-only analysis. The
+[interoperability analysis](reports/interoperability-analysis.md) and
+[WS2 roadmap](reports/ws2-roadmap.md) describe the measured joins, proposed
+model and remaining human review gates.

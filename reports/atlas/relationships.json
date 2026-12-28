@@ -1,0 +1,774 @@
+[
+  {
+    "id": "grins-aqclim-lau-metadata--istat",
+    "left": "grins-aqclim-lau-metadata",
+    "right": "istat-limiti-amministrativi-2026-generalizzati",
+    "join_fields": [
+      "PRO_COM_T",
+      "Com DBF.PRO_COM_T"
+    ],
+    "type": "exact_identifier_match_test",
+    "transformations": "Trim and pad one to six numeric characters to six.",
+    "application": "Municipal reference and coverage checks on that boundary vintage.",
+    "limitations": "2026 generalised boundaries compared with independently timed products; mergers and splits need a historical ISTAT crosswalk.",
+    "statistics": {
+      "left_rows": 7896,
+      "right_rows": 7896,
+      "left_missing_keys": 0,
+      "right_missing_keys": 0,
+      "left_distinct_keys": 7896,
+      "right_distinct_keys": 7896,
+      "matched_distinct_keys": 7519,
+      "left_matched_rows": 7519,
+      "right_matched_rows": 7519,
+      "left_distinct_match_fraction": 0.95225431,
+      "right_distinct_match_fraction": 0.95225431,
+      "left_row_match_fraction_including_missing": 0.95225431,
+      "right_row_match_fraction_including_missing": 0.95225431,
+      "max_left_rows_per_matched_key": 1,
+      "max_right_rows_per_matched_key": 1,
+      "joined_row_pairs": 7519,
+      "observed_cardinality": "1:1"
+    }
+  },
+  {
+    "id": "grins-aqclim-station-registry--istat",
+    "left": "grins-aqclim-station-registry",
+    "right": "istat-limiti-amministrativi-2026-generalizzati",
+    "join_fields": [
+      "PRO_COM_T",
+      "Com DBF.PRO_COM_T"
+    ],
+    "type": "exact_identifier_match_test",
+    "transformations": "Trim and pad one to six numeric characters to six.",
+    "application": "Municipal reference and coverage checks on that boundary vintage.",
+    "limitations": "2026 generalised boundaries compared with independently timed products; mergers and splits need a historical ISTAT crosswalk.",
+    "statistics": {
+      "left_rows": 744,
+      "right_rows": 7896,
+      "left_missing_keys": 0,
+      "right_missing_keys": 0,
+      "left_distinct_keys": 470,
+      "right_distinct_keys": 7896,
+      "matched_distinct_keys": 445,
+      "left_matched_rows": 703,
+      "right_matched_rows": 445,
+      "left_distinct_match_fraction": 0.94680851,
+      "right_distinct_match_fraction": 0.05635765,
+      "left_row_match_fraction_including_missing": 0.94489247,
+      "right_row_match_fraction_including_missing": 0.05635765,
+      "max_left_rows_per_matched_key": 13,
+      "max_right_rows_per_matched_key": 1,
+      "joined_row_pairs": 703,
+      "observed_cardinality": "N:1"
+    }
+  },
+  {
+    "id": "ispra-mosaico--istat",
+    "left": "ispra-mosaico",
+    "right": "istat-limiti-amministrativi-2026-generalizzati",
+    "join_fields": [
+      "Codice_Comune_Principale",
+      "Com DBF.PRO_COM_T"
+    ],
+    "type": "exact_identifier_match_test",
+    "transformations": "Trim and pad; primary municipality only; no spatial inference.",
+    "application": "Municipal reference and coverage checks on that boundary vintage.",
+    "limitations": "2026 generalised boundaries compared with independently timed products; mergers and splits need a historical ISTAT crosswalk.",
+    "statistics": {
+      "left_rows": 17545,
+      "right_rows": 7896,
+      "left_missing_keys": 0,
+      "right_missing_keys": 0,
+      "left_distinct_keys": 3587,
+      "right_distinct_keys": 7896,
+      "matched_distinct_keys": 3585,
+      "left_matched_rows": 17543,
+      "right_matched_rows": 3585,
+      "left_distinct_match_fraction": 0.99944243,
+      "right_distinct_match_fraction": 0.45402736,
+      "left_row_match_fraction_including_missing": 0.99988601,
+      "right_row_match_fraction_including_missing": 0.45402736,
+      "max_left_rows_per_matched_key": 1658,
+      "max_right_rows_per_matched_key": 1,
+      "joined_row_pairs": 17543,
+      "observed_cardinality": "N:1"
+    }
+  },
+  {
+    "id": "ispra-catasto-rifiuti-urbani-comunale-2024--istat",
+    "left": "ispra-catasto-rifiuti-urbani-comunale-2024",
+    "right": "istat-limiti-amministrativi-2026-generalizzati",
+    "join_fields": [
+      "IstatComune",
+      "Com DBF.PRO_COM_T"
+    ],
+    "type": "exact_identifier_match_test",
+    "transformations": "Trim whitespace; test region-prefix-plus-six municipal characters; exclude aggregate totals and note rows.",
+    "application": "Municipal reference and coverage checks on that boundary vintage.",
+    "limitations": "2026 generalised boundaries compared with independently timed products; mergers and splits need a historical ISTAT crosswalk.",
+    "statistics": {
+      "left_rows": 7897,
+      "right_rows": 7896,
+      "left_missing_keys": 21,
+      "right_missing_keys": 0,
+      "left_distinct_keys": 7876,
+      "right_distinct_keys": 7896,
+      "matched_distinct_keys": 7498,
+      "left_matched_rows": 7498,
+      "right_matched_rows": 7498,
+      "left_distinct_match_fraction": 0.95200609,
+      "right_distinct_match_fraction": 0.94959473,
+      "left_row_match_fraction_including_missing": 0.94947448,
+      "right_row_match_fraction_including_missing": 0.94959473,
+      "max_left_rows_per_matched_key": 1,
+      "max_right_rows_per_matched_key": 1,
+      "joined_row_pairs": 7498,
+      "observed_cardinality": "1:1"
+    }
+  },
+  {
+    "id": "ispra-consumo-suolo-2026-dati-principali--istat",
+    "left": "ispra-consumo-suolo-2026-dati-principali",
+    "right": "istat-limiti-amministrativi-2026-generalizzati",
+    "join_fields": [
+      "Comuni_2006_2025.PRO_COM",
+      "Com DBF.PRO_COM_T"
+    ],
+    "type": "exact_identifier_match_test",
+    "transformations": "Extract municipality sheet; preserve raw IDs and left-pad.",
+    "application": "Municipal reference and coverage checks on that boundary vintage.",
+    "limitations": "2026 generalised boundaries compared with independently timed products; mergers and splits need a historical ISTAT crosswalk.",
+    "statistics": {
+      "left_rows": 7896,
+      "right_rows": 7896,
+      "left_missing_keys": 0,
+      "right_missing_keys": 0,
+      "left_distinct_keys": 7896,
+      "right_distinct_keys": 7896,
+      "matched_distinct_keys": 7896,
+      "left_matched_rows": 7896,
+      "right_matched_rows": 7896,
+      "left_distinct_match_fraction": 1.0,
+      "right_distinct_match_fraction": 1.0,
+      "left_row_match_fraction_including_missing": 1.0,
+      "right_row_match_fraction_including_missing": 1.0,
+      "max_left_rows_per_matched_key": 1,
+      "max_right_rows_per_matched_key": 1,
+      "joined_row_pairs": 7896,
+      "observed_cardinality": "1:1"
+    }
+  },
+  {
+    "id": "grins-station-point--istat-polygon",
+    "left": "grins-aqclim-station-registry",
+    "right": "istat-limiti-amministrativi-2026-generalizzati",
+    "join_fields": [
+      "Longitude, Latitude",
+      "municipal geometry"
+    ],
+    "type": "spatial_relationship",
+    "transformations": "Transform CRS84 longitude/latitude to .prj CRS (always_xy); Shapely covered_by; report zero/many hits.",
+    "application": "Review geometric plausibility of the reported municipal reference.",
+    "limitations": "2026 generalised boundaries compared with independently timed products; mergers and splits need a historical ISTAT crosswalk. Generalisation and coordinate accuracy affect edge points; spatial membership is not exposure.",
+    "statistics": {
+      "records": 744,
+      "missing_coordinate": 0,
+      "one_polygon": 742,
+      "no_polygon": 2,
+      "multiple_polygons": 0,
+      "best_unique_same_as_registry": 701,
+      "best_unique_differs_from_registry": 41,
+      "one_polygon_fraction": 0.99731183
+    }
+  },
+  {
+    "id": "grins-aqclim-2013-2014--registry",
+    "left": "grins-aqclim-2013-2014",
+    "right": "grins-aqclim-station-registry",
+    "join_fields": [
+      "AirQualityStation",
+      "AirQualityStation"
+    ],
+    "type": "verified_same_product_identifier",
+    "transformations": "Exact source station ID. Left weighted by raw station-day rows.",
+    "application": "Station metadata and trends in the derived product.",
+    "limitations": "Release is 2013–2023. Registry positions and types may change; verify station validity periods.",
+    "statistics": {
+      "left_rows": 543120,
+      "right_rows": 744,
+      "left_missing_keys": 0,
+      "right_missing_keys": 0,
+      "left_distinct_keys": 744,
+      "right_distinct_keys": 744,
+      "matched_distinct_keys": 744,
+      "left_matched_rows": 543120,
+      "right_matched_rows": 744,
+      "left_distinct_match_fraction": 1.0,
+      "right_distinct_match_fraction": 1.0,
+      "left_row_match_fraction_including_missing": 1.0,
+      "right_row_match_fraction_including_missing": 1.0,
+      "max_left_rows_per_matched_key": 730,
+      "max_right_rows_per_matched_key": 1,
+      "joined_row_pairs": 543120,
+      "observed_cardinality": "N:1"
+    }
+  },
+  {
+    "id": "grins-aqclim-2015-2016--registry",
+    "left": "grins-aqclim-2015-2016",
+    "right": "grins-aqclim-station-registry",
+    "join_fields": [
+      "AirQualityStation",
+      "AirQualityStation"
+    ],
+    "type": "verified_same_product_identifier",
+    "transformations": "Exact source station ID. Left weighted by raw station-day rows.",
+    "application": "Station metadata and trends in the derived product.",
+    "limitations": "Release is 2013–2023. Registry positions and types may change; verify station validity periods.",
+    "statistics": {
+      "left_rows": 543864,
+      "right_rows": 744,
+      "left_missing_keys": 0,
+      "right_missing_keys": 0,
+      "left_distinct_keys": 744,
+      "right_distinct_keys": 744,
+      "matched_distinct_keys": 744,
+      "left_matched_rows": 543864,
+      "right_matched_rows": 744,
+      "left_distinct_match_fraction": 1.0,
+      "right_distinct_match_fraction": 1.0,
+      "left_row_match_fraction_including_missing": 1.0,
+      "right_row_match_fraction_including_missing": 1.0,
+      "max_left_rows_per_matched_key": 731,
+      "max_right_rows_per_matched_key": 1,
+      "joined_row_pairs": 543864,
+      "observed_cardinality": "N:1"
+    }
+  },
+  {
+    "id": "grins-aqclim-2017-2018--registry",
+    "left": "grins-aqclim-2017-2018",
+    "right": "grins-aqclim-station-registry",
+    "join_fields": [
+      "AirQualityStation",
+      "AirQualityStation"
+    ],
+    "type": "verified_same_product_identifier",
+    "transformations": "Exact source station ID. Left weighted by raw station-day rows.",
+    "application": "Station metadata and trends in the derived product.",
+    "limitations": "Release is 2013–2023. Registry positions and types may change; verify station validity periods.",
+    "statistics": {
+      "left_rows": 543120,
+      "right_rows": 744,
+      "left_missing_keys": 0,
+      "right_missing_keys": 0,
+      "left_distinct_keys": 744,
+      "right_distinct_keys": 744,
+      "matched_distinct_keys": 744,
+      "left_matched_rows": 543120,
+      "right_matched_rows": 744,
+      "left_distinct_match_fraction": 1.0,
+      "right_distinct_match_fraction": 1.0,
+      "left_row_match_fraction_including_missing": 1.0,
+      "right_row_match_fraction_including_missing": 1.0,
+      "max_left_rows_per_matched_key": 730,
+      "max_right_rows_per_matched_key": 1,
+      "joined_row_pairs": 543120,
+      "observed_cardinality": "N:1"
+    }
+  },
+  {
+    "id": "grins-aqclim-2019-2020--registry",
+    "left": "grins-aqclim-2019-2020",
+    "right": "grins-aqclim-station-registry",
+    "join_fields": [
+      "AirQualityStation",
+      "AirQualityStation"
+    ],
+    "type": "verified_same_product_identifier",
+    "transformations": "Exact source station ID. Left weighted by raw station-day rows.",
+    "application": "Station metadata and trends in the derived product.",
+    "limitations": "Release is 2013–2023. Registry positions and types may change; verify station validity periods.",
+    "statistics": {
+      "left_rows": 543864,
+      "right_rows": 744,
+      "left_missing_keys": 0,
+      "right_missing_keys": 0,
+      "left_distinct_keys": 744,
+      "right_distinct_keys": 744,
+      "matched_distinct_keys": 744,
+      "left_matched_rows": 543864,
+      "right_matched_rows": 744,
+      "left_distinct_match_fraction": 1.0,
+      "right_distinct_match_fraction": 1.0,
+      "left_row_match_fraction_including_missing": 1.0,
+      "right_row_match_fraction_including_missing": 1.0,
+      "max_left_rows_per_matched_key": 731,
+      "max_right_rows_per_matched_key": 1,
+      "joined_row_pairs": 543864,
+      "observed_cardinality": "N:1"
+    }
+  },
+  {
+    "id": "grins-aqclim-2021-2022--registry",
+    "left": "grins-aqclim-2021-2022",
+    "right": "grins-aqclim-station-registry",
+    "join_fields": [
+      "AirQualityStation",
+      "AirQualityStation"
+    ],
+    "type": "verified_same_product_identifier",
+    "transformations": "Exact source station ID. Left weighted by raw station-day rows.",
+    "application": "Station metadata and trends in the derived product.",
+    "limitations": "Release is 2013–2023. Registry positions and types may change; verify station validity periods.",
+    "statistics": {
+      "left_rows": 543120,
+      "right_rows": 744,
+      "left_missing_keys": 0,
+      "right_missing_keys": 0,
+      "left_distinct_keys": 744,
+      "right_distinct_keys": 744,
+      "matched_distinct_keys": 744,
+      "left_matched_rows": 543120,
+      "right_matched_rows": 744,
+      "left_distinct_match_fraction": 1.0,
+      "right_distinct_match_fraction": 1.0,
+      "left_row_match_fraction_including_missing": 1.0,
+      "right_row_match_fraction_including_missing": 1.0,
+      "max_left_rows_per_matched_key": 730,
+      "max_right_rows_per_matched_key": 1,
+      "joined_row_pairs": 543120,
+      "observed_cardinality": "N:1"
+    }
+  },
+  {
+    "id": "grins-aqclim-2023--registry",
+    "left": "grins-aqclim-2023",
+    "right": "grins-aqclim-station-registry",
+    "join_fields": [
+      "AirQualityStation",
+      "AirQualityStation"
+    ],
+    "type": "verified_same_product_identifier",
+    "transformations": "Exact source station ID. Left weighted by raw station-day rows.",
+    "application": "Station metadata and trends in the derived product.",
+    "limitations": "Release is 2013–2023. Registry positions and types may change; verify station validity periods.",
+    "statistics": {
+      "left_rows": 271560,
+      "right_rows": 744,
+      "left_missing_keys": 0,
+      "right_missing_keys": 0,
+      "left_distinct_keys": 744,
+      "right_distinct_keys": 744,
+      "matched_distinct_keys": 744,
+      "left_matched_rows": 271560,
+      "right_matched_rows": 744,
+      "left_distinct_match_fraction": 1.0,
+      "right_distinct_match_fraction": 1.0,
+      "left_row_match_fraction_including_missing": 1.0,
+      "right_row_match_fraction_including_missing": 1.0,
+      "max_left_rows_per_matched_key": 365,
+      "max_right_rows_per_matched_key": 1,
+      "joined_row_pairs": 271560,
+      "observed_cardinality": "N:1"
+    }
+  },
+  {
+    "id": "eea-sampling-point--grins-station",
+    "left": "eea-air-quality-it-2024-01",
+    "right": "grins-aqclim-station-registry",
+    "join_fields": [
+      "Samplingpoint",
+      "AirQualityStation"
+    ],
+    "type": "unverified_identifier_hypothesis",
+    "transformations": "Exact string, no suffix stripping.",
+    "application": "Test station reference before any sampled-point-to-station linkage.",
+    "limitations": "Sampling points may be pollutant-/instrument-specific and 2024 is outside GRINS data. A code substring is not an authoritative crosswalk.",
+    "statistics": {
+      "left_rows": 1821,
+      "right_rows": 744,
+      "left_missing_keys": 0,
+      "right_missing_keys": 0,
+      "left_distinct_keys": 1821,
+      "right_distinct_keys": 744,
+      "matched_distinct_keys": 0,
+      "left_matched_rows": 0,
+      "right_matched_rows": 0,
+      "left_distinct_match_fraction": 0.0,
+      "right_distinct_match_fraction": 0.0,
+      "left_row_match_fraction_including_missing": 0.0,
+      "right_row_match_fraction_including_missing": 0.0,
+      "max_left_rows_per_matched_key": 0,
+      "max_right_rows_per_matched_key": 0,
+      "joined_row_pairs": 0,
+      "observed_cardinality": "none"
+    }
+  },
+  {
+    "id": "eea-pilot--national-observation",
+    "left": "eea-air-quality",
+    "right": "eea-air-quality-it-2024-01",
+    "join_fields": [
+      "Samplingpoint, Pollutant, Start, End, AggType",
+      "Samplingpoint, Pollutant, Start, End, AggType"
+    ],
+    "type": "verified_same_product_identifier",
+    "transformations": "Exact composite scalar key; right restricted to pilot keys for value/flag comparison.",
+    "application": "Use as overlap check; prevent double-counting across selections.",
+    "limitations": "One restricted January 2024 overlap. Right-side rates describe the restricted reference set.",
+    "statistics": {
+      "left_rows": 312,
+      "right_rows": 312,
+      "left_missing_keys": 0,
+      "right_missing_keys": 0,
+      "left_distinct_keys": 312,
+      "right_distinct_keys": 312,
+      "matched_distinct_keys": 312,
+      "left_matched_rows": 312,
+      "right_matched_rows": 312,
+      "left_distinct_match_fraction": 1.0,
+      "right_distinct_match_fraction": 1.0,
+      "left_row_match_fraction_including_missing": 1.0,
+      "right_row_match_fraction_including_missing": 1.0,
+      "max_left_rows_per_matched_key": 1,
+      "max_right_rows_per_matched_key": 1,
+      "joined_row_pairs": 312,
+      "observed_cardinality": "1:1",
+      "pilot_rows_equal_on_key_value_unit_flags": 312
+    }
+  },
+  {
+    "id": "puglia-bathing-area--classification",
+    "left": "arpa-puglia-balneazione-classificazione-2024",
+    "right": "arpa-puglia-aree-balneazione",
+    "join_fields": [
+      "ID_AREA_BALNEAZIONE",
+      "id_area"
+    ],
+    "type": "exact_identifier_match_test",
+    "transformations": "Exact trimmed string; blank remains null.",
+    "application": "Audit missing/retired area IDs before a class map.",
+    "limitations": "Geometry and assessment releases differ; assessment header says QUALITÀ 2025, slug says 2024; duplicated rows can multiply features.",
+    "statistics": {
+      "left_rows": 999,
+      "right_rows": 675,
+      "left_missing_keys": 323,
+      "right_missing_keys": 0,
+      "left_distinct_keys": 676,
+      "right_distinct_keys": 675,
+      "matched_distinct_keys": 674,
+      "left_matched_rows": 674,
+      "right_matched_rows": 674,
+      "left_distinct_match_fraction": 0.99704142,
+      "right_distinct_match_fraction": 0.99851852,
+      "left_row_match_fraction_including_missing": 0.67467467,
+      "right_row_match_fraction_including_missing": 0.99851852,
+      "max_left_rows_per_matched_key": 1,
+      "max_right_rows_per_matched_key": 1,
+      "joined_row_pairs": 674,
+      "observed_cardinality": "1:1"
+    }
+  },
+  {
+    "id": "veneto-river-body",
+    "left": "arpa-veneto-fiumi-pesticidi",
+    "right": "arpa-veneto-limeco",
+    "join_fields": [
+      [
+        "Codice corpo idrico"
+      ],
+      [
+        "Codice del corpo idrico"
+      ]
+    ],
+    "type": "exact_identifier_match_test",
+    "transformations": "Trim each lexical key; exclude blank padding from the left analysis population.",
+    "application": "Water body reference",
+    "limitations": "Shared identifiers do not equate pesticide sample rows with LIMeco annual summaries. Confirm scope and code changes.",
+    "statistics": {
+      "left_rows": 16902,
+      "right_rows": 5111,
+      "left_missing_keys": 0,
+      "right_missing_keys": 0,
+      "left_distinct_keys": 339,
+      "right_distinct_keys": 520,
+      "matched_distinct_keys": 338,
+      "left_matched_rows": 16893,
+      "right_matched_rows": 4195,
+      "left_distinct_match_fraction": 0.99705015,
+      "right_distinct_match_fraction": 0.65,
+      "left_row_match_fraction_including_missing": 0.99946752,
+      "right_row_match_fraction_including_missing": 0.82077871,
+      "max_left_rows_per_matched_key": 761,
+      "max_right_rows_per_matched_key": 55,
+      "joined_row_pairs": 310041,
+      "observed_cardinality": "N:M"
+    }
+  },
+  {
+    "id": "veneto-site-year",
+    "left": "arpa-veneto-fiumi-pesticidi",
+    "right": "arpa-veneto-limeco",
+    "join_fields": [
+      [
+        "CODICE DELLA STAZIONE",
+        "Anno"
+      ],
+      [
+        "Codice del sito",
+        "Anno"
+      ]
+    ],
+    "type": "exact_identifier_match_test",
+    "transformations": "Trim each lexical key; exclude blank padding from the left analysis population.",
+    "application": "Site × year coverage check",
+    "limitations": "Shared identifiers do not equate pesticide sample rows with LIMeco annual summaries. Confirm scope and code changes.",
+    "statistics": {
+      "left_rows": 16902,
+      "right_rows": 5111,
+      "left_missing_keys": 0,
+      "right_missing_keys": 0,
+      "left_distinct_keys": 3454,
+      "right_distinct_keys": 5111,
+      "matched_distinct_keys": 3388,
+      "left_matched_rows": 16489,
+      "right_matched_rows": 3388,
+      "left_distinct_match_fraction": 0.98089172,
+      "right_distinct_match_fraction": 0.66288398,
+      "left_row_match_fraction_including_missing": 0.97556502,
+      "right_row_match_fraction_including_missing": 0.66288398,
+      "max_left_rows_per_matched_key": 17,
+      "max_right_rows_per_matched_key": 1,
+      "joined_row_pairs": 16489,
+      "observed_cardinality": "N:1"
+    }
+  },
+  {
+    "id": "fvg-groundwater--arpa-fvg-acque-superficiali-interne-cas",
+    "left": "arpa-fvg-acque-sotterranee",
+    "right": "arpa-fvg-acque-superficiali-interne",
+    "join_fields": [
+      "cas",
+      "cas"
+    ],
+    "type": "lexical_vocabulary_match",
+    "transformations": "Compare distinct trimmed CAS display strings passing syntax and check digit.",
+    "application": "Vocabulary crosswalk triage only.",
+    "limitations": "Matrices and methods differ; exact tokens do not confirm analyte identity, substance form, unit equivalence or comparable results.",
+    "statistics": {
+      "left_rows": 356,
+      "right_rows": 328,
+      "left_missing_keys": 0,
+      "right_missing_keys": 0,
+      "left_distinct_keys": 356,
+      "right_distinct_keys": 328,
+      "matched_distinct_keys": 298,
+      "left_matched_rows": 298,
+      "right_matched_rows": 298,
+      "left_distinct_match_fraction": 0.83707865,
+      "right_distinct_match_fraction": 0.90853659,
+      "left_row_match_fraction_including_missing": 0.83707865,
+      "right_row_match_fraction_including_missing": 0.90853659,
+      "max_left_rows_per_matched_key": 1,
+      "max_right_rows_per_matched_key": 1,
+      "joined_row_pairs": 298,
+      "observed_cardinality": "1:1"
+    }
+  },
+  {
+    "id": "fvg-groundwater--arpa-lombardia-acque-superficiali-cas",
+    "left": "arpa-fvg-acque-sotterranee",
+    "right": "arpa-lombardia-acque-superficiali",
+    "join_fields": [
+      "cas",
+      "cas"
+    ],
+    "type": "lexical_vocabulary_match",
+    "transformations": "Compare distinct trimmed CAS display strings passing syntax and check digit.",
+    "application": "Vocabulary crosswalk triage only.",
+    "limitations": "Matrices and methods differ; exact tokens do not confirm analyte identity, substance form, unit equivalence or comparable results.",
+    "statistics": {
+      "left_rows": 356,
+      "right_rows": 244,
+      "left_missing_keys": 0,
+      "right_missing_keys": 0,
+      "left_distinct_keys": 356,
+      "right_distinct_keys": 244,
+      "matched_distinct_keys": 172,
+      "left_matched_rows": 172,
+      "right_matched_rows": 172,
+      "left_distinct_match_fraction": 0.48314607,
+      "right_distinct_match_fraction": 0.70491803,
+      "left_row_match_fraction_including_missing": 0.48314607,
+      "right_row_match_fraction_including_missing": 0.70491803,
+      "max_left_rows_per_matched_key": 1,
+      "max_right_rows_per_matched_key": 1,
+      "joined_row_pairs": 172,
+      "observed_cardinality": "1:1"
+    }
+  },
+  {
+    "id": "fvg-groundwater--arpa-lombardia-acque-superficiali-unit",
+    "left": "arpa-fvg-acque-sotterranee",
+    "right": "arpa-lombardia-acque-superficiali",
+    "join_fields": [
+      "um",
+      "um"
+    ],
+    "type": "lexical_vocabulary_match",
+    "transformations": "Compare distinct exact trimmed unit labels, case and scale preserved.",
+    "application": "Vocabulary crosswalk triage only.",
+    "limitations": "Matrices and methods differ; exact tokens do not confirm analyte identity, substance form, unit equivalence or comparable results.",
+    "statistics": {
+      "left_rows": 22,
+      "right_rows": 26,
+      "left_missing_keys": 0,
+      "right_missing_keys": 0,
+      "left_distinct_keys": 22,
+      "right_distinct_keys": 26,
+      "matched_distinct_keys": 7,
+      "left_matched_rows": 7,
+      "right_matched_rows": 7,
+      "left_distinct_match_fraction": 0.31818182,
+      "right_distinct_match_fraction": 0.26923077,
+      "left_row_match_fraction_including_missing": 0.31818182,
+      "right_row_match_fraction_including_missing": 0.26923077,
+      "max_left_rows_per_matched_key": 1,
+      "max_right_rows_per_matched_key": 1,
+      "joined_row_pairs": 7,
+      "observed_cardinality": "1:1"
+    }
+  },
+  {
+    "id": "efsa-2020-release--2020-revision",
+    "left": "efsa-chemical-contaminants-it-2020-rev",
+    "right": "efsa-chemical-contaminants-it-2020",
+    "join_fields": [
+      "resId_A",
+      "resId_A"
+    ],
+    "type": "exact_identifier_match_test",
+    "transformations": "Exact unmodified result ID.",
+    "application": "Check whether revision can be unioned or supersedes population.",
+    "limitations": "Even full or zero lexical overlap cannot establish publisher replacement semantics. Preserve both publications.",
+    "statistics": {
+      "left_rows": 103,
+      "right_rows": 17558,
+      "left_missing_keys": 0,
+      "right_missing_keys": 0,
+      "left_distinct_keys": 103,
+      "right_distinct_keys": 17558,
+      "matched_distinct_keys": 103,
+      "left_matched_rows": 103,
+      "right_matched_rows": 103,
+      "left_distinct_match_fraction": 1.0,
+      "right_distinct_match_fraction": 0.00586627,
+      "left_row_match_fraction_including_missing": 1.0,
+      "right_row_match_fraction_including_missing": 0.00586627,
+      "max_left_rows_per_matched_key": 1,
+      "max_right_rows_per_matched_key": 1,
+      "joined_row_pairs": 103,
+      "observed_cardinality": "1:1"
+    }
+  },
+  {
+    "id": "lazio-air--eea-registry",
+    "left": "arpa-lazio-rete-monitoraggio-aria-2024",
+    "right": "eea-air-quality-it-2024-01",
+    "join_fields": [
+      "Codice stazione",
+      "Samplingpoint"
+    ],
+    "type": "unverified_identifier_hypothesis",
+    "transformations": "Obtain EEA e-reporting sampling-point/station metadata and network validity aliases.",
+    "application": "Reviewed station drilldown.",
+    "limitations": "Station vs sampling point are different entities; the E1a extract has no corresponding coordinate table.",
+    "statistics": null
+  },
+  {
+    "id": "lazio-wfd--wise",
+    "left": "arpa-lazio-fiumi-2021-2023",
+    "right": "wise-wfd",
+    "join_fields": [
+      "Codice Europeo Corpo Idrico",
+      "EU water-body identifier"
+    ],
+    "type": "unverified_identifier_hypothesis",
+    "transformations": "Use release-aligned WISE/RBD registry plus status-specific mapping.",
+    "application": "Cross-publisher water-body context.",
+    "limitations": "WISE registry not locally acquired; period and provisional status must be matched.",
+    "statistics": null
+  },
+  {
+    "id": "veneto-wastewater--river-name",
+    "left": "arpa-veneto-depuratori-acque-reflue-urbane",
+    "right": "arpa-veneto-limeco",
+    "join_fields": [
+      "NOME CORPO IDRICO RECETTORE",
+      "Nome del corpo idrico"
+    ],
+    "type": "fuzzy_match_hypothesis",
+    "transformations": "Rank normalized names within river district; require coded hydraulic topology and manual verification.",
+    "application": "Candidate receiving-body lookup.",
+    "limitations": "Homonyms and upstream/downstream direction are unresolved; no causal claim.",
+    "statistics": null
+  },
+  {
+    "id": "waste-facility--industrial-permit",
+    "left": "arpa-lombardia-catasto-impianti-rifiuti",
+    "right": "eea-industrial-releases",
+    "join_fields": [
+      "id_ul, dati_atto",
+      "EU facility/installation/site ID"
+    ],
+    "type": "unverified_identifier_hypothesis",
+    "transformations": "Crosswalk through authoritative permit and facility IDs, roles and time; never use operator alone.",
+    "application": "Facility dossiers.",
+    "limitations": "National facility release/permit crosswalk absent; no implied emissions or compliance.",
+    "statistics": null
+  },
+  {
+    "id": "food--veneto-pesticides",
+    "left": "efsa-pesticides-it",
+    "right": "arpa-veneto-fiumi-pesticidi",
+    "join_fields": [
+      "paramCode.base.param",
+      "wide pesticide headers"
+    ],
+    "type": "fuzzy_match_hypothesis",
+    "transformations": "Resolve current and historical names via SSD2 PARAM and authoritative CAS/EC records; keep groups/salts separate.",
+    "application": "Substance browsing across matrices.",
+    "limitations": "Food residue definitions and aquatic analytes can differ; no concentration join.",
+    "statistics": null
+  },
+  {
+    "id": "iss--lazio-lakes",
+    "left": "iss-lake-monitoring",
+    "right": "arpa-lazio-laghi-2021-2023",
+    "join_fields": [
+      "lake name, station coordinates, dates",
+      "water-body code and assessment period"
+    ],
+    "type": "unverified_identifier_hypothesis",
+    "transformations": "Use reviewed hydrological polygons, lake-specific mapping, sheet-defined sampling periods and vintage.",
+    "application": "Observation and assessment panels with independently labelled periods.",
+    "limitations": "ISS campaigns and provisional 2021–2023 WFD assessments are different populations.",
+    "statistics": null
+  },
+  {
+    "id": "thresholds--results",
+    "left": "arpa-lombardia-acque-superficiali",
+    "right": "arpa-lazio-fiumi-2021-2023",
+    "join_fields": [
+      "parameter, unit, matrix, statistic, valid period",
+      "threshold rule and regulatory regime"
+    ],
+    "type": "unverified_identifier_hypothesis",
+    "transformations": "Source legal rule applicability, averaging basis and units before comparing any result.",
+    "application": "Versioned rule inspection.",
+    "limitations": "Different waters, timings and classification constructs; numeric similarity is insufficient.",
+    "statistics": null
+  }
+]

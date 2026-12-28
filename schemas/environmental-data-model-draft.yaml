@@ -1,0 +1,204 @@
+schema_id: edh.environmental-data-model
+version: 0.1.0-draft
+status: proposed_unreviewed
+description: Logical model for reversible, release-scoped environmental evidence. Not a data migration or an approved scientific methodology.
+notation:
+  fields: Values are logical type names; '?' denotes nullable and '[]' denotes a list.
+  references: A field typed as an entity name refers to that table's key unless described otherwise.
+  identity: Internal IDs are opaque and stable for the scoped record; publisher IDs are always text and may collide.
+  time: Store original lexeme, meaning, precision, bounds, timezone and eligibility separately. Do not assign midnight UTC to date-only evidence.
+  extent: Source chronology and territorial vintage are versioned independently of retrieval and processing.
+  versioning: Insert new versions and assertions; retain older inputs, mappings, approvals and outputs.
+enums:
+  evidence_class: [measurement, derived_statistic, modelled_estimate, inventory_estimate, administrative_record, regulatory_assessment, registry, geographic_feature]
+  review_state: [unreviewed, awaiting_human_review, approved, rejected, superseded]
+  match_method: [same_namespace_identifier, documented_crosswalk, spatial_containment, lexical_match, fuzzy_candidate, hypothesis]
+  value_state: [uninterpreted, quantified, censored_left, censored_right, interval, missing, not_sampled, not_applicable, not_reported, invalid, categorical]
+  publication_decision: [internal_only, metadata_only, allowed_with_conditions, withheld]
+value_objects:
+  source_identifier:
+    namespace: text
+    lexeme: text
+    authority: text?
+    release_scope: text?
+    validity: temporal_extent?
+    source: source_record
+  temporal_extent:
+    role: text
+    raw: text?
+    start: temporal_bound?
+    end: temporal_bound?
+    end_inclusive: boolean?
+    precision: text?
+    timezone: text?
+    calendar: text?
+  quantity:
+    raw_value: text?
+    raw_unit: text?
+    source_value_field: text
+    raw_qualifier: text?
+    raw_flags: json?
+    state: value_state
+    number: decimal?
+    decimal_lower: decimal?
+    decimal_upper: decimal?
+    unit_ref: vocabulary_term?
+    uncertainty: uncertainty?
+    limits: analytical_limit[]
+  analytical_limit:
+    kind: text
+    raw_value: text?
+    raw_unit: text?
+    number: decimal?
+    method: text?
+    basis: text?
+    source: source_record
+  uncertainty:
+    raw_value: text?
+    raw_unit: text?
+    numeric_value: decimal?
+    meaning: text?
+    distribution: text?
+    confidence_level: decimal?
+    method_version: rule_version?
+  location:
+    source_geometry_or_coordinates: json
+    source_crs: text?
+    axis_order: text?
+    accuracy: text?
+    analysis_geometry: geometry?
+    analysis_crs: text?
+    transform_run: activity?
+entities:
+  publisher:
+    key: [id]
+    fields: {id: text, source_name: text, authority_uri: 'uri?'}
+  dataset_family:
+    key: [id]
+    fields: {id: text, title: text, domain: text, declared_matrices: 'text[]', classification_version: text}
+  dataset_release:
+    key: [id]
+    fields: {id: text, family: dataset_family, publisher: publisher, release_label: 'text?', external_version: 'text?', landing_url: 'uri?', declared_coverage: 'json?', documentation_urls: 'uri[]'}
+  distribution:
+    key: [id]
+    fields: {id: text, release: dataset_release, access_url: uri, format: text, selection: 'json?', schema_version: 'text?', rights: 'rights_statement?'}
+  snapshot:
+    key: [id]
+    fields: {id: text, distribution: distribution, raw_digest: text, byte_length: integer, publisher_integrity_assertions: 'json?', retrieved_at: timestamp, transfer_evidence: json, completeness_status: text, archive_locator: text}
+  partition:
+    key: [id]
+    fields: {id: text, snapshot: snapshot, member: text, sheet: 'text?', schema_fingerprint: 'text?', coverage_evidence: 'json?', structural_status: text}
+  source_record:
+    key: [partition, locator]
+    fields: {partition: partition, locator: text, field_or_range: 'text?', parser_version: text, flags: 'json?'}
+  authority_scheme:
+    key: [id, version]
+    fields: {id: text, version: text, publisher: 'publisher?', reference_uri: uri, retrieved_at: 'timestamp?', licence: 'rights_statement?'}
+  vocabulary_term:
+    key: [id]
+    fields: {id: text, scheme: authority_scheme, code: text, label: 'text?', validity: 'temporal_extent?', definition: 'uri?'}
+  territory:
+    key: [id]
+    fields: {id: text, name: text, level: text, source_ids: 'source_identifier[]'}
+  territory_version:
+    key: [id]
+    fields: {id: text, territory: territory, boundary_vintage: text, validity: 'temporal_extent?', parent_version: 'territory_version?', feature: geographic_feature, source: source_record}
+  geographic_feature:
+    key: [id]
+    fields: {id: text, role: text, geometry: location, source: source_record}
+  environmental_feature:
+    key: [id]
+    fields: {id: text, feature_type: text, matrix: 'text?', name: 'text?', source_ids: 'source_identifier[]', extent_feature: 'geographic_feature?', validity: 'temporal_extent?', source: source_record}
+    extensions: [surface_water_body, groundwater_body, bathing_area, sediment_site, airshed, land_cover_unit]
+  monitoring_station:
+    key: [id]
+    fields: {id: text, name: 'text?', source_ids: 'source_identifier[]', authority: 'publisher?', network_codes: 'source_identifier[]'}
+  station_version:
+    key: [id]
+    fields: {id: text, station: monitoring_station, point: 'geographic_feature?', active: 'temporal_extent?', classifications: 'json?', source: source_record}
+  sampling_point:
+    key: [id]
+    fields: {id: text, station_version: 'station_version?', feature: 'environmental_feature?', geometry: 'geographic_feature?', source_ids: 'source_identifier[]', validity: 'temporal_extent?', source: source_record}
+  sampling_event:
+    key: [id]
+    fields: {id: text, time: temporal_extent, point: 'sampling_point?', feature: 'environmental_feature?', source_ids: 'source_identifier[]', source_programme_and_strategy: 'json?', source: source_record}
+  sample:
+    key: [id]
+    fields: {id: text, event: 'sampling_event?', parent_sample: 'sample?', source_ids: 'source_identifier[]', matrix_raw: 'text?', material_code: 'text?', depth: 'quantity?', source: source_record}
+  substance:
+    key: [id]
+    fields: {id: text, preferred_label: 'text?', entity_kind: text, identifiers: 'source_identifier[]', definition: 'text?', review_state: review_state}
+    notes: Retain separate concepts for pure substance, salt, isomer, mixture, sum and residue definition.
+  observed_property:
+    key: [id]
+    fields: {id: text, source_label: text, scheme_term: 'vocabulary_term?', substance: 'substance?', matrix_or_basis: 'text?', sample_fraction: 'text?', definition: 'text?'}
+  laboratory_result:
+    key: [id]
+    fields: {id: text, sample: 'sample?', property: 'observed_property?', source_ids: 'source_identifier[]', analysed_at: 'temporal_extent?', method_codes: 'source_identifier[]', result: quantity, source: source_record, mapping: 'rule_version?', review: review_state}
+  environmental_observation:
+    key: [id]
+    fields: {id: text, point: 'sampling_point?', feature: 'environmental_feature?', property: 'observed_property?', phenomenon_time: temporal_extent, result_time: 'temporal_extent?', procedure: 'text?', source_aggregation: 'text?', result: quantity, source: source_record, review: review_state}
+  facility:
+    key: [id]
+    fields: {id: text, source_ids: 'source_identifier[]', facility_kind: text, name: 'text?', parent_facility: 'facility?', source: source_record}
+  facility_version:
+    key: [id]
+    fields: {id: text, facility: facility, validity: 'temporal_extent?', location: 'geographic_feature?', source_status: 'text?', capacity: 'quantity?', source: source_record}
+  emission:
+    key: [id]
+    fields: {id: text, inventory_or_facility: text, facility_version: 'facility_version?', territory: 'territory_version?', sector: 'vocabulary_term?', raw_sector_code: 'text?', substance_or_group: 'observed_property?', period: temporal_extent, flow_basis: 'text?', evidence_class: evidence_class, estimate: quantity, source: source_record, activity: 'activity?'}
+    notes: Inventory/territory estimates do not require a facility ID; sources and sinks and reported notation are preserved.
+  administrative_proceeding:
+    key: [id]
+    fields: {id: text, source_ids: 'source_identifier[]', authority: 'publisher?', subject: 'environmental_feature?', facility: 'facility?', stage_and_status_raw: json, active_period: 'temporal_extent?', source: source_record}
+  environmental_assessment:
+    key: [id]
+    fields: {id: text, feature: 'environmental_feature?', territory: 'territory_version?', point: 'sampling_point?', assessment_period: temporal_extent, scheme: 'authority_scheme?', legal_scope: 'text?', classifications_raw: json, provisional: 'boolean?', source: source_record, review: review_state}
+  modelled_estimate:
+    key: [id]
+    fields: {id: text, model_run: activity, spatial_support: 'geographic_feature?', temporal_support: temporal_extent, scenario: 'text?', property: 'observed_property?', estimate: quantity, source: 'source_record?', review: review_state}
+  indicator_definition:
+    key: [id, version]
+    fields: {id: text, version: text, label: text, statistic: text, denominator: 'text?', eligibility_rule: 'rule_version?', review: review_state}
+  derived_indicator:
+    key: [id]
+    fields: {id: text, definition: indicator_definition, subject_link: entity_reference, period: 'temporal_extent?', value: quantity, numerator_and_denominator: 'json?', completeness_basis: 'json?', activity: activity, evidence_class: evidence_class}
+  regulatory_threshold:
+    key: [id]
+    fields: {id: text, authority: publisher, legal_reference: uri, jurisdiction: 'territory?', validity: temporal_extent, matrix_and_basis: text, property: 'observed_property?', averaging_and_operator: json, threshold: quantity, source: 'source_record?', rule: 'rule_version?', review: review_state}
+  relationship_assertion:
+    key: [id]
+    fields: {id: text, from: entity_reference, to: entity_reference, predicate: text, method: match_method, validity: 'temporal_extent?', geographic_scope: 'text?', evidence: json, cardinality_and_denominator: 'json?', rule: 'rule_version?', review: review_state}
+  rule_version:
+    key: [id, version]
+    fields: {id: text, version: text, layer: text, configuration_digest: text, code_revision: 'text?', evidence_references: 'uri[]', review_request: 'text?', review_state: review_state, scope: json, supersedes: 'rule_version?'}
+  activity:
+    key: [id]
+    fields: {id: text, operation: text, rule_versions: 'rule_version[]', software_env: json, inputs: 'entity_reference[]', started_at: timestamp, outputs: 'entity_reference[]', completion_status: text}
+  rights_statement:
+    key: [id]
+    fields: {id: text, terms_uri: 'uri?', raw_notice: 'text?', attribution: 'text?', applies_to: entity_reference, evidence_scope: text, effective_period: 'temporal_extent?', personal_or_sensitive_detail: 'text?', decision: publication_decision, review: review_state}
+  publication_release:
+    key: [id]
+    fields: {id: text, inputs: 'entity_reference[]', rule: rule_version, eligibility_result: publication_decision, exclusions_with_reasons: 'json?', released_at: 'timestamp?', activity: activity}
+integrity_constraints:
+  - Every structural row links to a stable partition locator; an XLSX cell may contribute to many child rows through explicit lineage.
+  - Entity identity requires a documented authority and scope; a similar name, lexical CAS match or coordinate intersection is an assertion with evidence.
+  - Technical absence, unknown interpretation, censored result, zero and source-designated invalid are distinct.
+  - Preserve both discriminator and temporal/spatial support in any analysis-ready view; derived or modelled values do not become measurements.
+  - An applicable regulatory comparison requires a reviewed rule, legal instrument version, matrix, statistic, units, averaging window and effective jurisdiction/time.
+  - Composition and rollup only after denominator, coverage, duplicate policy and rule version are recorded.
+  - Publication uses distribution-specific rights plus input-derived restrictions, review and privacy decisions; null terms do not grant publication.
+domain_extensions:
+  air: {base_entities: [environmental_observation, station_version, derived_indicator], extra: [averaging_period, sensor_configuration, source_validity_and_verification, data_capture]}
+  water: {base_entities: [environmental_feature, sampling_event, laboratory_result, environmental_assessment], extra: [basin, station_body_relation, depth, sampled_fraction, water_body_cycle, discharge_context]}
+  food: {base_entities: [sample, laboratory_result, substance], extra: [ssd2_release, foodex2_matrix, residue_definition, origin_vs_reporting_country, commodity_and_sampling_frame]}
+  contaminated_sites: {base_entities: [administrative_proceeding, environmental_feature], extra: [procedural_stage, contamination_class_as_reported, coordinate_precision]}
+  industrial_and_waste: {base_entities: [facility, facility_version, emission, derived_indicator], extra: [installation_hierarchy, authorisation, permit_activity, waste_wastewater_scope, accounting_basis]}
+  radiation_and_noise: {base_entities: [laboratory_result, derived_indicator, administrative_proceeding], extra: [radionuclide, activity_basis, uncertainty, inspection_population, acoustic_metric]}
+interop_views:
+  metadata: [DCAT3, DCAT_AP_IT, GeoDCAT_AP]
+  provenance: [PROV_O]
+  observation: [ISO_19156_2023_model_alignment, SOSA_SSN, SensorThings_optional_read_adapter]
+  spatial: [INSPIRE_EF, INSPIRE_HY, ISTAT_SITUAS]
+  domain_codelists: [EEA_EIONET, EFSA_SSD2_FoodEx2, CAS_and_EC_claims, QUDT_units]

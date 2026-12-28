@@ -1,0 +1,54 @@
+{
+  "catalogue_entries": 127,
+  "distinct_publisher_labels": 31,
+  "acquired_families": 49,
+  "catalogue_entries_acquired": 81,
+  "snapshots_sha256_and_size_verified": 83,
+  "raw_payload_bytes": 2021523026,
+  "managed_file_bytes_at_run_end": 2023185871,
+  "publisher_md5_pins_verified": 16,
+  "methodology_status_counts": {
+    "awaiting_human_review": 14
+  },
+  "snapshot_logical_equivalence_groups": [
+    {
+      "dataset_id": "eea-air-quality",
+      "logical_sha256_v2": "a3dd99b6b700d5ccf3c82f5eed1e7e5f202ddbfd77a47d62fb39aa61bd6367c1",
+      "snapshot_ids": [
+        "a8e653eacd0533f56f17ccf2a869c0d62f6565331a6652f7af134d85252ef599",
+        "f03777421ad06ba00d618d37f6e39857c814e5ced5623c836db582230303c9d7"
+      ]
+    },
+    {
+      "dataset_id": "ispra-mosaico",
+      "logical_sha256_v2": "8ef9fc562843e2adad043da33f335d8a3dc84c6f985cd6b0b955de947bc79cfb",
+      "snapshot_ids": [
+        "53887af55e149fc50ffadf6866e2e27ecc99f9ed271f1887ee82d6b5bac13db8",
+        "6608932d8d618d880a04084341a4b18d587f34ada465ca496896ce4deca52272"
+      ]
+    }
+  ],
+  "distribution_counts_by_domain": {
+    "air": 32,
+    "cross-domain": 5,
+    "food": 8,
+    "industrial": 3,
+    "soil": 2,
+    "water": 31
+  },
+  "families_by_product_kind": {
+    "administrative_record": 4,
+    "derived_statistic": 7,
+    "geographic_feature": 2,
+    "inventory_estimate": 2,
+    "measurement": 20,
+    "mixed_derived_and_modelled": 1,
+    "registry": 6,
+    "regulatory_assessment": 7
+  },
+  "engine_versions": {
+    "duckdb": "1.5.6",
+    "openpyxl": "3.1.5",
+    "PyYAML": "6.0.5"
+  }
+}

@@ -1,0 +1,121 @@
+region,catalogue_domain,dedicated_acquired_entries,families,entries,scope
+Abruzzo,air,0,[],[],Dedicated regional/local products only; national footprints excluded
+Abruzzo,cross-domain,0,[],[],Dedicated regional/local products only; national footprints excluded
+Abruzzo,food,0,[],[],Dedicated regional/local products only; national footprints excluded
+Abruzzo,industrial,0,[],[],Dedicated regional/local products only; national footprints excluded
+Abruzzo,soil,0,[],[],Dedicated regional/local products only; national footprints excluded
+Abruzzo,water,0,[],[],Dedicated regional/local products only; national footprints excluded
+Basilicata,air,0,[],[],Dedicated regional/local products only; national footprints excluded
+Basilicata,cross-domain,0,[],[],Dedicated regional/local products only; national footprints excluded
+Basilicata,food,0,[],[],Dedicated regional/local products only; national footprints excluded
+Basilicata,industrial,0,[],[],Dedicated regional/local products only; national footprints excluded
+Basilicata,soil,0,[],[],Dedicated regional/local products only; national footprints excluded
+Basilicata,water,0,[],[],Dedicated regional/local products only; national footprints excluded
+Calabria,air,0,[],[],Dedicated regional/local products only; national footprints excluded
+Calabria,cross-domain,0,[],[],Dedicated regional/local products only; national footprints excluded
+Calabria,food,0,[],[],Dedicated regional/local products only; national footprints excluded
+Calabria,industrial,0,[],[],Dedicated regional/local products only; national footprints excluded
+Calabria,soil,0,[],[],Dedicated regional/local products only; national footprints excluded
+Calabria,water,0,[],[],Dedicated regional/local products only; national footprints excluded
+Campania,air,0,[],[],Dedicated regional/local products only; national footprints excluded
+Campania,cross-domain,0,[],[],Dedicated regional/local products only; national footprints excluded
+Campania,food,0,[],[],Dedicated regional/local products only; national footprints excluded
+Campania,industrial,0,[],[],Dedicated regional/local products only; national footprints excluded
+Campania,soil,0,[],[],Dedicated regional/local products only; national footprints excluded
+Campania,water,0,[],[],Dedicated regional/local products only; national footprints excluded
+Emilia-Romagna,air,0,[],[],Dedicated regional/local products only; national footprints excluded
+Emilia-Romagna,cross-domain,0,[],[],Dedicated regional/local products only; national footprints excluded
+Emilia-Romagna,food,0,[],[],Dedicated regional/local products only; national footprints excluded
+Emilia-Romagna,industrial,0,[],[],Dedicated regional/local products only; national footprints excluded
+Emilia-Romagna,soil,0,[],[],Dedicated regional/local products only; national footprints excluded
+Emilia-Romagna,water,0,[],[],Dedicated regional/local products only; national footprints excluded
+Friuli-Venezia Giulia,air,2,"[""arpa-fvg-aria-no2"", ""arpa-fvg-aria-pm10""]","[""arpa-fvg-aria-no2"", ""arpa-fvg-aria-pm10""]",Dedicated regional/local products only; national footprints excluded
+Friuli-Venezia Giulia,cross-domain,0,[],[],Dedicated regional/local products only; national footprints excluded
+Friuli-Venezia Giulia,food,0,[],[],Dedicated regional/local products only; national footprints excluded
+Friuli-Venezia Giulia,industrial,1,"[""fvg-impianti-trattamento-rifiuti-2020""]","[""fvg-impianti-trattamento-rifiuti-2020""]",Dedicated regional/local products only; national footprints excluded
+Friuli-Venezia Giulia,soil,0,[],[],Dedicated regional/local products only; national footprints excluded
+Friuli-Venezia Giulia,water,5,"[""arpa-fvg-acque-balneazione"", ""arpa-fvg-acque-marino-costiere-transizione"", ""arpa-fvg-acque-sedimenti"", ""arpa-fvg-acque-sotterranee"", ""arpa-fvg-acque-superficiali-interne""]","[""arpa-fvg-acque-balneazione"", ""arpa-fvg-acque-marino-costiere-transizione"", ""arpa-fvg-acque-sedimenti"", ""arpa-fvg-acque-sotterranee"", ""arpa-fvg-acque-superficiali-interne""]",Dedicated regional/local products only; national footprints excluded
+Lazio,air,1,"[""arpa-lazio-rete-monitoraggio-aria-2024""]","[""arpa-lazio-rete-monitoraggio-aria-2024""]",Dedicated regional/local products only; national footprints excluded
+Lazio,cross-domain,0,[],[],Dedicated regional/local products only; national footprints excluded
+Lazio,food,0,[],[],Dedicated regional/local products only; national footprints excluded
+Lazio,industrial,0,[],[],Dedicated regional/local products only; national footprints excluded
+Lazio,soil,0,[],[],Dedicated regional/local products only; national footprints excluded
+Lazio,water,9,"[""arpa-lazio-acque-sotterranee-2021-2023"", ""arpa-lazio-acque-transizione-2021-2023"", ""arpa-lazio-fiumi-2021-2023"", ""arpa-lazio-laghi-2021-2023"", ""arpa-lazio-marino-costieri-2021-2023"", ""arpa-lazio-radioattivita-acque-potabili-2024"", ""iss-lake-monitoring""]","[""arpa-lazio-acque-sotterranee-2021-2023"", ""arpa-lazio-acque-transizione-2021-2023"", ""arpa-lazio-fiumi-2021-2023"", ""arpa-lazio-laghi-2021-2023"", ""arpa-lazio-marino-costieri-2021-2023"", ""arpa-lazio-radioattivita-acque-potabili-2024"", ""iss-lago-albano-2018-2019"", ""iss-lago-bolsena-2019"", ""iss-lago-vico-2005-2019""]",Dedicated regional/local products only; national footprints excluded
+Liguria,air,0,[],[],Dedicated regional/local products only; national footprints excluded
+Liguria,cross-domain,0,[],[],Dedicated regional/local products only; national footprints excluded
+Liguria,food,0,[],[],Dedicated regional/local products only; national footprints excluded
+Liguria,industrial,0,[],[],Dedicated regional/local products only; national footprints excluded
+Liguria,soil,0,[],[],Dedicated regional/local products only; national footprints excluded
+Liguria,water,0,[],[],Dedicated regional/local products only; national footprints excluded
+Lombardia,air,0,[],[],Dedicated regional/local products only; national footprints excluded
+Lombardia,cross-domain,0,[],[],Dedicated regional/local products only; national footprints excluded
+Lombardia,food,0,[],[],Dedicated regional/local products only; national footprints excluded
+Lombardia,industrial,1,"[""arpa-lombardia-catasto-impianti-rifiuti""]","[""arpa-lombardia-catasto-impianti-rifiuti""]",Dedicated regional/local products only; national footprints excluded
+Lombardia,soil,0,[],[],Dedicated regional/local products only; national footprints excluded
+Lombardia,water,4,"[""arpa-lombardia-acque-potabili-campionamenti"", ""arpa-lombardia-acque-sotterranee-analitico"", ""arpa-lombardia-acque-sotterranee-qualita-2013"", ""arpa-lombardia-acque-superficiali""]","[""arpa-lombardia-acque-potabili-campionamenti"", ""arpa-lombardia-acque-sotterranee-analitico"", ""arpa-lombardia-acque-sotterranee-qualita-2013"", ""arpa-lombardia-acque-superficiali""]",Dedicated regional/local products only; national footprints excluded
+Marche,air,0,[],[],Dedicated regional/local products only; national footprints excluded
+Marche,cross-domain,0,[],[],Dedicated regional/local products only; national footprints excluded
+Marche,food,0,[],[],Dedicated regional/local products only; national footprints excluded
+Marche,industrial,0,[],[],Dedicated regional/local products only; national footprints excluded
+Marche,soil,0,[],[],Dedicated regional/local products only; national footprints excluded
+Marche,water,0,[],[],Dedicated regional/local products only; national footprints excluded
+Molise,air,0,[],[],Dedicated regional/local products only; national footprints excluded
+Molise,cross-domain,0,[],[],Dedicated regional/local products only; national footprints excluded
+Molise,food,0,[],[],Dedicated regional/local products only; national footprints excluded
+Molise,industrial,0,[],[],Dedicated regional/local products only; national footprints excluded
+Molise,soil,0,[],[],Dedicated regional/local products only; national footprints excluded
+Molise,water,0,[],[],Dedicated regional/local products only; national footprints excluded
+Piemonte,air,0,[],[],Dedicated regional/local products only; national footprints excluded
+Piemonte,cross-domain,0,[],[],Dedicated regional/local products only; national footprints excluded
+Piemonte,food,0,[],[],Dedicated regional/local products only; national footprints excluded
+Piemonte,industrial,0,[],[],Dedicated regional/local products only; national footprints excluded
+Piemonte,soil,0,[],[],Dedicated regional/local products only; national footprints excluded
+Piemonte,water,0,[],[],Dedicated regional/local products only; national footprints excluded
+Puglia,air,12,"[""arpa-puglia-qualita-aria""]","[""arpa-puglia-qualita-aria-2023-01"", ""arpa-puglia-qualita-aria-2023-02"", ""arpa-puglia-qualita-aria-2023-03"", ""arpa-puglia-qualita-aria-2023-04"", ""arpa-puglia-qualita-aria-2023-05"", ""arpa-puglia-qualita-aria-2023-06"", ""arpa-puglia-qualita-aria-2023-07"", ""arpa-puglia-qualita-aria-2023-08"", ""arpa-puglia-qualita-aria-2023-09"", ""arpa-puglia-qualita-aria-2023-10"", ""arpa-puglia-qualita-aria-2023-11"", ""arpa-puglia-qualita-aria-2023-12""]",Dedicated regional/local products only; national footprints excluded
+Puglia,cross-domain,1,"[""arpa-puglia-radon""]","[""arpa-puglia-radon""]",Dedicated regional/local products only; national footprints excluded
+Puglia,food,0,[],[],Dedicated regional/local products only; national footprints excluded
+Puglia,industrial,0,[],[],Dedicated regional/local products only; national footprints excluded
+Puglia,soil,0,[],[],Dedicated regional/local products only; national footprints excluded
+Puglia,water,5,"[""arpa-puglia-acque-potabili-2023"", ""arpa-puglia-acque-potabili-2024"", ""arpa-puglia-acque-potabili-2025"", ""arpa-puglia-aree-balneazione"", ""arpa-puglia-balneazione-classificazione-2024""]","[""arpa-puglia-acque-potabili-2023"", ""arpa-puglia-acque-potabili-2024"", ""arpa-puglia-acque-potabili-2025"", ""arpa-puglia-aree-balneazione"", ""arpa-puglia-balneazione-classificazione-2024""]",Dedicated regional/local products only; national footprints excluded
+Sardegna,air,0,[],[],Dedicated regional/local products only; national footprints excluded
+Sardegna,cross-domain,0,[],[],Dedicated regional/local products only; national footprints excluded
+Sardegna,food,0,[],[],Dedicated regional/local products only; national footprints excluded
+Sardegna,industrial,0,[],[],Dedicated regional/local products only; national footprints excluded
+Sardegna,soil,0,[],[],Dedicated regional/local products only; national footprints excluded
+Sardegna,water,0,[],[],Dedicated regional/local products only; national footprints excluded
+Sicilia,air,0,[],[],Dedicated regional/local products only; national footprints excluded
+Sicilia,cross-domain,0,[],[],Dedicated regional/local products only; national footprints excluded
+Sicilia,food,0,[],[],Dedicated regional/local products only; national footprints excluded
+Sicilia,industrial,0,[],[],Dedicated regional/local products only; national footprints excluded
+Sicilia,soil,0,[],[],Dedicated regional/local products only; national footprints excluded
+Sicilia,water,0,[],[],Dedicated regional/local products only; national footprints excluded
+Toscana,air,5,"[""arpa-toscana-qualita-aria""]","[""arpa-toscana-qualita-aria-2025-02"", ""arpa-toscana-qualita-aria-2025-03"", ""arpa-toscana-qualita-aria-2025-04"", ""arpa-toscana-qualita-aria-2025-05"", ""arpa-toscana-qualita-aria-2025-06""]",Dedicated regional/local products only; national footprints excluded
+Toscana,cross-domain,2,"[""comune-firenze-rumore-2013""]","[""comune-firenze-controlli-rumore-2013"", ""comune-firenze-superamenti-rumore-2013""]",Dedicated regional/local products only; national footprints excluded
+Toscana,food,0,[],[],Dedicated regional/local products only; national footprints excluded
+Toscana,industrial,0,[],[],Dedicated regional/local products only; national footprints excluded
+Toscana,soil,0,[],[],Dedicated regional/local products only; national footprints excluded
+Toscana,water,0,[],[],Dedicated regional/local products only; national footprints excluded
+Trentino-Alto Adige/Südtirol,air,1,"[""appa-trento-qualita-aria-last""]","[""appa-trento-qualita-aria-last""]",Dedicated regional/local products only; national footprints excluded
+Trentino-Alto Adige/Südtirol,cross-domain,0,[],[],Dedicated regional/local products only; national footprints excluded
+Trentino-Alto Adige/Südtirol,food,0,[],[],Dedicated regional/local products only; national footprints excluded
+Trentino-Alto Adige/Südtirol,industrial,0,[],[],Dedicated regional/local products only; national footprints excluded
+Trentino-Alto Adige/Südtirol,soil,0,[],[],Dedicated regional/local products only; national footprints excluded
+Trentino-Alto Adige/Südtirol,water,0,[],[],Dedicated regional/local products only; national footprints excluded
+Umbria,air,0,[],[],Dedicated regional/local products only; national footprints excluded
+Umbria,cross-domain,0,[],[],Dedicated regional/local products only; national footprints excluded
+Umbria,food,0,[],[],Dedicated regional/local products only; national footprints excluded
+Umbria,industrial,0,[],[],Dedicated regional/local products only; national footprints excluded
+Umbria,soil,0,[],[],Dedicated regional/local products only; national footprints excluded
+Umbria,water,2,"[""iss-lake-monitoring""]","[""iss-lago-trasimeno-2019"", ""iss-lago-trasimeno-2020""]",Dedicated regional/local products only; national footprints excluded
+Valle d'Aosta/Vallée d'Aoste,air,0,[],[],Dedicated regional/local products only; national footprints excluded
+Valle d'Aosta/Vallée d'Aoste,cross-domain,0,[],[],Dedicated regional/local products only; national footprints excluded
+Valle d'Aosta/Vallée d'Aoste,food,0,[],[],Dedicated regional/local products only; national footprints excluded
+Valle d'Aosta/Vallée d'Aoste,industrial,0,[],[],Dedicated regional/local products only; national footprints excluded
+Valle d'Aosta/Vallée d'Aoste,soil,0,[],[],Dedicated regional/local products only; national footprints excluded
+Valle d'Aosta/Vallée d'Aoste,water,0,[],[],Dedicated regional/local products only; national footprints excluded
+Veneto,air,0,[],[],Dedicated regional/local products only; national footprints excluded
+Veneto,cross-domain,0,[],[],Dedicated regional/local products only; national footprints excluded
+Veneto,food,0,[],[],Dedicated regional/local products only; national footprints excluded
+Veneto,industrial,0,[],[],Dedicated regional/local products only; national footprints excluded
+Veneto,soil,0,[],[],Dedicated regional/local products only; national footprints excluded
+Veneto,water,6,"[""arpa-veneto-acque-sotterranee-qualita-chimica-2025"", ""arpa-veneto-depuratori-acque-reflue-urbane"", ""arpa-veneto-fiumi-pesticidi"", ""arpa-veneto-laghi-pesticidi"", ""arpa-veneto-limeco"", ""arpa-veneto-pfas-acque-prelevate""]","[""arpa-veneto-acque-sotterranee-qualita-chimica-2025"", ""arpa-veneto-depuratori-acque-reflue-urbane"", ""arpa-veneto-fiumi-pesticidi"", ""arpa-veneto-laghi-pesticidi"", ""arpa-veneto-limeco"", ""arpa-veneto-pfas-acque-prelevate""]",Dedicated regional/local products only; national footprints excluded

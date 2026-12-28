@@ -1,0 +1,1134 @@
+{
+  "checked_at": "2026-12-28T08:23:05.223696+00:00",
+  "references": [
+    {
+      "id": "sensorthings",
+      "url": "https://docs.ogc.org/is/18-088/18-088.html",
+      "status": 200,
+      "final_url": "https://docs.ogc.org/is/18-088/18-088.html",
+      "content_type": "text/html",
+      "title_hint": "OGC SensorThings API Part 1: Sensing Version 1.1"
+    },
+    {
+      "id": "iso_19156_2023",
+      "url": "https://www.iso.org/standard/82463.html",
+      "status": 403,
+      "final_url": "https://www.iso.org/standard/82463.html",
+      "content_type": "text/html; charset=UTF-8",
+      "title_hint": "Just a moment..."
+    },
+    {
+      "id": "ogc_om",
+      "url": "https://docs.ogc.org/as/20-082r4/20-082r4.html",
+      "status": 200,
+      "final_url": "https://docs.ogc.org/as/20-082r4/20-082r4.html",
+      "content_type": "text/html",
+      "title_hint": "OGC Abstract Specification Topic 20: Observations, measurements and samples"
+    },
+    {
+      "id": "sosa_ssn",
+      "url": "https://www.w3.org/TR/2017/REC-vocab-ssn-20171019/",
+      "status": 200,
+      "final_url": "https://www.w3.org/TR/2017/REC-vocab-ssn-20171019/",
+      "content_type": "text/html; charset=utf-8",
+      "title_hint": "Semantic Sensor Network Ontology"
+    },
+    {
+      "id": "inspire",
+      "url": "https://knowledge-base.inspire.ec.europa.eu/data-specifications-technical-guidelines_en",
+      "status": 200,
+      "final_url": "https://knowledge-base.inspire.ec.europa.eu/data-specifications-technical-guidelines_en",
+      "content_type": "text/html; charset=utf-8",
+      "title_hint": "Data Specifications Technical Guidelines - INSPIRE Knowledge Base"
+    },
+    {
+      "id": "inspire_ef",
+      "url": "https://inspire.ec.europa.eu/id/document/tg/ef",
+      "status": 200,
+      "final_url": "https://knowledge-base.inspire.ec.europa.eu/publications/inspire-data-specification-environmental-monitoring-facilities-technical-guidelines_en",
+      "content_type": "text/html; charset=utf-8",
+      "title_hint": "INSPIRE Data Specification on Environmental Monitoring Facilities – Technical Guidelines - INSPIRE Knowledge Base"
+    },
+    {
+      "id": "inspire_hydrography",
+      "url": "https://inspire-mif.github.io/technical-guidelines/data/hy/dataspecification_hy.html",
+      "status": 200,
+      "final_url": "https://inspire-mif.github.io/technical-guidelines/data/hy/dataspecification_hy.html",
+      "content_type": "text/html; charset=utf-8",
+      "title_hint": "D2.8.I.8 Data Specification on Hydrography – Technical Guidelines"
+    },
+    {
+      "id": "dcat3",
+      "url": "https://www.w3.org/TR/vocab-dcat-3/",
+      "status": 200,
+      "final_url": "https://www.w3.org/TR/vocab-dcat-3/",
+      "content_type": "text/html; charset=utf-8",
+      "title_hint": "Data Catalog Vocabulary (DCAT) - Version 3"
+    },
+    {
+      "id": "dcat_ap_it",
+      "url": "https://docs.italia.it/italia/daf/linee-guida-cataloghi-dati-dcat-ap-it/it/stabile/dcat-ap_it.html",
+      "status": 200,
+      "final_url": "https://docs.italia.it/italia/daf/linee-guida-cataloghi-dati-dcat-ap-it/it/stabile/dcat-ap_it.html",
+      "content_type": "text/html",
+      "title_hint": "Linee guida per i cataloghi dati | Profilo metadatazione DCAT-AP_IT"
+    },
+    {
+      "id": "prov_o",
+      "url": "https://www.w3.org/TR/prov-o/",
+      "status": 200,
+      "final_url": "https://www.w3.org/TR/prov-o/",
+      "content_type": "text/html; charset=utf-8",
+      "title_hint": "PROV-O: The PROV Ontology"
+    },
+    {
+      "id": "qudt",
+      "url": "https://qudt.org/",
+      "status": 200,
+      "final_url": "https://qudt.org/",
+      "content_type": "text/html",
+      "title_hint": "QUDT"
+    },
+    {
+      "id": "eea_dictionary",
+      "url": "https://dd.eionet.europa.eu/",
+      "status": 503,
+      "final_url": "https://dd.eionet.europa.eu/",
+      "content_type": "text/html",
+      "title_hint": "Temporary disruption to European Environment Agency online services"
+    },
+    {
+      "id": "eea_vocabulary",
+      "url": "https://dd.eionet.europa.eu/vocabulary/aq/pollutant/",
+      "status": 503,
+      "final_url": "https://dd.eionet.europa.eu/vocabulary/aq/pollutant/",
+      "content_type": "text/html",
+      "title_hint": "Temporary disruption to European Environment Agency online services"
+    },
+    {
+      "id": "eea_export",
+      "url": "https://eeadmz1-downloads-webapp.azurewebsites.net/content/documentation/How_To_Downloads.pdf",
+      "status": 200,
+      "final_url": "https://eeadmz1-downloads-webapp.azurewebsites.net/content/documentation/How_To_Downloads.pdf",
+      "content_type": "application/pdf",
+      "title_hint": null
+    },
+    {
+      "id": "eea_reporting",
+      "url": "https://environment.ec.europa.eu/topics/air/air-quality/data-and-reporting_en",
+      "status": 200,
+      "final_url": "https://environment.ec.europa.eu/topics/air/air-quality/data-and-reporting_en",
+      "content_type": "text/html; charset=utf-8",
+      "title_hint": "Data and reporting - Environment - European Commission"
+    },
+    {
+      "id": "eea_reporting_decision",
+      "url": "https://eur-lex.europa.eu/eli/dec_impl/2011/850/oj/eng",
+      "status": 202,
+      "final_url": "https://eur-lex.europa.eu/eli/dec_impl/2011/850/oj/eng",
+      "content_type": "text/html; charset=UTF-8",
+      "title_hint": null
+    },
+    {
+      "id": "eea_industrial",
+      "url": "https://industry.eea.europa.eu/",
+      "status": 503,
+      "final_url": "https://industry.eea.europa.eu/",
+      "content_type": "text/html",
+      "title_hint": "Temporary disruption to European Environment Agency online services"
+    },
+    {
+      "id": "wise_wfd",
+      "url": "https://water.europa.eu/freshwater/europe-freshwater/water-framework-directive",
+      "status": 502,
+      "final_url": "https://water.europa.eu/freshwater/europe-freshwater/water-framework-directive",
+      "content_type": "text/html",
+      "title_hint": "502 Bad Gateway"
+    },
+    {
+      "id": "efsa_standards",
+      "url": "https://www.efsa.europa.eu/en/data/data-standardisation",
+      "status": 200,
+      "final_url": "https://www.efsa.europa.eu/en/data/data-standardisation",
+      "content_type": "text/html; charset=utf-8",
+      "title_hint": "Data standardisation | EFSA"
+    },
+    {
+      "id": "efsa_ssd2",
+      "url": "https://doi.org/10.2903/j.efsa.2013.3424",
+      "status": 403,
+      "final_url": "http://doi.wiley.com/10.2903/j.efsa.2013.3424",
+      "content_type": "text/html; charset=UTF-8",
+      "title_hint": "Just a moment..."
+    },
+    {
+      "id": "efsa_occurrence_guide",
+      "url": "https://doi.org/10.2903/sp.efsa.2019.EN-1544",
+      "status": 403,
+      "final_url": "http://doi.wiley.com/10.2903/sp.efsa.2019.EN-1544",
+      "content_type": "text/html; charset=UTF-8",
+      "title_hint": "Just a moment..."
+    },
+    {
+      "id": "efsa_foodex2",
+      "url": "https://www.efsa.europa.eu/en/data/data-standardisation",
+      "status": 200,
+      "final_url": "https://www.efsa.europa.eu/en/data/data-standardisation",
+      "content_type": "text/html; charset=utf-8",
+      "title_hint": "Data standardisation | EFSA"
+    },
+    {
+      "id": "istat_codes",
+      "url": "https://www.istat.it/classificazione/codici-dei-comuni-delle-province-e-delle-regioni/",
+      "status": 200,
+      "final_url": "https://www.istat.it/classificazione/codici-dei-comuni-delle-province-e-delle-regioni/",
+      "content_type": "text/html; charset=UTF-8",
+      "title_hint": "Codici statistici delle unità amministrative territoriali: comuni, città metropolitane, province e regioni &#8211; Istat"
+    },
+    {
+      "id": "istat_situas",
+      "url": "https://situas.istat.it/",
+      "status": 200,
+      "final_url": "https://situas.istat.it/web/",
+      "content_type": "text/html",
+      "title_hint": null
+    },
+    {
+      "id": "istat_boundaries",
+      "url": "https://www.istat.it/notizia/confini-delle-unita-amministrative-a-fini-statistici-al-1-gennaio-2018-2/",
+      "status": 200,
+      "final_url": "https://www.istat.it/notizia/confini-delle-unita-amministrative-a-fini-statistici-al-1-gennaio-2018-2/",
+      "content_type": "text/html; charset=UTF-8",
+      "title_hint": "Confini delle unità amministrative a fini statistici &#8211; Istat"
+    },
+    {
+      "id": "eurostat_lau",
+      "url": "https://ec.europa.eu/eurostat/web/nuts/local-administrative-units",
+      "status": 200,
+      "final_url": "https://ec.europa.eu/eurostat/web/nuts/local-administrative-units",
+      "content_type": "text/html;charset=UTF-8",
+      "title_hint": "Local administrative units (LAU) - NUTS - Nomenclature of territorial units for statistics - Eurostat"
+    },
+    {
+      "id": "echa",
+      "url": "https://chem.echa.europa.eu/",
+      "status": 502,
+      "final_url": "https://chem.echa.europa.eu/",
+      "content_type": "text/html",
+      "title_hint": "Service Temporarily Unavailable (503)"
+    },
+    {
+      "id": "cas_common_chemistry",
+      "url": "https://commonchemistry.cas.org/",
+      "status": 200,
+      "final_url": "https://commonchemistry.cas.org/",
+      "content_type": "text/html; charset=utf-8",
+      "title_hint": "CAS Common Chemistry"
+    },
+    {
+      "id": "pubchem",
+      "url": "https://pubchem.ncbi.nlm.nih.gov/",
+      "status": 200,
+      "final_url": "https://pubchem.ncbi.nlm.nih.gov/",
+      "content_type": "text/html",
+      "title_hint": "PubChem"
+    },
+    {
+      "id": "socrata_limit",
+      "url": "https://dev.socrata.com/docs/queries/limit",
+      "status": 200,
+      "final_url": "https://dev.socrata.com/docs/queries/limit",
+      "content_type": "text/html; charset=UTF-8",
+      "title_hint": "The LIMIT Clause | Socrata"
+    },
+    {
+      "id": "socrata_order",
+      "url": "https://dev.socrata.com/docs/queries/order",
+      "status": 200,
+      "final_url": "https://dev.socrata.com/docs/queries/order",
+      "content_type": "text/html; charset=UTF-8",
+      "title_hint": "The ORDER BY Clause | Socrata"
+    },
+    {
+      "id": "wfd",
+      "url": "https://eur-lex.europa.eu/eli/dir/2000/60/oj",
+      "status": 202,
+      "final_url": "https://eur-lex.europa.eu/eli/dir/2000/60/oj",
+      "content_type": "text/html; charset=UTF-8",
+      "title_hint": null
+    },
+    {
+      "id": "drinking_water",
+      "url": "https://eur-lex.europa.eu/eli/dir/2020/2184/oj",
+      "status": 202,
+      "final_url": "https://eur-lex.europa.eu/eli/dir/2020/2184/oj",
+      "content_type": "text/html; charset=UTF-8",
+      "title_hint": null
+    },
+    {
+      "id": "air_quality",
+      "url": "https://eur-lex.europa.eu/eli/dir/2024/2881/oj",
+      "status": 202,
+      "final_url": "https://eur-lex.europa.eu/eli/dir/2024/2881/oj",
+      "content_type": "text/html; charset=UTF-8",
+      "title_hint": null
+    },
+    {
+      "id": "italian_environmental_code",
+      "url": "https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:decreto.legislativo:2006-04-03;152",
+      "status": 200,
+      "final_url": "https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:decreto.legislativo:2006-04-03;152",
+      "content_type": "text/html;charset=UTF-8",
+      "title_hint": "DECRETO LEGISLATIVO 3 aprile 2006, n. 152 - Normattiva"
+    },
+    {
+      "id": "open_data_directive",
+      "url": "https://eur-lex.europa.eu/eli/dir/2019/1024/oj",
+      "status": 202,
+      "final_url": "https://eur-lex.europa.eu/eli/dir/2019/1024/oj",
+      "content_type": "text/html; charset=UTF-8",
+      "title_hint": null
+    },
+    {
+      "id": "cc_by_4",
+      "url": "https://creativecommons.org/licenses/by/4.0/legalcode",
+      "status": 200,
+      "final_url": "https://creativecommons.org/licenses/by/4.0/legalcode",
+      "content_type": "text/html",
+      "title_hint": "Legal Code - Attribution 4.0 International - Creative Commons"
+    },
+    {
+      "id": "cc_by_3",
+      "url": "https://creativecommons.org/licenses/by/3.0/legalcode",
+      "status": 200,
+      "final_url": "https://creativecommons.org/licenses/by/3.0/legalcode",
+      "content_type": "text/html",
+      "title_hint": "Legal Code - Attribution 3.0 Unported - Creative Commons"
+    },
+    {
+      "id": "efsa_censored",
+      "url": "https://doi.org/10.2903/j.efsa.2010.1557",
+      "status": 403,
+      "final_url": "http://doi.wiley.com/10.2903/j.efsa.2010.1557",
+      "content_type": "text/html; charset=UTF-8",
+      "title_hint": "Just a moment..."
+    },
+    {
+      "id": "wfd_monitoring_cis25",
+      "url": "https://mcc.jrc.ec.europa.eu/main/document.py?code=201406241419",
+      "status": 200,
+      "final_url": "https://joint-research-centre.ec.europa.eu/temporary-unavailability-services_en",
+      "content_type": "text/html; charset=utf-8",
+      "title_hint": "Temporary unavailability of services - European Commission"
+    },
+    {
+      "id": "sediment_monitoring_article",
+      "url": "https://publications.jrc.ec.europa.eu/repository/handle/JRC69651",
+      "status": 200,
+      "final_url": "https://joint-research-centre.ec.europa.eu/temporary-unavailability-services_en",
+      "content_type": "text/html; charset=utf-8",
+      "title_hint": "Temporary unavailability of services - European Commission"
+    },
+    {
+      "id": "grins_paper",
+      "url": "https://doi.org/10.1038/s41597-026-07712-3",
+      "status": 503,
+      "final_url": "https://www.nature.com/articles/s41597-026-07712-3",
+      "content_type": "text/html; charset=utf-8",
+      "title_hint": "Springer Nature"
+    },
+    {
+      "id": "grins_release",
+      "url": "https://zenodo.org/records/17605148",
+      "error_type": "ReadTimeout"
+    },
+    {
+      "id": "wakefield_ecologic_studies",
+      "url": "https://doi.org/10.1146/annurev.publhealth.29.020907.090821",
+      "status": 403,
+      "final_url": "https://www.annualreviews.org/doi/10.1146/annurev.publhealth.29.020907.090821",
+      "content_type": "text/html; charset=UTF-8",
+      "title_hint": "Just a moment..."
+    },
+    {
+      "id": "helsel_censored",
+      "url": "https://doi.org/10.1016/j.chemosphere.2006.04.051",
+      "status": 200,
+      "final_url": "https://linkinghub.elsevier.com/retrieve/pii/S0045653506005157",
+      "content_type": "text/html;charset=UTF-8",
+      "title_hint": "Redirecting"
+    },
+    {
+      "id": "who_cyanobacteria",
+      "url": "https://www.who.int/publications/m/item/toxic-cyanobacteria-in-water---second-edition",
+      "status": 200,
+      "final_url": "https://www.who.int/publications/m/item/toxic-cyanobacteria-in-water---second-edition",
+      "content_type": "text/html; charset=utf-8",
+      "title_hint": "Toxic cyanobacteria in water - Second edition"
+    },
+    {
+      "id": "who_radon",
+      "url": "https://www.who.int/publications/i/item/9789241547673",
+      "status": 200,
+      "final_url": "https://www.who.int/publications/i/item/9789241547673",
+      "content_type": "text/html; charset=utf-8",
+      "title_hint": "WHO handbook on indoor radon: a public health perspective"
+    },
+    {
+      "id": "who_drinking_radioactivity",
+      "url": "https://www.who.int/publications/i/item/9789241513746",
+      "status": 200,
+      "final_url": "https://www.who.int/publications/i/item/9789241513746",
+      "content_type": "text/html; charset=utf-8",
+      "title_hint": "Management of radioactivity in drinking-water"
+    },
+    {
+      "id": "efsa_pesticide_2024_release",
+      "url": "https://zenodo.org/records/20035740",
+      "status": 200,
+      "final_url": "https://zenodo.org/records/20035740",
+      "content_type": "text/html; charset=utf-8",
+      "title_hint": "Italian results from the monitoring of pesticide residues in food | Zenodo"
+    },
+    {
+      "id": "mosaico_release",
+      "url": "https://mosaicositicontaminati.isprambiente.it/docs/MOSAICO-Dataset2024-per-visualizzatore-pubblico1.0.pdf",
+      "status": 200,
+      "final_url": "https://mosaicositicontaminati.isprambiente.it/docs/MOSAICO-Dataset2024-per-visualizzatore-pubblico1.0.pdf",
+      "content_type": "application/pdf",
+      "title_hint": null
+    }
+  ],
+  "socrata": [
+    {
+      "dataset_id": "arpa-fvg-acque-balneazione",
+      "view": "fpj6-y9vk",
+      "snapshot_query_limit": [
+        "6826"
+      ],
+      "snapshot_order": null,
+      "metadata_url": "https://www.dati.friuliveneziagiulia.it/api/views/fpj6-y9vk.json",
+      "count_url": "https://www.dati.friuliveneziagiulia.it/resource/fpj6-y9vk.json",
+      "count_query": {
+        "$select": "count(*)"
+      },
+      "before": {
+        "status": 200,
+        "final_url": "https://www.dati.friuliveneziagiulia.it/api/views/fpj6-y9vk.json",
+        "content_type": "application/json; charset=utf-8",
+        "rowsUpdatedAt": 1795179611,
+        "viewLastModified": 1746524235,
+        "licence_id": "IODL"
+      },
+      "count": {
+        "status": 200,
+        "final_url": "https://www.dati.friuliveneziagiulia.it/resource/fpj6-y9vk.json?%24select=count%28%2A%29",
+        "content_type": "application/json;charset=utf-8",
+        "source_count": 6826
+      },
+      "after": {
+        "status": 200,
+        "final_url": "https://www.dati.friuliveneziagiulia.it/api/views/fpj6-y9vk.json",
+        "content_type": "application/json; charset=utf-8",
+        "rowsUpdatedAt": 1795179611,
+        "viewLastModified": 1746524235,
+        "licence_id": "IODL"
+      }
+    },
+    {
+      "dataset_id": "arpa-fvg-acque-marino-costiere-transizione",
+      "view": "qcsf-bwk5",
+      "snapshot_query_limit": [
+        "277147"
+      ],
+      "snapshot_order": null,
+      "metadata_url": "https://www.dati.friuliveneziagiulia.it/api/views/qcsf-bwk5.json",
+      "count_url": "https://www.dati.friuliveneziagiulia.it/resource/qcsf-bwk5.json",
+      "count_query": {
+        "$select": "count(*)"
+      },
+      "before": {
+        "status": 200,
+        "final_url": "https://www.dati.friuliveneziagiulia.it/api/views/qcsf-bwk5.json",
+        "content_type": "application/json; charset=utf-8",
+        "rowsUpdatedAt": 1781514000,
+        "viewLastModified": 1781513992,
+        "licence_id": "IODL"
+      },
+      "count": {
+        "status": 200,
+        "final_url": "https://www.dati.friuliveneziagiulia.it/resource/qcsf-bwk5.json?%24select=count%28%2A%29",
+        "content_type": "application/json;charset=utf-8",
+        "source_count": 277147
+      },
+      "after": {
+        "status": 200,
+        "final_url": "https://www.dati.friuliveneziagiulia.it/api/views/qcsf-bwk5.json",
+        "content_type": "application/json; charset=utf-8",
+        "rowsUpdatedAt": 1781514000,
+        "viewLastModified": 1781513992,
+        "licence_id": "IODL"
+      }
+    },
+    {
+      "dataset_id": "arpa-fvg-acque-sedimenti",
+      "view": "f68q-kif9",
+      "snapshot_query_limit": [
+        "5577"
+      ],
+      "snapshot_order": null,
+      "metadata_url": "https://www.dati.friuliveneziagiulia.it/api/views/f68q-kif9.json",
+      "count_url": "https://www.dati.friuliveneziagiulia.it/resource/f68q-kif9.json",
+      "count_query": {
+        "$select": "count(*)"
+      },
+      "before": {
+        "status": 200,
+        "final_url": "https://www.dati.friuliveneziagiulia.it/api/views/f68q-kif9.json",
+        "content_type": "application/json; charset=utf-8",
+        "rowsUpdatedAt": 1781681325,
+        "viewLastModified": 1781681323,
+        "licence_id": "IODL"
+      },
+      "count": {
+        "status": 200,
+        "final_url": "https://www.dati.friuliveneziagiulia.it/resource/f68q-kif9.json?%24select=count%28%2A%29",
+        "content_type": "application/json;charset=utf-8",
+        "source_count": 5577
+      },
+      "after": {
+        "status": 200,
+        "final_url": "https://www.dati.friuliveneziagiulia.it/api/views/f68q-kif9.json",
+        "content_type": "application/json; charset=utf-8",
+        "rowsUpdatedAt": 1781681325,
+        "viewLastModified": 1781681323,
+        "licence_id": "IODL"
+      }
+    },
+    {
+      "dataset_id": "arpa-fvg-acque-sotterranee",
+      "view": "wthn-aebz",
+      "snapshot_query_limit": [
+        "518643"
+      ],
+      "snapshot_order": null,
+      "metadata_url": "https://www.dati.friuliveneziagiulia.it/api/views/wthn-aebz.json",
+      "count_url": "https://www.dati.friuliveneziagiulia.it/resource/wthn-aebz.json",
+      "count_query": {
+        "$select": "count(*)"
+      },
+      "before": {
+        "status": 200,
+        "final_url": "https://www.dati.friuliveneziagiulia.it/api/views/wthn-aebz.json",
+        "content_type": "application/json; charset=utf-8",
+        "rowsUpdatedAt": 1786631037,
+        "viewLastModified": 1786630905,
+        "licence_id": "IODL"
+      },
+      "count": {
+        "status": 200,
+        "final_url": "https://www.dati.friuliveneziagiulia.it/resource/wthn-aebz.json?%24select=count%28%2A%29",
+        "content_type": "application/json;charset=utf-8",
+        "source_count": 518643
+      },
+      "after": {
+        "status": 200,
+        "final_url": "https://www.dati.friuliveneziagiulia.it/api/views/wthn-aebz.json",
+        "content_type": "application/json; charset=utf-8",
+        "rowsUpdatedAt": 1786631037,
+        "viewLastModified": 1786630905,
+        "licence_id": "IODL"
+      }
+    },
+    {
+      "dataset_id": "arpa-fvg-acque-superficiali-interne",
+      "view": "q8d6-8b5n",
+      "snapshot_query_limit": [
+        "959573"
+      ],
+      "snapshot_order": null,
+      "metadata_url": "https://www.dati.friuliveneziagiulia.it/api/views/q8d6-8b5n.json",
+      "count_url": "https://www.dati.friuliveneziagiulia.it/resource/q8d6-8b5n.json",
+      "count_query": {
+        "$select": "count(*)"
+      },
+      "before": {
+        "status": 200,
+        "final_url": "https://www.dati.friuliveneziagiulia.it/api/views/q8d6-8b5n.json",
+        "content_type": "application/json; charset=utf-8",
+        "rowsUpdatedAt": 1783683303,
+        "viewLastModified": 1783683302,
+        "licence_id": "IODL"
+      },
+      "count": {
+        "status": 200,
+        "final_url": "https://www.dati.friuliveneziagiulia.it/resource/q8d6-8b5n.json?%24select=count%28%2A%29",
+        "content_type": "application/json;charset=utf-8",
+        "source_count": 959573
+      },
+      "after": {
+        "status": 200,
+        "final_url": "https://www.dati.friuliveneziagiulia.it/api/views/q8d6-8b5n.json",
+        "content_type": "application/json; charset=utf-8",
+        "rowsUpdatedAt": 1783683303,
+        "viewLastModified": 1783683302,
+        "licence_id": "IODL"
+      }
+    },
+    {
+      "dataset_id": "arpa-fvg-aria-no2",
+      "view": "ke9b-p6z2",
+      "snapshot_query_limit": [
+        "311169"
+      ],
+      "snapshot_order": null,
+      "metadata_url": "https://www.dati.friuliveneziagiulia.it/api/views/ke9b-p6z2.json",
+      "count_url": "https://www.dati.friuliveneziagiulia.it/resource/ke9b-p6z2.json",
+      "count_query": {
+        "$select": "count(*)"
+      },
+      "before": {
+        "status": 200,
+        "final_url": "https://www.dati.friuliveneziagiulia.it/api/views/ke9b-p6z2.json",
+        "content_type": "application/json; charset=utf-8",
+        "rowsUpdatedAt": 1798376410,
+        "viewLastModified": 1798125890,
+        "licence_id": "IODL"
+      },
+      "count": {
+        "status": 200,
+        "final_url": "https://www.dati.friuliveneziagiulia.it/resource/ke9b-p6z2.json?%24select=count%28%2A%29",
+        "content_type": "application/json;charset=utf-8",
+        "source_count": 311169
+      },
+      "after": {
+        "status": 200,
+        "final_url": "https://www.dati.friuliveneziagiulia.it/api/views/ke9b-p6z2.json",
+        "content_type": "application/json; charset=utf-8",
+        "rowsUpdatedAt": 1798376410,
+        "viewLastModified": 1798125890,
+        "licence_id": "IODL"
+      }
+    },
+    {
+      "dataset_id": "arpa-fvg-aria-pm10",
+      "view": "qp5k-6pvm",
+      "snapshot_query_limit": [
+        "197266"
+      ],
+      "snapshot_order": null,
+      "metadata_url": "https://www.dati.friuliveneziagiulia.it/api/views/qp5k-6pvm.json",
+      "count_url": "https://www.dati.friuliveneziagiulia.it/resource/qp5k-6pvm.json",
+      "count_query": {
+        "$select": "count(*)"
+      },
+      "before": {
+        "status": 200,
+        "final_url": "https://www.dati.friuliveneziagiulia.it/api/views/qp5k-6pvm.json",
+        "content_type": "application/json; charset=utf-8",
+        "rowsUpdatedAt": 1798379407,
+        "viewLastModified": 1798123983,
+        "licence_id": "IODL"
+      },
+      "count": {
+        "status": 200,
+        "final_url": "https://www.dati.friuliveneziagiulia.it/resource/qp5k-6pvm.json?%24select=count%28%2A%29",
+        "content_type": "application/json;charset=utf-8",
+        "source_count": 197266
+      },
+      "after": {
+        "status": 200,
+        "final_url": "https://www.dati.friuliveneziagiulia.it/api/views/qp5k-6pvm.json",
+        "content_type": "application/json; charset=utf-8",
+        "rowsUpdatedAt": 1798379407,
+        "viewLastModified": 1798123983,
+        "licence_id": "IODL"
+      }
+    },
+    {
+      "dataset_id": "arpa-lombardia-acque-potabili-campionamenti",
+      "view": "9sn6-a9kr",
+      "snapshot_query_limit": [
+        "23648"
+      ],
+      "snapshot_order": null,
+      "metadata_url": "https://www.dati.lombardia.it/api/views/9sn6-a9kr.json",
+      "count_url": "https://www.dati.lombardia.it/resource/9sn6-a9kr.json",
+      "count_query": {
+        "$select": "count(*)"
+      },
+      "before": {
+        "status": 200,
+        "final_url": "https://www.dati.lombardia.it/api/views/9sn6-a9kr.json",
+        "content_type": "application/json; charset=utf-8",
+        "rowsUpdatedAt": 1681899026,
+        "viewLastModified": 1682600157,
+        "licence_id": "CC0_10"
+      },
+      "count": {
+        "status": 200,
+        "final_url": "https://www.dati.lombardia.it/resource/9sn6-a9kr.json?%24select=count%28%2A%29",
+        "content_type": "application/json;charset=utf-8",
+        "source_count": 23648
+      },
+      "after": {
+        "status": 200,
+        "final_url": "https://www.dati.lombardia.it/api/views/9sn6-a9kr.json",
+        "content_type": "application/json; charset=utf-8",
+        "rowsUpdatedAt": 1681899026,
+        "viewLastModified": 1682600157,
+        "licence_id": "CC0_10"
+      }
+    },
+    {
+      "dataset_id": "arpa-lombardia-acque-sotterranee-analitico",
+      "view": "4fvy-q2d2",
+      "snapshot_query_limit": [
+        "64536"
+      ],
+      "snapshot_order": null,
+      "metadata_url": "https://www.dati.lombardia.it/api/views/4fvy-q2d2.json",
+      "count_url": "https://www.dati.lombardia.it/resource/4fvy-q2d2.json",
+      "count_query": {
+        "$select": "count(*)"
+      },
+      "before": {
+        "status": 200,
+        "final_url": "https://www.dati.lombardia.it/api/views/4fvy-q2d2.json",
+        "content_type": "application/json; charset=utf-8",
+        "rowsUpdatedAt": 1513591734,
+        "viewLastModified": 1623407519,
+        "licence_id": "CC0_10"
+      },
+      "count": {
+        "status": 200,
+        "final_url": "https://www.dati.lombardia.it/resource/4fvy-q2d2.json?%24select=count%28%2A%29",
+        "content_type": "application/json;charset=utf-8",
+        "source_count": 64536
+      },
+      "after": {
+        "status": 200,
+        "final_url": "https://www.dati.lombardia.it/api/views/4fvy-q2d2.json",
+        "content_type": "application/json; charset=utf-8",
+        "rowsUpdatedAt": 1513591734,
+        "viewLastModified": 1623407519,
+        "licence_id": "CC0_10"
+      }
+    },
+    {
+      "dataset_id": "arpa-lombardia-acque-sotterranee-qualita-2013",
+      "view": "48pe-a97y",
+      "snapshot_query_limit": [
+        "81605"
+      ],
+      "snapshot_order": null,
+      "metadata_url": "https://www.dati.lombardia.it/api/views/48pe-a97y.json",
+      "count_url": "https://www.dati.lombardia.it/resource/48pe-a97y.json",
+      "count_query": {
+        "$select": "count(*)"
+      },
+      "before": {
+        "status": 200,
+        "final_url": "https://www.dati.lombardia.it/api/views/48pe-a97y.json",
+        "content_type": "application/json; charset=utf-8",
+        "rowsUpdatedAt": 1432203871,
+        "viewLastModified": 1623407857,
+        "licence_id": "CC0_10"
+      },
+      "count": {
+        "status": 200,
+        "final_url": "https://www.dati.lombardia.it/resource/48pe-a97y.json?%24select=count%28%2A%29",
+        "content_type": "application/json;charset=utf-8",
+        "source_count": 81605
+      },
+      "after": {
+        "status": 200,
+        "final_url": "https://www.dati.lombardia.it/api/views/48pe-a97y.json",
+        "content_type": "application/json; charset=utf-8",
+        "rowsUpdatedAt": 1432203871,
+        "viewLastModified": 1623407857,
+        "licence_id": "CC0_10"
+      }
+    },
+    {
+      "dataset_id": "arpa-lombardia-acque-superficiali",
+      "view": "ixjj-e763",
+      "snapshot_query_limit": [
+        "226346"
+      ],
+      "snapshot_order": null,
+      "metadata_url": "https://www.dati.lombardia.it/api/views/ixjj-e763.json",
+      "count_url": "https://www.dati.lombardia.it/resource/ixjj-e763.json",
+      "count_query": {
+        "$select": "count(*)"
+      },
+      "before": {
+        "status": 200,
+        "final_url": "https://www.dati.lombardia.it/api/views/ixjj-e763.json",
+        "content_type": "application/json; charset=utf-8",
+        "rowsUpdatedAt": 1513590881,
+        "viewLastModified": 1623406875,
+        "licence_id": "CC0_10"
+      },
+      "count": {
+        "status": 200,
+        "final_url": "https://www.dati.lombardia.it/resource/ixjj-e763.json?%24select=count%28%2A%29",
+        "content_type": "application/json;charset=utf-8",
+        "source_count": 226346
+      },
+      "after": {
+        "status": 200,
+        "final_url": "https://www.dati.lombardia.it/api/views/ixjj-e763.json",
+        "content_type": "application/json; charset=utf-8",
+        "rowsUpdatedAt": 1513590881,
+        "viewLastModified": 1623406875,
+        "licence_id": "CC0_10"
+      }
+    },
+    {
+      "dataset_id": "arpa-lombardia-catasto-impianti-rifiuti",
+      "view": "epn7-g3jz",
+      "snapshot_query_limit": [
+        "3959"
+      ],
+      "snapshot_order": null,
+      "metadata_url": "https://www.dati.lombardia.it/api/views/epn7-g3jz.json",
+      "count_url": "https://www.dati.lombardia.it/resource/epn7-g3jz.json",
+      "count_query": {
+        "$select": "count(*)"
+      },
+      "before": {
+        "status": 200,
+        "final_url": "https://www.dati.lombardia.it/api/views/epn7-g3jz.json",
+        "content_type": "application/json; charset=utf-8",
+        "rowsUpdatedAt": 1743106609,
+        "viewLastModified": 1743106611,
+        "licence_id": "CC0_10"
+      },
+      "count": {
+        "status": 200,
+        "final_url": "https://www.dati.lombardia.it/resource/epn7-g3jz.json?%24select=count%28%2A%29",
+        "content_type": "application/json;charset=utf-8",
+        "source_count": 3959
+      },
+      "after": {
+        "status": 200,
+        "final_url": "https://www.dati.lombardia.it/api/views/epn7-g3jz.json",
+        "content_type": "application/json; charset=utf-8",
+        "rowsUpdatedAt": 1743106609,
+        "viewLastModified": 1743106611,
+        "licence_id": "CC0_10"
+      }
+    },
+    {
+      "dataset_id": "fvg-impianti-trattamento-rifiuti-2020",
+      "view": "q58c-v69s",
+      "snapshot_query_limit": [
+        "389"
+      ],
+      "snapshot_order": null,
+      "metadata_url": "https://www.dati.friuliveneziagiulia.it/api/views/q58c-v69s.json",
+      "count_url": "https://www.dati.friuliveneziagiulia.it/resource/q58c-v69s.json",
+      "count_query": {
+        "$select": "count(*)"
+      },
+      "before": {
+        "status": 200,
+        "final_url": "https://www.dati.friuliveneziagiulia.it/api/views/q58c-v69s.json",
+        "content_type": "application/json; charset=utf-8",
+        "rowsUpdatedAt": 1578390345,
+        "viewLastModified": 1725867110,
+        "licence_id": "IODL"
+      },
+      "count": {
+        "status": 200,
+        "final_url": "https://www.dati.friuliveneziagiulia.it/resource/q58c-v69s.json?%24select=count%28%2A%29",
+        "content_type": "application/json;charset=utf-8",
+        "source_count": 389
+      },
+      "after": {
+        "status": 200,
+        "final_url": "https://www.dati.friuliveneziagiulia.it/api/views/q58c-v69s.json",
+        "content_type": "application/json; charset=utf-8",
+        "rowsUpdatedAt": 1578390345,
+        "viewLastModified": 1725867110,
+        "licence_id": "IODL"
+      }
+    }
+  ],
+  "toscana_ckan": [
+    {
+      "dataset_id": "arpa-toscana-qualita-aria-2025-02",
+      "package_id": "ff7793f1-f911-48b2-977b-6b22b7f2fa07",
+      "endpoint": "https://dati.toscana.it/api/3/action/package_show",
+      "status": 200,
+      "final_url": "https://dati.toscana.it/api/3/action/package_show?id=ff7793f1-f911-48b2-977b-6b22b7f2fa07",
+      "content_type": "application/json;charset=utf-8",
+      "title": "Dati qualità dell'aria Febbraio 2025",
+      "owner": "Comune di Monsummano Terme",
+      "licence_id": "cc-by",
+      "licence_url": "http://www.opendefinition.org/licenses/cc-by",
+      "notes": "Dati qualità dell'aria del Comune di Monsummano Terme nel mese di Febbraio 2025",
+      "metadata_modified": "2025-05-06T06:58:08.717147",
+      "matching_resource_ids": [
+        "aed0ae65-47c9-436e-be9f-17fe418f9b19"
+      ]
+    },
+    {
+      "dataset_id": "arpa-toscana-qualita-aria-2025-03",
+      "package_id": "d1d6c376-4ad7-484e-a591-1f0f85623f23",
+      "endpoint": "https://dati.toscana.it/api/3/action/package_show",
+      "status": 200,
+      "final_url": "https://dati.toscana.it/api/3/action/package_show?id=d1d6c376-4ad7-484e-a591-1f0f85623f23",
+      "content_type": "application/json;charset=utf-8",
+      "title": "Dati qualità dell'aria Marzo 2025",
+      "owner": "Comune di Monsummano Terme",
+      "licence_id": "cc-by",
+      "licence_url": "http://www.opendefinition.org/licenses/cc-by",
+      "notes": "Dati qualità dell'aria del Comune di Monsummano Terme nel mese di Marzo 2025",
+      "metadata_modified": "2025-05-06T07:00:15.576365",
+      "matching_resource_ids": [
+        "6734ed85-8e37-4ac5-ae8b-ba3c440c9f06"
+      ]
+    },
+    {
+      "dataset_id": "arpa-toscana-qualita-aria-2025-04",
+      "package_id": "74464103-3cf6-4db0-afdd-0bbdf0694ffb",
+      "endpoint": "https://dati.toscana.it/api/3/action/package_show",
+      "status": 200,
+      "final_url": "https://dati.toscana.it/api/3/action/package_show?id=74464103-3cf6-4db0-afdd-0bbdf0694ffb",
+      "content_type": "application/json;charset=utf-8",
+      "title": "Dati qualità dell'aria Aprile 2025",
+      "owner": "Comune di Monsummano Terme",
+      "licence_id": "cc-by",
+      "licence_url": "http://www.opendefinition.org/licenses/cc-by",
+      "notes": "Dati qualità dell'aria del Comune di Monsummano Terme nel mese di Aprile 2025",
+      "metadata_modified": "2025-05-06T07:02:13.137267",
+      "matching_resource_ids": [
+        "396dc83f-e115-4d44-bff6-0689a3684005"
+      ]
+    },
+    {
+      "dataset_id": "arpa-toscana-qualita-aria-2025-05",
+      "package_id": "df8d334b-1a5d-4daf-8da9-cb7036087a34",
+      "endpoint": "https://dati.toscana.it/api/3/action/package_show",
+      "status": 200,
+      "final_url": "https://dati.toscana.it/api/3/action/package_show?id=df8d334b-1a5d-4daf-8da9-cb7036087a34",
+      "content_type": "application/json;charset=utf-8",
+      "title": "Qualità dell'aria mese di Maggio 2025",
+      "owner": "Comune di Monsummano Terme",
+      "licence_id": "cc-by",
+      "licence_url": "http://www.opendefinition.org/licenses/cc-by",
+      "notes": "Data; media PM10; PM10 Max; PM10 Ora Max; Media PM2.5; PM2.5 Max; PM2.5 Ora Max; Media CO2; Media AQI * i dati devono intendersi come NON validati dal Sistema Regionale",
+      "metadata_modified": "2025-07-30T09:22:18.647359",
+      "matching_resource_ids": [
+        "bec12427-bfce-4a58-87af-79bdf1b02828"
+      ]
+    },
+    {
+      "dataset_id": "arpa-toscana-qualita-aria-2025-06",
+      "package_id": "1f179cac-70bd-4522-b877-d563633415dc",
+      "endpoint": "https://dati.toscana.it/api/3/action/package_show",
+      "status": 200,
+      "final_url": "https://dati.toscana.it/api/3/action/package_show?id=1f179cac-70bd-4522-b877-d563633415dc",
+      "content_type": "application/json;charset=utf-8",
+      "title": "Qualità dell'aria mese di Giugno 2025",
+      "owner": "Comune di Monsummano Terme",
+      "licence_id": "cc-by",
+      "licence_url": "http://www.opendefinition.org/licenses/cc-by",
+      "notes": "Dati generali della qualità dell'aria ottenuti dalla stazione meteo dell'Osservatorio Comunale di Protezione Civile",
+      "metadata_modified": "2025-07-30T08:40:54.928989",
+      "matching_resource_ids": [
+        "42177fba-7ad0-427d-b835-986e9004274a"
+      ]
+    }
+  ],
+  "zenodo_records": [
+    {
+      "record_id": "17605148",
+      "url": "https://zenodo.org/api/records/17605148",
+      "status": 200,
+      "final_url": "https://zenodo.org/api/records/17605148",
+      "content_type": "application/json",
+      "doi": "10.5281/zenodo.17605148",
+      "version": "v.2.0.3",
+      "licence": {
+        "id": "cc-by-4.0"
+      },
+      "files": [
+        {
+          "dataset_id": "grins-aqclim-2013-2014",
+          "publisher_filename": "GRINS_AQCLIM_points_Italy_y20132014.csv",
+          "publisher_checksum": "md5:7339c403896d6641ad6ad161ce54c2cd",
+          "publisher_size": 179147466,
+          "catalogue_md5": "7339c403896d6641ad6ad161ce54c2cd",
+          "checksum_matches_catalogue": true,
+          "size_matches_catalogue": true
+        },
+        {
+          "dataset_id": "grins-aqclim-2015-2016",
+          "publisher_filename": "GRINS_AQCLIM_points_Italy_y20152016.csv",
+          "publisher_checksum": "md5:8989a8eff6d5eedaf351963aba533985",
+          "publisher_size": 194023032,
+          "catalogue_md5": "8989a8eff6d5eedaf351963aba533985",
+          "checksum_matches_catalogue": true,
+          "size_matches_catalogue": true
+        },
+        {
+          "dataset_id": "grins-aqclim-2017-2018",
+          "publisher_filename": "GRINS_AQCLIM_points_Italy_y20172018.csv",
+          "publisher_checksum": "md5:37952b7bb4c353e6c9673ee46c3355e9",
+          "publisher_size": 200911846,
+          "catalogue_md5": "37952b7bb4c353e6c9673ee46c3355e9",
+          "checksum_matches_catalogue": true,
+          "size_matches_catalogue": true
+        },
+        {
+          "dataset_id": "grins-aqclim-2019-2020",
+          "publisher_filename": "GRINS_AQCLIM_points_Italy_y20192020.csv",
+          "publisher_checksum": "md5:50002b86d68ffe54161b05c530f8f76e",
+          "publisher_size": 205616090,
+          "catalogue_md5": "50002b86d68ffe54161b05c530f8f76e",
+          "checksum_matches_catalogue": true,
+          "size_matches_catalogue": true
+        },
+        {
+          "dataset_id": "grins-aqclim-2021-2022",
+          "publisher_filename": "GRINS_AQCLIM_points_Italy_y20212022.csv",
+          "publisher_checksum": "md5:54e91039b64f433609934ac166519aea",
+          "publisher_size": 199518781,
+          "catalogue_md5": "54e91039b64f433609934ac166519aea",
+          "checksum_matches_catalogue": true,
+          "size_matches_catalogue": true
+        },
+        {
+          "dataset_id": "grins-aqclim-2023",
+          "publisher_filename": "GRINS_AQCLIM_points_Italy_y2023.csv",
+          "publisher_checksum": "md5:508a6f0826a94da7d2dd85b83cb4379f",
+          "publisher_size": 93279418,
+          "catalogue_md5": "508a6f0826a94da7d2dd85b83cb4379f",
+          "checksum_matches_catalogue": true,
+          "size_matches_catalogue": true
+        },
+        {
+          "dataset_id": "grins-aqclim-lau-metadata",
+          "publisher_filename": "metadata_GRINS_LAUs.csv",
+          "publisher_checksum": "md5:de2f5f1e784492ecdf7954742f0bab99",
+          "publisher_size": 558556,
+          "catalogue_md5": "de2f5f1e784492ecdf7954742f0bab99",
+          "checksum_matches_catalogue": true,
+          "size_matches_catalogue": true
+        },
+        {
+          "dataset_id": "grins-aqclim-station-registry",
+          "publisher_filename": "Station_registry_information.CSV",
+          "publisher_checksum": "md5:170b42e3c89f6724468b6c6f3a3036a8",
+          "publisher_size": 78837,
+          "catalogue_md5": "170b42e3c89f6724468b6c6f3a3036a8",
+          "checksum_matches_catalogue": true,
+          "size_matches_catalogue": true
+        }
+      ]
+    },
+    {
+      "record_id": "20035740",
+      "url": "https://zenodo.org/api/records/20035740",
+      "status": 200,
+      "final_url": "https://zenodo.org/api/records/20035740",
+      "content_type": "application/json",
+      "doi": "10.5281/zenodo.20035740",
+      "version": "10",
+      "licence": {
+        "id": "cc-by-4.0"
+      },
+      "files": [
+        {
+          "dataset_id": "efsa-pesticides-it",
+          "publisher_filename": "MOPER_ALL_DATA_SSD2_2024_IT.ZIP",
+          "publisher_checksum": "md5:e1ff6220f8902585e5e8286fcddeab04",
+          "publisher_size": 30080989,
+          "catalogue_md5": "e1ff6220f8902585e5e8286fcddeab04",
+          "checksum_matches_catalogue": true,
+          "size_matches_catalogue": true
+        }
+      ]
+    },
+    {
+      "record_id": "24262120",
+      "url": "https://zenodo.org/api/records/24262120",
+      "status": 200,
+      "final_url": "https://zenodo.org/api/records/24262120",
+      "content_type": "application/json",
+      "doi": "10.5281/zenodo.24262120",
+      "version": null,
+      "licence": {
+        "id": "cc-by-4.0"
+      },
+      "files": [
+        {
+          "dataset_id": "efsa-chemical-contaminants-it-2019",
+          "publisher_filename": "OCC_CHEMMON2020_IT_2019.ZIP",
+          "publisher_checksum": "md5:1c1f63308367d96f3f1529d9ec1c408f",
+          "publisher_size": 94517,
+          "catalogue_md5": "1c1f63308367d96f3f1529d9ec1c408f",
+          "checksum_matches_catalogue": true,
+          "size_matches_catalogue": true
+        },
+        {
+          "dataset_id": "efsa-chemical-contaminants-it-2020",
+          "publisher_filename": "OCC_CHEMMON2021_IT_2020.ZIP",
+          "publisher_checksum": "md5:b180ad627a9c342aa1e261a161efe71b",
+          "publisher_size": 1210063,
+          "catalogue_md5": "b180ad627a9c342aa1e261a161efe71b",
+          "checksum_matches_catalogue": true,
+          "size_matches_catalogue": true
+        },
+        {
+          "dataset_id": "efsa-chemical-contaminants-it-2020-rev",
+          "publisher_filename": "OCC_CHEMMON2022_IT_2020.ZIP",
+          "publisher_checksum": "md5:5cf2a96723debe10bf938272efe8ebd5",
+          "publisher_size": 9876,
+          "catalogue_md5": "5cf2a96723debe10bf938272efe8ebd5",
+          "checksum_matches_catalogue": true,
+          "size_matches_catalogue": true
+        },
+        {
+          "dataset_id": "efsa-chemical-contaminants-it-2021",
+          "publisher_filename": "OCC_CHEMMON2022_IT_2021.ZIP",
+          "publisher_checksum": "md5:e8215980453cd8f923f604ac36083651",
+          "publisher_size": 1653574,
+          "catalogue_md5": "e8215980453cd8f923f604ac36083651",
+          "checksum_matches_catalogue": true,
+          "size_matches_catalogue": true
+        },
+        {
+          "dataset_id": "efsa-chemical-contaminants-it-2022",
+          "publisher_filename": "OCC_CHEMMON2023_IT_2022.ZIP",
+          "publisher_checksum": "md5:9e8c2149146df0431089079ef9d9f7a8",
+          "publisher_size": 3413315,
+          "catalogue_md5": "9e8c2149146df0431089079ef9d9f7a8",
+          "checksum_matches_catalogue": true,
+          "size_matches_catalogue": true
+        },
+        {
+          "dataset_id": "efsa-chemical-contaminants-it-2023",
+          "publisher_filename": "OCC_CHEMMON2024_IT_2023.ZIP",
+          "publisher_checksum": "md5:9629b01b46533f7c8f910daa5306c8d4",
+          "publisher_size": 3569677,
+          "catalogue_md5": "9629b01b46533f7c8f910daa5306c8d4",
+          "checksum_matches_catalogue": true,
+          "size_matches_catalogue": true
+        },
+        {
+          "dataset_id": "efsa-chemical-contaminants-it-2024",
+          "publisher_filename": "OCC_CHEMMON2025_IT_2024.ZIP",
+          "publisher_checksum": "md5:c863ee13432befd8f23892372db64deb",
+          "publisher_size": 6508130,
+          "catalogue_md5": "c863ee13432befd8f23892372db64deb",
+          "checksum_matches_catalogue": true,
+          "size_matches_catalogue": true
+        }
+      ]
+    }
+  ]
+}

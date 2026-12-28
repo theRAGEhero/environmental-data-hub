@@ -1,0 +1,128 @@
+family_id,dataset_id,catalogue_period,temporal_resolution,acquired
+appa-trento-qualita-aria-last,appa-trento-qualita-aria-last,Rolling latest observations (snapshot acquisition 2026-12-28; timestamps in file),,True
+arpa-fvg-acque-balneazione,arpa-fvg-acque-balneazione,,,True
+arpa-fvg-acque-marino-costiere-transizione,arpa-fvg-acque-marino-costiere-transizione,,,True
+arpa-fvg-acque-sedimenti,arpa-fvg-acque-sedimenti,,,True
+arpa-fvg-acque-sotterranee,arpa-fvg-acque-sotterranee,,,True
+arpa-fvg-acque-superficiali-interne,arpa-fvg-acque-superficiali-interne,,,True
+arpa-fvg-aria-no2,arpa-fvg-aria-no2,,,True
+arpa-fvg-aria-pm10,arpa-fvg-aria-pm10,,,True
+arpa-lazio-acque-sotterranee-2021-2023,arpa-lazio-acque-sotterranee-2021-2023,"Provisional WFD groundwater chemical status, monitoring triennium 2021–2023 (CKAN metadata)",,True
+arpa-lazio-acque-transizione-2021-2023,arpa-lazio-acque-transizione-2021-2023,"Provisional WFD assessment, monitoring triennium 2021–2023 (CKAN metadata)",,True
+arpa-lazio-fiumi-2021-2023,arpa-lazio-fiumi-2021-2023,"Provisional WFD assessment, monitoring triennium 2021–2023 (per CKAN metadata)",,True
+arpa-lazio-laghi-2021-2023,arpa-lazio-laghi-2021-2023,"Provisional WFD assessment, monitoring triennium 2021–2023 (CKAN metadata)",,True
+arpa-lazio-marino-costieri-2021-2023,arpa-lazio-marino-costieri-2021-2023,"Provisional WFD assessment, monitoring triennium 2021–2023 (CKAN metadata)",,True
+arpa-lazio-radioattivita-acque-potabili-2024,arpa-lazio-radioattivita-acque-potabili-2024,2024 (CKAN resource title and dates in file),,True
+arpa-lazio-rete-monitoraggio-aria-2024,arpa-lazio-rete-monitoraggio-aria-2024,Station registry resource named for 2024; not a time series of pollutant observations,,True
+arpa-lombardia-acque-potabili-campionamenti,arpa-lombardia-acque-potabili-campionamenti,,,True
+arpa-lombardia-acque-sotterranee-analitico,arpa-lombardia-acque-sotterranee-analitico,,,True
+arpa-lombardia-acque-sotterranee-qualita-2013,arpa-lombardia-acque-sotterranee-qualita-2013,2013 reference year (Socrata metadata description),,True
+arpa-lombardia-acque-superficiali,arpa-lombardia-acque-superficiali,2016-01-07 to 2016-12-29 measured in the retrieved dataset (Socrata query),,True
+arpa-lombardia-catasto-impianti-rifiuti,arpa-lombardia-catasto-impianti-rifiuti,,,True
+,arpa-piemonte-classificazione-acqua,,,False
+arpa-puglia-acque-potabili-2023,arpa-puglia-acque-potabili-2023,2023 sampling/control year,,True
+arpa-puglia-acque-potabili-2024,arpa-puglia-acque-potabili-2024,2024 control year (dates in file),,True
+arpa-puglia-acque-potabili-2025,arpa-puglia-acque-potabili-2025,2025 control year (dates in file),,True
+arpa-puglia-aree-balneazione,arpa-puglia-aree-balneazione,,,True
+arpa-puglia-balneazione-classificazione-2024,arpa-puglia-balneazione-classificazione-2024,Package slug indicates 2024 season; file column labels reference QUALITÀ 2025 — verify release before comparison,,True
+arpa-puglia-qualita-aria,arpa-puglia-qualita-aria-2023-01,2023-01 (monthly resource),,True
+arpa-puglia-qualita-aria,arpa-puglia-qualita-aria-2023-02,2023-02 (monthly resource),,True
+arpa-puglia-qualita-aria,arpa-puglia-qualita-aria-2023-03,2023-03 (monthly resource),,True
+arpa-puglia-qualita-aria,arpa-puglia-qualita-aria-2023-04,2023-04 (monthly resource),,True
+arpa-puglia-qualita-aria,arpa-puglia-qualita-aria-2023-05,2023-05 (monthly resource),,True
+arpa-puglia-qualita-aria,arpa-puglia-qualita-aria-2023-06,2023-06 (monthly resource),,True
+arpa-puglia-qualita-aria,arpa-puglia-qualita-aria-2023-07,2023-07 (monthly resource),,True
+arpa-puglia-qualita-aria,arpa-puglia-qualita-aria-2023-08,2023-08 (monthly resource),,True
+arpa-puglia-qualita-aria,arpa-puglia-qualita-aria-2023-09,2023-09 (monthly resource),,True
+arpa-puglia-qualita-aria,arpa-puglia-qualita-aria-2023-10,2023-10 (monthly resource),,True
+arpa-puglia-qualita-aria,arpa-puglia-qualita-aria-2023-11,2023-11 (monthly resource),,True
+arpa-puglia-qualita-aria,arpa-puglia-qualita-aria-2023-12,2023-12 (monthly resource),,True
+arpa-puglia-radon,arpa-puglia-radon,Year 2018 indicated in tiny resource; verify before use,,True
+arpa-toscana-qualita-aria,arpa-toscana-qualita-aria-2025-02,Febbraio 2025 (monthly file; hourly rows),,True
+arpa-toscana-qualita-aria,arpa-toscana-qualita-aria-2025-03,Marzo 2025 (monthly file; hourly rows),,True
+arpa-toscana-qualita-aria,arpa-toscana-qualita-aria-2025-04,Aprile 2025 (monthly file; hourly rows),,True
+arpa-toscana-qualita-aria,arpa-toscana-qualita-aria-2025-05,Maggio 2025 (monthly file; hourly rows),,True
+arpa-toscana-qualita-aria,arpa-toscana-qualita-aria-2025-06,Giugno 2025 (monthly file; hourly rows),,True
+arpa-veneto-acque-sotterranee-qualita-chimica-2025,arpa-veneto-acque-sotterranee-qualita-chimica-2025,Reference period 2010–2025 per ARPAV page; current download is the 2025 release,,True
+arpa-veneto-depuratori-acque-reflue-urbane,arpa-veneto-depuratori-acque-reflue-urbane,"January 2024 (ARPAV page: list of public treatment plants by municipality, January 2024)",,True
+arpa-veneto-fiumi-pesticidi,arpa-veneto-fiumi-pesticidi,2010–2025 (ARPAV page: raw data downloadable for 2010–2025; single combined file published 2026-04-27),,True
+arpa-veneto-laghi-pesticidi,arpa-veneto-laghi-pesticidi,2010–2025 (ARPAV page: raw data downloadable for 2010–2025; single combined file published 2026-04-28),,True
+arpa-veneto-limeco,arpa-veneto-limeco,,,True
+arpa-veneto-pfas-acque-prelevate,arpa-veneto-pfas-acque-prelevate,Samples from 2013-07-02 to 2026-10-31 according to ARPAV's dataset page (published 2026-10-31 file),,True
+,cams-european-air-quality-forecasts,,,False
+,cams-european-air-quality-reanalyses,,,False
+comune-firenze-rumore-2013,comune-firenze-controlli-rumore-2013,2013,,True
+comune-firenze-rumore-2013,comune-firenze-superamenti-rumore-2013,2013,,True
+,copernicus-corine,,,False
+,copernicus-high-resolution-layers,,,False
+,copernicus-imperviousness,,,False
+,copernicus-urban-atlas,,,False
+,ec-nitrate-vulnerable-zones,,,False
+eea-air-quality,eea-air-quality,,,True
+eea-air-quality,eea-air-quality-it-2024-01,2024-01-01T00:00:00Z to 2024-02-01T00:00:00Z requested (hourly aggregation),,True
+,eea-air-quality-portal,,,False
+,eea-contaminated-sites,,,False
+,eea-industrial-reporting,,,False
+,eea-urban-wastewater,,,False
+,eea-waterbase-emissions,,,False
+,eea-waterbase-quality-icm,,,False
+,efsa-chemical-contaminants,,,False
+efsa-chemical-contaminants-it,efsa-chemical-contaminants-it-2019,Sampling/collection period associated with OCC_CHEMMON2020_IT_2019.ZIP; verify exact sampling years in the file,,True
+efsa-chemical-contaminants-it,efsa-chemical-contaminants-it-2020,Sampling/collection period associated with OCC_CHEMMON2021_IT_2020.ZIP; verify exact sampling years in the file,,True
+efsa-chemical-contaminants-it,efsa-chemical-contaminants-it-2020-rev,Sampling/collection period associated with OCC_CHEMMON2022_IT_2020.ZIP; verify exact sampling years in the file,,True
+efsa-chemical-contaminants-it,efsa-chemical-contaminants-it-2021,Sampling/collection period associated with OCC_CHEMMON2022_IT_2021.ZIP; verify exact sampling years in the file,,True
+efsa-chemical-contaminants-it,efsa-chemical-contaminants-it-2022,Sampling/collection period associated with OCC_CHEMMON2023_IT_2022.ZIP; verify exact sampling years in the file,,True
+efsa-chemical-contaminants-it,efsa-chemical-contaminants-it-2023,Sampling/collection period associated with OCC_CHEMMON2024_IT_2023.ZIP; verify exact sampling years in the file,,True
+efsa-chemical-contaminants-it,efsa-chemical-contaminants-it-2024,Sampling/collection period associated with OCC_CHEMMON2025_IT_2024.ZIP; verify exact sampling years in the file,,True
+,efsa-heavy-metals,,,False
+,efsa-pesticides-eu,,,False
+efsa-pesticides-it,efsa-pesticides-it,2011–2024 reporting collections (publisher metadata),,True
+fvg-impianti-trattamento-rifiuti-2020,fvg-impianti-trattamento-rifiuti-2020,2020 census (dataset title),,True
+,grins-aqclim,,,False
+grins-aqclim-daily,grins-aqclim-2013-2014,2013–2014,,True
+grins-aqclim-daily,grins-aqclim-2015-2016,2015–2016,,True
+grins-aqclim-daily,grins-aqclim-2017-2018,2017–2018,,True
+grins-aqclim-daily,grins-aqclim-2019-2020,2019–2020,,True
+grins-aqclim-daily,grins-aqclim-2021-2022,2021–2022,,True
+grins-aqclim-daily,grins-aqclim-2023,2023,,True
+grins-aqclim-lau-metadata,grins-aqclim-lau-metadata,Metadata accompanying the GRINS AQCLIM/LAU release; exact reference period not stated in record metadata,,True
+grins-aqclim-station-registry,grins-aqclim-station-registry,Station registry accompanying the 2013–2023 GRINS AQCLIM release; exact snapshot date not stated,,True
+,health-bathing-water,,,False
+,health-drinking-water,,,False
+,health-recalls,,,False
+,inemar-emissions,,,False
+,ispra-atmospheric-inventory,,,False
+ispra-catasto-rifiuti-urbani-comunale-2024,ispra-catasto-rifiuti-urbani-comunale-2024,2024,,True
+ispra-consumo-suolo-2026-dati-principali,ispra-consumo-suolo-2026-dati-principali,2026 report/data release; historical years included in the indicator series per ISPRA description,,True
+ispra-emissioni-ghg-crt-2026,ispra-emissioni-ghg-crt-2026,1990–2024 (annual XLSX workbooks in 2026 submission),,True
+ispra-emissioni-pol-nfr-2026,ispra-emissioni-pol-nfr-2026,1990–2024 (ISPRA page and NFR 2026 series),,True
+,ispra-environmental-indicators,,,False
+,ispra-geographic-services,,,False
+,ispra-land-cover,,,False
+ispra-mosaico,ispra-mosaico,Dataset updated to 2024-01-01 according to ISPRA's 2024 publication document,,True
+,ispra-national-environmental-information,,,False
+,ispra-pesticides-in-water,,,False
+,ispra-pfas,,,False
+,ispra-sin,,,False
+,ispra-sintai,,,False
+,ispra-waste-registry,,,False
+,iss-antea,,,False
+iss-lake-monitoring,iss-lago-albano-2018-2019,2018–2019,,True
+iss-lake-monitoring,iss-lago-bolsena-2019,2019,,True
+iss-lake-monitoring,iss-lago-trasimeno-2019,2019 (May–September),,True
+iss-lake-monitoring,iss-lago-trasimeno-2020,2020 (August–September),,True
+iss-lake-monitoring,iss-lago-vico-2005-2019,2005–2019,,True
+,istat-boundaries,,,False
+istat-limiti-amministrativi-2026-generalizzati,istat-limiti-amministrativi-2026-generalizzati,2026-01-01 reference date,,True
+,jrc-esdac,,,False
+,jrc-heavy-metals-soil,,,False
+,jrc-lucas-soil,,,False
+,jrc-lucas-topsoil,,,False
+,official-hydrography,,,False
+,openaq-observations,,,False
+,sentinel-5p-atmosphere,,,False
+,snpa-soil-consumption,,,False
+,wise-bathing-water,,,False
+,wise-drinking-water-legacy-it,,,False
+,wise-drinking-water-recast-it,,,False
+,wise-wfd,,,False

@@ -1,0 +1,87 @@
+# Family is an analytical grouping, not a publisher identifier.
+# Each key lists: product kind, unit of record, composite candidate(s) for testing.
+families:
+  appa-trento-qualita-aria-last: [measurement, "Station × pollutant × bulletin date/hour (rolling extract)", [[Stazione, Inquinante, Data, Ora]]]
+  arpa-fvg-acque-balneazione: [measurement, "Bathing area × sample date/time × test context; paired microbiology and weather/sea context", [[id_area_balneazione, data, ora, tipo_prova]]]
+  arpa-fvg-acque-marino-costiere-transizione: [measurement, "Sample × analytical parameter × depth in coastal/transitional water", [[numerocampione, parametro]]]
+  arpa-fvg-acque-sedimenti: [measurement, "Sediment sample × test × granulometric fraction at a named point/depth", [[id_campione, prova, frazionegranulometria]]]
+  arpa-fvg-acque-sotterranee: [measurement, "Groundwater sample × analytical parameter × depth", [[numerocampione, parametro]]]
+  arpa-fvg-acque-superficiali-interne: [measurement, "Inland-water sample × analytical parameter × depth", [[numerocampione, parametro]]]
+  arpa-fvg-aria-no2: [derived_statistic, "Site × measurement day: maximum hourly NO2 mean, with hour and sufficiency flags", [[ubicazione, rete, data_misura, param_abbrev]]]
+  arpa-fvg-aria-pm10: [derived_statistic, "Site × measurement day: PM10 daily mean with network/sufficiency fields", [[ubicazione, rete, data_misura]]]
+  arpa-lazio-acque-sotterranee-2021-2023: [regulatory_assessment, "Groundwater station/body × triennial chemical status; blank rows are not entities", [[Codice Stazione, Corpo Idrico Sotterraneo]]]
+  arpa-lazio-acque-transizione-2021-2023: [regulatory_assessment, "Transitional body × station × assessment period", [[Codice Europeo Corpo Idrico, Codice Regionale Stazione]]]
+  arpa-lazio-fiumi-2021-2023: [regulatory_assessment, "River body × station × assessment period, including ecological potential where applicable", [[Codice Europeo Corpo Idrico, Codice Regionale Stazione]]]
+  arpa-lazio-laghi-2021-2023: [regulatory_assessment, "Lake body × station × assessment period", [[Codice Europeo Corpo Idrico, Codice Regionale Stazione]]]
+  arpa-lazio-marino-costieri-2021-2023: [regulatory_assessment, "Coastal body × station × assessment period; multiple stations per body possible", [[Codice Europeo Corpo Idrico, Codice Regionale Stazione]]]
+  arpa-lazio-radioattivita-acque-potabili-2024: [measurement, "Drinking-water sample × radionuclide/result with activity, uncertainty and supply-zone context", [[Codice campione, Radionuclide]]]
+  arpa-lazio-rete-monitoraggio-aria-2024: [registry, "Air monitoring site with network, type and position"]
+  arpa-lombardia-acque-potabili-campionamenti: [administrative_record, "Drinking-water sampling/control summary, with report date and count of parameters; no analytical results", [[codice_ente, id_campione, data_referto]]]
+  arpa-lombardia-acque-sotterranee-analitico: [measurement, "Groundwater point × sampling date × reported parameter result", [[codice_pp, datacampionamento, parametro]]]
+  arpa-lombardia-acque-sotterranee-qualita-2013: [measurement, "Groundwater point × sampling date × reported parameter result (2013 schema)", [[codice_pp, datacampionamento, nome_standard]]]
+  arpa-lombardia-acque-superficiali: [measurement, "Surface-water point × sampling date × reported parameter result", [[codice_pp, datacampionamento, parametro]]]
+  arpa-lombardia-catasto-impianti-rifiuti: [registry, "Waste facility local unit with authorisation, operation and capacity attributes"]
+  arpa-puglia-acque-potabili-2023: [measurement, "Sample context × analytical parameter with result and sampling outcome", [[ASL, Data Campionamento, Comune, Punto Prelievo, Parametro]]]
+  arpa-puglia-acque-potabili-2024: [administrative_record, "Control/check entry × date × place/product with reported verification outcome", [[DATA, Organo Prelevatore, Luogo Prelievo, Prodotto]]]
+  arpa-puglia-acque-potabili-2025: [administrative_record, "Sample accession/intake with product and programme context; not a result table"]
+  arpa-puglia-aree-balneazione: [geographic_feature, "One bathing-area line feature with publisher id and geometry version"]
+  arpa-puglia-balneazione-classificazione-2024: [regulatory_assessment, "Bathing-area class entry with conflicting publication/assessment label; ragged auxiliary fields", [[ID_AREA_BALNEAZIONE, QUALITÀ 2025]]]
+  arpa-puglia-qualita-aria: [measurement, "Station × source measurement date × pollutant with limit, exceedance and AQ index attributes", [[id_station, data_di_misurazione, inquinante_misurato]]]
+  arpa-puglia-radon: [derived_statistic, "One published radon summary row with year, count and mean; no dwelling-level data"]
+  arpa-toscana-qualita-aria: [measurement, "Wide sensor date × hour row; no station key in the table; value basis unverified", [[Data, Ora]]]
+  arpa-veneto-acque-sotterranee-qualita-chimica-2025: [regulatory_assessment, "Groundwater monitoring point × year with chemical quality and parameter labels", [[punto, anno]]]
+  arpa-veneto-depuratori-acque-reflue-urbane: [registry, "Wastewater plant local unit with design, receiving body and operational classifications"]
+  arpa-veneto-fiumi-pesticidi: [measurement, "Wide river sample × station/date row with pesticide columns and censoring", [[CODICE DELLA STAZIONE, DATA]]]
+  arpa-veneto-laghi-pesticidi: [measurement, "Wide lake sample × station/date/depth row with pesticide columns and censoring", [[Codice Staz, DATA, Profondita]]]
+  arpa-veneto-limeco: [derived_statistic, "River site/body × year LIMeco summary with constituent mean values and class", [[Codice del corpo idrico, Codice del sito, Anno]]]
+  arpa-veneto-pfas-acque-prelevate: [measurement, "Wide water sample × compound/isomer/sum columns; sample matrix and units vary"]
+  comune-firenze-rumore-2013: [derived_statistic, "Municipal inspection count table by source category, with separate all-control and exceedance distributions"]
+  eea-air-quality: [measurement, "E1a sampling point × pollutant × interval × aggregation; pilot and national selections overlap", [[Samplingpoint, Pollutant, Start, End, AggType]]]
+  efsa-chemical-contaminants-it: [measurement, "SSD2 reported analytical result per sample/analyte occurrence record; multiple collection/revision partitions"]
+  efsa-pesticides-it: [measurement, "SSD2 monitored pesticide result per reported sample/analyte occurrence record"]
+  fvg-impianti-trattamento-rifiuti-2020: [registry, "Active 2020 waste plant/local unit with operator and authorisation type", [[unit_locale, cod_impianto]]]
+  grins-aqclim-daily: [mixed_derived_and_modelled, "Station × day with processed air statistics and model/reanalysis climate covariates", [[AirQualityStation, time]]]
+  grins-aqclim-lau-metadata: [registry, "One local administrative unit with codes and geometry descriptors"]
+  grins-aqclim-station-registry: [registry, "One GRINS station with point, class and LAU identifiers"]
+  ispra-catasto-rifiuti-urbani-comunale-2024: [derived_statistic, "Municipal reporting unit × reporting year with population, waste mass and separate-collection percentage"]
+  ispra-consumo-suolo-2026-dati-principali: [derived_statistic, "Territory × indicator period, represented as wide rows in multiple sheets"]
+  ispra-emissioni-ghg-crt-2026: [inventory_estimate, "CRT year × table/sector × greenhouse gas and reporting notation; index is not data"]
+  ispra-emissioni-pol-nfr-2026: [inventory_estimate, "NFR year × reporting sector row × pollutant columns with reporting notation"]
+  ispra-mosaico: [administrative_record, "One reported remediation procedure feature with municipality, authority and multiple status classifications"]
+  iss-lake-monitoring: [measurement, "Sheet-specific lake × sampling point/date/depth × physical, biological or chemical result; heterogeneous matrices and series"]
+  istat-limiti-amministrativi-2026-generalizzati: [geographic_feature, "One geographic feature at municipal, province/UTS, region or statistical partition level; SHP and DBF are paired"]
+
+groups:
+  arpa-puglia-qualita-aria: '^arpa-puglia-qualita-aria-2023-\d\d$'
+  arpa-toscana-qualita-aria: '^arpa-toscana-qualita-aria-2025-\d\d$'
+  comune-firenze-rumore-2013: '^comune-firenze-(controlli|superamenti)-rumore-2013$'
+  eea-air-quality: '^eea-air-quality(?:-it-2024-01)?$'
+  efsa-chemical-contaminants-it: '^efsa-chemical-contaminants-it-\d{4}(?:-rev)?$'
+  grins-aqclim-daily: '^grins-aqclim-20'
+  iss-lake-monitoring: '^iss-lago-'
+
+regional_scopes:
+  appa-trento-: Trentino-Alto Adige/Südtirol (Provincia autonoma di Trento)
+  arpa-fvg-: Friuli-Venezia Giulia
+  fvg-: Friuli-Venezia Giulia
+  arpa-lazio-: Lazio
+  arpa-lombardia-: Lombardia
+  arpa-puglia-: Puglia
+  arpa-toscana-: Toscana (Comune di Monsummano Terme)
+  arpa-veneto-: Veneto
+  comune-firenze-: Toscana (Comune di Firenze)
+  iss-lago-albano-: Lazio
+  iss-lago-bolsena-: Lazio
+  iss-lago-trasimeno-: Umbria
+  iss-lago-vico-: Lazio
+
+# Date fields are interpreted only as source-labelled dates/years. No timezone guess.
+time_fields:
+  observation_start: [Start, time, data_di_misurazione, data_misura, data, Data, DATA, datait, datacampionamento, DATA_DEL_PRELIEVO, Data Campionamento, dataPrelievo, Data inizio (ora inizio)]
+  observation_end: [End, Data fine (ora fine)]
+  sampling_year: [sampY, Anno Campione]
+  source_year: [anno, Anno, ANNO, Year]
+  reporting_year: [repYear]
+  administrative_date: [Data_di_attivazione, data_referto, Data arrivo]
+  station_valid_from: [attivo_dal, ubicaz_att_dal]
+  station_valid_to: [attivo_fino_al, ubicaz_att_fino_al]

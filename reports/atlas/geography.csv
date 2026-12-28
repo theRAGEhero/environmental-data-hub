@@ -1,0 +1,128 @@
+family_id,dataset_id,domain,catalogue_geography,spatial_resolution,ws2_geographic_scope,acquired
+appa-trento-qualita-aria-last,appa-trento-qualita-aria-last,air,Trentino — APPA air-quality monitoring stations in the latest bulletin,,Trentino-Alto Adige/Südtirol (Provincia autonoma di Trento),True
+arpa-fvg-acque-balneazione,arpa-fvg-acque-balneazione,water,Friuli-Venezia Giulia bathing-water sampling points,,Friuli-Venezia Giulia,True
+arpa-fvg-acque-marino-costiere-transizione,arpa-fvg-acque-marino-costiere-transizione,water,Friuli-Venezia Giulia coastal and transitional classification sampling points,,Friuli-Venezia Giulia,True
+arpa-fvg-acque-sedimenti,arpa-fvg-acque-sedimenti,water,Friuli-Venezia Giulia sediment classification sampling points,,Friuli-Venezia Giulia,True
+arpa-fvg-acque-sotterranee,arpa-fvg-acque-sotterranee,water,Friuli-Venezia Giulia groundwater classification sampling points,,Friuli-Venezia Giulia,True
+arpa-fvg-acque-superficiali-interne,arpa-fvg-acque-superficiali-interne,water,Friuli-Venezia Giulia inland surface-water classification sampling points,,Friuli-Venezia Giulia,True
+arpa-fvg-aria-no2,arpa-fvg-aria-no2,air,Friuli-Venezia Giulia air-quality monitoring stations in the Socrata resource,,Friuli-Venezia Giulia,True
+arpa-fvg-aria-pm10,arpa-fvg-aria-pm10,air,Friuli-Venezia Giulia air-quality monitoring stations in the Socrata resource,,Friuli-Venezia Giulia,True
+arpa-lazio-acque-sotterranee-2021-2023,arpa-lazio-acque-sotterranee-2021-2023,water,Lazio groundwater bodies in the regional 2021–2023 monitoring,,Lazio,True
+arpa-lazio-acque-transizione-2021-2023,arpa-lazio-acque-transizione-2021-2023,water,Lazio transitional water bodies in the regional 2021–2023 monitoring,,Lazio,True
+arpa-lazio-fiumi-2021-2023,arpa-lazio-fiumi-2021-2023,water,Lazio river water bodies in the regional 2021–2023 monitoring,,Lazio,True
+arpa-lazio-laghi-2021-2023,arpa-lazio-laghi-2021-2023,water,Lazio lake water bodies in the regional 2021–2023 monitoring,,Lazio,True
+arpa-lazio-marino-costieri-2021-2023,arpa-lazio-marino-costieri-2021-2023,water,Lazio coastal water bodies in the regional 2021–2023 monitoring,,Lazio,True
+arpa-lazio-radioattivita-acque-potabili-2024,arpa-lazio-radioattivita-acque-potabili-2024,water,Lazio drinking-water sampling points and supply zones in the 2024 resource,,Lazio,True
+arpa-lazio-rete-monitoraggio-aria-2024,arpa-lazio-rete-monitoraggio-aria-2024,air,Lazio air-quality monitoring stations listed in the regional open dataset,,Lazio,True
+arpa-lombardia-acque-potabili-campionamenti,arpa-lombardia-acque-potabili-campionamenti,water,Lombardia — sampling points and ATS/SIAN control records in the regional dataset,,Lombardia,True
+arpa-lombardia-acque-sotterranee-analitico,arpa-lombardia-acque-sotterranee-analitico,water,Lombardia groundwater quality monitoring network points,,Lombardia,True
+arpa-lombardia-acque-sotterranee-qualita-2013,arpa-lombardia-acque-sotterranee-qualita-2013,water,Lombardia groundwater monitoring network points in the 2013 dataset,,Lombardia,True
+arpa-lombardia-acque-superficiali,arpa-lombardia-acque-superficiali,water,Lombardia surface-water quality monitoring points in the regional dataset,,Lombardia,True
+arpa-lombardia-catasto-impianti-rifiuti,arpa-lombardia-catasto-impianti-rifiuti,industrial,"Lombardia waste management plants, including mobile plants, in the regional C.G.R.-Web register",,Lombardia,True
+,arpa-piemonte-classificazione-acqua,water,Po River basin district water bodies shown in the ARPA Piemonte layer,,,False
+arpa-puglia-acque-potabili-2023,arpa-puglia-acque-potabili-2023,water,Puglia — drinking-water sampling points in the regional 2023 controls,,Puglia,True
+arpa-puglia-acque-potabili-2024,arpa-puglia-acque-potabili-2024,water,Puglia — drinking-water sampling/control records in the 2024 resource,,Puglia,True
+arpa-puglia-acque-potabili-2025,arpa-puglia-acque-potabili-2025,water,Puglia — drinking-water sampling/control records in the 2025 resource,,Puglia,True
+arpa-puglia-aree-balneazione,arpa-puglia-aree-balneazione,water,Puglia — bathing-water area polygons/features,,Puglia,True
+arpa-puglia-balneazione-classificazione-2024,arpa-puglia-balneazione-classificazione-2024,water,Puglia — bathing-water points in the classification resource,,Puglia,True
+arpa-puglia-qualita-aria,arpa-puglia-qualita-aria-2023-01,air,Puglia — air-quality monitoring stations in the monthly resource,,Puglia,True
+arpa-puglia-qualita-aria,arpa-puglia-qualita-aria-2023-02,air,Puglia — air-quality monitoring stations in the monthly resource,,Puglia,True
+arpa-puglia-qualita-aria,arpa-puglia-qualita-aria-2023-03,air,Puglia — air-quality monitoring stations in the monthly resource,,Puglia,True
+arpa-puglia-qualita-aria,arpa-puglia-qualita-aria-2023-04,air,Puglia — air-quality monitoring stations in the monthly resource,,Puglia,True
+arpa-puglia-qualita-aria,arpa-puglia-qualita-aria-2023-05,air,Puglia — air-quality monitoring stations in the monthly resource,,Puglia,True
+arpa-puglia-qualita-aria,arpa-puglia-qualita-aria-2023-06,air,Puglia — air-quality monitoring stations in the monthly resource,,Puglia,True
+arpa-puglia-qualita-aria,arpa-puglia-qualita-aria-2023-07,air,Puglia — air-quality monitoring stations in the monthly resource,,Puglia,True
+arpa-puglia-qualita-aria,arpa-puglia-qualita-aria-2023-08,air,Puglia — air-quality monitoring stations in the monthly resource,,Puglia,True
+arpa-puglia-qualita-aria,arpa-puglia-qualita-aria-2023-09,air,Puglia — air-quality monitoring stations in the monthly resource,,Puglia,True
+arpa-puglia-qualita-aria,arpa-puglia-qualita-aria-2023-10,air,Puglia — air-quality monitoring stations in the monthly resource,,Puglia,True
+arpa-puglia-qualita-aria,arpa-puglia-qualita-aria-2023-11,air,Puglia — air-quality monitoring stations in the monthly resource,,Puglia,True
+arpa-puglia-qualita-aria,arpa-puglia-qualita-aria-2023-12,air,Puglia — air-quality monitoring stations in the monthly resource,,Puglia,True
+arpa-puglia-radon,arpa-puglia-radon,cross-domain,Puglia — indoor radon summary resource (scope to verify in file),,Puglia,True
+arpa-toscana-qualita-aria,arpa-toscana-qualita-aria-2025-02,air,Toscana — monitoring data in the monthly resource (station scope not stated in resource metadata),,Toscana (Comune di Monsummano Terme),True
+arpa-toscana-qualita-aria,arpa-toscana-qualita-aria-2025-03,air,Toscana — monitoring data in the monthly resource (station scope not stated in resource metadata),,Toscana (Comune di Monsummano Terme),True
+arpa-toscana-qualita-aria,arpa-toscana-qualita-aria-2025-04,air,Toscana — monitoring data in the monthly resource (station scope not stated in resource metadata),,Toscana (Comune di Monsummano Terme),True
+arpa-toscana-qualita-aria,arpa-toscana-qualita-aria-2025-05,air,Toscana — monitoring data in the monthly resource (station scope not stated in resource metadata),,Toscana (Comune di Monsummano Terme),True
+arpa-toscana-qualita-aria,arpa-toscana-qualita-aria-2025-06,air,Toscana — monitoring data in the monthly resource (station scope not stated in resource metadata),,Toscana (Comune di Monsummano Terme),True
+arpa-veneto-acque-sotterranee-qualita-chimica-2025,arpa-veneto-acque-sotterranee-qualita-chimica-2025,water,Veneto groundwater monitoring points in the ARPAV network,,Veneto,True
+arpa-veneto-depuratori-acque-reflue-urbane,arpa-veneto-depuratori-acque-reflue-urbane,water,Public urban wastewater treatment plants in Veneto,,Veneto,True
+arpa-veneto-fiumi-pesticidi,arpa-veneto-fiumi-pesticidi,water,Veneto river monitoring points in the ARPAV surface-water network,,Veneto,True
+arpa-veneto-laghi-pesticidi,arpa-veneto-laghi-pesticidi,water,Veneto lake monitoring points in the ARPAV surface-water network,,Veneto,True
+arpa-veneto-limeco,arpa-veneto-limeco,water,Veneto surface water bodies in the ARPAV LIMeco determination,,Veneto,True
+arpa-veneto-pfas-acque-prelevate,arpa-veneto-pfas-acque-prelevate,water,Water samples collected by ARPAV DRQA at georeferenced SIRAV points in Veneto,,Veneto,True
+,cams-european-air-quality-forecasts,air,,,,False
+,cams-european-air-quality-reanalyses,air,,,,False
+comune-firenze-rumore-2013,comune-firenze-controlli-rumore-2013,cross-domain,Comune di Firenze,,Toscana (Comune di Firenze),True
+comune-firenze-rumore-2013,comune-firenze-superamenti-rumore-2013,cross-domain,Comune di Firenze,,Toscana (Comune di Firenze),True
+,copernicus-corine,soil,,,,False
+,copernicus-high-resolution-layers,soil,,,,False
+,copernicus-imperviousness,soil,,,,False
+,copernicus-urban-atlas,soil,,,,False
+,ec-nitrate-vulnerable-zones,cross-domain,,,,False
+eea-air-quality,eea-air-quality,air,Rome city as defined by the EEA download service,,Rome city as defined by the EEA download service,True
+eea-air-quality,eea-air-quality-it-2024-01,air,Italy (all cities in the EEA download service filter),,Italy (all cities in the EEA download service filter),True
+,eea-air-quality-portal,air,,,,False
+,eea-contaminated-sites,soil,,,,False
+,eea-industrial-reporting,industrial,,,,False
+,eea-urban-wastewater,water,,,,False
+,eea-waterbase-emissions,water,,,,False
+,eea-waterbase-quality-icm,water,,,,False
+,efsa-chemical-contaminants,food,,,,False
+efsa-chemical-contaminants-it,efsa-chemical-contaminants-it-2019,food,Italy — national chemical contaminant testing programmes,,Italy — national chemical contaminant testing programmes,True
+efsa-chemical-contaminants-it,efsa-chemical-contaminants-it-2020,food,Italy — national chemical contaminant testing programmes,,Italy — national chemical contaminant testing programmes,True
+efsa-chemical-contaminants-it,efsa-chemical-contaminants-it-2020-rev,food,Italy — national chemical contaminant testing programmes,,Italy — national chemical contaminant testing programmes,True
+efsa-chemical-contaminants-it,efsa-chemical-contaminants-it-2021,food,Italy — national chemical contaminant testing programmes,,Italy — national chemical contaminant testing programmes,True
+efsa-chemical-contaminants-it,efsa-chemical-contaminants-it-2022,food,Italy — national chemical contaminant testing programmes,,Italy — national chemical contaminant testing programmes,True
+efsa-chemical-contaminants-it,efsa-chemical-contaminants-it-2023,food,Italy — national chemical contaminant testing programmes,,Italy — national chemical contaminant testing programmes,True
+efsa-chemical-contaminants-it,efsa-chemical-contaminants-it-2024,food,Italy — national chemical contaminant testing programmes,,Italy — national chemical contaminant testing programmes,True
+,efsa-heavy-metals,food,,,,False
+,efsa-pesticides-eu,food,,,,False
+efsa-pesticides-it,efsa-pesticides-it,food,Italian reporting authority; product origin is a separate attribute,,Italian reporting authority; product origin is a separate attribute,True
+fvg-impianti-trattamento-rifiuti-2020,fvg-impianti-trattamento-rifiuti-2020,industrial,Friuli-Venezia Giulia active waste treatment and recovery facilities in the 2020 census,,Friuli-Venezia Giulia,True
+,grins-aqclim,air,,,,False
+grins-aqclim-daily,grins-aqclim-2013-2014,air,Italy — GRINS AQCLIM monitoring station locations,,Italy — GRINS AQCLIM monitoring station locations,True
+grins-aqclim-daily,grins-aqclim-2015-2016,air,Italy — GRINS AQCLIM monitoring station locations,,Italy — GRINS AQCLIM monitoring station locations,True
+grins-aqclim-daily,grins-aqclim-2017-2018,air,Italy — GRINS AQCLIM monitoring station locations,,Italy — GRINS AQCLIM monitoring station locations,True
+grins-aqclim-daily,grins-aqclim-2019-2020,air,Italy — GRINS AQCLIM monitoring station locations,,Italy — GRINS AQCLIM monitoring station locations,True
+grins-aqclim-daily,grins-aqclim-2021-2022,air,Italy — GRINS AQCLIM monitoring station locations,,Italy — GRINS AQCLIM monitoring station locations,True
+grins-aqclim-daily,grins-aqclim-2023,air,Italy — GRINS AQCLIM monitoring station locations,,Italy — GRINS AQCLIM monitoring station locations,True
+grins-aqclim-lau-metadata,grins-aqclim-lau-metadata,cross-domain,Italy — GRINS AQCLIM monitoring station locations,,Italy — GRINS AQCLIM monitoring station locations,True
+grins-aqclim-station-registry,grins-aqclim-station-registry,air,Italy — GRINS AQCLIM monitoring station locations,,Italy — GRINS AQCLIM monitoring station locations,True
+,health-bathing-water,water,,,,False
+,health-drinking-water,water,,,,False
+,health-recalls,food,,,,False
+,inemar-emissions,air,,,,False
+,ispra-atmospheric-inventory,air,,,,False
+ispra-catasto-rifiuti-urbani-comunale-2024,ispra-catasto-rifiuti-urbani-comunale-2024,industrial,Italy — all municipalities,,Italy — all municipalities,True
+ispra-consumo-suolo-2026-dati-principali,ispra-consumo-suolo-2026-dati-principali,soil,"Italy — national, regional, provincial and municipal indicator file",,"Italy — national, regional, provincial and municipal indicator file",True
+ispra-emissioni-ghg-crt-2026,ispra-emissioni-ghg-crt-2026,air,Italy — Common Reporting Tables submitted to UNFCCC,,Italy — Common Reporting Tables submitted to UNFCCC,True
+ispra-emissioni-pol-nfr-2026,ispra-emissioni-pol-nfr-2026,air,Italy — national totals by NFR reporting categories,,Italy — national totals by NFR reporting categories,True
+,ispra-environmental-indicators,cross-domain,,,,False
+,ispra-geographic-services,cross-domain,,,,False
+,ispra-land-cover,soil,,,,False
+ispra-mosaico,ispra-mosaico,soil,Procedure-point layer for Italy in the public MOSAICO WFS release,,Procedure-point layer for Italy in the public MOSAICO WFS release,True
+,ispra-national-environmental-information,cross-domain,,,,False
+,ispra-pesticides-in-water,water,,,,False
+,ispra-pfas,water,,,,False
+,ispra-sin,soil,,,,False
+,ispra-sintai,water,,,,False
+,ispra-waste-registry,soil,,,,False
+,iss-antea,water,,,,False
+iss-lake-monitoring,iss-lago-albano-2018-2019,water,Lago di Albano,,Lazio,True
+iss-lake-monitoring,iss-lago-bolsena-2019,water,Lago di Bolsena,,Lazio,True
+iss-lake-monitoring,iss-lago-trasimeno-2019,water,Lago Trasimeno,,Umbria,True
+iss-lake-monitoring,iss-lago-trasimeno-2020,water,Lago Trasimeno,,Umbria,True
+iss-lake-monitoring,iss-lago-vico-2005-2019,water,Lago di Vico,,Lazio,True
+,istat-boundaries,cross-domain,,,,False
+istat-limiti-amministrativi-2026-generalizzati,istat-limiti-amministrativi-2026-generalizzati,cross-domain,"Italy — regions, provinces/metropolitan cities, municipalities and geographic partitions",,"Italy — regions, provinces/metropolitan cities, municipalities and geographic partitions",True
+,jrc-esdac,soil,,,,False
+,jrc-heavy-metals-soil,soil,,,,False
+,jrc-lucas-soil,soil,,,,False
+,jrc-lucas-topsoil,soil,,,,False
+,official-hydrography,water,,,,False
+,openaq-observations,air,,,,False
+,sentinel-5p-atmosphere,air,,,,False
+,snpa-soil-consumption,soil,,,,False
+,wise-bathing-water,water,,,,False
+,wise-drinking-water-legacy-it,water,,,,False
+,wise-drinking-water-recast-it,water,,,,False
+,wise-wfd,water,,,,False

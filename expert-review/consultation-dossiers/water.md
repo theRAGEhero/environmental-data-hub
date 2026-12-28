@@ -1,0 +1,37 @@
+# Water and sediment consultation
+
+## 1. `water-regional-classification-comparability` — scientific judgement
+
+**Affected:** Veneto LIMeco and 2025 groundwater quality, Lazio river/lake/coastal/transitional and groundwater triennial classes, Piemonte service as unacquired reference. The question is whether any scoped classification concepts can share a legend or comparison population.
+
+**Evidence:** The Lazio 2021–23 record counts are 110 rivers, 14 lakes, 20 coastal, 6 transitional and 196 nonempty/209 nominal groundwater rows. Veneto LIMeco is 5,111 site/body/year records with means and classes, 2010–2025; Veneto groundwater assessment is 291 point rows for 2025. Representative Veneto fields include `Punteggio LIMeco del sito`, `Classe LIMeco`, `N_NH4 (conc media mg/L)` and `Numero campioni`. `ND` and a provisional class aren't interchangeable.
+
+**Documentation/literature:** [WFD Annex V](https://eur-lex.europa.eu/eli/dir/2000/60/oj), [Lazio fluvial release](https://dati.lazio.it/dataset/stato-ecologico-e-stato-chimico-dei-corpi-idrici-di-acque-fluviali), [ARPAV LIMeco](https://www.arpa.veneto.it/dati-ambientali/open-data/idrosfera/corsi-dacqua/limeco-livello-di-inquinamento-espresso-dai-macrodescrittori-per-lo-stato-ecologico-dei-corsi-dacqua), [CIS/JRC Guidance 25](https://mcc.jrc.ec.europa.eu/main/document.py?code=201406241419) and [Carere et al., JRC69651](https://publications.jrc.ec.europa.eu/repository/handle/JRC69651). These guidance items illustrate why matrix and monitoring strategies matter; they do not supply a regional status crosswalk.
+
+**Approaches:** Model original assessment scheme, level, provisional state and assignment period; keep LIMeco as a derived indicator with a separate relation to WFD ecological conditions. Alternatives: independently plotted release-specific classes or a precisely reviewed crosswalk constrained by matrix, period and authority. No national weighting before network and population coverage review. **Ask aquatic ecology and hydrology:** Which categories are comparable for which body types and cycles? What does `ND` mean per release? Can an annual LIMeco panel sit alongside the triennial WFD class without implying it determines the class?
+
+## 2. `water-lombardia-qualifiers-units-and-limits` — provider dictionary plus chemistry judgement
+
+**Affected/evidence:** [Lombardia `ixjj-e763`](https://www.dati.lombardia.it/api/views/ixjj-e763.json), 226,346 long-format 2016 records; 4 exact excess rows, 2016-01-07 to 2016-12-29. Fields include CAS, `um`, `valore_testuale`, `segno`, `valore_numerico`, `valore_numerico_normalizzato`, `sqama` and `sqacma`. FVG groundwater and this release share only 7 exact unit tokens among 22 FVG labels; this is vocabulary overlap, not conversion.
+
+**Documentation/literature:** Socrata view above, [EU EQS Directive 2008/105/EC](https://eur-lex.europa.eu/eli/dir/2008/105/oj), amended by [2013/39/EU](https://eur-lex.europa.eu/eli/dir/2013/39/oj), and [Helsel (2006)](https://doi.org/10.1016/j.chemosphere.2006.04.051).
+
+**Approaches:** Preserve every result field and limit; separately parse sign, unit, censoring and method/basis using source guidance. The source legal thresholds and statistical averaging rules must be tracked separately from analytical LOQ or LOD. Alternatives include source-only inspection or a release-specific censored view rather than a single normalized concentration. Visuals show optional eligible values/qualifiers after review and clearly label 2016; no compliance trend from numeric fields alone.
+
+**Ask ARPA and environmental chemistry/statistics:** What exactly produces the normalized field and qualifiers; which input units, time statistics and sample fractions apply? Which thresholds are publication inputs versus analytical constraints? How should replicated/test-confirmation results and unsupported sign/value pairs be handled?
+
+## 3. `water-pesticides-and-pfas-qualifiers` — documentary and specialist judgement
+
+**Affected/evidence:** ARPAV rivers/lakes pesticides and PFAS water sampling. Of 64,053 river rows, 47,151 are all blank; station/date is unique among 16,902 nonblank rows. Lake table has 847 records including depth; two-digit dates align with annual labels. The 16,204-row PFAS sheet includes separate sum fields, compounds, isomer fractions and qualifiers: in 46 header-matched PFAS fields, there are 7,831 literal `< LOQ`, 24,476 `<10`, and 366,038 `(-)` cells under the documented ODS reader.
+
+**Documentation/literature:** [ARPAV river pesticides](https://www.arpa.veneto.it/dati-ambientali/open-data/idrosfera/corsi-dacqua/fiumi-concentrazione-di-pesticidi), [lake pesticides](https://www.arpa.veneto.it/dati-ambientali/open-data/idrosfera/laghi/laghi-concentrazione-di-pesticidi), [PFAS sampling](https://www.arpa.veneto.it/dati-ambientali/open-data/idrosfera/concentrazione-di-sostanze-perfluoroalchiliche-pfas-nelle-acque-prelevate-da-arpav), [Drinking Water Directive](https://eur-lex.europa.eu/eli/dir/2020/2184/oj), and [Helsel (2006)](https://doi.org/10.1016/j.chemosphere.2006.04.051).
+
+**Approaches:** Define physical blank row exclusion as a structural rule with retained ordinal/quality counts. Encode qualified results, unknowns, detection/quantification limits and sums with raw evidence; selected censor/interval estimators only after mapping the tokens per matrix, compound and period. Alternative: show presence of a reported test without a numeric chart. Plot source sum and individual compounds separately and avoid treating `<` tokens or an untested slot as zero. **Ask environmental chemistry, hydrology and aquatic ecology:** Are `(-)` and `< LOQ` uniform across columns/years? How are linear and branched forms and prescribed PFAS sums defined? Which limit applies to a censored cell, and can sample designs support comparison by matrix and depth?
+
+## 4. Supplement to `water-regional-classification-comparability`: ISS lakes and bathing period
+
+**Affected/evidence:** ISS Albano/Bolsena/Trasimeno/Vico and Lazio assessments; Puglia bathing geometry/class. ISS 43 worksheets include taxa matrices, toxins and depth/date physico-chemistry with differently formatted dates; Albano’s `Pl. rubescens cell L-1` sheet has eight nonempty physical rows and neither raw Excel serial labels nor locale strings alone establish the station/date layout. Puglia resource dictionary says `QUALITÀ 2025` while package slug says 2024; 674 exact class/shape IDs match.
+
+**Documentation/literature:** [ISS Albano release](https://www.iss.it/-/corpi-acqua-dolce-open-data-albano-2018-2019) and embedded README/COPYRIGHT, [WHO Toxic cyanobacteria in water, 2nd edition](https://www.who.int/publications/m/item/toxic-cyanobacteria-in-water---second-edition), [Bathing Water Directive](https://eur-lex.europa.eu/eli/dir/2006/7/oj), [Puglia exact resource dictionary](https://dati.puglia.it/v2/dataset/classificazione-delle-acque-di-balneazione-per-la-stagione-balneare-qualita-2024/risorsa/20b0381b-7356-4fd3-b369-e5a659dd56bb).
+
+**Approaches/questions:** Ask publisher which calendar year, season and underlying reporting period the bathing column reflects. Ask aquatic ecology and hydrology to define sampling point/depth, matrix, toxin vs species and units for each worksheet family, and which references establish lake IDs and campaign lineage. One valid option is two separate panels (classified body/season and unrelated campaign observations). Avoid joining by lake name/date proximity or treating cyanobacterial presence alone as exposure.

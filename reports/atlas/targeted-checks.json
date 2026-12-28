@@ -1,0 +1,176 @@
+{
+  "istat_geometry": [
+    {
+      "member": "Com01012026_g/Com01012026_g_WGS84.shp",
+      "paired_geometry_and_attributes": 7896,
+      "shape_index_entries": 7896,
+      "dbf_rows": 7896,
+      "invalid_geometries": 4,
+      "geometry_types": {
+        "Polygon": 7458,
+        "MultiPolygon": 438
+      },
+      "crs_authority": [
+        "EPSG",
+        "32632"
+      ]
+    },
+    {
+      "member": "ProvCM01012026_g/ProvCM01012026_g_WGS84.shp",
+      "paired_geometry_and_attributes": 110,
+      "shape_index_entries": 110,
+      "dbf_rows": 110,
+      "invalid_geometries": 0,
+      "geometry_types": {
+        "Polygon": 63,
+        "MultiPolygon": 47
+      },
+      "crs_authority": [
+        "EPSG",
+        "32632"
+      ]
+    },
+    {
+      "member": "Reg01012026_g/Reg01012026_g_WGS84.shp",
+      "paired_geometry_and_attributes": 20,
+      "shape_index_entries": 20,
+      "dbf_rows": 20,
+      "invalid_geometries": 0,
+      "geometry_types": {
+        "Polygon": 7,
+        "MultiPolygon": 13
+      },
+      "crs_authority": [
+        "EPSG",
+        "32632"
+      ]
+    },
+    {
+      "member": "RipGeo01012026_g/RipGeo01012026_g_WGS84.shp",
+      "paired_geometry_and_attributes": 5,
+      "shape_index_entries": 5,
+      "dbf_rows": 5,
+      "invalid_geometries": 0,
+      "geometry_types": {
+        "MultiPolygon": 5
+      },
+      "crs_authority": [
+        "EPSG",
+        "32632"
+      ]
+    }
+  ],
+  "toscana_cadence": [
+    {
+      "dataset_id": "arpa-toscana-qualita-aria-2025-02",
+      "rows": 2679,
+      "from": "2025-02-01",
+      "through": "2025-02-28",
+      "distinct_dates": 28,
+      "distinct_date_times": 2679,
+      "invalid_clock": 0,
+      "top_minute_intervals": [
+        [
+          15,
+          2672
+        ],
+        [
+          30,
+          4
+        ],
+        [
+          45,
+          1
+        ],
+        [
+          60,
+          1
+        ]
+      ]
+    },
+    {
+      "dataset_id": "arpa-toscana-qualita-aria-2025-03",
+      "rows": 2244,
+      "from": "2025-03-01",
+      "through": "2025-03-28",
+      "distinct_dates": 24,
+      "distinct_date_times": 2244,
+      "invalid_clock": 0,
+      "top_minute_intervals": [
+        [
+          15,
+          2236
+        ],
+        [
+          30,
+          6
+        ],
+        [
+          6585,
+          1
+        ]
+      ]
+    },
+    {
+      "dataset_id": "arpa-toscana-qualita-aria-2025-04",
+      "rows": 2685,
+      "from": "2025-04-01",
+      "through": "2025-04-28",
+      "distinct_dates": 28,
+      "distinct_date_times": 2685,
+      "invalid_clock": 0,
+      "top_minute_intervals": [
+        [
+          15,
+          2679
+        ],
+        [
+          30,
+          3
+        ],
+        [
+          10,
+          1
+        ],
+        [
+          20,
+          1
+        ]
+      ]
+    },
+    {
+      "dataset_id": "arpa-toscana-qualita-aria-2025-05",
+      "rows": 2975,
+      "from": "2025-05-01",
+      "through": "2025-05-31",
+      "distinct_dates": 31,
+      "distinct_date_times": 2975,
+      "invalid_clock": 0,
+      "top_minute_intervals": [
+        [
+          15,
+          2973
+        ],
+        [
+          30,
+          1
+        ]
+      ]
+    },
+    {
+      "dataset_id": "arpa-toscana-qualita-aria-2025-06",
+      "rows": 250,
+      "from": "2025-06-01",
+      "through": "2025-06-03",
+      "distinct_dates": 3,
+      "distinct_date_times": 250,
+      "invalid_clock": 0,
+      "top_minute_intervals": [
+        [
+          15,
+          249
+        ]
+      ]
+    }
+  ]
+}

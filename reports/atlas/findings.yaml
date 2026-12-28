@@ -1,0 +1,72 @@
+audit_base: 98d84eddb6f2394a3be406fc0df9aa1a85c7ad1e
+scientific_review: not_performed
+findings:
+  - id: A01
+    severity: high
+    status: confirmed_control_gap
+    observation: Thirteen Socrata routes have unversioned fixed limits and no explicit ordering or acquisition-time state reconciliation.
+    unresolved: Whether any source mutated during the historical transfer; the current count probes do not answer that.
+    evidence: [source-probes.json, snapshot-lock.json, partitions.csv]
+  - id: A02
+    severity: high
+    status: confirmed_archive_observation
+    observation: Exact parsed-row excess of 131035 in 258055 Puglia 2023 air records and 113458 in 311169 FVG NO2 records.
+    unresolved: Whether source duplicates represent true replicates, record revisions or export artifacts.
+    methodology: [puglia-air-duplicate-rows, regional-socrata-duplicates-and-long-format]
+    evidence: [partitions.csv, candidate-keys.csv]
+  - id: A03
+    severity: high
+    status: confirmed_reporting_defect
+    observation: Full-file status does not mean full-workbook profiling. 2219 XLSX sheets physically inventoried, with 43 WS1 sheet selections.
+    evidence: [worksheets.csv, audit-checks.json]
+  - id: A04
+    severity: high
+    status: confirmed_control_gap
+    observation: EEA and WFS transfer completeness is not independently established; 312 EEA pilot keys and compared result attributes overlap national data.
+    methodology: [air-eea-coverage, soil-mosaico-status-and-coverage]
+    evidence: [snapshot-lock.json, relationships.json]
+  - id: A05
+    severity: high
+    status: confirmed_metadata_mismatch
+    observation: Exact Toscana resources are municipal, with modal 15-minute cadence; Puglia bathing package slug and class header differ.
+    unresolved: Bathing season and coverage; municipal air station validity and regulatory comparability.
+    evidence: [source-probes.json, targeted-checks.json, catalogue.csv]
+  - id: A06
+    severity: high
+    status: confirmed_geometry_limitation_and_source_defects
+    observation: WS1 SHP header profiler does not validate geometry. Four ISTAT municipal geometries invalid in WS2 Shapely check, and a synthetic truncated header was accepted.
+    evidence: [targeted-checks.json, audit-checks.json]
+  - id: A07
+    severity: high
+    status: confirmed_validation_gap
+    observation: Format and strict ETag guards allow some valid HTTP responses to pass without evidence for expected table shape or unchanged source representation.
+    unresolved: No archived misclassified file or corruption was observed.
+    evidence: [audit-checks.json, source-probes.json]
+  - id: A08
+    severity: high
+    status: confirmed_rights_evidence_gap
+    observation: Catalogue licence claims need exact edition/layer and privacy scope; site/generic statements are not distribution-specific decisions.
+    methodology: [mosaic-and-piemonte-licence-scope, wastewater-register-scope-and-licence]
+    evidence: [licences.csv, source-probes.json]
+  - id: A09
+    severity: medium
+    status: confirmed_temporal_anomalies
+    observation: Declared vs observed timing differs for several products; Puglia 2024 drinking water includes seven out-of-year raw entries and MOSAICO 1422 epoch-date entries per equivalent snapshot.
+    methodology: [food-pesticides-coverage, soil-mosaico-status-and-coverage]
+    evidence: [audit-checks.json, temporal-observed.csv, temporal-declared.csv]
+  - id: A10
+    severity: medium
+    status: confirmed_scope_boundary
+    observation: Snapshot logical equivalence is request/version scoped and format-specific; two retained equivalence clusters and cross-selection overlap detected.
+    evidence: [baseline.json, relationships.json, snapshot-lock.json]
+  - id: A11
+    severity: medium
+    status: confirmed_profiling_defects
+    observation: Late-property GeoJSON nulls undercounted by fixture; CLI geometry coverage only exposes last member bounds; supporting files and sheets aren't fully interpreted.
+    evidence: [audit-checks.json, partitions.csv, worksheets.csv]
+  - id: A12
+    severity: medium
+    status: confirmed_operational_risk
+    observation: Staging, rename and locks cover standard cases; logs, profiles and acquisition receipts have cross-file/version gaps without a complete reproducibility contract.
+    unresolved: Historical crash/mutation outcomes were not tested on the live archive.
+    evidence: [verification.json, snapshot-lock.json]

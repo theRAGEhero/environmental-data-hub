@@ -1,0 +1,27 @@
+{
+  "date": "2026-12-28",
+  "audit_base": "98d84eddb6f2394a3be406fc0df9aa1a85c7ad1e",
+  "remote_main_at_start": "98d84eddb6f2394a3be406fc0df9aa1a85c7ad1e",
+  "worktree": "/home/aygun/Documents/Inquinamento-ws2",
+  "baseline_checkout": "/home/aygun/Documents/Inquinamento",
+  "archive": "/home/aygun/Documents/environmental-data-storage",
+  "python": "3.14.4",
+  "checks": [
+    {"check": "python -m pytest", "outcome": "passed", "passed": 23, "failed": 0, "skipped": 0},
+    {"check": "edh list", "outcome": "passed", "scope": "isolated mirror of raw/profile read paths", "catalogue_entries": 127},
+    {"check": "edh export --domain food --format csv", "outcome": "passed", "scope": "isolated mirror of raw/profile read paths"},
+    {"check": "edh reviews", "outcome": "passed", "awaiting_human_review": 14},
+    {"check": "edh status and edh coverage", "outcome": "passed", "scope": "metadata written to scratch using shared raw/profile symlinks for reads only"},
+    {"check": "edh storage", "outcome": "passed", "scope": "shared archive, read-only", "bytes": 2023185871},
+    {"check": "edh failures", "outcome": "passed", "scope": "read-only; raw operator logs not copied into Git", "existing_failures": 6},
+    {"check": "edh verify efsa-pesticides-it", "outcome": "passed", "scope": "remote metadata preflight, not a local checksum test"},
+    {"check": "edh download efsa-pesticides-it --dry-run", "outcome": "passed", "scope": "no environmental payload retrieved"},
+    {"check": "edh profile arpa-lazio-radioattivita-acque-potabili-2024", "outcome": "passed", "scope": "copied snapshot in external scratch", "profiled_members": 1},
+    {"check": "atlas.py", "outcome": "passed", "scope": "83 pinned snapshots, manifest/profile bytes and raw SHA-256/size; all 16 recorded MD5 pins rechecked"},
+    {"check": "relations.py and audit_checks.py", "outcome": "passed", "scope": "frozen corpus statistics, geometry and offline fixtures"},
+    {"check": "WS2 deliverable consistency", "outcome": "passed", "scope": "all CSV/JSON/YAML parse, 49 family notes, 83 snapshot pins, 28 relationship IDs, all 14 original request IDs and unchanged queue bytes, draft schema reference types and local links in 14 Markdown files"},
+    {"check": "probe_sources.py", "outcome": "partial", "scope": "13 Socrata before/count/after probes and 5 exact Toscana package probes succeeded; 16 of 16 Zenodo per-file checksum and size comparisons matched; several references returned access restrictions or service failures; see source-probes.json"},
+    {"check": "live production download or resume", "outcome": "skipped", "reason": "WS1 owns acquisition; replaying would mutate the archive or import new data"},
+    {"check": "live production profile rewrite, publication and AcquePulite.it modification", "outcome": "skipped", "reason": "outside WS2 scope"}
+  ]
+}
