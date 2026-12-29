@@ -65,6 +65,63 @@ DATA_FILES = {
     "atlas.json": b'{"dataset_count":127}',
 }
 
+_JSON_DATA_FILES = (
+    "aria_eea_no2.json",
+    "aria_eea_pm10.json",
+    "aria_eea_pm25.json",
+    "aria_eea_o3.json",
+    "aria_eea_so2.json",
+    "aria_eea_co.json",
+    "aria_eea_c6h6.json",
+    "aria_fvg_no2.json",
+    "aria_fvg_pm10.json",
+    "aria_puglia_no2.json",
+    "aria_puglia_pm10.json",
+    "aria_puglia_pm25.json",
+    "aria_puglia_o3.json",
+    "aria_puglia_so2.json",
+    "aria_puglia_co.json",
+    "aria_puglia_c6h6.json",
+    "aria_puglia_ipa.json",
+    "aria_puglia_h2s.json",
+    "aria_puglia_blackcarb.json",
+    "mosaico.json",
+    "acqua_veneto_pfas.json",
+    "acqua_veneto_fiumi.json",
+    "acqua_veneto_laghi.json",
+    "acqua_fvg_sotterranee.json",
+    "acqua_fvg_superficiali.json",
+    "acqua_lombardia.json",
+    "acqua_puglia_potabile.json",
+    "cibo_efsa_chimici.json",
+    "cibo_efsa_pesticidi.json",
+    "basemap/labels.json",
+    "basemap/sources.json",
+)
+
+_GEOJSON_DATA_FILES = (
+    "aria_eea.geojson",
+    "aria_fvg.geojson",
+    "aria_puglia.geojson",
+    "mosaico.geojson",
+    "acqua_veneto_pfas.geojson",
+    "acqua_veneto_fiumi.geojson",
+    "acqua_veneto_laghi.geojson",
+    "acqua_fvg_sotterranee.geojson",
+    "acqua_fvg_superficiali.geojson",
+    "acqua_lombardia.geojson",
+    "basemap/countries.geojson",
+    "basemap/italy_regions.geojson",
+    "basemap/lakes.geojson",
+    "basemap/rivers.geojson",
+)
+
+for _name in _JSON_DATA_FILES:
+    DATA_FILES[_name] = b'{"schema_version":1}'
+for _name in _GEOJSON_DATA_FILES:
+    DATA_FILES[_name] = b'{"type":"FeatureCollection","features":[]}'
+DATA_FILES["basemap/terrain.jpg"] = b"\xff\xd8\xff\xe0fixture\xff\xd9"
+
 DATA_ROUTES = (
     ("/data/meta.json", "meta.json", "application/json; charset=utf-8"),
     (
@@ -80,6 +137,16 @@ DATA_ROUTES = (
     ("/data/terms.json", "terms.json", "application/json; charset=utf-8"),
     ("/data/atlas.json", "atlas.json", "application/json; charset=utf-8"),
 )
+
+for _name in _JSON_DATA_FILES:
+    DATA_ROUTES += ((f"/data/{_name}", _name, "application/json; charset=utf-8"),)
+for _name in _GEOJSON_DATA_FILES:
+    DATA_ROUTES += ((f"/data/{_name}", _name, "application/geo+json"),)
+DATA_ROUTES += ((
+    "/data/basemap/terrain.jpg",
+    "basemap/terrain.jpg",
+    "image/jpeg",
+),)
 
 
 def _write_file(root, relative, content):
@@ -230,6 +297,75 @@ def test_data_routes_mime_headers_and_head(api_server):
             len(DATA_FILES[relative])
         )
         _assert_security_headers(head_headers)
+
+
+def test_data_routes_cover_exact_v2_contract_without_listing(api_server):
+    server = api_server
+    expected = {
+        "/data/meta.json",
+        "/data/municipalities.geojson",
+        "/data/stations.geojson",
+        "/data/terms.json",
+        "/data/atlas.json",
+        "/data/aria_eea.geojson",
+        "/data/aria_eea_no2.json",
+        "/data/aria_eea_pm10.json",
+        "/data/aria_eea_pm25.json",
+        "/data/aria_eea_o3.json",
+        "/data/aria_eea_so2.json",
+        "/data/aria_eea_co.json",
+        "/data/aria_eea_c6h6.json",
+        "/data/aria_fvg.geojson",
+        "/data/aria_fvg_no2.json",
+        "/data/aria_fvg_pm10.json",
+        "/data/aria_puglia.geojson",
+        "/data/aria_puglia_no2.json",
+        "/data/aria_puglia_pm10.json",
+        "/data/aria_puglia_pm25.json",
+        "/data/aria_puglia_o3.json",
+        "/data/aria_puglia_so2.json",
+        "/data/aria_puglia_co.json",
+        "/data/aria_puglia_c6h6.json",
+        "/data/aria_puglia_ipa.json",
+        "/data/aria_puglia_h2s.json",
+        "/data/aria_puglia_blackcarb.json",
+        "/data/mosaico.geojson",
+        "/data/mosaico.json",
+        "/data/acqua_veneto_pfas.geojson",
+        "/data/acqua_veneto_pfas.json",
+        "/data/acqua_veneto_fiumi.geojson",
+        "/data/acqua_veneto_fiumi.json",
+        "/data/acqua_veneto_laghi.geojson",
+        "/data/acqua_veneto_laghi.json",
+        "/data/acqua_fvg_sotterranee.geojson",
+        "/data/acqua_fvg_sotterranee.json",
+        "/data/acqua_fvg_superficiali.geojson",
+        "/data/acqua_fvg_superficiali.json",
+        "/data/acqua_lombardia.geojson",
+        "/data/acqua_lombardia.json",
+        "/data/acqua_puglia_potabile.json",
+        "/data/cibo_efsa_chimici.json",
+        "/data/cibo_efsa_pesticidi.json",
+        "/data/basemap/terrain.jpg",
+        "/data/basemap/countries.geojson",
+        "/data/basemap/italy_regions.geojson",
+        "/data/basemap/lakes.geojson",
+        "/data/basemap/rivers.geojson",
+        "/data/basemap/labels.json",
+        "/data/basemap/sources.json",
+    }
+    assert set(citizen_api.DATA_ROUTES) == expected
+    assert citizen_api.CONTENT_TYPES[".jpg"] == "image/jpeg"
+    for url in sorted(expected):
+        status, headers, body = _request(server, "GET", url)
+        assert status == 200, url
+        _assert_security_headers(headers)
+        assert body == DATA_FILES[citizen_api.DATA_ROUTES[url]]
+    for path in ("/data/basemap/", "/data/basemap", "/data/basemap/nope"):
+        status, headers, body = _request(server, "GET", path)
+        assert status == 404, path
+        _assert_security_headers(headers)
+        assert _json(body) == NOT_FOUND
 
 
 def test_missing_vendor_and_data_files_return_404(tmp_path):

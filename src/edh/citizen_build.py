@@ -142,6 +142,118 @@ CATEGORIES = (
     {"id": "industrie", "label": "Industrie", "default_layer": "industrie-info"},
 )
 
+V2_CATEGORIES = (
+    {
+        "id": "suolo",
+        "label": "Suolo",
+        "short_label": "Suolo",
+        "default_layer": "suolo-consumo",
+    },
+    {
+        "id": "aria",
+        "label": "Aria",
+        "short_label": "Aria",
+        "default_layer": "aria-eea",
+    },
+    {
+        "id": "acqua",
+        "label": "Acqua",
+        "short_label": "Acqua",
+        "default_layer": "acqua-pfas-veneto",
+    },
+    {
+        "id": "cibo",
+        "label": "Cibo",
+        "short_label": "Cibo",
+        "default_layer": "cibo-contaminanti-efsa",
+    },
+    {
+        "id": "siti",
+        "label": "Siti contaminati",
+        "short_label": "Siti",
+        "default_layer": "siti-mosaico",
+    },
+)
+
+V2_NEW_LAYER_ORDER = (
+    "aria-eea",
+    "aria-fvg",
+    "aria-puglia",
+    "acqua-pfas-veneto",
+    "acqua-veneto-fiumi",
+    "acqua-veneto-laghi",
+    "acqua-fvg-sotterranee",
+    "acqua-fvg-superficiali",
+    "acqua-lombardia",
+    "acqua-puglia-potabile",
+    "cibo-contaminanti-efsa",
+    "cibo-pesticidi-efsa",
+    "siti-mosaico",
+)
+V2_NEW_LAYER_IDS = frozenset(V2_NEW_LAYER_ORDER)
+
+V2_COUNT_INT_FIELDS = (
+    "aria_eea_stations",
+    "aria_eea_rows",
+    "aria_fvg_stations",
+    "aria_fvg_rows",
+    "aria_puglia_stations",
+    "aria_puglia_rows",
+    "mosaico_features",
+    "acqua_veneto_pfas_points",
+    "acqua_veneto_pfas_rows",
+    "acqua_veneto_fiumi_stations",
+    "acqua_veneto_fiumi_rows",
+    "acqua_veneto_laghi_stations",
+    "acqua_veneto_laghi_rows",
+    "acqua_fvg_sotterranee_points",
+    "acqua_fvg_sotterranee_rows",
+    "acqua_fvg_superficiali_points",
+    "acqua_fvg_superficiali_rows",
+    "acqua_lombardia_points",
+    "acqua_lombardia_rows",
+    "acqua_puglia_potabile_parameters",
+    "acqua_puglia_potabile_rows",
+    "cibo_efsa_chimici_parameters",
+    "cibo_efsa_chimici_records",
+    "cibo_efsa_pesticidi_parameters",
+    "cibo_efsa_pesticidi_records",
+)
+
+V2_GLOBAL_LIMITATIONS = (
+    "Anteprima interna (internal_only): pubblicazione ritenuta (withheld); "
+    "nessun contenuto è approvato per il rilascio pubblico.",
+    "Nessuna richiesta esterna viene effettuata dal frontend: tutti i dati "
+    "provengono dai file statici serviti localmente.",
+    "Nessuna aggregazione tra fonti, parametri o matrici e nessun join tra "
+    "fonti diverse è derivato; i collegamenti tra confini, suolo e rifiuti "
+    "restano candidati lessicali non approvati con vintage distinti.",
+    "Le classi cromatiche sono classi di visualizzazione (quantili o "
+    "categorie della fonte), non soglie normative, sanitarie o di rischio; "
+    "nessun punteggio composito, stima di esposizione o rischio è derivato.",
+    "Dati mancanti, sotto-soglia/limite e valori pari a zero restano distinti; "
+    "i valori assenti non vengono inventati o interpolati.",
+    "EEA: la sentinella -9999 non è mai tracciata come concentrazione; i "
+    "codici di validità e verifica sono grezzi e l'incrocio coordinate con "
+    "il registro GRINS è candidato (16 stazioni senza coordinata).",
+    "Aria FVG/Puglia: i duplicati esatti della fonte sono divulgati e rimossi "
+    "solo dalla serie mostrata; i flag fonte non sono soglie.",
+    "Acque: i valori < LOQ/limite e (-) sono categorie distinte e mai zero; "
+    "le somme PFAS sono quelle dichiarate dalla fonte; nessuna aggregazione "
+    "tra anni, matrici o parametri.",
+    "MOSAICO: i punti sono procedimenti amministrativi, non siti unici o "
+    "prevalenza; le date 01/01/1970 sono un valore epoca segnalato e le "
+    "coordinate convenzionali restano un flag della fonte.",
+    "Cibo EFSA: solo conteggi, nessuna scala di concentrazione (resVal/resLOQ "
+    "non proiettati) e nessuna geografia; etichette da vocabolario interno "
+    "SSD2/FoodEx2 MTX 12.0 non release-matched, diritti FoodEx2 non chiariti; "
+    "label_it sono traduzioni UI, non identità approvate.",
+    "Acqua potabile Puglia: i conteggi sono record di analisi, non tassi di "
+    "conformità; 2024/2025 intake-only esclusi.",
+    "Basemap: Natural Earth (pubblico dominio) locale, geometrie semplificate "
+    "per la sola visualizzazione e nessuna richiesta esterna.",
+)
+
 CURATED_SUBSTANCES = (
     {
         "id": "no2",
@@ -1229,13 +1341,20 @@ def summarize_atlas(preview: Mapping[str, Any]) -> dict[str, Any]:
 # ----------------------------------------------------------------------
 # Meta contract
 # ----------------------------------------------------------------------
-def validate_counts(counts: Mapping[str, Any]) -> None:
+def validate_counts(
+    counts: Mapping[str, Any], *, v2: bool = False
+) -> None:
     if not isinstance(counts, Mapping):
         raise CitizenBuildError("counts must be a mapping")
     for field in COUNT_INT_FIELDS:
         if field not in counts:
             raise CitizenBuildError(f"counts lacks {field}")
         _require_nonnegative_int(counts[field], f"counts.{field}")
+    if v2:
+        for field in V2_COUNT_INT_FIELDS:
+            if field not in counts:
+                raise CitizenBuildError(f"counts lacks {field}")
+            _require_nonnegative_int(counts[field], f"counts.{field}")
     invalid = counts.get("invalid_geometry_municipalities")
     if not isinstance(invalid, list):
         raise CitizenBuildError(
@@ -1410,7 +1529,75 @@ def _top_missing_requirements(counts: Mapping[str, Any]) -> dict[str, list[str]]
     }
 
 
-def _build_meta_layers(counts: Mapping[str, Any]) -> dict[str, Any]:
+def _top_missing_requirements_v2(counts: Mapping[str, Any]) -> dict[str, list[str]]:
+    invalid = counts["invalid_geometries"]
+    referral = counts["waste_referral"]
+    aggregate = counts["waste_aggregate"]
+    return {
+        "acqua": [
+            "Nessuna revisione approvata di identità, comparabilità o diritti "
+            "delle fonti idriche; nessuna aggregazione tra fonti o matrici.",
+            "Nessun collegamento territoriale o bacino idrografico approvato.",
+            "Trattamento dei valori < LOQ e (-) e delle somme PFAS fonte non "
+            "approvato.",
+        ],
+        "cibo": [
+            "Nessuna geografia di campionamento o attribuzione territoriale.",
+            "Diritti del vocabolario FoodEx2 e release-match SSD2/FoodEx2 non "
+            "chiariti; etichette interne non approvate.",
+            "Nessuna stima di esposizione, conformità o rischio alimentare; "
+            "nessuna scala di concentrazione esposta.",
+        ],
+        "industrie": [
+            "Nessun dataset verificato su industrie, emissioni o impianti è "
+            "acquisito.",
+            "Nessuna mappatura verificata di autorizzazioni, emissioni o "
+            "sostanze.",
+            "Nessuna inferenza di rischio da prossimità.",
+        ],
+        "pfas": [
+            "Il livello PFAS Veneto espone campioni grezzi e somme dichiarate "
+            "dalla fonte; nessuna equivalenza o somma è calcolata dal sistema.",
+            "Trattamento umano di < LOQ, (-) e isomeri non approvato.",
+        ],
+        "siti_contaminati": [
+            "I punti MOSAICO sono procedimenti amministrativi, non siti unici o "
+            "prevalenza; nessuna inferenza di rischio sanitario o ambientale.",
+            "Licenza di dettaglio del livello MOSAICO e copertura territoriale "
+            "da chiarire.",
+        ],
+        "aria": [
+            "Regola di eleggibilità GRINS non revisionata: eligible_values "
+            "resta ritenuto (withheld).",
+            "EEA: coordinate ufficiali delle stazioni non acquisite (incrocio "
+            "candidato GRINS, 16 stazioni senza coordinata).",
+            "Nessuna aggregazione oraria/giornaliera o confronto tra reti e "
+            "inquinanti.",
+        ],
+        "suolo": [
+            "Join lessicale tra confini, suolo e rifiuti non approvato; "
+            "vintage distinti (confini 2026-01-01, suolo 2025, rifiuti 2024).",
+            f"Rinvii ({referral}) e aggregati ({aggregate}) dei rifiuti "
+            "esclusi dai valori comunali.",
+            f"{invalid} comuni con geometria non valida esclusi dalla mappa.",
+        ],
+        "sostanze": [
+            "Identità chimica, comparabilità delle misure e relazioni tra "
+            "fonti non approvate.",
+            "terms_match e terms_contracts sono filtri lessicali di ricerca, "
+            "non identità né equivalenze.",
+            "La cifra di controllo CAS è solo un controllo sintattico di "
+            "formato.",
+        ],
+    }
+
+
+def _build_meta_layers(
+    counts: Mapping[str, Any],
+    *,
+    v2: bool = False,
+    environment: Mapping[str, Any] | None = None,
+) -> dict[str, Any]:
     invalid = counts["invalid_geometries"]
     referral = counts["waste_referral"]
     aggregate = counts["waste_aggregate"]
@@ -1807,7 +1994,7 @@ def _build_meta_layers(counts: Mapping[str, Any]) -> dict[str, Any]:
             "Revisione di licenza, scope e qualità non disponibile.",
         ],
     }
-    return {
+    layers = {
         "suolo-consumo": suolo_consumo,
         "suolo-rifiuti": suolo_rifiuti,
         "aria-stazioni": aria_stazioni,
@@ -1816,37 +2003,222 @@ def _build_meta_layers(counts: Mapping[str, Any]) -> dict[str, Any]:
         "cibo-indice": cibo_indice,
         "industrie-info": industrie_info,
     }
+    if not v2:
+        return layers
+
+    # v2: update the lexical terms layers so they no longer claim that no
+    # water/food data exist; the actual layers are elsewhere.
+    layers.pop("industrie-info", None)
+    layers["acqua-indice"].update({
+        "description": (
+            "Elenco lessicale dei termini di fonte per acque (FVG, ARPAV, "
+            "ARPA Lombardia, acque potabili Puglia) disponibile in terms.json. "
+            "L'indice resta un elenco di etichette di fonte: i dati e le "
+            "concentrazioni sono nei livelli dedicati (PFAS Veneto, fiumi e "
+            "laghi Veneto, acque FVG, Lombardia, acqua potabile Puglia)."
+        ),
+        "caveat": (
+            "Indice lessicale di etichette e numeri CAS come affermati dalle "
+            "fonti: nessuna identità chimica approvata, comparabilità delle "
+            "misure o dato territoriale. La cifra di controllo CAS è solo un "
+            "controllo di sintassi. I dati idrici sono nei livelli dedicati; "
+            "la pubblicazione resta ritenuta (withheld)."
+        ),
+        "caveat_short": (
+            "Indice lessicale dei termini di fonte; i dati idrici sono nei "
+            "livelli dedicati."
+        ),
+        "limitations": [
+            "L'indice termini resta un elenco lessicale di etichette di fonte, "
+            "non identità chimiche approvate né misure.",
+            "I dati idrici (PFAS Veneto, fiumi/laghi Veneto, FVG sotterranee e "
+            "superficiali, Lombardia, Puglia potabile) sono in livelli separati; "
+            "nessuna equivalenza tra fonti è affermata.",
+            "Nomi o numeri CAS identici tra fonti non dimostrano comparabilità "
+            "delle misure.",
+            "La cifra di controllo CAS è solo sintattica; il riuso dei CAS RN "
+            "resta interno (withheld) in attesa di revisione.",
+            "Copertura limitata ai contratti indicizzati; completezza non "
+            "verificata.",
+        ],
+        "missing_requirements": [
+            "Revisione umana di identità, comparabilità e diritti delle fonti "
+            "idriche non completata.",
+            "Nessun collegamento territoriale o bacino idrografico approvato.",
+        ],
+    })
+    layers["cibo-indice"].update({
+        "description": (
+            "Elenco lessicale dei termini di fonte per residui di pesticidi "
+            "negli alimenti (EFSA SSD2, Italia 2024) disponibile in terms.json. "
+            "L'indice resta un elenco di etichette: i dashboard di conteggi "
+            "sono nei livelli cibo-contaminanti-efsa e cibo-pesticidi-efsa."
+        ),
+        "caveat": (
+            "Indice lessicale di etichette come affermate dalla fonte: "
+            "nessuna identità chimica approvata, comparabilità o prevalenza; "
+            "catalogo ufficiale EFSA SSD2 non archiviato né verificato "
+            "rispetto alla release 2024; etichette da vocabolario interno non "
+            "release-matched. I dashboard alimentari espongono solo conteggi; "
+            "la pubblicazione resta ritenuta (withheld)."
+        ),
+        "caveat_short": (
+            "Indice lessicale dei termini di fonte; i dashboard alimentari "
+            "sono in livelli separati."
+        ),
+        "limitations": [
+            "L'indice termini resta un elenco lessicale di etichette di fonte, "
+            "non identità chimiche approvate né misure.",
+            "I dashboard EFSA (cibo-contaminanti-efsa, cibo-pesticidi-efsa) "
+            "espongono solo conteggi e nessuna concentrazione o geografia.",
+            "Nessuna prevalenza, frequenza o stima di esposizione è derivata.",
+            "Catalogo ufficiale EFSA SSD2 non verificato rispetto alla release "
+            "2024; etichette da vocabolario interno non release-matched.",
+            "Copertura limitata al contratto indicizzato; completezza non "
+            "verificata.",
+        ],
+    })
+    # Ensure common v2 legend/license fields on the existing layers.
+    existing_extras = {
+        "suolo-consumo": {
+            "license": None,
+            "caveat_short": (
+                "Consumo di suolo ISPRA/SNPA 2025; join lessicale candidato "
+                "ai confini ISTAT 2026-01-01; classi non soglie."
+            ),
+        },
+        "suolo-rifiuti": {
+            "license": None,
+            "caveat_short": (
+                "Solo record diretti ISPRA 2024; rinvii e aggregati esclusi; "
+                "valori assoluti in tonnellate."
+            ),
+        },
+        "aria-stazioni": {
+            "license": "CC-BY-4.0",
+            "caveat_short": (
+                "Registro stazioni GRINS 2013–2023, non copertura di "
+                "monitoraggio né misure."
+            ),
+        },
+        "aria-variabili": {
+            "license": "CC-BY-4.0",
+            "caveat_short": (
+                "Conteggi di celle finite GRINS; valori eleggibili ritenuti "
+                "(withheld)."
+            ),
+        },
+        "acqua-indice": {"license": None},
+        "cibo-indice": {"license": None},
+    }
+    for layer_id, layer in layers.items():
+        layer.setdefault("license", None)
+        layer.setdefault("caveat_short", layer["caveat"])
+        layer.setdefault("classes", [])
+        layer.setdefault("status_legend", [])
+        if layer_id in existing_extras:
+            layer.update(existing_extras[layer_id])
+
+    environment_layers = {}
+    if environment is not None:
+        environment_layers = environment.get("layers")
+        if not isinstance(environment_layers, Mapping):
+            raise CitizenBuildError(
+                "v2 environment projection lacks layers"
+            )
+    missing = V2_NEW_LAYER_IDS - set(environment_layers)
+    if missing:
+        raise CitizenBuildError(
+            "v2 environment projection lacks layers: "
+            + ", ".join(sorted(missing))
+        )
+    for layer_id in V2_NEW_LAYER_ORDER:
+        layer = copy.deepcopy(dict(environment_layers[layer_id]))
+        if layer.get("id") != layer_id:
+            raise CitizenBuildError(
+                f"v2 environment layer id mismatch for {layer_id!r}"
+            )
+        layer.setdefault("license", None)
+        layer.setdefault("caveat_short", layer.get("caveat", ""))
+        layer.setdefault("classes", [])
+        layer.setdefault("status_legend", [])
+        layers[layer_id] = layer
+    return layers
 
 
 def build_meta(
     counts: Mapping[str, Any],
     *,
     terms_sources: Sequence[Mapping[str, Any]] | None = None,
+    v2: bool = False,
+    environment: Mapping[str, Any] | None = None,
+    basemap: Mapping[str, Any] | None = None,
 ) -> dict[str, Any]:
     """Build the exact internal citizen UI meta contract."""
-    validate_counts(counts)
+    validate_counts(counts, v2=v2)
     sources = [copy.deepcopy(dict(item)) for item in BASE_SOURCES]
+    if v2 and environment is not None:
+        env_sources = environment.get("sources")
+        if not isinstance(env_sources, Sequence):
+            raise CitizenBuildError(
+                "v2 environment projection lacks sources"
+            )
+        sources.extend(
+            copy.deepcopy(dict(item)) for item in env_sources
+        )
     if terms_sources is not None:
         ordered_terms = sorted(
             (copy.deepcopy(dict(item)) for item in terms_sources),
             key=lambda item: str(item.get("id", "")),
         )
         sources.extend(ordered_terms)
+    if basemap is not None:
+        sources.append({
+            "id": "basemap-natural-earth",
+            "label": "Natural Earth — basemap (pubblico dominio)",
+            "publisher": "Natural Earth",
+            "period": None,
+            "dataset_id": None,
+            "role": "basemap",
+            "license": "pubblico dominio",
+        })
     sources.append(copy.deepcopy(ATLAS_SOURCE))
-    return {
+    if v2:
+        if environment is None:
+            raise CitizenBuildError(
+                "v2 meta requires the environment projection"
+            )
+        layers = _build_meta_layers(
+            counts, v2=True, environment=environment
+        )
+        limitations = list(V2_GLOBAL_LIMITATIONS)
+        for entry in environment.get("limitations", []):
+            if isinstance(entry, str) and entry and entry not in limitations:
+                limitations.append(entry)
+        missing_requirements = _top_missing_requirements_v2(counts)
+        categories = _copy_classes(V2_CATEGORIES)
+    else:
+        layers = _build_meta_layers(counts)
+        limitations = list(GLOBAL_LIMITATIONS)
+        missing_requirements = _top_missing_requirements(counts)
+        categories = _copy_classes(CATEGORIES)
+    meta: dict[str, Any] = {
         "schema_version": SCHEMA_VERSION,
         "visibility": INTERNAL_VISIBILITY,
         "publication_state": PUBLICATION_STATE,
-        "categories": _copy_classes(CATEGORIES),
-        "layers": _build_meta_layers(counts),
+        "categories": categories,
+        "layers": layers,
         "substances": [
             copy.deepcopy(dict(item)) for item in CURATED_SUBSTANCES
         ],
         "counts": copy.deepcopy(dict(counts)),
         "sources": sources,
-        "limitations": list(GLOBAL_LIMITATIONS),
-        "missing_requirements": _top_missing_requirements(counts),
+        "limitations": limitations,
+        "missing_requirements": missing_requirements,
     }
+    if basemap is not None:
+        meta["basemap"] = copy.deepcopy(dict(basemap))
+    return meta
 
 
 # ----------------------------------------------------------------------
@@ -2010,6 +2382,10 @@ def build_citizen_data(
     terms_bundle: str | Path,
     atlas_preview: str | Path,
     output_dir: str | Path,
+    *,
+    archive: str | Path | None = None,
+    vocab: str | Path | None = None,
+    basemap_source: str | Path | None = None,
 ) -> dict[str, Any]:
     """Verify sealed inputs and write the deterministic citizen projection."""
     municipality_dir = Path(municipality_bundle)
@@ -2023,6 +2399,12 @@ def build_citizen_data(
         atlas_path,
         repo_root,
     )
+    if archive is not None:
+        archive_path = Path(archive).resolve(strict=False)
+        if _is_within(out, archive_path) or _is_within(archive_path, out):
+            raise CitizenBuildError(
+                "output directory must not overlap the archive"
+            )
     _verify_bundles(municipality_dir, grins_dir, terms_dir)
     preview = _read_atlas_preview(atlas_path)
     atlas_summary = summarize_atlas(preview)
@@ -2075,7 +2457,8 @@ def build_citizen_data(
         "terms_by_domain": terms_projection["terms_by_domain"],
         "atlas_datasets": atlas_summary["dataset_count"],
     })
-    meta = build_meta(counts, terms_sources=terms_projection["sources"])
+    environment = None
+    v2 = archive is not None
     files = {
         "municipalities.geojson": canonical_json_bytes(
             municipalities_geojson
@@ -2085,14 +2468,68 @@ def build_citizen_data(
         ),
         "terms.json": canonical_json_bytes(terms_projection["terms"]),
         "atlas.json": canonical_json_bytes(atlas_summary),
-        "meta.json": canonical_json_bytes(meta),
     }
+    if v2:
+        from .citizen_environment import build_environment_projection
+
+        environment = build_environment_projection(
+            Path(archive),
+            vocab_path=Path(vocab) if vocab is not None else None,
+        )
+        counts.update(environment["counts"])
+        files.update(environment["files"])
     out.mkdir(parents=True, exist_ok=True, mode=0o700)
-    for name in OUTPUT_FILES:
+    basemap_summary: dict[str, Any] | None = None
+    if basemap_source is not None:
+        try:
+            from .citizen_basemap import build_basemap
+        except ImportError as error:
+            raise CitizenBuildError(
+                "edh.citizen_basemap is required for --basemap-source"
+            ) from error
+        try:
+            basemap_summary = build_basemap(Path(basemap_source), out)
+        except CitizenBuildError:
+            raise
+        except Exception as error:
+            raise CitizenBuildError(
+                f"basemap build failed: {error}"
+            ) from error
+        if not isinstance(basemap_summary, dict):
+            raise CitizenBuildError("basemap builder returned no summary")
+    meta = build_meta(
+        counts,
+        terms_sources=terms_projection["sources"],
+        v2=v2,
+        environment=environment,
+        basemap=basemap_summary,
+    )
+    files["meta.json"] = canonical_json_bytes(meta)
+    output_names = list(OUTPUT_FILES)
+    if v2 and environment is not None:
+        output_names.extend(sorted(environment["files"]))
+    for name in output_names:
         _atomic_write(out / name, files[name])
+    basemap_files: list[str] = []
+    if basemap_summary is not None:
+        summary_files = basemap_summary.get("files")
+        if isinstance(summary_files, Mapping):
+            basemap_files = [
+                f"basemap/{name}" for name in sorted(summary_files)
+            ]
+        else:
+            basemap_files = [
+                "basemap/terrain.jpg",
+                "basemap/countries.geojson",
+                "basemap/italy_regions.geojson",
+                "basemap/lakes.geojson",
+                "basemap/rivers.geojson",
+                "basemap/labels.json",
+                "basemap/sources.json",
+            ]
     return {
         "schema_version": SCHEMA_VERSION,
-        "files": list(OUTPUT_FILES),
+        "files": output_names + basemap_files,
         "counts": copy.deepcopy(counts),
     }
 
@@ -2109,6 +2546,9 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--terms-bundle", required=True, type=Path)
     parser.add_argument("--atlas-preview", required=True, type=Path)
     parser.add_argument("--output", required=True, type=Path)
+    parser.add_argument("--archive", type=Path)
+    parser.add_argument("--vocab", type=Path)
+    parser.add_argument("--basemap-source", type=Path)
     args = parser.parse_args(argv)
 
     try:
@@ -2118,6 +2558,9 @@ def main(argv: list[str] | None = None) -> int:
             args.terms_bundle,
             args.atlas_preview,
             args.output,
+            archive=args.archive,
+            vocab=args.vocab,
+            basemap_source=args.basemap_source,
         )
     except (
         CitizenBuildError, OSError, ValueError, KeyError, TypeError, ImportError,

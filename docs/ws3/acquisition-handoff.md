@@ -178,3 +178,84 @@ unchanged.
 - **Action:** retain as unverified; do not substitute an older edition or repeat
   the same endpoints until the publisher confirms availability or a documented
   alternative is found.
+
+## 9. Terra Italia v2 activation review (2026-12-29) — new findings
+
+This review inspected already-acquired snapshots and shortlisted only items
+that directly block citizen-facing environmental visualizations. No existing
+snapshot was modified. These leads are consolidated here for the archive
+operator; endpoints that returned 403/503 were not retried.
+
+### 9.1 EEA air-quality monitoring station metadata (blocked, operator only)
+
+- **Need:** station latitude/longitude and active-period metadata for the 648
+  EEA station codes in `eea-air-quality-it-2024-01` (snapshot
+  `64715d53d565486f03775e5fb72dccf41419b719203937697f2d91c39f9ff866`). The
+  acquired Parquet has observations only; `Samplingpoint` embeds the code
+  (`IT/SPO.IT0592A_…`).
+- **Official leads attempted on 2026-12-29 (no retry):**
+  - `https://air.discomap.eea.europa.eu/arcgis/rest/services/AirQuality/AirQualityDownloadServiceEUMonitoringStations/MapServer` → HTTP 403.
+  - `https://discomap.eea.europa.eu/App/AQViewer/index.html?fqn=Airquality_Dissem.b2g.measurements` → HTTP 403.
+  - `https://sdi.eea.europa.eu/catalogue/srv/api/records/09637656-c7e0-4091-aac3-1c67358cbe90` and `/catalogue/api/records/...` → HTTP 503.
+  - `https://dd.eionet.europa.eu/vocabulary/aq/{pollutant,observationvalidity,observationverification}/` → pollutant list reachable via downloads API `/Pollutant`; observation validity/verification vocabularies returned 503.
+- **Interim internal handling:** 632/648 EEA station codes match the existing
+  GRINS registry (`grins-aqclim-station-registry`, CC BY 4.0) after stripping
+  the documented `STA.` prefix. The prototype uses this as a disclosed
+  candidate coordinate crosswalk, lists the 16 unmatched codes in quality
+  metadata, and shows no station for them. Pollutant code mapping was taken
+  from the official EEA `/Pollutant` endpoint (1 SO2, 5 PM10, 7 O3, 8 NO2,
+  10 CO, 20 C6H6, 6001 PM2.5) on 2026-12-29.
+- **Operator action:** acquire the EEA monitoring-station geometry release
+  under CC BY 4.0 into
+  `raw/eea-air-quality-monitoring-stations/<snapshot-id>/` with manifest,
+  license evidence and CRS/active-period metadata; then replace the candidate
+  crosswalk.
+
+### 9.2 EFSA SSD2 and FoodEx2 vocabulary labels (retrieved to scratch, not archived)
+
+- **SSD2 catalogues:** Zenodo record `18429596` (`DCF_catalogues.zip` 55,767,684
+  bytes, sha256 `3f97cc55e08f27e6d9d118771cc0cc2ac06ab050500b7a938d570624b0766f1b`,
+  CC BY 4.0; `catalogue_list.xlsx` 20,990 bytes). Used to label PARAM (297/297
+  chemical and 651/651 pesticide codes), UNIT (9 codes), PARAMTYP, RESEVAL,
+  COUNTRY and EXPRRES codes. Catalogue version is 2026-01-30 / PARAM 17.0;
+  not release-matched to the 2024 dataset.
+- **FoodEx2 MTX 12.0:** `https://github.com/openefsa/foodex2-sca-backend/blob/master/api/data/mtx/MTX_12.0.xlsx`
+  (2,490,382 bytes, sha256 `2e5ae6e9161b58aa3b86a4f73182a00bfb2eff883bd5245abf2d0e13ff8d7eb5`).
+  Covers 944/945 chemical food codes and 333/333 pesticide food codes; code
+  `A19EK` remains unmapped/raw. The repository declares no licence
+  (`NOASSERTION`), so internal lookup only and publication/redistribution is
+  withheld pending rights clarification and a release-matched official
+  FoodEx2 catalogue.
+- **Current location (outside archive and Git):**
+  `/home/aygun/Documents/Environmental-Data-Hub/ws3-review/citizen/vocab/efsa_vocab.json`
+  (78,820 bytes; subset maps + provenance/hashes).
+- **Operator action:** decide whether to store the SSD2 catalogue under
+  `environmental-data-storage/metadata/vocabularies/efsa-ssd2/<version>/`
+  per section 7 and obtain an explicit licence/release decision for FoodEx2.
+
+### 9.3 ARPA Puglia drinking water 2024/2025 (documentary clarification)
+
+- 2023 resource (`arpa-puglia-acque-potabili-2023`, snapshot
+  `78fbb801ccab52ea239349f4adddc6a5752ae75074a966828de4d85175b55f96`) contains
+  115,843 analytical records (205 parameters, 229 comuni) and supports the
+  non-geographic 2023 dashboard.
+- 2024 resource (`arpa-puglia-acque-potabili-2024`) has 1,939 rows of 5
+  columns and 2025 (`arpa-puglia-acque-potabili-2025`) has 1,953 rows of 9
+  columns (intake/acceptance/product fields) with no analytical results or
+  coordinates. They are not visualizable as contamination data.
+- **Operator action:** ask ARPA Puglia / Regione Puglia where the 2024–2025
+  analytical results are published (if any), and whether sampling-point
+  coordinates or an official municipal/sampling-point crosswalk exists.
+
+### 9.4 National hydrography still missing (unchanged lead)
+
+- MASE Geoportale Nazionale WFS (section 1) remains unacquired; without river
+  geometries the prototype shows ARPA Veneto/FVG river sampling points, not
+  river lines. No retry attempted.
+
+### 9.5 Other leads retained from sections 1–8
+
+- ARPAE Emilia-Romagna groundwater, ARPAC Campania groundwater, ARPA Piemonte
+  PFAS, ARPA Lombardia PFAS 2023, ARPA Toscana PFAS indicator, EFSA SSD2
+  catalogue: unchanged status from the sections above.
+- EEA Waterbase ICM 2026: still do not retry without new evidence.

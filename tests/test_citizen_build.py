@@ -13,6 +13,10 @@ from edh.citizen_build import (
     STATION_TYPE_CLASSES,
     STATION_VARIABLE_CLASSES,
     TERM_ALLOWED_FIELDS,
+    V2_CATEGORIES,
+    V2_COUNT_INT_FIELDS,
+    V2_GLOBAL_LIMITATIONS,
+    V2_NEW_LAYER_ORDER,
     WASTE_CLASSES,
     CitizenBuildError,
     _guard_output_dir,
@@ -1123,3 +1127,183 @@ def test_meta_counts_drive_station_description_and_waste_labels():
     assert "Record diretto senza valore numerico pubblicato" == (
         meta["layers"]["suolo-rifiuti"]["missing_label"]
     )
+
+
+# ----------------------------------------------------------------------
+# v2 meta contract with a fake environment projection
+# ----------------------------------------------------------------------
+def _fake_v2_counts():
+    counts = copy.deepcopy(REAL_COUNTS)
+    for field in V2_COUNT_INT_FIELDS:
+        counts[field] = 1
+    return counts
+
+
+def _fake_v2_environment(layer_ids=None):
+    ids = tuple(V2_NEW_LAYER_ORDER) if layer_ids is None else tuple(layer_ids)
+    layers = {}
+    for layer_id in ids:
+        layers[layer_id] = {
+            "id": layer_id,
+            "category": "aria",
+            "kind": "test_kind",
+            "available": True,
+            "label": f"Layer {layer_id}",
+            "short_label": layer_id,
+            "description": "Descrizione del livello di prova.",
+            "caveat": "Caveat del livello di prova.",
+            "caveat_short": "Caveat breve.",
+            "period": "2024",
+            "period_label": "2024",
+            "unit": "unità di prova",
+            "source": "Fonte di prova",
+            "source_short": "Fonte · 2024",
+            "license": "CC-BY-4.0",
+            "limitations": ["Limite di prova."],
+            "provenance": ["Provenienza di prova."],
+            "quality": {"raw_rows": 1},
+        }
+    return {
+        "layers": layers,
+        "sources": [{
+            "id": "fake-env-source",
+            "label": "Fonte ambiente di prova",
+            "publisher": "Test",
+            "period": "2024",
+            "dataset_id": "fake-dataset",
+            "role": "test",
+            "license": "CC-BY-4.0",
+        }],
+        "limitations": ["Limite dinamico di prova dal vocabolario."],
+    }
+
+
+def test_build_meta_v2_categories_layers_sources_basemap_and_determinism():
+    counts = _fake_v2_counts()
+    validate_counts(counts, v2=True)
+    environment = _fake_v2_environment()
+    basemap = {
+        "bounds": [-15, 27, 41, 66],
+        "attribution": "Natural Earth (pubblico dominio) — naturalearthdata.com",
+        "files": {"countries.geojson": {"bytes": 1, "sha256": "0" * 64}},
+    }
+    meta = build_meta(
+        counts,
+        terms_sources=[],
+        v2=True,
+        environment=environment,
+        basemap=basemap,
+    )
+    assert meta["categories"] == list(V2_CATEGORIES)
+    assert [item.get("short_label") for item in meta["categories"]] == [
+        "Suolo", "Aria", "Acqua", "Cibo", "Siti",
+    ]
+    assert [item["label"] for item in meta["categories"]] == [
+        "Suolo", "Aria", "Acqua", "Cibo", "Siti contaminati",
+    ]
+    assert meta["schema_version"] == 1
+    assert meta["visibility"] == "internal_only"
+    assert meta["publication_state"] == "withheld"
+    assert meta["basemap"] == basemap
+    layers = meta["layers"]
+    expected_layers = {
+        "suolo-consumo", "suolo-rifiuti", "aria-stazioni", "aria-variabili",
+        "acqua-indice", "cibo-indice", *V2_NEW_LAYER_ORDER,
+    }
+    assert set(layers) == expected_layers
+    assert "industrie-info" not in layers
+    common_fields = (
+        "id", "category", "kind", "available", "label", "short_label",
+        "description", "period", "period_label", "unit", "source",
+        "source_short", "caveat", "limitations", "provenance", "license",
+        "caveat_short", "classes", "status_legend",
+    )
+    for layer_id, layer in layers.items():
+        assert layer["id"] == layer_id
+        for field in common_fields:
+            assert field in layer, (layer_id, field)
+        assert isinstance(layer["limitations"], list) and layer["limitations"]
+        assert isinstance(layer["provenance"], list) and layer["provenance"]
+
+    # Updated terms layers no longer claim that no water/food data exist.
+    for layer_id in ("acqua-indice", "cibo-indice"):
+        layer = layers[layer_id]
+        assert layer["kind"] == "terms_index"
+        assert layer["available"] is False
+        assert "livelli dedicati" in layer["description"] or (
+            "livelli" in layer["description"]
+        )
+        joined = " ".join(
+            [layer["caveat"], *layer["limitations"]]
+        ).lower()
+        assert "nessun dato geografico o di concentrazione" not in joined
+    cibo_caveat = layers["cibo-indice"]["caveat"]
+    assert (
+        "non archiviato né verificato rispetto alla release 2024"
+        in cibo_caveat
+    )
+    assert "non acquisito o release-matched" not in cibo_caveat
+    assert "vocabolario interno non release-matched" in cibo_caveat
+
+    source_ids = [item["id"] for item in meta["sources"]]
+    assert source_ids[:len(BASE_SOURCES)] == [
+        item["id"] for item in BASE_SOURCES
+    ]
+    assert "fake-env-source" in source_ids
+    assert "basemap-natural-earth" in source_ids
+    assert source_ids[-1] == "atlas-preview"
+    basemap_source = meta["sources"][source_ids.index("basemap-natural-earth")]
+    assert basemap_source["role"] == "basemap"
+    assert basemap_source["publisher"] == "Natural Earth"
+    assert basemap_source["license"] == "pubblico dominio"
+
+    assert meta["limitations"][:len(V2_GLOBAL_LIMITATIONS)] == list(
+        V2_GLOBAL_LIMITATIONS
+    )
+    assert "Limite dinamico di prova dal vocabolario." in meta["limitations"]
+    joined_limitations = " ".join(meta["limitations"]).lower()
+    for expected in (
+        "sentinella -9999", "duplicati esatti", "mosaico",
+        "foodex2", "natural earth", "conformità",
+    ):
+        assert expected in joined_limitations, expected
+    assert set(meta["missing_requirements"]) >= {
+        "acqua", "cibo", "industrie", "pfas", "siti_contaminati",
+    }
+    assert canonical_json_bytes(meta) == canonical_json_bytes(
+        build_meta(
+            copy.deepcopy(counts),
+            terms_sources=[],
+            v2=True,
+            environment=environment,
+            basemap=basemap,
+        )
+    )
+
+    bad_environment = _fake_v2_environment(
+        [item for item in V2_NEW_LAYER_ORDER if item != "aria-eea"]
+    )
+    with pytest.raises(CitizenBuildError, match="lacks layers"):
+        build_meta(counts, v2=True, environment=bad_environment)
+    with pytest.raises(CitizenBuildError, match="requires the environment"):
+        build_meta(counts, v2=True)
+    missing_count = _fake_v2_counts()
+    del missing_count["aria_eea_stations"]
+    with pytest.raises(CitizenBuildError, match="counts lacks"):
+        validate_counts(missing_count, v2=True)
+    with pytest.raises(CitizenBuildError, match="counts lacks"):
+        build_meta(missing_count, v2=True, environment=environment)
+
+
+def test_legacy_build_meta_with_basemap_adds_summary_and_source():
+    counts = copy.deepcopy(REAL_COUNTS)
+    meta = build_meta(counts, basemap={"bounds": [-15, 27, 41, 66]})
+    assert meta["basemap"] == {"bounds": [-15, 27, 41, 66]}
+    assert meta["sources"][-2]["id"] == "basemap-natural-earth"
+    assert meta["sources"][-1]["id"] == "atlas-preview"
+    assert meta["layers"]["industrie-info"]["kind"] == "unavailable"
+    assert set(meta) == {
+        "schema_version", "visibility", "publication_state", "categories",
+        "layers", "substances", "counts", "sources", "limitations",
+        "missing_requirements", "basemap",
+    }
