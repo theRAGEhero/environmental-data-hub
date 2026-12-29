@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="referrer" content="no-referrer">
+  <title>Esploratore di sostanze e parametri — dati interni non pubblicati | Environmental Data Hub</title>
+  <link rel="stylesheet" href="terms.css">
+  <script src="/terms-config.js" defer></script>
+  <script src="terms.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#contenuto">Salta al contenuto principale</a>
+
+  <header class="site-header">
+    <p class="eyebrow">Environmental Data Hub · Strumento interno</p>
+    <h1>Esploratore di sostanze e parametri</h1>
+    <p class="subtitle">Consultazione testuale dell'indice dei termini delle fonti: sostanze, parametri, codici e dichiarazioni CAS così come riportati, con provenienza, limiti e nessuna identità chimica approvata.</p>
+  </header>
+
+  <div class="internal-banner" role="note" aria-labelledby="internal-banner-title">
+    <strong id="internal-banner-title">Dati interni non pubblicati — non è un rilascio pubblico.</strong>
+    <span>Lo stato di pubblicazione è ritenuto (withheld). Tutte le informazioni mostrate restano interne e non approvate per la pubblicazione; nessuna identità chimica, mappatura autorevole o comparabilità delle misurazioni è approvata da questa interfaccia.</span>
+  </div>
+
+  <main id="contenuto">
+    <section class="panel service-panel" id="service-panel" role="alert" aria-labelledby="service-title" hidden>
+      <h2 id="service-title">Servizio API interno non disponibile</h2>
+      <p id="service-message">Il servizio API interno deve essere avviato per caricare l'indice dei termini delle fonti.</p>
+      <button id="service-retry" class="button" type="button">Riprova</button>
+    </section>
+
+    <section class="panel" id="overview-section" aria-labelledby="overview-title">
+      <div class="section-heading">
+        <h2 id="overview-title">Panoramica dell'indice dei termini</h2>
+        <button id="overview-reload" class="button" type="button" disabled>Ricarica panoramica termini</button>
+      </div>
+      <p class="hint">Riepilogo strutturale del rilascio interno: termini indicizzati, contratti fonte, facete di ricerca, sintassi CAS, stato della mappatura e revisione metodologica. Nessuna frequenza d'uso o misurazione viene mostrata.</p>
+      <p id="overview-status" class="status" role="status" aria-live="polite" aria-atomic="true">Servizio API interno in inizializzazione…</p>
+      <p id="overview-error" class="error" role="alert" hidden></p>
+      <div id="overview-content" class="overview-content" hidden></div>
+    </section>
+
+    <section class="panel" id="search-section" aria-labelledby="search-title">
+      <h2 id="search-title">Cerca nell'indice dei termini</h2>
+      <form id="search-form" class="terms-form" role="search" aria-labelledby="search-title">
+        <div class="field">
+          <label for="search-input">Cerca sostanze, parametri, codici o CAS</label>
+          <input id="search-input" name="q" type="search" autocomplete="off" spellcheck="false"
+                 placeholder="Es. benzene, codice o numero CAS" aria-describedby="search-hint" disabled>
+          <p id="search-hint" class="hint">La ricerca è testuale e tollerante a maiuscole e accenti; i caratteri originali del termine sono conservati. Un termine grezzo, un codice o un CAS esatto viene mostrato per primo. La ricerca interroga solo l'indice dei termini delle fonti: non cerca identità chimiche approvate né comparabilità delle misurazioni.</p>
+        </div>
+        <div class="filters-grid">
+          <div class="field">
+            <label for="filter-source">Fonte</label>
+            <select id="filter-source" name="source" disabled>
+              <option value="">Tutte le fonti</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="filter-domain">Dominio</label>
+            <select id="filter-domain" name="domain" disabled>
+              <option value="">Tutti i domini</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="filter-matrix">Matrice</label>
+            <select id="filter-matrix" name="matrix" disabled>
+              <option value="">Tutte le matrici</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="filter-role">Ruolo</label>
+            <select id="filter-role" name="role" disabled>
+              <option value="">Tutti i ruoli</option>
+              <option value="reported_parameter">Parametro riportato (reported_parameter)</option>
+              <option value="reported_parameter_code">Codice parametro (reported_parameter_code)</option>
+              <option value="source_cas_claim">Dichiarazione CAS della fonte (source_cas_claim)</option>
+              <option value="header_hint">Intestazione colonna della fonte (header_hint)</option>
+            </select>
+          </div>
+        </div>
+        <div class="form-actions">
+          <button id="search-submit" class="button" type="submit" disabled>Cerca</button>
+          <button id="search-reset" class="button" type="button" disabled>Azzera filtri</button>
+        </div>
+      </form>
+      <p id="search-status" class="status" role="status" aria-live="polite" aria-atomic="true">Servizio API interno in inizializzazione…</p>
+      <p id="search-error" class="error" role="alert" hidden></p>
+      <div id="search-results-wrap" hidden>
+        <div id="results-list" class="result-list"></div>
+        <div class="pagination">
+          <button id="search-more" class="button" type="button" hidden>Carica altri risultati</button>
+        </div>
+      </div>
+      <p id="search-empty" class="no-results" hidden></p>
+    </section>
+
+    <section class="panel" id="legend-section" aria-labelledby="legend-title">
+      <h2 id="legend-title">Come leggere i termini della fonte</h2>
+      <ul class="legend-list">
+        <li><strong>Termine originale della fonte:</strong> la stringa esattamente riportata dalla fonte, con caratteri, maiuscole, accenti e punteggiatura originali; non viene divisa, normalizzata né espansa con nomi inventati.</li>
+        <li><strong>Somiglianza lessicale:</strong> usata solo per la ricerca testuale; non stabilisce identità chimica né equivalenza tra fonti.</li>
+        <li><strong>Identità chimica candidata:</strong> nessuna identità è assegnata o approvata in questa interfaccia.</li>
+        <li><strong>Mappatura autorevole documentata:</strong> sono mostrate solo dichiarazioni della fonte; nessuna mappatura è approvata.</li>
+        <li><strong>Relazione semantica approvata:</strong> nessuna relazione è approvata.</li>
+        <li><strong>Comparabilità delle misurazioni:</strong> non valutata.</li>
+        <li><strong>Valori mancanti o sconosciuti:</strong> indicati esplicitamente e mai sostituiti con valori inventati.</li>
+      </ul>
+      <p class="warning">Nomi identici o numeri CAS uguali non provano identità chimica né comparabilità delle misurazioni; nessuna equivalenza chimica automatica è implicata e le righe con lo stesso testo non vengono unite.</p>
+      <p class="notice">Il controllo sintattico CAS verifica solo formato e cifra di controllo: non è una validazione di registro. Nessun grafico o confronto di concentrazioni tra fonti è mostrato e non viene esportato alcun dato.</p>
+    </section>
+
+    <section class="panel" id="provenance-section" aria-labelledby="provenance-title">
+      <h2 id="provenance-title">Provenienza e limiti</h2>
+      <div id="provenance-content">
+        <p class="null-value">La provenienza e i limiti vengono mostrati dopo il caricamento della panoramica o dei risultati.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p><strong>Ambiente interno non pubblico:</strong> dati interni non pubblicati, stato di pubblicazione ritenuto (withheld). Questa interfaccia non è un rilascio pubblico.</p>
+    <p id="footer-release">Rilascio API: non disponibile.</p>
+    <p>Nessuna richiesta a fonti esterne o publisher: le richieste sono esclusivamente same-origin verso il servizio API interno. Nessun dato viene salvato nel browser.</p>
+  </footer>
+
+  <noscript>
+    <p class="noscript">Questa pagina richiede JavaScript per interrogare il servizio API interno e mostrare l'indice dei termini delle fonti. Nessuna richiesta viene effettuata a fonti esterne.</p>
+  </noscript>
+</body>
+</html>

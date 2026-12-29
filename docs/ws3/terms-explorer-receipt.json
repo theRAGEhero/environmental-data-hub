@@ -1,0 +1,296 @@
+{
+  "schema_version": 1,
+  "branch": "integration/ws2-evidence",
+  "milestone": "Internal Substance and Parameter Explorer vertical slice",
+  "date": "2026-12-29",
+  "visibility": "internal_only",
+  "publication_state": "withheld",
+  "public_release": "not_authorized",
+  "historical_receipts": [
+    "implementation-receipt.json",
+    "internal-milestone-receipt.json",
+    "agent-performance.json",
+    "municipality-explorer-receipt.json",
+    "station-explorer-receipt.json"
+  ],
+  "source_bundle": {
+    "product_release": "ea60ecbdb9bb17f81894ef66ddf19ce90d5b34e2d79edd63fd3660b3a45eeb62",
+    "input_pin": "terms-inputs.json",
+    "input_files": 4,
+    "artifacts_sha256": {
+      "terms.parquet": "9e5d438c102cd763ae8467f5d70ea15cbdaca04c78b6f15f368867a0828f21a8",
+      "counts.json": "6f5407033c0cbf40d5f463967e03c8c1cf3f2cf180caedfa430b8b42a8e55e00",
+      "manifest.json": "ea60ecbdb9bb17f81894ef66ddf19ce90d5b34e2d79edd63fd3660b3a45eeb62"
+    },
+    "deterministic_artifacts_confirmed": "terms.parquet is byte-identical to the prior build from the same inputs with a different recipe hash; counts.json changed only for added skipped counters and clarified EEA vocabulary caveat.",
+    "bytes_unchanged_after_acceptance": true,
+    "terms_total": 2352,
+    "terms_by_source": {
+      "efsa_pesticides": 904,
+      "eea_air_quality": 7,
+      "fvg_groundwater": 1339,
+      "arpav_river_pesticides": 102
+    },
+    "terms_by_role": {
+      "reported_parameter_code": 911,
+      "reported_parameter": 702,
+      "source_cas_claim": 637,
+      "header_hint": 102
+    },
+    "skipped": {
+      "arpav_blank_headers": 1,
+      "efsa_blank_param_rows": 0,
+      "fvg_blank_cas_rows": 19779,
+      "fvg_blank_param_rows": 0,
+      "eea_blank_pollutant_rows": 0
+    },
+    "cas_syntax_counts": {
+      "valid_syntax": 637,
+      "invalid_check_digit": 0,
+      "invalid_format": 0,
+      "not_applicable": 1715
+    },
+    "mapping_defaults": {
+      "mapping_status": "source_claim_only_unmapped",
+      "candidate_identities": 0,
+      "approved_relationships": 0,
+      "measurement_comparability": "not_assessed"
+    }
+  },
+  "implemented": {
+    "build": "src/edh/terms_build.py",
+    "query_layer": "src/edh/terms_query.py",
+    "read_only_api": "src/edh/terms_api.py",
+    "browser_interface": [
+      "web/terms/index.html",
+      "web/terms/terms.css",
+      "web/terms/terms.js"
+    ],
+    "tests": [
+      "tests/test_terms_build.py",
+      "tests/test_terms_query.py",
+      "tests/test_terms_api.py"
+    ],
+    "capabilities": [
+      "Sealed immutable TERMS bundle from four pinned source contracts: EFSA food pesticides (ZIP member CSV), EEA air quality (ZIP member Parquet), ARPA FVG groundwater (CSV), ARPAV river pesticides (wide CSV headers).",
+      "Allowlisted extraction only: EFSA paramCode/paramType/resType/resUnit/sampMatType tuples; EEA Pollutant/Unit/AggType distinct tuples; FVG parametro and nonblank cas tuples; ARPAV header-only pesticide column labels with 1-based source ordinals.",
+      "Original source tokens, units, matrices, qualifiers, contexts and related labels preserved verbatim; multi-compound/sum/isomer labels kept intact; no expansion, splitting, merging or occurrence frequencies.",
+      "CAS syntax-only validation (valid_syntax/invalid_check_digit/invalid_format/not_applicable) with explicit not-registry-validation note.",
+      "Source-specific lexical index with separate exact_key and search_key; exact raw token/code/CAS priority, case/diacritic search, and documented source-vocabulary notation/label search.",
+      "Documented EEA Air Quality pollutant vocabulary labels/notations/URIs attached as source-vocabulary labels only (not approved identity); EFSA catalogue unavailable/release-unmatched; FVG/ARPAV no official dictionaries.",
+      "Every term remains source_claim_only_unmapped, candidate_identity null, approved_relationship false, measurement_comparability not_assessed; same_text is a search affordance only and separate results are never merged.",
+      "Read-only API under /v1/releases/{product_release}/terms with source/domain/matrix/role filters, bound cursors, typed envelopes, non-disclosing 404s, 405 writes, security headers and JSON errors for malformed requests.",
+      "Accessible Italian-first internal browser: overview/summary, pending methodology reviews, search/filter/deep links, source-term cards with raw labels, CAS status, documented vocabulary section, explicit identity/comparability legend, pagination, 390px layout and same-origin requests."
+    ]
+  },
+  "checks": {
+    "python_suite_standard": {
+      "status": "passed",
+      "passed": 277,
+      "failed": 0,
+      "skipped": 10,
+      "skip_reason": "Optional geometry libraries absent from reused Inquinamento/.venv.",
+      "seconds": 66.11,
+      "command": "PYTHONDONTWRITEBYTECODE=1 PYTHONPATH=src ./.venv/bin/python -m pytest -q -p no:cacheprovider"
+    },
+    "python_suite_with_geo": {
+      "status": "passed",
+      "passed": 287,
+      "failed": 0,
+      "skipped": 0,
+      "seconds": 62.07,
+      "command": "PYTHONDONTWRITEBYTECODE=1 PYTHONPATH=src ../Inquinamento-ws2/.venv/bin/python -m pytest -q -p no:cacheprovider",
+      "note": "Existing Inquinamento-ws2/.venv supplies pyshp/shapely/pyproj without environment changes; geographic verification gap resolved."
+    },
+    "terms_synthetic_tests": {
+      "status": "passed",
+      "passed": 15,
+      "failed": 0,
+      "command": "./.venv/bin/python -m pytest -q -o pythonpath=src tests/test_terms_build.py tests/test_terms_query.py tests/test_terms_api.py -p no:cacheprovider"
+    },
+    "real_data_acceptance": {
+      "status": "passed",
+      "checks_passed": 91,
+      "checks_failed": 0,
+      "evidence": "ws3-review/implementation/acceptance/milestone5/acceptance-results.json",
+      "representative_cases": {
+        "cas_71_55_6": "Exact CAS search returns FVG source_cas_claim rows, valid_syntax, unit µg/l and related parameter; mapping source_claim_only_unmapped, candidate null, approved false, comparability not_assessed.",
+        "eea_code_8_NO2": "Raw code 8, unit ug.m-3, context hour; documented notation NO2, label Nitrogen dioxide (air), URI aq/pollutant/8, status documented_source_vocabulary_label; searchable by NO2 and label; not approved identity.",
+        "eea_code_10_CO": "Raw unit mg.m-3, documented notation CO/label Carbon monoxide (air).",
+        "fvg_sodio": "Source parameter Sodio preserved with source unit mg/l and matrix token; no authoritative dictionary label.",
+        "fvg_pfoa": "PFOA sum/isomer source labels preserved intact as separate groundwater terms.",
+        "arpav_Endosulfan": "Header 'Endosulfan (somma isomeri alfa e beta)  µg/l' preserved intact as header_hint with source field ordinal; no split/unit parsing; no dictionary.",
+        "efsa_RF_0162_001_PPP": "Parameter code with raw qualifier LOQ/VAL, unit code G061A, matrix code S019A, context code; no EFSA catalogue labels assigned."
+      },
+      "read_only_and_security": [
+        "Sealed TERMS bundle SHA-256 hashes unchanged after query/API/browser acceptance.",
+        "API POST/PUT/PATCH/DELETE/OPTIONS/PROPFIND return 405 with Allow: GET, HEAD; HEAD no body; unknown route/traversal non-disclosing 404; invalid role 400.",
+        "Repeated API response byte-identical; query outputs deterministic and free of absolute bundle/archive paths.",
+        "No occurrence frequencies or result/matrix cell values exposed in term items or UI."
+      ]
+    },
+    "interactive_browser_acceptance": {
+      "status": "passed",
+      "checks_passed": 21,
+      "checks_failed": 0,
+      "evidence": "ws3-review/implementation/acceptance/milestone5/interactive-browser-result.json",
+      "coverage": [
+        "Overview total/source contracts/pending methodology/documented vocabularies.",
+        "CAS exact search and identity/comparability defaults; no frequencies.",
+        "EEA documented vocabulary label/URI/caveat; PFOA/Endosulfan intact labels; role translation.",
+        "Source/role filters, pagination, reset/empty state, URL query update, 390px no page overflow, table wrapper containment, same-origin requests and no runtime exceptions."
+      ]
+    }
+  },
+  "documentary_research": {
+    "researcher_sources": [
+      "EFSA Zenodo record 20035740 v10 (10.5281/zenodo.20035740): only data ZIP; no SSD2 dictionary included",
+      "EFSA SSD2 model: EFSA Journal 2013;11(10):3424 (10.2903/j.efsa.2013.3424); catalogues concept DOI 10.5281/zenodo.779880 / v10 10.5281/zenodo.18429596 (CC BY 4.0, not acquired/release-matched)",
+      "EEA Air Quality download API /Pollutant and Eionet DD aq/pollutant concept URIs; archived DD captures used because live DD returned 503",
+      "EEA validity vocabulary aq/observationvalidity and observationverification (context; live DD 503)",
+      "ARPA FVG wthn-aebz metadata: no official field dictionary; IODL 2.0 is a licence not semantic dictionary",
+      "ARPA Veneto FIUMI_EQ_Pesticidi page: scope/format/licence only; no official column/qualifier dictionary",
+      "CAS REGISTRY/check-digit documentation and CAS Common Chemistry licensing notes"
+    ],
+    "documented_scope": [
+      "EEA official pollutant labels/notations/URIs for codes 1,5,7,8,10,20,6001; labels include official (air)/(aerosol) qualifiers per archived Eionet DD captures; current EEA API exposes notation/id/URI; live DD 503 at research time.",
+      "EEA validity context: 1 valid; 2/3 valid below detection limit (primary data only); -1 not valid/missing; -99 not valid maintenance/calibration; -9999 undocumented, not a concentration.",
+      "EFSA SSD2 paramCode/resType/resUnit/sampMatType bind to PARAM/VALTYP/UNIT/MTXTYP catalogues; release-to-2024 mapping and LOQ record semantics unresolved.",
+      "FVG/ARPAV no official dictionaries; crosswalks are lexical candidates only.",
+      "CAS check digit syntax only, not identity/currentness; CAS states publication/reuse of CAS RNs may require licence; CAS Common Chemistry is CC BY-NC 4.0 (legal review required before public release)."
+    ]
+  },
+  "independent_review": {
+    "reviewer_model": "ollama-cloud/mimo-v2.6-pro",
+    "reviewer_provider": "Ollama Cloud",
+    "scope": "TERMS build integrity, allowlist extraction, source-term semantic/disclosure logic, CAS handling, vocabulary labels, read-only API and UI.",
+    "items_reported": 9,
+    "confirmed_defects": 2,
+    "concerns": 6,
+    "false_positives": 1,
+    "corrections_verified": 8,
+    "correction_cycle": 1,
+    "findings": [
+      {
+        "id": 1,
+        "severity": "medium",
+        "confidence": "false_positive_after_verification",
+        "summary": "Reviewer suggested EEA labels '(air)'/'(aerosol)' were EDH-added; verification against Researcher evidence of record shows these are official Eionet DD archived-capture preferred labels (current EEA API exposes notation/id/URI only; live DD 503).",
+        "correction": "Labels unchanged; caveat clarified in counts/provenance/limitations to document label source and 503 limitation."
+      },
+      {
+        "id": 2,
+        "severity": "medium",
+        "confidence": "confirmed_defect",
+        "summary": "Blank/whitespace EEA/FVG tokens could be indexed while UI validator requires nonempty raw_token.",
+        "correction": "Build skips/counts blank EEA Pollutant and FVG parametro rows; query rejects blank raw_token/search_key invalid_bundle; tests added."
+      },
+      {
+        "id": 3,
+        "severity": "low",
+        "confidence": "concern",
+        "summary": "Combining-only query normalized to empty matched every row via empty prefix/contains.",
+        "correction": "Nonempty trimmed query with empty normalized key restricted to exact_key equality; regression test added."
+      },
+      {
+        "id": 4,
+        "severity": "low",
+        "confidence": "concern",
+        "summary": "term_id was not recomputed during query semantic validation.",
+        "correction": "Shared canonical term_id computation and query recomputation; tamper test added."
+      },
+      {
+        "id": 5,
+        "severity": "low",
+        "confidence": "concern",
+        "summary": "EEA tuple sorting could fail with mixed NULL/string Unit or AggType.",
+        "correction": "None/empty-aware deterministic sort key preserving NULL vs empty labels; synthetic mixed-NULL test added."
+      },
+      {
+        "id": 6,
+        "severity": "low",
+        "confidence": "concern",
+        "summary": "counts.json validation tolerated extra keys at top level and nested dictionaries.",
+        "correction": "Exact key-set equality enforced per level; extra-key tamper tests added."
+      },
+      {
+        "id": 7,
+        "severity": "low",
+        "confidence": "confirmed_defect",
+        "summary": "exact_key display collapsed repeated spaces in UI.",
+        "correction": "exact_key/search_key/source_field rendered with raw-lexeme pre-wrap class; repeated spaces preserved."
+      },
+      {
+        "id": 8,
+        "severity": "low",
+        "confidence": "concern",
+        "summary": "same_text excluded other term rows with identical display tuple but different context.",
+        "correction": "same_text includes other term_id rows sharing nonempty search_key with deduplicated display tuples; tests updated."
+      },
+      {
+        "id": 9,
+        "severity": "low",
+        "confidence": "concern",
+        "summary": "ZIP member extraction bounds trusted declared uncompressed headers.",
+        "correction": "Added bounded ZIP stream enforcing actual decompressed bytes in EFSA streaming and EEA copy; overflow regression test added."
+      }
+    ],
+    "orchestrator_integration_defects": [
+      {
+        "summary": "Station UI/terms UI validator rejected nullable source_member on direct CSV sources, showing error instead of results.",
+        "correction": "source_member moved to nullable optional string validation; real browser acceptance passes."
+      },
+      {
+        "summary": "Search for documented EEA notation NO2 returned no EEA code 8 because only raw token was searched.",
+        "correction": "Query adds lower-rank search over documented vocabulary notation/label without changing identity semantics; tests and real acceptance added."
+      },
+      {
+        "summary": "terms_summary omitted documented_vocabularies metadata needed by UI overview.",
+        "correction": "Validated counts metadata exposed in summary/API; test added."
+      }
+    ]
+  },
+  "models_used": [
+    {"role": "orchestrator", "provider": "ollama-cloud", "model": "deepseek-v4.1-flash:1214", "variant": "max"},
+    {"role": "builder", "provider": "ollama-cloud", "model": "deepseek-v4.1-flash:1214", "variant": "max", "assignment_rounds": 5},
+    {"role": "researcher", "provider": "ollama-cloud", "model": "deepseek-v4.1-flash:1214", "variant": "max", "sessions": 1},
+    {"role": "reviewer", "provider": "ollama-cloud", "model": "mimo-v2.6-pro", "variant": "default", "sessions": 1}
+  ],
+  "reported_costs": {
+    "status": "not_reported_by_harness",
+    "note": "Per-session billing was not surfaced by the subagent harness. No frontier models or paid services were invoked; historical agent-performance.json is preserved unchanged."
+  },
+  "archive_integrity": {
+    "raw_archive_modified": false,
+    "staged_inputs_copied_read_only": true,
+    "payloads_acquired": 0
+  },
+  "scientific_review_dependencies": {
+    "pending_decisions_total": 22,
+    "terms_reviews_pending": [
+      "ws3-source-term-identity-evidence",
+      "cross-domain-identifiers-and-comparisons",
+      "food-pesticides-qualifiers",
+      "water-pesticides-and-pfas-qualifiers",
+      "air-national-eea-units-and-sentinels",
+      "regional-socrata-duplicates-and-long-format",
+      "food-pesticides-coverage"
+    ],
+    "approved_by_agents": 0
+  },
+  "limitations": [
+    "Internal inspection only (internal_only, publication withheld); not a public release.",
+    "Source-scoped lexical index only; no approved chemical identities, semantic mappings or measurement comparability.",
+    "No occurrence frequencies, result values, cross-source concentration charts or exports.",
+    "Coverage limited to four initial source contracts (air, groundwater, surface-water pesticides, food pesticides); PFAS appears as source labels within FVG groundwater, while dedicated drinking-water, soil, industrial and additional PFAS contracts remain future additions.",
+    "EFSA catalogues not acquired/release-matched; EEA live DD 503 at research time; FVG/ARPAV official dictionaries absent.",
+    "CAS publication/reuse requires legal review before any public release (CAS RN licensing statement; internal withheld only).",
+    "Geographic verification gap resolved using existing Inquinamento-ws2/.venv (287 passed); no environments modified.",
+    "No public release, main merge, external push or live acquisition performed."
+  ],
+  "next_dependency_ready_work": [
+    "Integrated internal platform navigation across atlas, municipality, station and term explorers plus internal methodology review interface.",
+    "Additional acquisition specifications/operator handoff for documented leads; EFSA SSD2 catalogue acquisition and EEA alternative when 503 clears.",
+    "Human/release gates remain open: SIGNOFF, SCOPE, POLICY, PUBLISH, TERM-RELEASE and all 22 methodology decisions."
+  ]
+}

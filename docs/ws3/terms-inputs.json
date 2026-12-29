@@ -1,0 +1,71 @@
+{
+  "schema_version": 1,
+  "ws1_commit": "98d84eddb6f2394a3be406fc0df9aa1a85c7ad1e",
+  "ws2_commit": "f2c824fc23379c754d70a1116d46fa1ddbb1e283",
+  "files": [
+    {
+      "name": "MOPER_ALL_DATA_SSD2_2024_IT.ZIP",
+      "bytes": 30080989,
+      "sha256": "9a6afdbb4f8f2f427d38179556d8ba4e8982c16661690a722e9c36de755e38e3",
+      "role": "efsa_pesticides",
+      "dataset_id": "efsa-pesticides-it",
+      "snapshot_id": "10c8192587a868daaf0b03a8283a3ca6cf88fe2c2433e36b5b4dfeeea870244f",
+      "member": "MOPER_ALL_DATA_SSD2__2024_IT.CSV",
+      "publisher": "Italian Ministry of Health (via EFSA Knowledge Junction on Zenodo)",
+      "domain": "food",
+      "matrix": "food",
+      "release": "2024",
+      "programme": "EFSA SSD2 Italy 2024 pesticide residues",
+      "namespace": "efsa-ssd2",
+      "license": "CC-BY-4.0"
+    },
+    {
+      "name": "EEA_E1a_IT_7pollutants_202401.zip",
+      "bytes": 43575588,
+      "sha256": "5d7f131b30704b3924c467f3eadd4a954fc211727e978a1a6c7ce8d3e067e54d",
+      "role": "eea_air_quality",
+      "dataset_id": "eea-air-quality-it-2024-01",
+      "snapshot_id": "64715d53d565486f03775e5fb72dccf41419b719203937697f2d91c39f9ff866",
+      "member": "E1a/data.parquet",
+      "publisher": "European Environment Agency",
+      "domain": "air",
+      "matrix": "ambient air",
+      "release": "2024-01",
+      "programme": "EEA Air Quality E1a",
+      "namespace": "eea-e1a",
+      "license": "CC-BY-4.0"
+    },
+    {
+      "name": "ARPAFVG_acque_sotterranee.csv",
+      "bytes": 131649166,
+      "sha256": "96abc57f650b4637612e540d48834241a1c04d0487642a3306b23bc6e93d68ca",
+      "role": "fvg_groundwater",
+      "dataset_id": "arpa-fvg-acque-sotterranee",
+      "snapshot_id": "06f7f865fb5e03033858a861149c4e0af93069a2b17c97ffa49fd4263939d1ed",
+      "member": null,
+      "publisher": "ARPA FVG",
+      "domain": "water",
+      "matrix": "groundwater",
+      "release": "2026-12-27",
+      "programme": "ARPA FVG groundwater classification monitoring",
+      "namespace": "arpa-fvg-wthn-aebz",
+      "license": "IODL-2.0"
+    },
+    {
+      "name": "FIUMI_EQ_Pesticidi_2010_2025_OPEN_DATA.csv",
+      "bytes": 13703446,
+      "sha256": "42885fd7676ec14ce273fca014866e1a60ca161fad6e889fef2fbde4194d9ae7",
+      "role": "arpav_river_pesticides",
+      "dataset_id": "arpa-veneto-fiumi-pesticidi",
+      "snapshot_id": "37e5362edfc4497bd293628bea07ef45c82b10e69ef42e17f455525ac8d6320e",
+      "member": null,
+      "publisher": "ARPA Veneto (ARPAV)",
+      "domain": "water",
+      "matrix": "rivers and lakes",
+      "release": "2010-2025",
+      "programme": "ARPAV river pesticides",
+      "namespace": "arpa-veneto-fiumi-pesticidi",
+      "license": "CC-BY-4.0"
+    }
+  ]
+}

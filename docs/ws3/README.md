@@ -16,6 +16,8 @@ Resume from [implementation status and handoff](implementation-status.md) on `in
   query/API/browser acceptance, review corrections and acquisition leads.
 - [Station Explorer receipt](station-explorer-receipt.json): GRINS sealed build,
   availability/registry acceptance, review corrections and documentation limits.
+- [Substance & Parameter Explorer receipt](terms-explorer-receipt.json): source-term
+  index, CAS/vocabulary boundaries, acceptance and review corrections.
 - [First implementation contracts](implementation-contract.md) and
   [pinned atlas input index](atlas-inputs.json): approved implementation
   boundary and exact metadata inputs, with source blobs kept on the WS2 ref.

@@ -7,6 +7,7 @@ execution_receipt: implementation-receipt.json
 internal_milestone_receipt: internal-milestone-receipt.json
 municipality_explorer_receipt: municipality-explorer-receipt.json
 station_explorer_receipt: station-explorer-receipt.json
+terms_explorer_receipt: terms-explorer-receipt.json
 agent_performance: agent-performance.json
 dependency_policy: All listed dependencies are required. Independent fixture work may run in parallel after REVIEW; public deployment additionally requires SIGNOFF.
 delivery_order:
@@ -165,6 +166,7 @@ packages:
       - Golden fixtures differentiate grid, literal NA, numeric parse and review eligibility, block unapproved geographic/cross-network joins and keep AQ/CL types separate.
   - id: TERMS
     priority: P1
+    status: internal_build_query_api_and_browser_verified_release_pending
     owner: lexical search developer and data steward
     delegation: builder
     depends_on: [CONTRACT, SEAL]
@@ -175,7 +177,7 @@ packages:
       - Exact and case/diacritic search return consistent stable pages and exclude all non-allowlisted fields and unapproved counts.
   - id: UI
     priority: P1
-    status: internal_atlas_municipality_and_stations_verified_public_bundle_pending
+    status: internal_atlas_municipality_stations_and_terms_verified_public_bundle_pending
     owner: frontend developer
     delegation: builder
     depends_on: [CONTRACT]

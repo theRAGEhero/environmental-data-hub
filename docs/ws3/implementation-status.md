@@ -264,10 +264,66 @@ missingness caveats (CO unit conflict, altitude/Area comune units, literal `NA`
 observed but daily missing token not stated, imputation-uncertainty companion
 not acquired).
 
-Next dependency-ready package is `TERMS` (source-term discovery; dependencies
-CONTRACT and SEAL satisfied). Municipal and station publication gates
-(`MUNICIPAL-RELEASE`, `STATION-RELEASE`, `SCOPE`, `POLICY`, `PUBLISH`,
-`SIGNOFF`) and all 22 methodology decisions remain human decisions.
+## Internal Substance and Parameter Explorer milestone
+
+The `TERMS` source-term discovery slice is implemented and accepted for
+internal inspection only on `integration/ws2-evidence`; publication remains
+withheld. The [terms explorer receipt](terms-explorer-receipt.json) records the
+machine-readable evidence.
+
+- **Sealed build** (`src/edh/terms_build.py`): verifies the four pinned inputs
+  from [terms-inputs.json](terms-inputs.json) (EFSA food pesticides ZIP member,
+  EEA air E1a ZIP member Parquet, ARPA FVG groundwater CSV, ARPAV river
+  pesticides wide CSV) with streaming SHA-256 and bounded decompressed streams;
+  extracts only allowlisted fields/headers; preserves original tokens, units,
+  matrices, qualifiers, contexts and related labels verbatim; validates CAS
+  check digit syntax only; seals deterministic content-addressed
+  `terms.parquet` and `counts.json`.
+- **Query/API** (`src/edh/terms_query.py`, `src/edh/terms_api.py`): strict
+  counts/manifest/semantic validation including recomputed `term_id`, blank
+  token rejection, exact raw/CAS priority, case/diacritic search, documented
+  EEA source-vocabulary notation/label search, source/domain/matrix/role
+  filters, bound cursors, `same_text` affordance without merging, read-only
+  SELECTs, hardened HTTP methods/errors/headers/traversal and no frequencies.
+- **Internal browser** (`web/terms/`): Italian-first overview, pending
+  methodology reviews, documented vocabulary metadata, search/filter/deep links,
+  source-term cards, CAS syntax status, explicit identity/comparability legend,
+  pagination, 390 px layout and same-origin requests.
+
+Real sealed bundle `ea60ecbdb9bb17f81894ef66ddf19ce90d5b34e2d79edd63fd3660b3a45eeb62`:
+2,352 source terms = EFSA 904 context tuples + EEA 7 pollutant codes + FVG 702
+parameters + FVG 637 CAS claims + ARPAV 102 headers; skipped ARPAV blank header
+1 and FVG blank CAS rows 19,779; CAS valid syntax 637 / not applicable 1,715;
+all terms `source_claim_only_unmapped`, candidate identities 0, approved
+relationships 0, comparability `not_assessed`. EEA official vocabulary
+labels/notations/URIs attached for codes 1,5,7,8,10,20,6001 as source-vocabulary
+labels only; EFSA catalogue unavailable/release-unmatched; FVG/ARPAV no
+official dictionaries. Verification executed 2026-12-29:
+
+- Standard Python suite: `277 passed, 10 skipped` (optional geo absent from
+  reused `.venv`).
+- Geographic suite via existing `../Inquinamento-ws2/.venv` with
+  `PYTHONPATH=src`: **`287 passed, 0 skipped`** — the prior 10-test geographic
+  verification gap is closed without modifying environments.
+- TERMS synthetic tests: `15 passed`.
+- Real-data acceptance (`../ws3-review/implementation/acceptance/milestone5/run_acceptance.py`):
+  `91 passed, 0 failed`; interactive Chromium `21 passed, 0 failed`; sealed
+  bundle hashes unchanged.
+
+Independent MiMo review reported 9 items (2 confirmed defects, 6 concerns,
+1 false positive after verification); 8 were corrected with regression tests
+(blank token skip/fail-closed, empty-normalized query guard, term_id
+re-verification, mixed-NULL EEA sorting, strict counts keys, exact_key
+whitespace display, same_text duplicate contexts, actual decompressed ZIP byte
+caps); the false-positive label-provenance item resulted in clarified EEA
+caveat wording. Orchestrator integration also fixed nullable `source_member`
+UI validation, documented-vocabulary search for NO2, and summary vocabulary
+metadata exposure. Researcher documented EFSA SSD2 catalogue availability
+(not acquired), EEA vocabulary/validity context, FVG/ARPAV dictionary absence
+and CAS publication/reuse legal review. All 22 methodology decisions remain
+pending; municipal, station and term publication gates remain human decisions.
+`TERMS` completion leaves platform integration and the methodology review
+interface as the next dependency-ready internal work.
 
 ## Orchestrator handoff
 
@@ -303,14 +359,15 @@ children; EDH `builder` shell access is limited to `git status`, `git diff`,
 is limited to read-only `git status` and `git diff`. The lead stages only
 reviewed paths and reruns acceptance tests in the integration worktree.
 
-The municipality and GRINS station read models and internal browsers are
-verified; continue with the source-term slice (`TERMS`) while validating
-release-qualified atlas assertions and handing the public projector an approved
-field/action policy before considering any public release. Acceptance logs stay
-outside Git beneath `ws3-review/implementation/`; the receipts preserve
-measured outcomes without copying operator logs, transcripts or data. No
-pending work assumes a main merge, network fetch, expenditure or live
-publication.
+The municipality, GRINS station and source-term read models and internal
+browsers are verified; next internal work is coherent platform navigation
+(including the methodology review interface) and operator acquisition handoff
+while validating release-qualified atlas assertions and handing the public
+projector an approved field/action policy before considering any public
+release. Acceptance logs stay outside Git beneath `ws3-review/implementation/`;
+the receipts preserve measured outcomes without copying operator logs,
+transcripts or data. No pending work assumes a main merge, network fetch,
+expenditure or live publication.
 
 ## Difficult acquisition sources
 
