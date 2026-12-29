@@ -18,6 +18,9 @@ Resume from [implementation status and handoff](implementation-status.md) on `in
   availability/registry acceptance, review corrections and documentation limits.
 - [Substance & Parameter Explorer receipt](terms-explorer-receipt.json): source-term
   index, CAS/vocabulary boundaries, acceptance and review corrections.
+- [Methodology interface and platform receipt](methodology-platform-receipt.json):
+  read-only consultation interface, prepared examples, integrated navigation,
+  review corrections and documentary findings.
 - [First implementation contracts](implementation-contract.md) and
   [pinned atlas input index](atlas-inputs.json): approved implementation
   boundary and exact metadata inputs, with source blobs kept on the WS2 ref.

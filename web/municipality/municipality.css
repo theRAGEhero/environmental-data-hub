@@ -722,6 +722,51 @@ tbody tr:hover td {
   }
 }
 
+.internal-nav {
+  max-width: 96rem;
+  margin: 0 auto 1rem;
+  padding: 0.6rem 0.8rem;
+  border: 1px solid var(--border-soft);
+  border-radius: 0.35rem;
+  background: var(--surface-muted);
+}
+
+.internal-nav ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem 0.75rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.internal-nav a {
+  display: inline-block;
+  padding: 0.35rem 0.55rem;
+  border: 1px solid transparent;
+  border-radius: 0.25rem;
+  color: var(--accent);
+  font-weight: 700;
+  overflow-wrap: anywhere;
+}
+
+.internal-nav a:hover {
+  border-color: var(--accent);
+}
+
+.internal-nav a[aria-current="page"] {
+  border-color: var(--border);
+  background: var(--surface);
+  color: var(--text);
+  text-decoration: none;
+}
+
+.internal-nav-note {
+  margin: 0.4rem 0 0;
+  color: var(--muted);
+  font-size: 0.8rem;
+}
+
 @media print {
   body {
     background: #fff;

@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="referrer" content="no-referrer">
+  <title>Revisione metodologica — coda di consultazione | Environmental Data Hub</title>
+  <link rel="stylesheet" href="methodology.css">
+  <script src="/methodology-config.js" defer></script>
+  <script src="methodology.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#contenuto">Salta al contenuto principale</a>
+
+  <header class="site-header">
+    <p class="eyebrow">Environmental Data Hub · Strumento interno</p>
+    <h1>Revisione metodologica — coda di consultazione</h1>
+    <p class="subtitle">Consultazione testuale delle domande metodologiche in attesa di revisione umana: problema, evidenza originale, esempi preparati internamente e interpretazioni proposte.</p>
+  </header>
+
+  <nav class="internal-nav" aria-label="Navigazione interna">
+    <ul>
+      <li><a href="http://127.0.0.1:8768/platform/index.html">Portale interno</a></li>
+      <li><a href="http://127.0.0.1:8768/atlas/index.html">Atlante</a></li>
+      <li><a href="http://127.0.0.1:8765/">Comuni</a></li>
+      <li><a href="http://127.0.0.1:8766/">Stazioni</a></li>
+      <li><a href="http://127.0.0.1:8767/">Sostanze e parametri</a></li>
+      <li><a href="http://127.0.0.1:8768/" aria-current="page">Revisione metodologica</a></li>
+    </ul>
+    <p class="internal-nav-note">Servizi interni locali (porte predefinite); i link si aprono solo su azione utente.</p>
+  </nav>
+
+  <div class="internal-banner" role="note" aria-labelledby="internal-banner-title">
+    <strong id="internal-banner-title">Strumento interno di consultazione — nessuna decisione approvata.</strong>
+    <span>Dati interni non pubblicati: lo stato di pubblicazione è ritenuto (withheld). Le domande restano in attesa di revisione umana; nessuna proposta è approvata da questa interfaccia.</span>
+  </div>
+
+  <main id="contenuto">
+    <section class="panel service-panel" id="service-panel" role="alert" aria-labelledby="service-title" hidden>
+      <h2 id="service-title">Servizio API interno non disponibile</h2>
+      <p id="service-message">Il servizio API interno deve essere avviato per caricare la coda metodologica.</p>
+      <button id="service-retry" class="button" type="button">Riprova</button>
+    </section>
+
+    <section class="panel" id="overview-section" aria-labelledby="overview-title">
+      <div class="section-heading">
+        <h2 id="overview-title">Panoramica della coda metodologica</h2>
+        <button id="overview-reload" class="button" type="button" disabled>Ricarica panoramica</button>
+      </div>
+      <p class="hint">Riepilogo strutturale della coda interna: domande in attesa, categorie, dataset interessati, esempi originali mancanti, esempi e confronti preparati internamente, storia delle decisioni.</p>
+      <p id="overview-status" class="status" role="status" aria-live="polite" aria-atomic="true">Servizio API interno in inizializzazione…</p>
+      <p id="overview-error" class="error" role="alert" hidden></p>
+      <div id="overview-content" class="overview-content" hidden></div>
+    </section>
+
+    <section class="panel" id="search-section" aria-labelledby="search-title">
+      <h2 id="search-title">Sfoglia le domande metodologiche</h2>
+      <form id="search-form" class="methodology-form" role="search" aria-labelledby="search-title">
+        <div class="field">
+          <label for="search-input">Cerca nelle domande metodologiche</label>
+          <input id="search-input" name="q" type="search" autocomplete="off" spellcheck="false"
+                 placeholder="Es. qualificatori, copertura, id domanda" aria-describedby="search-hint" disabled>
+          <p id="search-hint" class="hint">Cerca per identificativo, problema, categoria, dataset o esempi; la ricerca non distingue maiuscole e accenti. I filtri sono facoltativi. La ricerca interroga solo il servizio API interno same-origin.</p>
+        </div>
+        <div class="filters-grid">
+          <div class="field">
+            <label for="filter-status">Stato</label>
+            <select id="filter-status" name="status" disabled>
+              <option value="">Tutti gli stati</option>
+              <option value="awaiting_human_review">In attesa di revisione umana (awaiting_human_review)</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="filter-category">Categoria</label>
+            <select id="filter-category" name="category" disabled>
+              <option value="">Tutte le categorie</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="filter-dataset">Dataset</label>
+            <select id="filter-dataset" name="dataset" disabled>
+              <option value="">Tutti i dataset</option>
+            </select>
+          </div>
+        </div>
+        <div class="form-actions">
+          <button id="search-submit" class="button" type="submit" disabled>Cerca</button>
+          <button id="search-reset" class="button" type="button" disabled>Azzera filtri</button>
+        </div>
+      </form>
+      <p id="search-status" class="status" role="status" aria-live="polite" aria-atomic="true">Servizio API interno in inizializzazione…</p>
+      <p id="search-error" class="error" role="alert" hidden></p>
+      <div id="search-results-wrap" hidden>
+        <div id="questions-list" class="question-list"></div>
+        <div class="pagination">
+          <button id="search-more" class="button" type="button" hidden>Carica altre domande</button>
+        </div>
+      </div>
+      <p id="questions-empty" class="no-results" hidden></p>
+    </section>
+
+    <section class="panel detail-panel" id="detail-section" aria-labelledby="detail-title" hidden>
+      <div class="detail-heading">
+        <div>
+          <p class="eyebrow">Dettaglio domanda metodologica</p>
+          <h2 id="detail-title" tabindex="-1">Dettaglio domanda</h2>
+        </div>
+        <div id="detail-badges" class="detail-badges" role="group" aria-label="Etichette della domanda"></div>
+      </div>
+      <p id="detail-status" class="status" role="status" aria-live="polite" aria-atomic="true"></p>
+      <p id="detail-error" class="error" role="alert" hidden></p>
+      <div id="detail-content"></div>
+    </section>
+
+    <section class="panel" id="consultation-note-section" aria-labelledby="consultation-note-title">
+      <h2 id="consultation-note-title">Nota di consultazione</h2>
+      <ul class="legend-list">
+        <li><strong>Domande in coda:</strong> tutte le domande mostrate restano in attesa di revisione umana; nessuna è approvata.</li>
+        <li><strong>Esempi preparati internamente:</strong> esempi, rappresentazioni e confronti visuali sono preparazione interna riproducibile, non raccomandazioni né approvazioni di esperti.</li>
+        <li><strong>Nessuna decisione registrata:</strong> la storia delle decisioni è vuota e nessuna decisione è approvata da agenti o esperti tramite questa interfaccia.</li>
+        <li><strong>Nessun controllo di approvazione o modifica:</strong> questa è una coda di sola consultazione; non sono disponibili grafici di concentrazione, esportazioni o download.</li>
+      </ul>
+    </section>
+
+    <section class="panel" id="provenance-section" aria-labelledby="provenance-title">
+      <h2 id="provenance-title">Provenienza e limiti</h2>
+      <div id="provenance-content">
+        <p class="null-value">La provenienza e i limiti vengono mostrati dopo il caricamento della panoramica, delle domande o del dettaglio.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p><strong>Ambiente interno non pubblico:</strong> dati interni non pubblicati, stato di pubblicazione ritenuto (withheld). Questa interfaccia non è un rilascio pubblico.</p>
+    <p id="footer-release">Rilascio API: non disponibile.</p>
+    <p id="footer-queue">Coda metodologica: non disponibile.</p>
+    <p>Nessuna richiesta a fonti esterne o publisher: le richieste sono esclusivamente same-origin verso il servizio API interno. Nessun dato viene salvato nel browser.</p>
+  </footer>
+
+  <noscript>
+    <p class="noscript">Questa pagina richiede JavaScript per interrogare il servizio API interno e mostrare la coda metodologica. Nessuna richiesta viene effettuata a fonti esterne.</p>
+  </noscript>
+</body>
+</html>

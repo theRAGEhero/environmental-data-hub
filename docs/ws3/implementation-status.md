@@ -325,6 +325,71 @@ pending; municipal, station and term publication gates remain human decisions.
 `TERMS` completion leaves platform integration and the methodology review
 interface as the next dependency-ready internal work.
 
+## Internal methodology review interface and platform integration
+
+The internal consultation interface and coherent explorer navigation are
+implemented on `integration/ws2-evidence` for internal use only. The
+[methodology/platform receipt](methodology-platform-receipt.json) records the
+evidence.
+
+- **Methodology loader/API** (`src/edh/methodology.py`,
+  `src/edh/methodology_api.py`): reads `decisions/methodology.yaml` read-only
+  with exact queue hash/release, preserves all 22 records and original evidence,
+  keeps supplementary internal examples/representations/visual comparisons/links
+  separate with strict exact-key validation, exposes summary/list/detail
+  endpoints, and serves the methodology UI, platform hub and atlas static assets
+  through a hardened read-only whitelist server (port 8768).
+- **Methodology UI** (`web/methodology/`): Italian accessible consultation
+  queue with all 10 inspection aspects, explicit `awaiting_human_review` /
+  `not_approved` / empty decision history, prepared-example and illustrative
+  visual-comparison sections (accessible meters + text alternatives), and
+  contextual local explorer links opened only on user action.
+- **Platform hub/navigation** (`web/platform/`, consistent nav on
+  `web/atlas/`, `web/municipality/`, `web/stations/`, `web/terms/`,
+  `web/methodology/`): local default-port links (8765 municipality, 8766
+  stations, 8767 terms, 8768 methodology/atlas/hub), `aria-current` per page,
+  clear distinction between service unavailable, missing data and pending
+  methodology; explorer services remain separate local processes.
+- **Prepared consultation evidence** (`docs/ws3/methodology-examples.json`):
+  filled the 8 missing representative-example entries from verified sealed
+  evidence with original/structural/display representations and 8 illustrative
+  visual comparisons (municipality/waste/GRINS/TERMS/Toscana/Puglia/release
+  disclosure), clearly labelled internal preparation, not expert recommendations
+  or approvals.
+- **Acquisition operator handoff** (`docs/ws3/acquisition-handoff.md`):
+  concise specifications for MASE hydrography WFS, ARPAE groundwater/surface
+  water, ARPAC Campania groundwater, Arpa Piemonte PFAS, Lombardia PFAS (rights
+  gate), Toscana PFAS indicator, EFSA SSD2 catalogues and EEA 503 status; no
+  payloads acquired, no blocked endpoints retried.
+
+Additional Researcher documentary findings (ISPRA waste scopes and ISTAT
+historical geography): ISPRA's official note confirms `Aggregazione` is
+aggregate-only and `Vedi aggregazione` is a member referral (copying aggregate
+values to municipalities is unsupported); annual CSV `IstatComune` is 8 digits
+(region2+province3+municipality3), not ISTAT `PRO_COM_T`; RD(%) formula is
+ΣRDi×100/RU, with unresolved rounding/dictionary/population-date details.
+SITUAS provides dated variation reports and code reconstruction/API endpoints;
+ISTAT Geoportale exposes Comuni2026/2025/2024 layers (7,896 features for
+2025/2026) and Sardinia recoding (e.g., 092009→118006); crosswalks do not
+allocate split/transferred territory or area-based values. These remain
+documentary findings pending publisher/specialist confirmation, not approved
+methodology.
+
+Verification executed 2026-12-29:
+
+- Standard Python suite: `288 passed, 10 skipped`.
+- Geographic suite via existing `../Inquinamento-ws2/.venv`: **`298 passed, 0 skipped`**.
+- Methodology synthetic tests: `11 passed`.
+- Real-data acceptance (`../ws3-review/implementation/acceptance/milestone6/run_acceptance.py`):
+  `86 passed, 0 failed`; interactive Chromium `16 passed, 0 failed`; all queue
+  records remain pending, no approvals, decision history empty.
+
+Independent MiMo review reported 3 low-severity items (2 confirmed defects,
+1 concern): strict key sets for representations/related links, dynamic
+queue-count limitations wording, and `64,79%` parse-example clarification/test;
+all 3 were corrected with regression tests plus real-file queue/example and
+real-shell navigation tests. No high/medium defects or false positives.
+
 ## Orchestrator handoff
 
 OpenCode 2.4.2 loads four global roles from `~/.config/opencode/agents/`:
@@ -359,15 +424,18 @@ children; EDH `builder` shell access is limited to `git status`, `git diff`,
 is limited to read-only `git status` and `git diff`. The lead stages only
 reviewed paths and reruns acceptance tests in the integration worktree.
 
-The municipality, GRINS station and source-term read models and internal
-browsers are verified; next internal work is coherent platform navigation
-(including the methodology review interface) and operator acquisition handoff
-while validating release-qualified atlas assertions and handing the public
-projector an approved field/action policy before considering any public
-release. Acceptance logs stay outside Git beneath `ws3-review/implementation/`;
-the receipts preserve measured outcomes without copying operator logs,
-transcripts or data. No pending work assumes a main merge, network fetch,
-expenditure or live publication.
+The internal platform now has a coherent local navigation hub, four source
+explorers (municipality, GRINS stations, source terms, coverage/provenance
+atlas) and the read-only methodology review interface. The next steps are
+project-owner-led scientific consultation using the prepared interface/exports,
+operator execution of the acquisition handoff where authorized, any extension
+to additional TERMS source contracts (drinking water, soil, industrial,
+dedicated PFAS), and the human release gates (`SCOPE`, `POLICY`, `PUBLISH`,
+`SIGNOFF`, `MUNICIPAL-RELEASE`, `STATION-RELEASE`, `TERM-RELEASE`). Acceptance
+logs stay outside Git beneath `ws3-review/implementation/`; the receipts
+preserve measured outcomes without copying operator logs, transcripts or data.
+No pending work assumes a main merge, network fetch, expenditure or live
+publication.
 
 ## Difficult acquisition sources
 

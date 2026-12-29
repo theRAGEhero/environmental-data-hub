@@ -1,0 +1,233 @@
+{
+  "schema_version": 1,
+  "scope": "Internal consultation preparation only; prepared examples and illustrative visual comparisons are derived from permitted sealed evidence and are not expert recommendations, approved interpretations or publication decisions.",
+  "records": {
+    "ws3-municipality-vintage-links": {
+      "prepared_examples": [
+        "Sealed municipality bundle (2026-12-29): 7,896 boundary codes (vintage 2026-01-01), 7,896 padded land PRO_COM lexical matches and 7,384 direct waste suffix candidates before any vintage link approval.",
+        "Comune 001001 Agliè: land PRO_COM raw '1001' padded to 001001; waste direct row 3 code 01001001 suffix 001001; both relationships emitted as lexical_candidate_unverified/approved=false.",
+        "Four invalid geometry exceptions retained with null geometry: 072037 Rutigliano, 072040 Sannicandro di Bari, 081019 Santa Ninfa, 087009 Bronte."
+      ],
+      "representations": [
+        {"stage": "source", "label": "Rappresentazione originale della fonte", "content": "ISTAT boundary PRO_COM_T '001001' (vintage 2026-01-01); ISPRA land PRO_COM '1001'; ISPRA 2024 waste IstatComune '01001001' with reference year 2024."},
+        {"stage": "structural", "label": "Rappresentazione strutturale EDH", "content": "Separate grains and vintages: boundaries.parquet, land.parquet (2025 headers), waste.parquet (2024). Relationships are candidate lexical matches with approved=false; no historical territory equivalence is established."},
+        {"stage": "display", "label": "Visualizzazione interna proposta (non approvata)", "content": "Show each source panel with its own reference period and an explicit unverified-relationship warning; withhold historical overlays until SITUAS/authority evidence is reviewed."}
+      ],
+      "visual_comparisons": [
+        {
+          "title": "Corrispondenze lessicali candidate nel bundle comunale",
+          "caption": "Illustrativo: conteggi strutturali reali del bundle sigillato; non sono relazioni territoriali approvate.",
+          "unit": "righe",
+          "max_value": 7896,
+          "items": [
+            {"label": "Confini ISTAT 2026-01-01", "value": 7896, "display": "7,896 codici", "note": "7,892 geometrie valide; 4 eccezioni di topologia."},
+            {"label": "Candidati consumo di suolo (padding)", "value": 7896, "display": "7,896 / 7,896", "note": "Corrispondenza lessicale con zeri iniziali aggiunti."},
+            {"label": "Candidati rifiuti diretti (suffisso)", "value": 7384, "display": "7,384 / 7,762", "note": "378 righe dirette senza confine 2026 corrispondente."}
+          ]
+        }
+      ],
+      "related_links": [
+        {"label": "Comune 001001 Agliè (Municipality Explorer locale)", "url": "http://127.0.0.1:8765/?code=001001", "note": "Link contestuale solo se il servizio locale è avviato; nessuna chiamata automatica."}
+      ]
+    },
+    "ws3-municipal-waste-reporting-scope": {
+      "prepared_examples": [
+        "ISPRA 2024 waste: 7,897 nonempty records = 7,762 direct + 114 referral + 20 aggregate + 1 footer; one physical blank record preserved separately.",
+        "Row 1183 aggregate 'Aggregazione: UNITE' DES COMMUNES VALDOOTAINES MONT-EMILIUS' lists comune label ALLEIN and source code 02007001, but scope=aggregate/candidate_code_status=not_applicable_scope; it is never attributed to municipality 007001.",
+        "Direct row 3 (01001001, AGLIE') percentage raw '  64,79%' carries a trailing '%' outside the pinned strict Italian decimal grammar (outer whitespace is ignored and plain comma decimals parse); it therefore has status unparseable/invalid_italian_decimal and value null, and is not zero."
+      ],
+      "representations": [
+        {"stage": "source", "label": "Rappresentazione originale della fonte", "content": "Semicolon CSV with preamble, 8-digit IstatComune, 'Dato riferito a' labels (Comune, Vedi aggregazione, Aggregazione) and Italian decimal/comma strings including '%' suffixes."},
+        {"stage": "structural", "label": "Rappresentazione strutturale EDH", "content": "waste.parquet keeps separate reporting scopes; referral numeric fields withheld at SQL/projection level; direct values keep raw lexeme, parse status and nullable canonical value; aggregate rows only via /waste/aggregates."},
+        {"stage": "display", "label": "Visualizzazione interna proposta (non approvata)", "content": "Direct card with source-labelled 2024 values and unparseable/missing states; referral card 'Segnalato in un aggregato' with target label and no numbers; aggregate table separate and not attributed."}
+      ],
+      "visual_comparisons": [
+        {
+          "title": "Ambiti di rendicontazione rifiuti 2024",
+          "caption": "Illustrativo: ripartizione reale delle righe non vuote; i valori degli aggregati non sono attribuiti ai comuni.",
+          "unit": "righe",
+          "max_value": 7762,
+          "items": [
+            {"label": "Dirette (Comune)", "value": 7762, "display": "7,762", "note": "7,384 con candidato lessicale a un confine 2026; 378 senza corrispondenza."},
+            {"label": "Rimandi (Vedi aggregazione)", "value": 114, "display": "114", "note": "Valori numerici ritenuti; mostrato solo il target dell'aggregato."},
+            {"label": "Aggregati (Aggregazione)", "value": 20, "display": "20", "note": "Consultabili solo nella tabella aggregati separata."},
+            {"label": "Nota finale (footer)", "value": 1, "display": "1", "note": "Riga fisica vuota aggiuntiva preservata separatamente."}
+          ]
+        }
+      ],
+      "related_links": [
+        {"label": "Comune 007004 Arnad — solo rimando (Municipality Explorer locale)", "url": "http://127.0.0.1:8765/?code=007004", "note": "Link contestuale solo se il servizio locale è avviato."},
+        {"label": "Comune 007001 Allein — nessun record diretto/rimando (Municipality Explorer locale)", "url": "http://127.0.0.1:8765/?code=007001", "note": "Link contestuale solo se il servizio locale è avviato."}
+      ]
+    },
+    "ws3-grins-variable-support": {
+      "prepared_examples": [
+        "Sealed GRINS bundle: 744 stations × 4,017 calendar days = 2,988,648 station-day rows (all grid rows present; zero orphan/duplicate keys).",
+        "AQ_mean_NO2: 898,834 literal 'NA' tokens and 2,089,814 finite parse values across 2,988,648 slots; AQ_mean_NH3: 2,986,930 'NA' and 1,718 finite parses; eligible_values remains null/withheld.",
+        "Station STA.IT0063A (Piombino): grid 4,017/4,017 rows; AQ_mean_NO2 117 'NA' / 3,900 finite; AQ_mean_NH3 4,017 'NA' / 0 finite; AQ_mean_CO unit conflict left unassigned."
+      ],
+      "representations": [
+        {"stage": "source", "label": "Rappresentazione originale della fonte", "content": "Six daily CSV partitions (2013–2023) with 59 columns: AirQualityStation, time, 48 AQ_* processed daily summaries and 9 CL_* ERA5/ERA5-Land covariates; literal 'NA' tokens."},
+        {"stage": "structural", "label": "Rappresentazione strutturale EDH", "content": "variable_support.parquet reports grid_slots, raw_missing_tokens, raw_blank_tokens, non_finite_tokens, non_numeric_tokens, finite_parse_values, finite_zero_values and eligible_values=null; no day-level values served."},
+        {"stage": "display", "label": "Visualizzazione interna proposta (non approvata)", "content": "Variable availability table clearly separating AQ processed statistics from CL reanalysis covariates; complete-grid warning; no numerical series or observation/coverage claim."}
+      ],
+      "visual_comparisons": [
+        {
+          "title": "Griglia completa e token mancanti per due variabili AQ",
+          "caption": "Illustrativo: 4,017 slot per stazione; i valori finiti non dimostrano osservazioni né eleggibilità.",
+          "unit": "slot",
+          "max_value": 4017,
+          "items": [
+            {"label": "STA.IT0063A AQ_mean_NO2 — token NA", "value": 117, "display": "117 NA", "note": "3,900 valori finiti interpretati; eleggibilità ritenuta."},
+            {"label": "STA.IT0063A AQ_mean_NO2 — finiti", "value": 3900, "display": "3,900 finiti", "note": "Possibile elaborazione/imputazione della fonte."},
+            {"label": "STA.IT0063A AQ_mean_NH3 — token NA", "value": 4017, "display": "4,017 NA", "note": "Nessun valore finito per questa stazione/variabile."}
+          ]
+        }
+      ],
+      "related_links": [
+        {"label": "Stazione STA.IT0063A (Monitoring Station Explorer locale)", "url": "http://127.0.0.1:8766/?code=STA.IT0063A", "note": "Link contestuale solo se il servizio locale è avviato."}
+      ]
+    },
+    "ws3-grins-station-territory-context": {
+      "prepared_examples": [
+        "Registry STA.IT0063A: AirQualityStationType industrial, area suburban, WGS84 Longitude 10.534167 / Latitude 42.939167, PRO_COM_T 049012 / COMUNE Piombino; altitude raw 37 with unit undocumented.",
+        "Sealed GRINS bundle: 744/744 registry coordinates flagged valid, 470 distinct registry municipalities; registry association is preserved separately and geometric candidate is not_computed_pending_review.",
+        "Pinned WS2 diagnostics (docs/ws3/verification.json, read-only historical evidence): 41 municipality code/geometry discrepancies and 2 points outside shapes on 2026 boundaries; no historical relocation/active-location log is documented."
+      ],
+      "representations": [
+        {"stage": "source", "label": "Rappresentazione originale della fonte", "content": "Station_registry_information.CSV row: STA.IT0063A, 10.53416700, 42.9391670, 37, industrial, suburban, ..., 049012, Piombino, 130744493.533."},
+        {"stage": "structural", "label": "Rappresentazione strutturale EDH", "content": "stations.parquet preserves raw tokens and parsed coordinates/status; registry_municipality association kept separate from geometric_candidate_status=not_computed_pending_review; no boundary join is promoted."},
+        {"stage": "display", "label": "Visualizzazione interna proposta (non approvata)", "content": "Show coordinate text/card and registry municipality as source claims, with geometric candidate explicitly pending; no containment map or proximity inference."}
+      ],
+      "visual_comparisons": [
+        {
+          "title": "Associazioni di registro e candidati geometrici GRINS",
+          "caption": "Illustrativo: stato reale del bundle sigillato e diagnosi storica; nessuna identificazione territoriale approvata.",
+          "unit": "stazioni / discrepanze",
+          "max_value": 744,
+          "items": [
+            {"label": "Stazioni con coordinate di registro valide", "value": 744, "display": "744 / 744", "note": "Coordinate WGS84 come dichiarate; accuratezza/epoca non documentate."},
+            {"label": "Comuni distinti nel registro", "value": 470, "display": "470", "note": "Associazione dal registro sorgente, senza vintage confini."},
+            {"label": "Candidati geometrici calcolati", "value": 0, "display": "0", "note": "Stato not_computed_pending_review."},
+            {"label": "Discrepanze codice/geometria (diagnosi WS2 storica)", "value": 41, "display": "41 (+2 punti esterni)", "note": "Evidenza storica bloccata; richiede regola di validazione."}
+          ]
+        }
+      ],
+      "related_links": [
+        {"label": "Stazione STA.IT0063A (Monitoring Station Explorer locale)", "url": "http://127.0.0.1:8766/?code=STA.IT0063A", "note": "Link contestuale solo se il servizio locale è avviato."}
+      ]
+    },
+    "ws3-toscana-sensor-publication-scope": {
+      "prepared_examples": [
+        "Five pinned ARPA Toscana monthly air-quality resources (2025-02..2025-06); February 2025 profile records 2,679 rows and 8 columns: Data, Ora, PM2.5, PM10, AQI, CO2, Temp.Sens., Hum.Sens.",
+        "Sensor fields (Temp.Sens., Hum.Sens., AQI, CO2) and 15-minute cadence appear in municipal resources, but no regulated network mapping or validated eligibility is documented in the acquired metadata."
+      ],
+      "representations": [
+        {"stage": "source", "label": "Rappresentazione originale della fonte", "content": "Monthly CSV with Data/Ora timestamp fields and municipal sensor columns PM2.5, PM10, AQI, CO2, Temp.Sens., Hum.Sens."},
+        {"stage": "structural", "label": "Rappresentazione strutturale EDH", "content": "Retain partial period and source labels per monthly snapshot; do not equate sensor clocks or cadence with a regulated monitoring network."},
+        {"stage": "display", "label": "Visualizzazione proposta (non approvata)", "content": "Metadata/source-scope summary only; no regulated-series claim, validation badge or compliance interpretation until methodology reviewed."}
+      ],
+      "visual_comparisons": [
+        {
+          "title": "Cinque risorse mensili Toscana e campi sensore (febbraio 2025)",
+          "caption": "Illustrativo: dati strutturali del profilo febbraio 2025; non implicano rete regolamentata né validazione.",
+          "unit": "risorse / righe",
+          "max_value": 2679,
+          "items": [
+            {"label": "Risorse mensili acquisite", "value": 5, "display": "5 (feb–giu 2025)", "note": "Periodo parziale dichiarato."},
+            {"label": "Righe profilo febbraio 2025", "value": 2679, "display": "2,679 righe", "note": "8 colonne; include AQI, CO2, Temp.Sens., Hum.Sens."}
+          ]
+        }
+      ],
+      "related_links": [
+        {"label": "Atlante interno — metadati dataset", "url": "http://127.0.0.1:8768/atlas/index.html", "note": "Link contestuale solo se il servizio portale locale è avviato."}
+      ]
+    },
+    "ws3-puglia-bathing-assessment-period": {
+      "prepared_examples": [
+        "Pinned package landing slug references season 2024, while the CSV header column is 'QUALITÀ 2025'; file profile records 999 rows and 6 populated columns (plus blank/extra columns).",
+        "Example row: NOME PUNTO BALNEAZIONE 'MOLO', ID_AREA_BALNEAZIONE 'IT016110002001', Barletta, QUALITÀ 2025 'eccellente'.",
+        "Pinned area GeoJSON profile records 675 features with id_area/name/version fields; class-to-area matching and reference season remain unresolved."
+      ],
+      "representations": [
+        {"stage": "source", "label": "Rappresentazione originale della fonte", "content": "Semicolon CSV with header 'QUALITÀ 2025' and area ID strings; separate GeoJSON of bathing areas with version field."},
+        {"stage": "structural", "label": "Rappresentazione strutturale EDH", "content": "Keep package slug, column header and area-layer version as separate dated claims; no class geometry overlay or year promotion."},
+        {"stage": "display", "label": "Visualizzazione proposta (non approvata)", "content": "Release metadata and class labels without mapped overlays until the assessment season and area-ID version are confirmed; unmatched/retired areas shown explicitly."}
+      ],
+      "visual_comparisons": [
+        {
+          "title": "Puglia: slug 2024 vs intestazione QUALITÀ 2025",
+          "caption": "Illustrativo: conflitto documentale reale; nessuna classificazione sovrapposta alla geometria.",
+          "unit": "righe / aree",
+          "max_value": 999,
+          "items": [
+            {"label": "Righe classificazione", "value": 999, "display": "999 righe", "note": "Colonna 'QUALITÀ 2025'; pacchetto 2024."},
+            {"label": "Aree GeoJSON", "value": 675, "display": "675 aree", "note": "Campo version presente; corrispondenza non approvata."}
+          ]
+        }
+      ],
+      "related_links": [
+        {"label": "Atlante interno — metadati dataset", "url": "http://127.0.0.1:8768/atlas/index.html", "note": "Link contestuale solo se il servizio portale locale è avviato."}
+      ]
+    },
+    "ws3-public-release-disclosure": {
+      "prepared_examples": [
+        "All internal explorer bundles remain internal_only/withheld: municipality 7,896 boundaries, GRINS 744 stations, TERMS 2,352 source terms; no public release pointer exists.",
+        "Source licences differ (CC-BY-4.0, IODL-2.0) and none is treated as a publication approval; CAS RN publication/reuse is flagged for legal review; 22 methodology questions remain pending.",
+        "Exact profiles/geometries/terms are internal-only; no raw archive path or publisher request URL is exposed by the internal services."
+      ],
+      "representations": [
+        {"stage": "source", "label": "Rappresentazione originale della fonte", "content": "Catalogue licence claims, publisher terms and access metadata (e.g., CC-BY-4.0, IODL-2.0, Zenodo/ISPRA/ARPA pages)."},
+        {"stage": "structural", "label": "Rappresentazione strutturale EDH", "content": "Separate release/field/action allowlists, provenance and disclosure state; unknown rights default to withheld; internal_only flag on all current bundles."},
+        {"stage": "display", "label": "Visualizzazione proposta (non approvata)", "content": "Internal interface with persistent withheld banner; public projection deferred until signed field/action decisions and release policy tests exist."}
+      ],
+      "visual_comparisons": [
+        {
+          "title": "Stato di pubblicazione interno vs pubblico",
+          "caption": "Illustrativo: stato reale dei bundle interni verificati; nessun contenuto è approvato per il pubblico.",
+          "unit": "entità interne",
+          "max_value": 7896,
+          "items": [
+            {"label": "Comuni interni (withheld)", "value": 7896, "display": "7,896", "note": "Profilo e geometrie solo interni."},
+            {"label": "Stazioni GRINS interne (withheld)", "value": 744, "display": "744", "note": "Nessuna serie giornaliera servita."},
+            {"label": "Termini fonte interni (withheld)", "value": 2352, "display": "2,352", "note": "Nessuna identità approvata/comparabilità."},
+            {"label": "Rilasci pubblici approvati", "value": 0, "display": "0", "note": "Gate POLICY/PUBLISH/SIGNOFF aperti."}
+          ]
+        }
+      ],
+      "related_links": [
+        {"label": "Portale interno (locale)", "url": "http://127.0.0.1:8768/platform/index.html", "note": "Link contestuale solo se il servizio portale locale è avviato."}
+      ]
+    },
+    "ws3-source-term-identity-evidence": {
+      "prepared_examples": [
+        "Sealed TERMS bundle: 2,352 source terms across 4 contracts; 637 FVG CAS claims pass check-digit syntax, yet 0 candidate identities and 0 approved semantic relationships exist; measurement comparability is not_assessed.",
+        "FVG 'Sodio' has source CAS claim 7440-23-5 and unit mg/l; 'PFOA totale (somma di isomeri espressi come PFOA lineare)' remains an intact groundwater label; ARPAV 'Endosulfan (somma isomeri alfa e beta)  µg/l' remains an intact header.",
+        "EEA Pollutant code 8 maps to official source-vocabulary label 'Nitrogen dioxide (air)' notation NO2 (URI aq/pollutant/8), while EFSA paramCode RF-0162-001-PPP has no acquired catalogue label; neither is an approved EDH identity."
+      ],
+      "representations": [
+        {"stage": "source", "label": "Rappresentazione originale della fonte", "content": "EFSA PARAM code/qualifier/unit/matrix tuples; EEA Pollutant code/Unit/AggType; FVG parametro/CAS/um/matrice; ARPAV wide column headers with embedded units and sums."},
+        {"stage": "structural", "label": "Rappresentazione strutturale EDH", "content": "terms.parquet stores one source-specific lexical occurrence per allowlisted tuple with exact_key/search_key, CAS syntax status, mapping_status=source_claim_only_unmapped, candidate_identity=null, approved_relationship=false, measurement_comparability=not_assessed."},
+        {"stage": "display", "label": "Visualizzazione proposta (non approvata)", "content": "Separate source-term cards with exact characters intact; 'same text' shown only as search affordance; approved identity and comparability sections explicitly absent/not assessed."}
+      ],
+      "visual_comparisons": [
+        {
+          "title": "Termini fonte, sintassi CAS e identità approvata",
+          "caption": "Illustrativo: nessun passaggio automatico da somiglianza lessicale o CAS a identità/comparabilità.",
+          "unit": "termini",
+          "max_value": 2352,
+          "items": [
+            {"label": "Termini fonte indicizzati", "value": 2352, "display": "2,352", "note": "EFSA 904, EEA 7, FVG 1,339, ARPAV 102."},
+            {"label": "CAS con sintassi valida", "value": 637, "display": "637", "note": "Solo controllo cifra; non validazione di registro."},
+            {"label": "Identità chimiche candidate", "value": 0, "display": "0", "note": "Nessuna assegnazione automatica."},
+            {"label": "Relazioni semantiche approvate", "value": 0, "display": "0", "note": "In attesa di revisione umana (ws3-source-term-identity-evidence)."}
+          ]
+        }
+      ],
+      "related_links": [
+        {"label": "CERCA NO2 (Substance & Parameter Explorer locale)", "url": "http://127.0.0.1:8767/?q=NO2", "note": "Link contestuale solo se il servizio locale è avviato."},
+        {"label": "CERCA CAS 71-55-6 (Substance & Parameter Explorer locale)", "url": "http://127.0.0.1:8767/?q=71-55-6", "note": "Link contestuale solo se il servizio locale è avviato."}
+      ]
+    }
+  }
+}

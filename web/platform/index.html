@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="referrer" content="no-referrer">
+  <title>Piattaforma interna Environmental Data Hub — dati interni non pubblicati</title>
+  <link rel="stylesheet" href="platform.css">
+</head>
+<body>
+  <a class="skip-link" href="#contenuto">Salta al contenuto principale</a>
+
+  <header class="site-header">
+    <p class="eyebrow">Environmental Data Hub · Portale interno</p>
+    <h1>Piattaforma interna Environmental Data Hub</h1>
+    <p class="subtitle">Punto di accesso agli strumenti interni di consultazione: atlante dei metadati, profili comunali, stazioni di monitoraggio, indice dei termini delle fonti e coda di revisione metodologica.</p>
+  </header>
+
+  <nav class="internal-nav" aria-label="Navigazione interna">
+    <ul>
+      <li><a href="http://127.0.0.1:8768/platform/index.html" aria-current="page">Portale interno</a></li>
+      <li><a href="http://127.0.0.1:8768/atlas/index.html">Atlante</a></li>
+      <li><a href="http://127.0.0.1:8765/">Comuni</a></li>
+      <li><a href="http://127.0.0.1:8766/">Stazioni</a></li>
+      <li><a href="http://127.0.0.1:8767/">Sostanze e parametri</a></li>
+      <li><a href="http://127.0.0.1:8768/">Revisione metodologica</a></li>
+    </ul>
+    <p class="internal-nav-note">Servizi interni locali (porte predefinite); i link si aprono solo su azione utente.</p>
+  </nav>
+
+  <div class="internal-banner" role="note" aria-labelledby="internal-banner-title">
+    <strong id="internal-banner-title">Dati interni non pubblicati — non è un rilascio pubblico.</strong>
+    <span>Lo stato di pubblicazione è ritenuto (withheld). Tutti gli strumenti collegati sono prototipi interni di consultazione; nessuna decisione scientifica, metodologica o di pubblicazione è approvata da questo portale.</span>
+  </div>
+
+  <main id="contenuto">
+    <section class="panel" aria-labelledby="services-title">
+      <h2 id="services-title">Strumenti interni</h2>
+      <p class="hint">Prototipo interno locale: ogni servizio è un processo distinto sulla propria porta predefinita. I collegamenti si aprono solo su azione dell'utente; questa pagina non effettua richieste automatiche.</p>
+      <ul class="portal-grid">
+        <li>
+          <article class="portal-card">
+            <h3>Atlante dei dataset</h3>
+            <p>Consultazione testuale dei metadati dei dataset con ricerca e filtri; prototipo con fixture sintetica e caricamento locale opzionale di un'anteprima metadati allowlisted.</p>
+            <p class="portal-link"><a href="http://127.0.0.1:8768/atlas/index.html">Apri l'Atlante (porta 8768)</a></p>
+            <p class="hint">Percorso locale: <code>/atlas/index.html</code> sul servizio metodologico.</p>
+          </article>
+        </li>
+        <li>
+          <article class="portal-card">
+            <h3>Esploratore dei comuni</h3>
+            <p>Profili comunali interni: identità e territorio, anteprima geometrica interna, consumo di suolo e rifiuti urbani con provenienza, limiti e avvertenze sulle associazioni non approvate.</p>
+            <p class="portal-link"><a href="http://127.0.0.1:8765/">Apri Esploratore comuni (porta 8765)</a></p>
+            <p class="hint">Servizio locale: <code>python -m edh.municipality_api</code>.</p>
+          </article>
+        </li>
+        <li>
+          <article class="portal-card">
+            <h3>Esploratore delle stazioni di monitoraggio</h3>
+            <p>Registro GRINS, coordinate dichiarate, griglia calendario e disponibilità strutturale delle variabili; nessuna serie giornaliera, nessun grafico e nessuna validazione scientifica.</p>
+            <p class="portal-link"><a href="http://127.0.0.1:8766/">Apri Esploratore stazioni (porta 8766)</a></p>
+            <p class="hint">Servizio locale: <code>python -m edh.grins_api</code>.</p>
+          </article>
+        </li>
+        <li>
+          <article class="portal-card">
+            <h3>Esploratore di sostanze e parametri</h3>
+            <p>Indice testuale dei termini delle fonti: sostanze, parametri, codici e dichiarazioni CAS come riportati, con distinzione esplicita tra somiglianza lessicale, identità non approvata e comparabilità non valutata.</p>
+            <p class="portal-link"><a href="http://127.0.0.1:8767/">Apri Sostanze e parametri (porta 8767)</a></p>
+            <p class="hint">Servizio locale: <code>python -m edh.terms_api</code>.</p>
+          </article>
+        </li>
+        <li>
+          <article class="portal-card">
+            <h3>Revisione metodologica</h3>
+            <p>Coda di consultazione delle domande metodologiche in attesa di revisione umana: problema, evidenza originale, esempi preparati internamente e interpretazioni proposte. Nessuna decisione è approvata.</p>
+            <p class="portal-link"><a href="http://127.0.0.1:8768/">Apri Revisione metodologica (porta 8768)</a></p>
+            <p class="hint">Servizio locale: <code>python -m edh.methodology_api</code>.</p>
+          </article>
+        </li>
+      </ul>
+    </section>
+
+    <section class="panel" aria-labelledby="states-title">
+      <h2 id="states-title">Distinguere gli stati</h2>
+      <dl class="state-distinction">
+        <dt>Funzionalità non disponibile</dt>
+        <dd>Il servizio locale non è avviato, non risponde o una pagina/API non è raggiungibile. Avviare il servizio corrispondente e riprovare; questo stato non significa che il dato manchi.</dd>
+        <dt>Dato mancante</dt>
+        <dd>La fonte non fornisce il valore, la cella è assente o vuota, oppure un campo non è documentato. Le pagine lo indicano esplicitamente e non inventano valori, misure o identità.</dd>
+        <dt>Metodologia in attesa</dt>
+        <dd>Le domande metodologiche restano in attesa di revisione umana (<code>awaiting_human_review</code>); nessuna proposta, identità chimica, mappatura o decisione è approvata.</dd>
+        <dt>Dati interni non pubblicati</dt>
+        <dd>Tutti gli strumenti sono interni e non pubblicati; lo stato di pubblicazione resta ritenuto (<code>withheld</code>) e non costituisce un rilascio pubblico.</dd>
+      </dl>
+    </section>
+
+    <section class="panel" aria-labelledby="startup-title">
+      <h2 id="startup-title">Avvio dei servizi locali</h2>
+      <p>Esempi indicativi di comando di avvio dei servizi interni, con ambiente Python configurato e dati locali disponibili:</p>
+      <ul class="command-list">
+        <li><code>python -m edh.municipality_api</code> — Esploratore comuni, porta predefinita 8765</li>
+        <li><code>python -m edh.grins_api</code> — Esploratore stazioni, porta predefinita 8766</li>
+        <li><code>python -m edh.terms_api</code> — Sostanze e parametri, porta predefinita 8767</li>
+        <li><code>python -m edh.methodology_api</code> — Revisione metodologica, Atlante e Portale interno, porta predefinita 8768</li>
+      </ul>
+      <p class="hint">Comandi illustrativi: opzioni, percorsi dei bundle e porte possono richiedere configurazione locale. Questa pagina è statica e non avvia processi.</p>
+    </section>
+
+    <section class="panel" aria-labelledby="acceptance-title">
+      <h2 id="acceptance-title">Riepilogo interno di accettazione</h2>
+      <ul class="acceptance-list">
+        <li>Visibilità interna (<code>internal_only</code>) e pubblicazione ritenuta (<code>withheld</code>): nessun rilascio pubblico è implicato.</li>
+        <li>Coda metodologica interna: le domande della coda corrente sono in attesa di revisione umana e nessuna decisione è registrata (<code>no_recorded_decisions</code>); nessuna approvazione da agenti.</li>
+        <li>Nessuna richiesta a fonti esterne o publisher da questo portale; i link locali si aprono solo su azione utente.</li>
+        <li>Esiti e ricevute di verifica restano nella documentazione interna del repository; questo portale non pubblica dati né esporta serie.</li>
+      </ul>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p><strong>Ambiente interno non pubblico:</strong> dati interni non pubblicati, stato di pubblicazione ritenuto (withheld). Questa interfaccia non è un rilascio pubblico.</p>
+    <p>Servizi interni locali (porte predefinite): i collegamenti sono solo verso i servizi locali elencati. Nessuna richiesta automatica a fonti esterne, nessun dato salvato nel browser.</p>
+  </footer>
+</body>
+</html>

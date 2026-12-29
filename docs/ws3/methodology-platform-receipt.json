@@ -1,0 +1,183 @@
+{
+  "schema_version": 1,
+  "branch": "integration/ws2-evidence",
+  "milestone": "Internal methodology review interface and integrated platform navigation",
+  "date": "2026-12-29",
+  "visibility": "internal_only",
+  "publication_state": "withheld",
+  "public_release": "not_authorized",
+  "historical_receipts": [
+    "implementation-receipt.json",
+    "internal-milestone-receipt.json",
+    "agent-performance.json",
+    "municipality-explorer-receipt.json",
+    "station-explorer-receipt.json",
+    "terms-explorer-receipt.json"
+  ],
+  "implemented": {
+    "methodology_loader_query": "src/edh/methodology.py",
+    "methodology_read_only_api": "src/edh/methodology_api.py",
+    "methodology_ui": [
+      "web/methodology/index.html",
+      "web/methodology/methodology.css",
+      "web/methodology/methodology.js"
+    ],
+    "platform_hub": [
+      "web/platform/index.html",
+      "web/platform/platform.css"
+    ],
+    "supplementary_examples": "docs/ws3/methodology-examples.json",
+    "acquisition_handoff": "docs/ws3/acquisition-handoff.md",
+    "shared_navigation_pages": [
+      "web/atlas/index.html",
+      "web/municipality/index.html",
+      "web/stations/index.html",
+      "web/terms/index.html",
+      "web/methodology/index.html",
+      "web/platform/index.html"
+    ],
+    "capabilities": [
+      "Read-only methodology queue loader preserving all 22 decisions/methodology.yaml records, statuses, evidence, proposals, alternatives, interpretations, visualisation consequences and questions; queue SHA-256/product release deterministic.",
+      "Supplementary internal examples/representations/visual comparisons/related links kept separate from original queue evidence, loaded strictly with exact key sets and safe local URL validation.",
+      "Methodology API with summary, filter/search/paginated question list and detail endpoints; hardened read-only static server for methodology UI, platform hub and atlas static assets; JSON errors, 405/HEAD, security headers, traversal rejection.",
+      "Italian accessible methodology UI showing all 10 inspection aspects, explicit non-approved status, empty decision history, illustrative HTML meter comparisons with text alternatives and contextual local links.",
+      "Platform hub and consistent internal navigation across atlas, municipality, station, terms and methodology pages with localhost default ports and no automatic external requests.",
+      "Operator acquisition handoff with official URLs/formats/licence notes/validation/archive destinations/permissions for documented leads; no payloads acquired and EEA endpoints not retried."
+    ]
+  },
+  "checks": {
+    "python_suite_standard": {
+      "status": "passed",
+      "passed": 288,
+      "failed": 0,
+      "skipped": 10,
+      "skip_reason": "Optional geometry libraries absent from reused Inquinamento/.venv.",
+      "command": "PYTHONDONTWRITEBYTECODE=1 PYTHONPATH=src ./.venv/bin/python -m pytest -q -p no:cacheprovider"
+    },
+    "python_suite_with_geo": {
+      "status": "passed",
+      "passed": 298,
+      "failed": 0,
+      "skipped": 0,
+      "seconds": 56.17,
+      "command": "PYTHONDONTWRITEBYTECODE=1 PYTHONPATH=src ../Inquinamento-ws2/.venv/bin/python -m pytest -q -p no:cacheprovider",
+      "note": "Existing geo environment; geographic verification gap remains closed."
+    },
+    "methodology_synthetic_tests": {
+      "status": "passed",
+      "passed": 11,
+      "failed": 0,
+      "command": "./.venv/bin/python -m pytest -q -o pythonpath=src tests/test_methodology_api.py -p no:cacheprovider"
+    },
+    "real_data_acceptance": {
+      "status": "passed",
+      "checks_passed": 86,
+      "checks_failed": 0,
+      "evidence": "ws3-review/implementation/acceptance/milestone6/acceptance-results.json",
+      "verified": {
+        "queue_records": 22,
+        "all_status_awaiting_human_review": true,
+        "approved_by_agents": 0,
+        "decision_history_count": 0,
+        "original_missing_examples": 8,
+        "prepared_examples": 8,
+        "visual_comparisons": 8,
+        "queue_sha256": "deterministic hash of decisions/methodology.yaml",
+        "platform_hub_and_nav_links": "atlas 8768, municipality 8765, stations 8766, terms 8767, methodology 8768"
+      },
+      "browser": "Headless Chromium rendered methodology overview (22 pending, prepared examples, empty decision history), deep-link source-term identity detail with real 2,352-term visual comparison and contextual links, waste scope prepared example with real counts, platform hub and atlas with shared navigation."
+    },
+    "interactive_browser_acceptance": {
+      "status": "passed",
+      "checks_passed": 16,
+      "checks_failed": 0,
+      "evidence": "ws3-review/implementation/acceptance/milestone6/interactive-browser-result.json",
+      "coverage": [
+        "Overview counts/status/empty decision history/shared nav.",
+        "Category filter (3 scientific methodology questions), search rifiuti, detail prepared examples/representations/meters/contextual links.",
+        "URL id update, empty state, 390px no overflow, same-origin requests, no runtime exceptions."
+      ]
+    }
+  },
+  "documentary_research": {
+    "new_findings": [
+      "ISPRA Catasto Rifiuti 2024: official note states 'Aggregazione' means information available only in aggregate form and 'Vedi aggregazione' refers to the aggregate row; copying aggregate values to constituent municipalities is unsupported. IstatComune in the annual CSV is 8 digits (region2+province3+municipality3), not ISTAT 6-char PRO_COM_T. Methodology defines RD(%) = sum(RDi)*100/RU; CSV percentage already includes trailing '%' and comma decimals; rounding/versioned dictionary and population reference date remain unresolved. Bare CSV root path returned 404; /get/ path required.",
+      "ISTAT historical geography: SITUAS provides reports by date, variations since 1991, historical/current codes, suppressed municipalities, previous names, boundary changes and code reconstruction/API endpoints; official codes page and 2026 generalized boundaries; Geoportale ISTAT MapServer exposes Comuni2026 (layer 61), Comuni2025 (54), Comuni2024 (51), with 7,896 features for 2025/2026 layers; Sardinia recoding (e.g., 092009→118006) and 2026 mergers are documented; code crosswalks do not allocate split/transferred territory or area-based values.",
+      "Remaining unresolved questions for ISPRA/ISTAT/specialists: versioned schema for '-', Vedi aggregazione, inf, rounding and population date; confirm IstatComune→PRO_COM_T conversion and 2024/2025 vintages incl. Sardinia; machine-readable crosswalk with validity dates/geometry vintage; methodology rule for aggregate-only and split/area allocation."
+    ],
+    "recording": "Findings are documentary evidence only; no scientific/regulatory methodology decision was approved. They complement the prepared methodology examples in docs/ws3/methodology-examples.json."
+  },
+  "independent_review": {
+    "reviewer_model": "ollama-cloud/mimo-v2.6-pro",
+    "reviewer_provider": "Ollama Cloud",
+    "scope": "Methodology disclosure/approval posture, prepared-example accuracy, read-only API/static hardening and shared platform navigation.",
+    "findings_total": 3,
+    "confirmed_defects": 2,
+    "concerns": 1,
+    "false_positives": 0,
+    "corrections_verified": 3,
+    "correction_cycle": 1,
+    "findings": [
+      {
+        "id": "F1",
+        "severity": "low",
+        "confidence": "confirmed_defect",
+        "summary": "Representation and related-link validators deep-copied extra keys into API records.",
+        "correction": "Exact key sets enforced and dicts rebuilt; extra-key tests added."
+      },
+      {
+        "id": "F2",
+        "severity": "low",
+        "confidence": "confirmed_defect",
+        "summary": "Limitations block hardcoded 22 pending questions independent of loaded queue.",
+        "correction": "Limitations derived from loaded records/status counts; arbitrary/mixed queue tests added; platform hub wording made count-agnostic."
+      },
+      {
+        "id": "F3",
+        "severity": "low",
+        "confidence": "concern",
+        "summary": "Waste percentage example wording could imply comma decimals were rejected rather than trailing '%'.",
+        "correction": "Example clarified (outer whitespace ignored, plain comma decimals parse, trailing '%' outside grammar) and parser regression test for '  64,79%' vs ' 64,79 ' added."
+      }
+    ],
+    "additional_improvements": [
+      "Removed dead /platform/platform.js static whitelist entry.",
+      "Added real-file regression test for 22/8/8/8 queue summary, exact record schema and dynamic limitations.",
+      "Added real-shell nav regression test for one aria-current, internal-nav and local-or-relative links."
+    ]
+  },
+  "models_used": [
+    {"role": "orchestrator", "provider": "ollama-cloud", "model": "deepseek-v4.1-flash:1214", "variant": "max"},
+    {"role": "builder", "provider": "ollama-cloud", "model": "deepseek-v4.1-flash:1214", "variant": "max", "assignment_rounds": 5},
+    {"role": "researcher", "provider": "ollama-cloud", "model": "deepseek-v4.1-flash:1214", "variant": "max", "sessions": 2},
+    {"role": "reviewer", "provider": "ollama-cloud", "model": "mimo-v2.6-pro", "variant": "default", "sessions": 1}
+  ],
+  "reported_costs": {
+    "status": "not_reported_by_harness",
+    "note": "Per-session billing was not surfaced by the subagent harness. No frontier models or paid services were invoked; historical agent-performance.json is preserved unchanged."
+  },
+  "archive_integrity": {
+    "raw_archive_modified": false,
+    "payloads_acquired": 0,
+    "acquisition_handoff": "docs/ws3/acquisition-handoff.md"
+  },
+  "scientific_review_dependencies": {
+    "pending_decisions_total": 22,
+    "decision_history_count": 0,
+    "approved_by_agents": 0,
+    "prepared_examples_and_visuals": "Internal consultation preparation only; not expert recommendations or approvals."
+  },
+  "limitations": [
+    "Internal-read-only interface; publication remains withheld and no release is authorized.",
+    "Prepared examples/representations/visual comparisons are illustrative internal preparation, not expert recommendations or decisions.",
+    "Platform navigation uses default localhost service ports; explorer services still run separately (no unified production backend).",
+    "Contextual links are user-click only and require the corresponding local service; unavailable services are distinct from missing data/pending methodology.",
+    "Acquisition handoff requires operator permissions and rights/legal confirmation for Lombardia/MASE items; no payload acquired; EEA endpoints not retried.",
+    "Researcher documentary findings require publisher/specialist confirmation for any methodological or regulatory decision."
+  ],
+  "next_dependency_ready_work": [
+    "Project-owner-led academic/institutional consultation using the prepared methodology interface and consultation exports.",
+    "Operator execution of acquisition handoff specifications where authorized (MASE, ARPAE, ARPAC, Piemonte PFAS; secondary Lombardia/Toscana; EFSA SSD2 catalogue).",
+    "Additional TERMS source contracts (drinking water, soil, industrial pollutants, dedicated PFAS) and public release gates (SIGNOFF, SCOPE, POLICY, PUBLISH, MUNICIPAL/STATION/TERM release) remain future/human decisions."
+  ]
+}

@@ -1077,7 +1077,17 @@ def test_config_static_assets_and_traversal(api_server, bundle):
     assert "municipality.css" in html
     assert "municipality.js" in html
     assert "municipality-config.js" in html
-    assert "http://" not in html and "https://" not in html
+    # Only approved local internal-navigation links may use http://; no
+    # external publisher or network resource URLs belong in the shell.
+    import re
+
+    urls = re.findall(r'(?:href|src)="([^"]+)"', html)
+    for url in urls:
+        if url.startswith("http://") or url.startswith("https://"):
+            assert re.fullmatch(
+                r"http://127\.0\.0\.1:(?:8765|8766|8767|8768)/.*", url
+            ), url
+    assert "https://" not in html
 
     status, headers, body = _request(server, "GET", "/municipality.css")
     assert status == 200
