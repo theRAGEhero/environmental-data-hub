@@ -1,0 +1,266 @@
+{
+  "schema_version": 1,
+  "branch": "integration/ws2-evidence",
+  "milestone": "Internal Municipality Explorer vertical slice",
+  "date": "2026-12-29",
+  "visibility": "internal_only",
+  "publication_state": "withheld",
+  "public_release": "not_authorized",
+  "historical_receipts": [
+    "implementation-receipt.json",
+    "internal-milestone-receipt.json",
+    "agent-performance.json"
+  ],
+  "source_bundle": {
+    "product_release": "ced8a9e0a02a435306acc2d22e503f7d92fc69143693484f373b0965800986cd",
+    "snapshots": {
+      "boundary": "7d16fff216140083825a78f109b853c9b4263c7f400b68e154b12d454db5dc2d",
+      "land": "ac0a468cea31e2623fe0d3b02f0c2a32ef9529ef1a7130db7653a1fa104d6c6f",
+      "waste": "63099d12cfbe13da01bdb1ae14af4990b161e6086499af00b0750c16c423409f"
+    },
+    "artifacts_sha256": {
+      "boundaries.parquet": "56e00ba3af34cbe253ad9843fde4b124930108605666fbcb671c570155e92d68",
+      "counts.json": "e40f2454ba625c3767e6f41efea456f5b8e39a64ce3a6920d310e660d3083f2c",
+      "land.parquet": "200f82716eb8889758b39f323118ffda6953413f53f5a1d6ea472e90b86508ac",
+      "manifest.json": "ced8a9e0a02a435306acc2d22e503f7d92fc69143693484f373b0965800986cd",
+      "waste.parquet": "274f8bb0a28d360ddccc156d5d918ac1ad4bb5de517acb930d4c64f5452423a1"
+    },
+    "bytes_unchanged_after_acceptance": true
+  },
+  "implemented": {
+    "query_layer": "src/edh/municipality_query.py",
+    "read_only_api": "src/edh/municipality_api.py",
+    "browser_interface": [
+      "web/municipality/index.html",
+      "web/municipality/municipality.css",
+      "web/municipality/municipality.js"
+    ],
+    "tests": [
+      "tests/test_municipality_query.py",
+      "tests/test_municipality_api.py"
+    ],
+    "capabilities": [
+      "Verified sealed-bundle manifest/artifact loading and path guards; read-only DuckDB SELECT queries only.",
+      "Municipality search by name and exact official code with preserved leading zeros, deterministic ranking and release/filter-bound cursors.",
+      "Dated administrative identity (boundary vintage 2026-01-01), geometry status and native EPSG:32632 preview geometry with explicit invalid-geometry exceptions.",
+      "Source-specific ISPRA/SNPA land 2025 and ISPRA waste 2024 panels with original labels, raw lexemes, parsed/missing/non-value-marker states and provenance.",
+      "Explicit unverified lexical-candidate relationships (padded land code and waste suffix); no approved geographic promotion.",
+      "Separate direct, referral and aggregate waste scopes; referral values withheld at SQL/projection level; aggregate rows never attributed to municipalities.",
+      "Read-only HTTP API under /v1/releases/{product_release}/... with typed envelopes, non-disclosing errors, 405 for writes, security headers and no-store caching.",
+      "Accessible Italian-first internal browser UI served by the API: search, deep links, profiles, SVG/text geometry preview, missing states, pending methodology status, aggregate table, responsive 390 px layout.",
+      "Pending methodology reviews (ws3-municipality-vintage-links, ws3-municipal-waste-reporting-scope) shown as awaiting human review; no agent approval."
+    ]
+  },
+  "checks": {
+    "python_suite": {
+      "status": "passed",
+      "passed": 241,
+      "failed": 0,
+      "skipped": 10,
+      "skip_reason": "Optional geometry libraries are not installed in the reused .venv.",
+      "seconds": 25.66,
+      "command": "PYTHONDONTWRITEBYTECODE=1 PYTHONPATH=src ./.venv/bin/python -m pytest -q -p no:cacheprovider"
+    },
+    "municipality_synthetic_tests": {
+      "status": "passed",
+      "passed": 22,
+      "failed": 0,
+      "command": "./.venv/bin/python -m pytest -q -o pythonpath=src tests/test_municipality_query.py tests/test_municipality_api.py -p no:cacheprovider"
+    },
+    "real_data_acceptance": {
+      "status": "passed",
+      "checks_passed": 116,
+      "checks_failed": 0,
+      "evidence": "ws3-review/implementation/acceptance/milestone3/acceptance-results.json",
+      "verified_counts": {
+        "boundaries": 7896,
+        "valid_geometries": 7892,
+        "invalid_geometry_exceptions": 4,
+        "land_rows": 7896,
+        "land_padded_lexical_matches": 7896,
+        "waste_scope_counts": {
+          "direct": 7762,
+          "referral": 114,
+          "aggregate": 20,
+          "footer": 1,
+          "unknown": 1
+        },
+        "waste_nonempty_records": 7897,
+        "waste_physical_blank_records": 1,
+        "referral_numeric_withheld": 114,
+        "direct_candidate_matches": 7384,
+        "direct_candidates_unmatched_to_boundary": 378,
+        "referral_candidate_matches": 114
+      },
+      "representative_cases": {
+        "001001": "Valid geometry, land 2025 values, direct waste 2024 record, unparseable percentage preserved as non-value, pending methodology reviews.",
+        "072037": "Invalid geometry exception (Ring Self-intersection); geometry unavailable without SVG while text profile, land and direct waste remain available.",
+        "007004": "Valid geometry, referral-only waste record with values withheld and aggregate target label preserved.",
+        "007001": "No direct/referral waste row (explicit missing state); aggregate row 1183 not attributed despite source label/code.",
+        "aggregate_row_1183": "Exposed only through waste aggregates endpoint with municipality_attribution=not_applicable_aggregate_scope."
+      },
+      "read_only_and_security": [
+        "Sealed bundle SHA-256 hashes unchanged after query/API/browser acceptance.",
+        "API POST/PUT/PATCH/DELETE/OPTIONS return 405 with Allow: GET, HEAD; HEAD returns no body.",
+        "Unknown code/release/vintage and traversal-like paths return non-disclosing 404; invalid code 400.",
+        "Repeated API profile response is byte-identical; query outputs deterministic and free of absolute bundle/archive paths.",
+        "Security headers include Cache-Control: no-store, X-Content-Type-Options: nosniff, Referrer-Policy: no-referrer and restrictive CSP."
+      ]
+    },
+    "interactive_browser_acceptance": {
+      "status": "passed",
+      "checks_passed": 27,
+      "checks_failed": 0,
+      "evidence": "ws3-review/implementation/acceptance/milestone3/interactive-browser-result.json",
+      "coverage": [
+        "Search by name and exact code, selection, URL deep-link update.",
+        "Real profiles for valid geometry, invalid geometry, referral-only and missing-waste municipalities.",
+        "Land/waste/methodology/provenance rendering; referral values not rendered; aggregate table separate and not attributed.",
+        "SVG role/title/desc for valid geometry; no SVG for invalid geometry; text alternative present.",
+        "390 px no page overflow and table overflow contained; all 19 browser requests same-origin; no runtime exceptions."
+      ]
+    }
+  },
+  "independent_review": {
+    "reviewer_model": "ollama-cloud/mimo-v2.6-pro",
+    "reviewer_provider": "Ollama Cloud",
+    "scope": "Query, geographic relationship and data-disclosure logic, read-only API/security, land/waste semantics and UI disclosure.",
+    "findings_total": 7,
+    "confirmed_defects": 3,
+    "concerns_addressed": 4,
+    "false_positives": 0,
+    "corrections_planned": 7,
+    "corrections_verified": 7,
+    "correction_cycle": 1,
+    "findings": [
+      {
+        "id": 1,
+        "severity": "medium",
+        "confidence": "confirmed_defect",
+        "summary": "Land dash/placeholder lexemes were classified as present values.",
+        "correction": "Structural marker classification (dash_token, placeholder_token) distinct from present/missing/empty; UI labels marker as non-value and never zero.",
+        "regression_test": "Synthetic land rows with dash and N.D. markers."
+      },
+      {
+        "id": 2,
+        "severity": "medium",
+        "confidence": "concern",
+        "summary": "Cached formula lexeme was omitted from the land projection and cached-only cells appeared present without a value.",
+        "correction": "Project cached_lexeme/raw_lexeme_present/source_type/value_origin; UI shows cached formula result separately and never evaluates formulas.",
+        "regression_test": "Cached-only formula land fixture."
+      },
+      {
+        "id": 3,
+        "severity": "medium",
+        "confidence": "concern",
+        "summary": "Duplicate municipal codes or mixed vintages could be silently first-row-wins or mislabelled.",
+        "correction": "Fail closed with invalid_bundle on duplicate boundary codes, duplicate padded land codes and mixed boundary/waste vintages; summary counts scoped by vintage.",
+        "regression_test": "Duplicate/mixed-vintage bundle rejection tests."
+      },
+      {
+        "id": 4,
+        "severity": "low",
+        "confidence": "confirmed_defect",
+        "summary": "Unimplemented HTTP methods and malformed request lines bypassed the JSON error contract and security headers.",
+        "correction": "Override send_error to emit JSON errors with security headers; unsupported methods map to 405 with Allow; no request reflection.",
+        "regression_test": "Raw-socket PROPFIND, lowercase get and malformed request-line tests."
+      },
+      {
+        "id": 5,
+        "severity": "low",
+        "confidence": "confirmed_defect",
+        "summary": "Unsafe product_release basenames could brick API routes because %-encoded paths are rejected.",
+        "correction": "Validate product_release against the safe identifier pattern at query initialization; reject with invalid_bundle.",
+        "regression_test": "Unsafe release basename rejection test."
+      },
+      {
+        "id": 6,
+        "severity": "low",
+        "confidence": "concern",
+        "summary": "Forged cursor offsets were unbounded and could produce a 500 from DuckDB.",
+        "correction": "Cap cursor offset at 1,000,000 and reject out-of-range offsets as invalid_cursor (API 400).",
+        "regression_test": "Forged huge-offset cursor tests for search and aggregates."
+      },
+      {
+        "id": 7,
+        "severity": "low",
+        "confidence": "concern",
+        "summary": "EWKB SRID was discarded and coordinates were labelled EPSG:32632 without checking an embedded SRID.",
+        "correction": "Reject mismatched EWKB SRIDs with explicit wkb_srid_mismatch preview-unavailable reason while preserving profile text.",
+        "regression_test": "EWKB SRID 4326 rejection and SRID 32632 acceptance tests."
+      }
+    ],
+    "orchestrator_finding": {
+      "severity": "low",
+      "confidence": "confirmed_defect",
+      "summary": "Interactive browser acceptance found 390 px horizontal overflow from the unbroken release ID in the footer (515/390).",
+      "correction": "CSS wrapping for long identifiers/footer/code/details; verified no page overflow at 390 px.",
+      "regression_test": "Interactive CDP mobile viewport check."
+    }
+  },
+  "models_used": [
+    {
+      "role": "orchestrator",
+      "provider": "ollama-cloud",
+      "model": "deepseek-v4.1-flash:1214",
+      "variant": "max"
+    },
+    {
+      "role": "builder",
+      "provider": "ollama-cloud",
+      "model": "deepseek-v4.1-flash:1214",
+      "variant": "max",
+      "sessions": 2,
+      "assignment_rounds": 4
+    },
+    {
+      "role": "researcher",
+      "provider": "ollama-cloud",
+      "model": "deepseek-v4.1-flash:1214",
+      "variant": "max",
+      "sessions": 1
+    },
+    {
+      "role": "reviewer",
+      "provider": "ollama-cloud",
+      "model": "mimo-v2.6-pro",
+      "variant": "default",
+      "sessions": 1
+    }
+  ],
+  "reported_costs": {
+    "status": "not_reported_by_harness",
+    "note": "Per-session billing was not surfaced by the subagent harness. No frontier models or paid services were invoked; historical agent-performance.json is preserved unchanged."
+  },
+  "acquisition_discovery": {
+    "payloads_acquired": 0,
+    "live_leads_documented": [
+      "MASE Geoportale Nazionale WFS national hydrography (GML; licence to verify).",
+      "Arpae Emilia-Romagna groundwater chemistry 2010-2025 and surface water monitoring (CC BY 4.0).",
+      "ARPAC Campania groundwater analytical CSVs 2002-2025 (CC BY 4.0).",
+      "Arpa Piemonte PFAS monitoring ArcGIS REST (CC BY 4.0).",
+      "Lombardia PFAS 2023 XLSX (terms unclear) and Toscana PFAS indicator (aggregated; CC-BY)."
+    ],
+    "unverified": "EEA Waterbase Water Quality ICM 2026 edition download/SDI endpoints returned 503; no payload acquired and no older edition substituted."
+  },
+  "scientific_review_dependencies": {
+    "pending_decisions_total": 22,
+    "municipal_reviews_pending": [
+      "ws3-municipality-vintage-links",
+      "ws3-municipal-waste-reporting-scope"
+    ],
+    "approved_by_agents": 0
+  },
+  "limitations": [
+    "Internal inspection only (internal_only, publication withheld); not a public release.",
+    "Cross-source municipal links are unverified lexical candidates; approved historical/vintage relationships remain pending human/methodological review.",
+    "Source completeness is unverified; counts describe only rows present in the sealed bundle.",
+    "Optional geometry tests (10) remain skipped in the reused .venv without geo libraries; the sealed bundle was built previously with the geo toolchain.",
+    "No public release, main merge, external push or live acquisition was performed."
+  ],
+  "next_dependency_ready_work": [
+    "STATIONS (GRINS monitoring station registry/join) dependencies CONTRACT, SEAL and GEOMETRY are satisfied for an internal fixture slice; use official GRINS documentation and keep AQ/CL and registry/geometric contexts separate.",
+    "TERMS (source-term discovery) dependencies CONTRACT and SEAL are satisfied for an internal source-scoped lexical index with explicit pending semantic mapping.",
+    "Municipality acquisition/publication gates remain human decisions (MUNICIPAL-RELEASE, SCOPE, POLICY, PUBLISH, SIGNOFF)."
+  ]
+}

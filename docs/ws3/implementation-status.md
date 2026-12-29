@@ -136,8 +136,76 @@ audit counts and do not authorize a vintage-aligned link. The real bundle
 rebuilt in 86.48 s and 78.68 s locally; the second run reused the verified
 version. The local acceptance receipt and bundle are in
 `../ws3-review/implementation/acceptance/milestone2/municipality-batched.q8mn0i/`.
-A municipality endpoint or browser profile still requires a projection
-contract and its own acceptance.
+
+## Internal Municipality Explorer milestone
+
+The internal Municipality Explorer vertical slice is implemented and accepted
+for internal inspection only on `integration/ws2-evidence`; publication remains
+withheld and no public release is authorized. The
+[municipality explorer receipt](municipality-explorer-receipt.json) records the
+machine-readable outcomes and preserves historical receipts separately.
+
+- **Query layer** (`src/edh/municipality_query.py`): verifies the sealed
+  bundle manifest/artifact hashes, path guards and single-vintage uniqueness;
+  exposes deterministic search, profiles, native-coordinate geometry previews,
+  separate waste aggregates and summary counts through read-only DuckDB SELECTs.
+  Padded land and suffix waste links are always explicitly unverified lexical
+  candidates (`approved: false`); referral numerics are excluded at SQL
+  projection level; aggregate rows never enter a municipality profile; missing,
+  empty, dash/placeholder, unparseable and source zero stay distinct.
+- **Read-only API** (`src/edh/municipality_api.py`): typed envelopes under
+  `/v1/releases/{product_release}/...`, non-disclosing 404s, 405 for writes,
+  bounded cursor offsets, URL-safe release IDs, JSON errors with security
+  headers even for unsupported methods/malformed requests, no-store caching and
+  static UI serving. No acquisition archive or external worktree is read.
+- **Internal browser** (`web/municipality/`): Italian-first accessible search,
+  deep links, municipality profile, SVG/text native EPSG:32632 preview with
+  explicit invalid-geometry exceptions, source-specific land/waste panels,
+  referral/aggregate separation, provenance/limitations and pending methodology
+  review status. Responsive at 390 px with no page overflow.
+
+Representative real-data cases checked against the sealed bundle: `001001`
+Agliè (valid geometry, land 2025 values, direct waste 2024 with unparseable
+percentage preserved as non-value), `072037` Rutigliano (invalid geometry
+exception with intact text profile), `007004` Arnad (referral only; values
+withheld), `007001` Allein (no direct/referral record; aggregate row 1183 not
+attributed), and aggregate row `1183` only through the aggregate endpoint.
+
+Verification executed on 2026-12-29:
+
+- Full Python suite: `241 passed, 10 skipped` (optional geo libraries absent
+  from the reused `.venv`; command
+  `PYTHONDONTWRITEBYTECODE=1 PYTHONPATH=src ./.venv/bin/python -m pytest -q -p no:cacheprovider`).
+- Real-data acceptance script (`../ws3-review/implementation/acceptance/milestone3/run_acceptance.py`):
+  `116 passed, 0 failed`, including query, API, security/read-only checks and
+  headless browser page rendering; sealed bundle hashes unchanged.
+- Interactive headless Chromium (`run_interactive.py`): `27 passed, 0 failed`,
+  including search/select/deep links, invalid geometry without SVG, referral
+  and missing states, aggregate table, 390 px layout, same-origin-only requests
+  and no runtime exceptions.
+
+Independent MiMo review (`ollama-cloud/mimo-v2.6-pro`) of consequential query,
+geographic and data-disclosure logic reported 7 findings (3 confirmed defects,
+4 concerns) and no blockers/high-severity issues; all 7 were corrected with
+regression tests in one correction cycle, plus one responsive footer-overflow
+defect found by the orchestrator's interactive browser run. Reported
+subagent billing was not surfaced by the harness; no frontier models or paid
+services were used. Historical `agent-performance.json` is unchanged.
+
+Acquisition discovery by the Researcher identified documented leads without
+payload acquisition: MASE Geoportale Nazionale WFS national hydrography
+(GML; licence to verify), Arpae Emilia-Romagna groundwater/surface-water
+monitoring (CC BY 4.0), ARPAC Campania groundwater CSVs 2002–2025 (CC BY 4.0),
+Arpa Piemonte PFAS ArcGIS REST (CC BY 4.0), Lombardia PFAS 2023 XLSX (terms
+unclear) and Toscana PFAS indicator (aggregated; CC-BY). EEA Waterbase ICM 2026
+download/SDI endpoints remained 503; no payload was acquired and no older
+edition was substituted. These leads require operator acquisition approvals;
+none block the internal platform.
+
+Next dependency-ready packages are `STATIONS` (GRINS registry/join; dependencies
+CONTRACT, SEAL and GEOMETRY satisfied) and `TERMS` (source-term discovery;
+CONTRACT and SEAL satisfied). Municipal publication gates (`MUNICIPAL-RELEASE`,
+`SCOPE`, `POLICY`, `PUBLISH`, `SIGNOFF`) remain human decisions.
 
 ## Orchestrator handoff
 
@@ -173,14 +241,13 @@ children; EDH `builder` shell access is limited to `git status`, `git diff`,
 is limited to read-only `git status` and `git diff`. The lead stages only
 reviewed paths and reruns acceptance tests in the integration worktree.
 
-Continue the municipality increment with a source-scoped read model.
-Validate release-qualified atlas assertions and hand the public projector an
-approved field/action policy before considering a public release. The GRINS
-fixture work remains independent once its stated dependencies are met.
-Acceptance logs stay outside Git beneath `ws3-review/implementation/`;
-the receipts preserve measured outcomes without copying operator logs,
-transcripts or data. No pending work assumes a main merge, network fetch,
-expenditure or live publication.
+The municipality read model and internal browser are verified; continue with
+the GRINS station and source-term slices while validating release-qualified
+atlas assertions and handing the public projector an approved field/action
+policy before considering any public release. Acceptance logs stay outside Git
+beneath `ws3-review/implementation/`; the receipts preserve measured outcomes
+without copying operator logs, transcripts or data. No pending work assumes a
+main merge, network fetch, expenditure or live publication.
 
 ## Difficult acquisition sources
 

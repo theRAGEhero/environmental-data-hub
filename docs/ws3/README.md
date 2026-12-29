@@ -12,6 +12,8 @@ Resume from [implementation status and handoff](implementation-status.md) on `in
 - [Implementation backlog](backlog.yaml): dependency graph, scope, owners, acceptance evidence and global role assignments.
 - [Agent configuration and migration record](agent-configuration.md): global role definitions, EDH permission narrowings, verification evidence and retired local definitions.
 - [Verification receipt](verification.json): executed checks and limits.
+- [Municipality Explorer receipt](municipality-explorer-receipt.json): internal
+  query/API/browser acceptance, review corrections and acquisition leads.
 - [First implementation contracts](implementation-contract.md) and
   [pinned atlas input index](atlas-inputs.json): approved implementation
   boundary and exact metadata inputs, with source blobs kept on the WS2 ref.

@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="referrer" content="no-referrer">
+  <title>Esploratore dei comuni — dati interni non pubblicati | Environmental Data Hub</title>
+  <link rel="stylesheet" href="municipality.css">
+  <script src="/municipality-config.js" defer></script>
+  <script src="municipality.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#contenuto">Salta al contenuto principale</a>
+
+  <header class="site-header">
+    <p class="eyebrow">Environmental Data Hub · Strumento interno</p>
+    <h1>Esploratore dei comuni</h1>
+    <p class="subtitle">Profilo testuale e anteprima geometrica interna dei comuni: identità, consumo di suolo, rifiuti urbani, provenienza e limiti dichiarati.</p>
+  </header>
+
+  <div class="internal-banner" role="note" aria-labelledby="internal-banner-title">
+    <strong id="internal-banner-title">Dati interni non pubblicati — non è un rilascio pubblico.</strong>
+    <span>Lo stato di pubblicazione è ritenuto (withheld). Tutte le informazioni mostrate restano interne e non approvate per il rilascio pubblico.</span>
+  </div>
+
+  <main id="contenuto">
+    <section class="panel service-panel" id="service-panel" role="alert" aria-labelledby="service-title" hidden>
+      <h2 id="service-title">Servizio API interno non disponibile</h2>
+      <p id="service-message">Il servizio API interno deve essere avviato per caricare i dati dei comuni.</p>
+      <button id="service-retry" class="button" type="button">Riprova</button>
+    </section>
+
+    <section class="panel" id="search-section" aria-labelledby="search-title">
+      <h2 id="search-title">Cerca un comune</h2>
+      <form id="search-form" class="search-form" role="search" aria-labelledby="search-title">
+        <div class="field">
+          <label for="search-input">Cerca un comune per nome o codice ISTAT (6 cifre)</label>
+          <input id="search-input" name="q" type="search" autocomplete="off" spellcheck="false"
+                 placeholder="Es. 001001 oppure Torino" aria-describedby="search-hint" disabled>
+          <p id="search-hint" class="hint">Inserisci un nome o un codice ISTAT. Per cercare un codice esatto, inserisci tutte e 6 le cifre (es. <code>001001</code>): gli zeri iniziali sono significativi e il codice esatto viene mostrato per primo. La ricerca testuale può includere anche nomi o codici che contengono il testo o le cifre inserite. La ricerca interroga solo il servizio API interno same-origin.</p>
+        </div>
+        <div class="form-actions">
+          <button id="search-submit" class="button" type="submit" disabled>Cerca</button>
+        </div>
+      </form>
+      <p id="search-status" class="status" role="status" aria-live="polite" aria-atomic="true">Servizio API interno in inizializzazione…</p>
+      <p id="search-error" class="error" role="alert" hidden></p>
+      <div id="search-results-wrap" hidden>
+        <div class="table-wrap" role="region" aria-label="Risultati della ricerca comuni, tabella scorrevole orizzontalmente" tabindex="0">
+          <table id="search-results-table" class="results-table">
+            <caption id="search-caption">Risultati della ricerca comuni.</caption>
+            <thead>
+              <tr>
+                <th scope="col">Codice ISTAT</th>
+                <th scope="col">Nome</th>
+                <th scope="col">Stato geometria</th>
+                <th scope="col">Azione</th>
+              </tr>
+            </thead>
+            <tbody id="search-results-body"></tbody>
+          </table>
+        </div>
+        <div class="pagination">
+          <button id="search-more" class="button" type="button" hidden>Carica altri risultati</button>
+        </div>
+      </div>
+      <p id="search-empty" class="no-results" hidden></p>
+    </section>
+
+    <section class="panel profile" id="profile-section" aria-labelledby="profile-title" hidden>
+      <div class="profile-heading">
+        <div>
+          <p class="eyebrow">Profilo comunale</p>
+          <h2 id="profile-title" tabindex="-1">Profilo comune</h2>
+        </div>
+        <div id="profile-badges" class="profile-badges" role="group" aria-label="Etichette del profilo"></div>
+      </div>
+      <p id="profile-status" class="status" role="status" aria-live="polite" aria-atomic="true"></p>
+      <p id="profile-error" class="error" role="alert" hidden></p>
+      <div id="profile-content"></div>
+    </section>
+
+    <section class="panel" id="aggregates-section" aria-labelledby="aggregates-title">
+      <h2 id="aggregates-title">Aggregati rifiuti (non attribuiti ai comuni)</h2>
+      <p>Ambiti e aggregati della fonte rifiuti sono mostrati separatamente. <strong>I valori degli aggregati non sono attribuiti ad alcun comune</strong> e non vanno copiati nei profili comunali.</p>
+      <div class="form-actions">
+        <button id="aggregates-load" class="button" type="button" disabled>Carica ambiti e aggregati rifiuti</button>
+      </div>
+      <p id="aggregates-status" class="status" role="status" aria-live="polite" aria-atomic="true"></p>
+      <p id="summary-error" class="error" role="alert" hidden></p>
+      <div id="summary-content" hidden></div>
+      <p id="aggregates-error" class="error" role="alert" hidden></p>
+      <div id="aggregates-content" hidden>
+        <div class="table-wrap" role="region" aria-label="Tabella degli aggregati rifiuti non attribuiti ai comuni, scorrevole orizzontalmente" tabindex="0">
+          <table id="aggregates-table" class="aggregates-table">
+            <caption id="aggregates-caption">Aggregati rifiuti — valori di ambito non attribuiti ai comuni.</caption>
+            <thead>
+              <tr>
+                <th scope="col">Riga fonte</th>
+                <th scope="col">Anno fonte</th>
+                <th scope="col">Ambito (etichetta fonte)</th>
+                <th scope="col">Destinazione ambito</th>
+                <th scope="col">Regione</th>
+                <th scope="col">Provincia</th>
+                <th scope="col">Comune (etichetta fonte)</th>
+                <th scope="col">IstatComune</th>
+                <th scope="col">Attribuzione comunale</th>
+                <th scope="col">Popolazione</th>
+                <th scope="col">Totale RU (t)</th>
+                <th scope="col">Percentuale RD (%)</th>
+              </tr>
+            </thead>
+            <tbody id="aggregates-body"></tbody>
+          </table>
+        </div>
+        <div class="pagination">
+          <button id="aggregates-more" class="button" type="button" hidden>Carica altri aggregati</button>
+        </div>
+      </div>
+      <p id="aggregates-empty" class="no-results" hidden>Nessun record di aggregato rifiuti disponibile nel rilascio.</p>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p><strong>Ambiente interno non pubblico:</strong> dati interni non pubblicati, stato di pubblicazione ritenuto (withheld). Questa interfaccia non è un rilascio pubblico.</p>
+    <p id="footer-release">Rilascio API: non disponibile.</p>
+    <p>Nessuna richiesta a fonti esterne o publisher: le richieste sono esclusivamente same-origin verso il servizio API interno. Nessun dato viene salvato nel browser.</p>
+  </footer>
+
+  <noscript>
+    <p class="noscript">Questa pagina richiede JavaScript per interrogare il servizio API interno e mostrare i profili dei comuni. Nessuna richiesta viene effettuata a fonti esterne.</p>
+  </noscript>
+</body>
+</html>
