@@ -1,0 +1,10 @@
+{
+  "schema_version": 1,
+  "ws1_commit": "98d84eddb6f2394a3be406fc0df9aa1a85c7ad1e",
+  "ws2_commit": "f2c824fc23379c754d70a1116d46fa1ddbb1e283",
+  "files": [
+    {"name": "ISPRA_RUComunali_2024.csv", "bytes": 3038451, "sha256": "68a281f39dfbdc02bafb463e1c2ec07ea9d64807f60002fd478026752caa104b"},
+    {"name": "Limiti01012026_g.zip", "bytes": 10450609, "sha256": "b011a590656c3a3ebc297fba80726a376aa843b6f164641cf6a4a990021a81d6"},
+    {"name": "consumo_suolo_2026_dati_principali-1.xlsx", "bytes": 1725572, "sha256": "716e884e4249c6585b0d5d869a2dc76fd1c7bb14205a2e54e8d56e867b8cf3bd"}
+  ]
+}
