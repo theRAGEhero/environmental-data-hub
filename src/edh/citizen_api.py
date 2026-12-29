@@ -1,0 +1,441 @@
+"""Internal read-only HTTP server for the citizen prototype frontend.
+
+``python -m edh.citizen_api --data DIR --host 127.0.0.1 --port 8870
+[--static-root DIR]`` serves only the exact allowlisted static files under
+``web/citizen`` and the exact allowlisted data files under ``--data``. It never
+writes, never lists directories, never reads the acquisition archive or
+external worktree paths at serving time, and never logs request targets.
+Publication remains withheld.
+"""
+
+from __future__ import annotations
+
+import argparse
+import errno
+import json
+import os
+import stat
+import sys
+from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
+from pathlib import Path
+from urllib.parse import urlsplit
+
+SCHEMA_VERSION = 1
+INTERNAL_VISIBILITY = "internal_only"
+PUBLICATION_STATE = "withheld"
+MAX_STATIC_BYTES = 32 * 1024 * 1024
+MAX_DATA_BYTES = 128 * 1024 * 1024
+
+REPO_ROOT = Path(__file__).resolve().parents[2]
+DEFAULT_STATIC_ROOT = REPO_ROOT / "web" / "citizen"
+
+STATIC_ROUTES = {
+    "/": "index.html",
+    "/index.html": "index.html",
+    "/citizen.css": "citizen.css",
+    "/citizen.js": "citizen.js",
+    "/favicon.svg": "favicon.svg",
+    "/vendor/maplibre-gl.js": "vendor/maplibre-gl.js",
+    "/vendor/maplibre-gl.css": "vendor/maplibre-gl.css",
+    "/fonts/manrope-latin-wght-normal.woff2": (
+        "fonts/manrope-latin-wght-normal.woff2"
+    ),
+    "/fonts/newsreader-latin-wght-normal.woff2": (
+        "fonts/newsreader-latin-wght-normal.woff2"
+    ),
+}
+
+DATA_ROUTES = {
+    "/data/meta.json": "meta.json",
+    "/data/municipalities.geojson": "municipalities.geojson",
+    "/data/stations.geojson": "stations.geojson",
+    "/data/terms.json": "terms.json",
+    "/data/atlas.json": "atlas.json",
+}
+
+CONTENT_TYPES = {
+    ".html": "text/html; charset=utf-8",
+    ".css": "text/css; charset=utf-8",
+    ".js": "application/javascript; charset=utf-8",
+    ".svg": "image/svg+xml",
+    ".woff2": "font/woff2",
+    ".json": "application/json; charset=utf-8",
+    ".geojson": "application/geo+json",
+}
+
+SECURITY_HEADERS = (
+    ("Cache-Control", "no-store"),
+    ("X-Content-Type-Options", "nosniff"),
+    ("Referrer-Policy", "no-referrer"),
+    (
+        "Content-Security-Policy",
+        "default-src 'self'; script-src 'self'; style-src 'self'; "
+        "img-src 'self' data: blob:; font-src 'self'; connect-src 'self'; "
+        "worker-src 'self' blob:; child-src 'self' blob:; base-uri 'none'; "
+        "form-action 'self'; frame-ancestors 'none'",
+    ),
+)
+
+
+class _ApiError(Exception):
+    def __init__(
+        self,
+        status: int,
+        code: str,
+        message: str,
+        headers: tuple[tuple[str, str], ...] = (),
+    ):
+        super().__init__(message)
+        self.status = status
+        self.code = code
+        self.message = message
+        self.headers = headers
+
+
+def _json_bytes(value: object) -> bytes:
+    return json.dumps(
+        value,
+        ensure_ascii=False,
+        sort_keys=True,
+        separators=(",", ":"),
+        allow_nan=False,
+    ).encode("utf-8")
+
+
+def _resolve_data_root(data_root: str | Path) -> Path:
+    resolved = Path(data_root).resolve(strict=False)
+    if "environmental-data-storage" in resolved.parts:
+        raise ValueError(
+            "data root must not be inside the environmental-data-storage "
+            "archive"
+        )
+    if not resolved.is_dir():
+        raise ValueError("data root is missing or is not a directory")
+    return resolved
+
+
+def _resolve_static_root(static_root: str | Path | None) -> Path:
+    path = DEFAULT_STATIC_ROOT if static_root is None else Path(static_root)
+    resolved = path.resolve(strict=False)
+    if "environmental-data-storage" in resolved.parts:
+        raise ValueError(
+            "static root must not be inside the environmental-data-storage "
+            "archive"
+        )
+    return resolved
+
+
+def _read_asset(
+    root: Path, relative: str, max_bytes: int
+) -> bytes | None:
+    try:
+        resolved_root = Path(root).resolve(strict=True)
+    except (OSError, RuntimeError):
+        return None
+    if not resolved_root.is_dir():
+        return None
+    if "environmental-data-storage" in resolved_root.parts:
+        return None
+    relative_path = Path(relative)
+    parent = relative_path.parent
+    try:
+        parent_path = (resolved_root / parent).resolve(strict=False)
+    except (OSError, RuntimeError):
+        return None
+    if (
+        parent_path != resolved_root
+        and resolved_root not in parent_path.parents
+    ):
+        return None
+    candidate = resolved_root / relative_path
+    flags = (
+        os.O_RDONLY
+        | getattr(os, "O_NOFOLLOW", 0)
+        | getattr(os, "O_NONBLOCK", 0)
+        | getattr(os, "O_CLOEXEC", 0)
+    )
+    try:
+        descriptor = os.open(candidate, flags)
+    except FileNotFoundError:
+        return None
+    except OSError as error:
+        if error.errno in {errno.ENOENT, errno.ENOTDIR, errno.ELOOP}:
+            return None
+        return None
+    try:
+        info = os.fstat(descriptor)
+        if not stat.S_ISREG(info.st_mode):
+            return None
+        if info.st_size > max_bytes:
+            return None
+        with os.fdopen(descriptor, "rb", closefd=False) as handle:
+            data = handle.read(max_bytes + 1)
+        after = os.fstat(descriptor)
+    except OSError:
+        return None
+    finally:
+        os.close(descriptor)
+    if (
+        len(data) != info.st_size
+        or after.st_size != info.st_size
+        or after.st_mtime_ns != info.st_mtime_ns
+        or after.st_ino != info.st_ino
+    ):
+        return None
+    if len(data) > max_bytes:
+        return None
+    return data
+
+
+class _CitizenHandler(BaseHTTPRequestHandler):
+    protocol_version = "HTTP/1.1"
+    server_version = "edh-citizen-api"
+    sys_version = ""
+
+    def log_message(self, format: str, *args: object) -> None:  # noqa: A002
+        # Never log request targets or query strings.
+        return
+
+    def version_string(self) -> str:
+        return self.server_version
+
+    def do_GET(self) -> None:  # noqa: N802
+        self._handle_request()
+
+    def do_HEAD(self) -> None:  # noqa: N802
+        self._handle_request()
+
+    def do_POST(self) -> None:  # noqa: N802
+        self._method_not_allowed()
+
+    def do_PUT(self) -> None:  # noqa: N802
+        self._method_not_allowed()
+
+    def do_PATCH(self) -> None:  # noqa: N802
+        self._method_not_allowed()
+
+    def do_DELETE(self) -> None:  # noqa: N802
+        self._method_not_allowed()
+
+    def do_OPTIONS(self) -> None:  # noqa: N802
+        self._method_not_allowed()
+
+    def do_TRACE(self) -> None:  # noqa: N802
+        self._method_not_allowed()
+
+    def send_error(
+        self,
+        code: int,
+        message: str | None = None,
+        explain: str | None = None,
+    ) -> None:
+        self.close_connection = True
+        try:
+            status = int(code)
+        except (TypeError, ValueError):
+            status = 500
+        if status in (405, 501):
+            self._send_json_error(
+                405,
+                "method_not_allowed",
+                "Metodo non consentito.",
+                headers=(("Allow", "GET, HEAD"),),
+            )
+            return
+        if status in (400, 414, 431, 505):
+            self._send_json_error(
+                status, "invalid_request", "Richiesta non valida."
+            )
+            return
+        if status < 400 or status > 599:
+            status = 500
+        self._send_json_error(status, "http_error", "Richiesta non valida.")
+
+    def _method_not_allowed(self) -> None:
+        try:
+            self._send_json_error(
+                405,
+                "method_not_allowed",
+                "Metodo non consentito.",
+                headers=(("Allow", "GET, HEAD"),),
+            )
+        except OSError:
+            return
+
+    def _handle_request(self) -> None:
+        try:
+            self._dispatch()
+        except _ApiError as error:
+            self._send_json_error(
+                error.status, error.code, error.message, headers=error.headers
+            )
+        except Exception:
+            self._send_json_error(500, "internal_error", "Errore interno.")
+
+    def _dispatch(self) -> None:
+        raw_request = getattr(self, "raw_requestline", b"") or b""
+        raw_parts = raw_request.split()
+        if len(raw_parts) >= 2:
+            raw_target = raw_parts[1]
+            if not raw_target.startswith(b"/") or raw_target.startswith(b"//"):
+                raise _ApiError(404, "not_found", "Risorsa non disponibile.")
+        if not self.path.startswith("/") or self.path.startswith("//"):
+            raise _ApiError(404, "not_found", "Risorsa non disponibile.")
+        try:
+            split = urlsplit(self.path)
+        except ValueError as error:
+            raise _ApiError(404, "not_found", "Risorsa non disponibile.") from error
+        raw_path = split.path
+        if (
+            not raw_path.startswith("/")
+            or split.fragment
+            or "\\" in raw_path
+            or "%" in raw_path
+            or "#" in raw_path
+            or any(ord(char) < 0x20 or ord(char) == 0x7F for char in raw_path)
+        ):
+            raise _ApiError(404, "not_found", "Risorsa non disponibile.")
+        static_relative = STATIC_ROUTES.get(raw_path)
+        if static_relative is not None:
+            self._serve_asset(
+                self.server.static_root,
+                static_relative,
+                MAX_STATIC_BYTES,
+            )
+            return
+        data_relative = DATA_ROUTES.get(raw_path)
+        if data_relative is not None:
+            self._serve_asset(
+                self.server.data_root,
+                data_relative,
+                MAX_DATA_BYTES,
+            )
+            return
+        raise _ApiError(404, "not_found", "Risorsa non disponibile.")
+
+    def _send_bytes(
+        self,
+        status: int,
+        body: bytes,
+        content_type: str,
+        *,
+        headers: tuple[tuple[str, str], ...] = (),
+    ) -> None:
+        try:
+            if getattr(self, "request_version", None) in (
+                None, "", "HTTP/0.9",
+            ):
+                self.request_version = self.protocol_version
+            self.send_response(status)
+            self.send_header("Content-Type", content_type)
+            self.send_header("Content-Length", str(len(body)))
+            for name, value in SECURITY_HEADERS:
+                self.send_header(name, value)
+            for name, value in headers:
+                self.send_header(name, value)
+            self.end_headers()
+            if getattr(self, "command", None) != "HEAD":
+                self.wfile.write(body)
+        except OSError:
+            return
+
+    def _send_json_error(
+        self,
+        status: int,
+        code: str,
+        message: str,
+        *,
+        headers: tuple[tuple[str, str], ...] = (),
+    ) -> None:
+        body = _json_bytes({
+            "schema_version": SCHEMA_VERSION,
+            "error": {"code": code, "message": message},
+        })
+        self._send_bytes(
+            status, body, "application/json; charset=utf-8", headers=headers
+        )
+
+    def _serve_asset(
+        self, root: Path, relative: str, max_bytes: int
+    ) -> None:
+        content = _read_asset(root, relative, max_bytes)
+        if content is None:
+            raise _ApiError(404, "not_found", "Risorsa non disponibile.")
+        content_type = CONTENT_TYPES[Path(relative).suffix]
+        self._send_bytes(200, content, content_type)
+
+
+class _CitizenHTTPServer(ThreadingHTTPServer):
+    daemon_threads = True
+    allow_reuse_address = True
+
+
+def create_server(
+    data_root: str | Path,
+    host: str = "127.0.0.1",
+    port: int = 0,
+    *,
+    static_root: str | Path | None = None,
+) -> ThreadingHTTPServer:
+    """Create a deterministic read-only server bound to ``host:port``."""
+    resolved_data = _resolve_data_root(data_root)
+    resolved_static = _resolve_static_root(static_root)
+    server = _CitizenHTTPServer((host, port), _CitizenHandler)
+    server.data_root = resolved_data
+    server.static_root = resolved_static
+    server.visibility = INTERNAL_VISIBILITY
+    server.publication_state = PUBLICATION_STATE
+    return server
+
+
+def main(argv: list[str] | None = None) -> int:
+    parser = argparse.ArgumentParser(
+        description=(
+            "Serve the internal read-only citizen prototype API and static "
+            "shell."
+        )
+    )
+    parser.add_argument("--data", required=True, type=Path)
+    parser.add_argument("--host", default="127.0.0.1")
+    parser.add_argument("--port", type=int, default=8870)
+    parser.add_argument("--static-root", type=Path)
+    args = parser.parse_args(argv)
+
+    try:
+        server = create_server(
+            args.data,
+            args.host,
+            args.port,
+            static_root=args.static_root,
+        )
+    except (OSError, ValueError) as error:
+        print(f"edh.citizen_api: {error}", file=sys.stderr)
+        return 2
+
+    host, port = server.server_address[:2]
+    try:
+        sys.stdout.write(
+            json.dumps(
+                {
+                    "host": host,
+                    "port": port,
+                    "visibility": INTERNAL_VISIBILITY,
+                    "publication_state": PUBLICATION_STATE,
+                },
+                ensure_ascii=False,
+                sort_keys=True,
+                separators=(",", ":"),
+            )
+            + "\n"
+        )
+        sys.stdout.flush()
+        server.serve_forever()
+    except KeyboardInterrupt:
+        pass
+    finally:
+        server.server_close()
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

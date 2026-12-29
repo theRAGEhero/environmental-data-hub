@@ -1,0 +1,440 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="referrer" content="no-referrer">
+  <meta name="description" content="Terra Italia: mappa interattiva per scoprire i dati ambientali dell'Italia, comune per comune.">
+  <meta name="theme-color" content="#d7e7e8">
+  <title>Terra Italia — Mappa ambientale dell'Italia</title>
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="vendor/maplibre-gl.css">
+  <link rel="stylesheet" href="citizen.css">
+</head>
+<body>
+  <a class="skip-link" id="skip-link" href="#explorer-panel">Salta ai controlli della mappa</a>
+
+  <div id="app" class="app">
+    <div id="map" class="map" role="region" aria-label="Mappa interattiva dell'Italia: comuni, consumo di suolo, rifiuti e stazioni di monitoraggio"></div>
+    <div class="map-atmosphere" aria-hidden="true"></div>
+    <div id="map-tooltip" class="map-tooltip" aria-hidden="true" hidden></div>
+
+    <div id="loading-overlay" class="loading-overlay" role="status" aria-live="polite">
+      <div class="loading-card">
+        <span class="brand-mark brand-mark--large" aria-hidden="true">
+          <svg viewBox="0 0 40 40" focusable="false">
+            <circle cx="20" cy="20" r="19" fill="#164c3d"/>
+            <circle cx="26.5" cy="13.5" r="5" fill="#f2a36f"/>
+            <path d="M7 27c5-8 10-8 15-4s8 4 11-1" fill="none" stroke="#fbf6ea" stroke-width="2.4" stroke-linecap="round"/>
+            <path d="M8.5 33c5-6 10-5 14-2s8 3 11 0" fill="none" stroke="#fbf6ea" stroke-width="2" stroke-linecap="round" opacity=".65"/>
+          </svg>
+        </span>
+        <p class="loading-title">Terra Italia</p>
+        <p class="loading-text" id="loading-text">Caricamento dei dati ambientali…</p>
+        <div class="loading-bar" aria-hidden="true"><span></span></div>
+      </div>
+    </div>
+
+    <div id="error-overlay" class="error-overlay" role="alert" hidden>
+      <div class="error-card">
+        <span class="error-icon" aria-hidden="true">
+          <svg class="icon icon--large" viewBox="0 0 24 24" focusable="false"><path d="M12 4 3 20h18L12 4Z"/><path d="M12 10v4"/><path d="M12 17h.01"/></svg>
+        </span>
+        <h1>Non riusciamo a caricare i dati</h1>
+        <p id="error-message">Il servizio dati locale non risponde. Controlla che sia attivo e riprova.</p>
+        <button id="retry-button" class="btn btn-primary" type="button">
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 12a8 8 0 1 0 2.4-5.7"/><path d="M4 5v4h4"/></svg>
+          <span>Riprova</span>
+        </button>
+      </div>
+    </div>
+
+    <header class="topbar" id="topbar">
+      <div class="topbar-left">
+        <button type="button" class="brand" id="brand-home" aria-label="Terra Italia — torna alla vista nazionale">
+          <span class="brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 40 40" focusable="false">
+              <circle cx="20" cy="20" r="19" fill="#164c3d"/>
+              <circle cx="26.5" cy="13.5" r="5" fill="#f2a36f"/>
+              <path d="M7 27c5-8 10-8 15-4s8 4 11-1" fill="none" stroke="#fbf6ea" stroke-width="2.4" stroke-linecap="round"/>
+              <path d="M8.5 33c5-6 10-5 14-2s8 3 11 0" fill="none" stroke="#fbf6ea" stroke-width="2" stroke-linecap="round" opacity=".65"/>
+            </svg>
+          </span>
+          <span class="brand-word"><span class="brand-word-main">Terra</span><span class="brand-word-accent">Italia</span></span>
+        </button>
+
+        <div class="search-wrap" id="search-wrap">
+          <button id="search-toggle" class="icon-btn search-toggle" type="button" aria-label="Apri ricerca" aria-expanded="false" aria-controls="search-panel">
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></svg>
+          </button>
+          <div class="search-panel" id="search-panel">
+            <svg class="icon search-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></svg>
+            <input id="search-input" class="search-input" type="search" placeholder="Cerca un comune o una sostanza..." aria-label="Cerca un comune o una sostanza" autocomplete="off" spellcheck="false" role="combobox" aria-expanded="false" aria-controls="search-results" aria-autocomplete="list">
+            <button id="search-close" class="icon-btn search-close" type="button" aria-label="Chiudi ricerca">
+              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 6l12 12M18 6 6 18"/></svg>
+            </button>
+          </div>
+          <div id="search-results" class="search-results" role="listbox" aria-label="Risultati della ricerca" hidden></div>
+        </div>
+      </div>
+
+      <div class="topbar-actions">
+        <button id="open-info" class="action-btn" type="button" aria-haspopup="dialog" aria-controls="info-modal">
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M12 11v5"/><path d="M12 8h.01"/></svg>
+          <span class="action-label">Dati e metodo</span>
+        </button>
+        <button id="open-share" class="action-btn action-btn--share" type="button" aria-haspopup="dialog" aria-controls="share-modal" aria-label="Condividi la vista">
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="6" cy="12" r="2.4"/><circle cx="17.5" cy="6" r="2.4"/><circle cx="17.5" cy="18" r="2.4"/><path d="m8.2 10.8 7.1-3.7M8.2 13.2l7.1 3.7"/></svg>
+          <span class="action-label">Condividi</span>
+        </button>
+      </div>
+    </header>
+
+    <nav class="category-strip" id="category-strip" aria-label="Categorie ambientali">
+      <div class="category-strip-inner" role="group" aria-label="Scegli una categoria">
+        <button type="button" class="cat-pill is-active" data-category="suolo" aria-pressed="true">Suolo</button>
+        <button type="button" class="cat-pill" data-category="aria" aria-pressed="false">Aria</button>
+        <button type="button" class="cat-pill" data-category="acqua" aria-pressed="false">Acqua</button>
+        <button type="button" class="cat-pill" data-category="cibo" aria-pressed="false">Cibo</button>
+        <button type="button" class="cat-pill" data-category="industrie" aria-pressed="false">Industrie</button>
+      </div>
+    </nav>
+
+    <aside id="explorer-panel" class="explorer-panel" aria-label="Esplora i temi ambientali" tabindex="-1">
+      <div class="sheet-grab sheet-grab--panel" id="panel-grab" aria-hidden="true"><span></span></div>
+      <div class="panel-top">
+        <div class="category-tabs" id="category-tabs" role="group" aria-label="Categorie ambientali">
+          <button type="button" class="cat-pill is-active" data-category="suolo" aria-pressed="true">Suolo</button>
+          <button type="button" class="cat-pill" data-category="aria" aria-pressed="false">Aria</button>
+          <button type="button" class="cat-pill" data-category="acqua" aria-pressed="false">Acqua</button>
+          <button type="button" class="cat-pill" data-category="cibo" aria-pressed="false">Cibo</button>
+          <button type="button" class="cat-pill" data-category="industrie" aria-pressed="false">Industrie</button>
+        </div>
+        <button id="panel-close" class="panel-close icon-btn" type="button" aria-label="Chiudi pannello">
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 6l12 12M18 6 6 18"/></svg>
+        </button>
+      </div>
+
+      <div class="panel-views">
+        <section id="layers-view" class="panel-view" aria-labelledby="layers-title">
+          <p class="eyebrow">Livelli</p>
+          <h2 id="layers-title" class="panel-title">Suolo</h2>
+          <p id="layers-subtitle" class="panel-sub">Scegli un livello per cambiare i colori della mappa.</p>
+          <div id="layer-options" class="layer-options" role="group" aria-label="Livelli disponibili"></div>
+          <div id="substance-block" class="substance-block" hidden>
+            <p class="section-label" id="substance-label">Sostanza</p>
+            <div id="substance-chips" class="chip-row" role="group" aria-labelledby="substance-label"></div>
+          </div>
+          <div id="layer-callout" class="panel-callout" hidden>
+            <p id="layer-description" class="panel-description"></p>
+            <p id="layer-disclaimer" class="panel-disclaimer" hidden></p>
+          </div>
+        </section>
+
+        <section id="terms-view" class="panel-view terms-view" aria-labelledby="terms-title" hidden>
+          <div class="terms-head">
+            <p class="eyebrow" id="terms-eyebrow">Indice termini</p>
+            <h2 id="terms-title" class="panel-title">Indice Acqua</h2>
+            <p id="terms-subtitle" class="panel-sub">Termini e parametri così come riportati dalle fonti selezionate.</p>
+            <div class="terms-banner" role="note">
+              <strong>Nessun dato geografico verificato in questa versione</strong>
+              <p>Questo indice elenca termini presenti nei documenti delle fonti: non indica presenza nell'acqua o nel cibo, misura o superamento.</p>
+            </div>
+            <details class="missing-details" id="terms-missing-details">
+              <summary>Requisiti mancanti per la mappa</summary>
+              <ul id="terms-missing-list"></ul>
+            </details>
+          </div>
+          <div class="terms-controls">
+            <div class="terms-search">
+              <svg class="icon terms-search-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></svg>
+              <label class="visually-hidden" for="terms-search">Cerca nell'indice termini</label>
+              <input id="terms-search" type="search" placeholder="Cerca un termine, un codice o una matrice..." autocomplete="off" spellcheck="false">
+              <button id="terms-search-clear" type="button" class="terms-clear" aria-label="Cancella ricerca" hidden>
+                <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 6l12 12M18 6 6 18"/></svg>
+              </button>
+            </div>
+            <p class="chips-label" id="terms-chips-label">Filtra per sostanza <span>ricerca lessicale</span></p>
+            <div class="chip-row" id="terms-chips" role="group" aria-labelledby="terms-chips-label"></div>
+            <div id="terms-chips-hint" class="chips-hint" hidden></div>
+            <p class="chips-label chips-label--air" id="terms-air-label">Aria <span>apri sulla mappa</span></p>
+            <div class="chip-row chip-row--air" id="terms-air-chips" role="group" aria-labelledby="terms-air-label"></div>
+            <p class="terms-fineprint">I filtri per sostanza sono ricerche lessicali sui termini della fonte. La sintassi CAS verifica solo il formato, non l'esistenza nel registro.</p>
+          </div>
+          <div class="terms-results-head">
+            <p id="terms-count" role="status" aria-live="polite">Caricamento termini…</p>
+            <button id="terms-reset" type="button" class="text-btn" hidden>Azzera filtri</button>
+          </div>
+          <div class="terms-results" id="terms-results" tabindex="-1"></div>
+          <div class="terms-more-wrap">
+            <button id="terms-more" class="btn btn-ghost btn-small" type="button" hidden>Mostra altri termini</button>
+          </div>
+        </section>
+
+        <section id="unavailable-view" class="panel-view" aria-labelledby="unavailable-title" hidden>
+          <p class="eyebrow" id="unavailable-eyebrow">Industrie</p>
+          <h2 id="unavailable-title" class="panel-title">Dati non disponibili</h2>
+          <p id="unavailable-sub" class="panel-sub">Per questo tema non è ancora disponibile un livello dati verificato. La mappa resta sul livello precedente e non mostriamo valori inventati.</p>
+          <div class="missing-box">
+            <h3>Requisiti mancanti</h3>
+            <ul id="unavailable-requirements"></ul>
+          </div>
+          <div id="unavailable-extra" class="panel-callout"></div>
+          <button id="unavailable-info-btn" class="btn btn-ghost btn-small" type="button">
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M12 11v5"/><path d="M12 8h.01"/></svg>
+            <span>Apri Dati e metodo</span>
+          </button>
+        </section>
+      </div>
+    </aside>
+
+    <section id="legend-card" class="legend-card" aria-label="Legenda del livello attivo">
+      <div class="legend-head">
+        <div class="legend-titles">
+          <p class="legend-eyebrow"><span id="legend-category">Suolo</span><span class="legend-sep" aria-hidden="true">·</span><span id="legend-period">2025</span></p>
+          <h2 id="legend-title" class="legend-title">Consumo di suolo 2025</h2>
+        </div>
+        <button id="legend-toggle" class="legend-toggle icon-btn" type="button" aria-expanded="true" aria-controls="legend-body" aria-label="Comprimi legenda">
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m6 15 6-6 6 6"/></svg>
+        </button>
+      </div>
+      <div id="legend-body" class="legend-body">
+        <p id="legend-note" class="legend-note" hidden></p>
+        <div id="legend-items" class="legend-items" role="list"></div>
+        <div class="legend-foot">
+          <p class="legend-source"><span>Fonte</span> <strong id="legend-source">ISPRA/SNPA</strong></p>
+          <button id="legend-caveat" class="caveat-chip" type="button" aria-haspopup="dialog" aria-controls="info-modal" title="Apri Dati e metodo">
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 4 3 20h18L12 4Z"/><path d="M12 10v4"/><path d="M12 17h.01"/></svg>
+            <span id="legend-caveat-text">Note e limiti</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <button id="layers-fab" class="layers-fab" type="button" aria-expanded="false" aria-controls="explorer-panel">
+      <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m12 3 9 5-9 5-9-5 9-5Z"/><path d="m3 12 9 5 9-5"/><path d="m3 16 9 5 9-5"/></svg>
+      <span id="layers-fab-label">Livelli</span>
+    </button>
+
+    <aside id="detail-panel" class="detail-panel" role="dialog" aria-modal="false" aria-labelledby="detail-title" aria-hidden="true" inert>
+      <div class="sheet-grab sheet-grab--detail" id="detail-grab" aria-hidden="true"><span></span></div>
+      <div class="detail-head">
+        <div class="detail-head-text">
+          <p id="detail-eyebrow" class="eyebrow">Comune</p>
+          <h2 id="detail-title" class="detail-title" tabindex="-1">Dettaglio</h2>
+          <p id="detail-sub" class="detail-sub"></p>
+        </div>
+        <button id="detail-close" class="icon-btn detail-close" type="button" aria-label="Chiudi dettaglio">
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 6l12 12M18 6 6 18"/></svg>
+        </button>
+      </div>
+      <div id="detail-body" class="detail-body"></div>
+    </aside>
+
+    <div id="modal-backdrop" class="modal-backdrop" hidden></div>
+
+    <section id="info-modal" class="modal" role="dialog" aria-modal="true" aria-labelledby="info-title" hidden>
+      <div class="modal-card modal-card--info">
+        <header class="modal-head">
+          <div>
+            <p class="eyebrow">Terra Italia</p>
+            <h2 id="info-title">Dati e metodo</h2>
+          </div>
+          <button class="icon-btn modal-close" type="button" data-modal-close aria-label="Chiudi Dati e metodo">
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 6l12 12M18 6 6 18"/></svg>
+          </button>
+        </header>
+        <div class="modal-body">
+          <div class="status-banner" role="note">
+            <strong id="info-status-title">Anteprima interna — dati non pubblicati</strong>
+            <p id="info-status-text">Prototipo interno: i dati non sono ancora pubblicati ufficialmente.</p>
+          </div>
+          <p class="modal-lede">Terra Italia avvicina i dati ambientali italiani senza trasformarli in giudizi: la mappa mostra ciò che le fonti dichiarano, con periodo, limite e provenienza.</p>
+          <div class="stat-grid" id="info-counts" aria-label="Conteggi di questa vista"></div>
+
+          <details class="acc" open>
+            <summary>Fonti e periodi</summary>
+            <div class="acc-body">
+              <ul class="clean-list">
+                <li><strong>Confini comunali</strong> — ISTAT, confini amministrativi generalizzati, vintage 2026-01-01 (<span id="info-boundary-note">conteggi nella sezione soprastante</span>).</li>
+                <li><strong>Consumo di suolo</strong> — ISPRA/SNPA, dati principali 2025, valori comunali dichiarati.</li>
+                <li><strong>Rifiuti urbani</strong> — ISPRA, Catasto rifiuti, anno 2024, valori comunali diretti o rinvio ad aggregazione.</li>
+                <li><strong>Stazioni di monitoraggio</strong> — GRINS AQCLIM, registro stazioni e variabili AQ, periodo 2013-2023.</li>
+                <li><strong>Indice termini delle fonti</strong> — termini e parametri così come riportati dalle fonti selezionate; nessuna identità chimica approvata.</li>
+              </ul>
+              <div id="info-sources-dynamic"></div>
+            </div>
+          </details>
+
+          <details class="acc" open>
+            <summary>Come leggere i livelli di evidenza</summary>
+            <div class="acc-body">
+              <ol class="levels">
+                <li><strong>Termine in catalogo o indice</strong><span>La parola compare nei documenti o nei metadati della fonte: non dice nulla sulla presenza in un luogo.</span></li>
+                <li><strong>Colonna o variabile in programma o artefatto</strong><span>Il campo esiste nel programma o nel file di dati, ma può essere vuoto o non numerico.</span></li>
+                <li><strong>Valore numerico documentato nel file</strong><span>Il file contiene un numero per quel campo, con unità e qualità dichiarate dalla fonte.</span></li>
+                <li><strong>Rilevazione quantificata</strong><span>Una misura osservata con metodo, unità e incertezza documentati.</span></li>
+                <li><strong>Superamento di soglia</strong><span>Confronto con un limite normativo o sanitario: non valutato in questa versione.</span></li>
+              </ol>
+              <p class="acc-note">Un livello superiore richiede evidenza esplicita. Presenza in un indice non significa presenza locale; un valore numerico non è una concentrazione; nessun punteggio composito e nessuna stima di rischio sanitario vengono calcolati.</p>
+            </div>
+          </details>
+
+          <details class="acc">
+            <summary>Limiti e cautele</summary>
+            <div class="acc-body">
+              <ul class="clean-list">
+                <li><strong>Geometrie:</strong> <span id="info-geometry-note">i comuni con geometria non valida sono omessi e riportati nei conteggi.</span></li>
+                <li><strong>Consumo di suolo:</strong> valore comunale dichiarato da ISPRA/SNPA per il 2025; non ricalcolato e non confrontato tra anni.</li>
+                <li><strong>Rifiuti urbani:</strong> i rinvii ad aggregazione non vengono attribuiti al singolo comune; l'assenza di un record diretto è distinta dallo zero.</li>
+                <li><strong>Stazioni:</strong> i punti sono stazioni del registro GRINS e non rappresentano la copertura del monitoraggio; l'accuratezza delle coordinate non è documentata.</li>
+                <li><strong>Variabili AQ:</strong> i colori mostrano celle giornaliere con valore numerico, non concentrazioni né superamenti; i valori ammissibili non sono pubblicati e i dati AQ elaborati possono includere imputazioni; le unità non sono validate.</li>
+                <li><strong>Indice termini:</strong> nessun dato geografico verificato; un termine nell'indice non indica presenza, misura o superamento.</li>
+                <li><strong>Nessuna richiesta esterna:</strong> mappa, font e dati sono caricati solo dallo stesso servizio locale; nessun analytics.</li>
+              </ul>
+              <div id="info-limitations-dynamic"></div>
+            </div>
+          </details>
+
+          <details class="acc">
+            <summary>Dati mancanti e requisiti aperti</summary>
+            <div class="acc-body" id="info-missing"></div>
+          </details>
+
+          <details class="acc">
+            <summary>Atlante e piattaforma tecnica</summary>
+            <div class="acc-body">
+              <div id="info-atlas"></div>
+              <p class="acc-note">Per schede tecniche, provenienza estesa e contratti dei dati puoi aprire la piattaforma tecnica locale. Il link si apre solo su tua azione.</p>
+              <p><a class="btn btn-ghost btn-small" href="http://127.0.0.1:8868/platform/index.html" target="_blank" rel="noopener noreferrer">
+                <span>Apri la piattaforma tecnica interna</span>
+                <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M14 5h5v5"/><path d="M19 5 10 14"/><path d="M19 14v4a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2h4"/></svg>
+              </a></p>
+            </div>
+          </details>
+
+          <p class="fineprint">Nessun punteggio composito, nessuna stima di rischio sanitario, nessuna richiesta a servizi esterni.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="share-modal" class="modal" role="dialog" aria-modal="true" aria-labelledby="share-title" hidden>
+      <div class="modal-card modal-card--share">
+        <header class="modal-head">
+          <div>
+            <p class="eyebrow">Condividi</p>
+            <h2 id="share-title">Condividi la vista</h2>
+          </div>
+          <button class="icon-btn modal-close" type="button" data-modal-close aria-label="Chiudi Condividi la vista">
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 6l12 12M18 6 6 18"/></svg>
+          </button>
+        </header>
+        <div class="modal-body">
+          <div class="share-card" id="share-card">
+            <div class="share-card-media" id="share-media">
+              <img id="share-image" alt="" hidden>
+              <div class="share-card-media-fallback" aria-hidden="true">
+                <span class="brand-mark brand-mark--share">
+                  <svg viewBox="0 0 40 40" focusable="false">
+                    <circle cx="20" cy="20" r="19" fill="#164c3d"/>
+                    <circle cx="26.5" cy="13.5" r="5" fill="#f2a36f"/>
+                    <path d="M7 27c5-8 10-8 15-4s8 4 11-1" fill="none" stroke="#fbf6ea" stroke-width="2.4" stroke-linecap="round"/>
+                    <path d="M8.5 33c5-6 10-5 14-2s8 3 11 0" fill="none" stroke="#fbf6ea" stroke-width="2" stroke-linecap="round" opacity=".65"/>
+                  </svg>
+                </span>
+              </div>
+            </div>
+            <div class="share-card-body">
+              <p class="share-brand">Terra Italia <span>· Anteprima interna</span></p>
+              <h3 id="share-card-title">Terra Italia</h3>
+              <p id="share-card-subtitle" class="share-sub"></p>
+              <p id="share-card-metric" class="share-metric" hidden></p>
+              <dl class="share-meta">
+                <div><dt>Livello</dt><dd id="share-card-layer">—</dd></div>
+                <div><dt>Periodo</dt><dd id="share-card-period">—</dd></div>
+                <div><dt>Fonte</dt><dd id="share-card-source">—</dd></div>
+              </dl>
+              <p class="share-caveat" id="share-card-caveat"></p>
+              <p class="share-disclaimer" id="share-card-disclaimer">Dati interni non pubblicati. Nessun punteggio composito né valutazione di rischio.</p>
+            </div>
+          </div>
+
+          <div class="share-link-row">
+            <label class="visually-hidden" for="share-url">Link a questa vista</label>
+            <input id="share-url" type="text" readonly aria-label="Link a questa vista">
+            <button id="share-copy" class="btn btn-primary" type="button">
+              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="9" y="9" width="11" height="11" rx="2.5"/><path d="M5 15V6.5A2.5 2.5 0 0 1 7.5 4H15"/></svg>
+              <span>Copia link</span>
+            </button>
+          </div>
+          <div class="share-actions-row">
+            <button id="share-native" class="btn btn-ghost btn-small" type="button" hidden>
+              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="6" cy="12" r="2.4"/><circle cx="17.5" cy="6" r="2.4"/><circle cx="17.5" cy="18" r="2.4"/><path d="m8.2 10.8 7.1-3.7M8.2 13.2l7.1 3.7"/></svg>
+              <span>Condividi…</span>
+            </button>
+          </div>
+          <p class="fineprint">Il link contiene solo la vista corrente (livello, luogo, zoom). Nessun dato viene inviato a servizi esterni.</p>
+        </div>
+      </div>
+    </section>
+
+    <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+  </div>
+
+  <noscript>
+    <div class="noscript-card">
+      <h1>Terra Italia richiede JavaScript</h1>
+      <p>Questa esperienza carica una mappa interattiva e dati locali dallo stesso servizio. Attiva JavaScript per visualizzarli. Nessuna richiesta viene inviata a servizi esterni.</p>
+    </div>
+  </noscript>
+
+  <template id="icon-map">
+    <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m9 4 6 2 6-2v14l-6 2-6-2-6 2V6l6-2Z"/><path d="M9 4v14M15 6v14"/></svg>
+  </template>
+  <template id="icon-trash">
+    <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 7h14"/><path d="M9 7V5h6v2"/><path d="M7 7l1 12h8l1-12"/><path d="M10 11v5M14 11v5"/></svg>
+  </template>
+  <template id="icon-pin">
+    <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 21s7-6.1 7-11a7 7 0 1 0-14 0c0 4.9 7 11 7 11Z"/><circle cx="12" cy="10" r="2.4"/></svg>
+  </template>
+  <template id="icon-bars">
+    <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 20V10M12 20V4M19 20v-7"/></svg>
+  </template>
+  <template id="icon-arrow">
+    <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+  </template>
+  <template id="icon-arrowUpRight">
+    <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7 17 17 7"/><path d="M9 7h8v8"/></svg>
+  </template>
+  <template id="icon-copy">
+    <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="9" y="9" width="11" height="11" rx="2.5"/><path d="M5 15V6.5A2.5 2.5 0 0 1 7.5 4H15"/></svg>
+  </template>
+  <template id="icon-check">
+    <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m5 12.5 4.5 4.5L19 7"/></svg>
+  </template>
+  <template id="icon-close">
+    <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 6l12 12M18 6 6 18"/></svg>
+  </template>
+  <template id="icon-info">
+    <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M12 11v5"/><path d="M12 8h.01"/></svg>
+  </template>
+  <template id="icon-external">
+    <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M14 5h5v5"/><path d="M19 5 10 14"/><path d="M19 14v4a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2h4"/></svg>
+  </template>
+  <template id="icon-warning">
+    <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 4 3 20h18L12 4Z"/><path d="M12 10v4"/><path d="M12 17h.01"/></svg>
+  </template>
+  <template id="icon-reset">
+    <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 12a8 8 0 1 0 2.4-5.7"/><path d="M4 5v4h4"/></svg>
+  </template>
+  <template id="icon-layers">
+    <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m12 3 9 5-9 5-9-5 9-5Z"/><path d="m3 12 9 5 9-5"/><path d="m3 16 9 5 9-5"/></svg>
+  </template>
+  <template id="icon-search">
+    <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></svg>
+  </template>
+
+  <script src="vendor/maplibre-gl.js" defer></script>
+  <script src="citizen.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,223 @@
+{
+  "schema_version": 1,
+  "date": "2026-12-29",
+  "branch": "citizen/immersive-experience",
+  "worktree": "Inquinamento-citizen",
+  "milestone": "Citizen-facing immersive environmental discovery prototype (Terra Italia)",
+  "visibility": "internal_only",
+  "publication_state": "withheld",
+  "public_release": "not_authorized",
+  "existing_platform_preserved": true,
+  "main_merge_or_external_push": false,
+  "implemented": {
+    "data_build": "src/edh/citizen_build.py",
+    "read_only_server": "src/edh/citizen_api.py",
+    "frontend": [
+      "web/citizen/index.html",
+      "web/citizen/citizen.css",
+      "web/citizen/citizen.js",
+      "web/citizen/favicon.svg"
+    ],
+    "local_vendors": [
+      "web/citizen/vendor/maplibre-gl.js (MapLibre GL JS 4.7.1, BSD-3-Clause)",
+      "web/citizen/vendor/maplibre-gl.css",
+      "web/citizen/fonts/manrope-latin-wght-normal.woff2 (OFL 1.1)",
+      "web/citizen/fonts/newsreader-latin-wght-normal.woff2 (OFL 1.1)"
+    ],
+    "docs": [
+      "docs/citizen/README.md"
+    ],
+    "tests": [
+      "tests/test_citizen_api.py",
+      "tests/test_citizen_build.py",
+      "tests/test_citizen_frontend.py"
+    ],
+    "layers": {
+      "suolo-consumo": {
+        "kind": "municipality_choropleth",
+        "property": "land_pct",
+        "source": "ISPRA/SNPA — Dati principali consumo di suolo 2026 (valori 2025)",
+        "geometry": "ISTAT Limiti amministrativi 2026-01-01, EPSG:32632 -> WGS84, simplify 0.002 deg preserve topology",
+        "mapped_municipalities": 7892,
+        "invalid_geometries_omitted": 4,
+        "caveat": "lexical code join candidate not approved; vintages separate (boundaries 2026-01-01, land 2025); visual classes not thresholds"
+      },
+      "suolo-rifiuti": {
+        "kind": "municipality_choropleth",
+        "property": "waste_total",
+        "source": "ISPRA — Catasto rifiuti urbani comunale 2024",
+        "direct_records_total": 7762,
+        "direct_records_matched_to_2026_boundaries": 7384,
+        "direct_records_unmatched": 378,
+        "referrals_withheld": 114,
+        "aggregates_not_attributed": 20,
+        "caveat": "absolute tonnes not per-capita; lexical suffix candidate join; referrals/aggregates never attributed"
+      },
+      "aria-stazioni": {
+        "kind": "station_points",
+        "source": "GRINS AQCLIM — Zenodo 17605148",
+        "stations": 744,
+        "period": "2013-2023",
+        "caveat": "registry points colored by raw station type; not monitoring coverage, not pollution; coordinate accuracy/epoch undocumented"
+      },
+      "aria-variabili": {
+        "kind": "station_variables",
+        "source": "GRINS AQCLIM — Zenodo 17605148",
+        "stations": 744,
+        "station_days": 4017,
+        "station_grid_rows": 2988648,
+        "aq_mean_variables": 8,
+        "support_columns": 57,
+        "climate_columns": 9,
+        "caveat": "daily cell counts of finite numeric parses (AQ_mean_*); not concentrations, not exceedances; processed AQ may include imputation; eligible_values withheld; zero finite cells distinct from missing support row"
+      },
+      "acqua-indice": {
+        "kind": "terms_index",
+        "geographic": false,
+        "terms": 1441,
+        "sources": ["fvg_groundwater 1339", "arpav_river_pesticides 102"],
+        "caveat": "source lexical labels/CAS claims only; no geographic water-quality dataset; no identity/comparability"
+      },
+      "cibo-indice": {
+        "kind": "terms_index",
+        "geographic": false,
+        "terms": 904,
+        "sources": ["efsa_pesticides 904"],
+        "caveat": "source lexical labels only; no documented geographic attribution; EFSA SSD2 catalogue not acquired/release-matched; no exposure/risk estimate"
+      },
+      "industrie-info": {
+        "kind": "unavailable",
+        "geographic": false,
+        "caveat": "no verified industrial/emissions/contaminated-site dataset acquired; no proximity/risk inference"
+      }
+    },
+    "terms_total": 2352,
+    "terms_by_contract": {
+      "efsa_pesticides": 904,
+      "eea_air_quality": 7,
+      "fvg_groundwater": 1339,
+      "arpav_river_pesticides": 102
+    },
+    "atlas_datasets": 127
+  },
+  "checks": {
+    "python_suite_primary": {
+      "status": "passed",
+      "passed": 360,
+      "skipped": 11,
+      "failed": 0,
+      "command": "PYTHONDONTWRITEBYTECODE=1 PYTHONPATH=src ./.venv/bin/python -m pytest -q -p no:cacheprovider",
+      "evidence": "ws3-review/citizen/acceptance/pytest-primary.log"
+    },
+    "python_suite_with_geo": {
+      "status": "passed",
+      "passed": 371,
+      "skipped": 0,
+      "failed": 0,
+      "command": "PYTHONDONTWRITEBYTECODE=1 PYTHONPATH=src ../Inquinamento-ws2/.venv/bin/python -m pytest -q -p no:cacheprovider",
+      "evidence": "ws3-review/citizen/acceptance/pytest-geo.log"
+    },
+    "citizen_targeted_primary": {
+      "status": "passed",
+      "passed": 72,
+      "skipped": 1,
+      "failed": 0,
+      "command": ".venv/bin/python -m pytest -q tests/test_citizen_api.py tests/test_citizen_build.py tests/test_citizen_frontend.py"
+    },
+    "citizen_targeted_geo": {
+      "status": "passed",
+      "passed": 73,
+      "skipped": 0,
+      "failed": 0,
+      "command": "../Inquinamento-ws2/.venv/bin/python -m pytest -q tests/test_citizen_api.py tests/test_citizen_build.py tests/test_citizen_frontend.py"
+    },
+    "real_data_build": {
+      "status": "passed",
+      "output": "ws3-review/citizen/data",
+      "files": ["meta.json", "municipalities.geojson", "stations.geojson", "terms.json", "atlas.json"],
+      "municipalities_geojson_features": 7892,
+      "stations_geojson_features": 744,
+      "terms": 2352,
+      "deterministic": true,
+      "sealed_bundles_verified": true,
+      "archive_modified": false
+    },
+    "browser_cdp": {
+      "status": "passed",
+      "method": "Chromium headless via CDP with MapLibre WebGL (SwiftShader)",
+      "screenshots_and_diagnostics": "/home/aygun/Documents/Environmental-Data-Hub/ws3-review/citizen/screenshots/",
+      "external_requests_all_runs": 0,
+      "console_errors_all_runs": 0,
+      "runtime_exceptions_all_runs": 0,
+      "verified_interactions": [
+        "Initial desktop 1440x900: MapLibre canvas rendered Italy choropleth immediately; no search required.",
+        "Initial mobile 390x844: full-viewport map, compact category pills, collapsed legend, no horizontal overflow.",
+        "Desktop and mobile municipality search (Agliè, Roma) selects feature, zooms, opens detail panel and updates hash.",
+        "Deep-linked municipality and station profiles open with source/period/caveat and dynamic counts.",
+        "Category -> layer -> substance flow: Aria -> Disponibilità variabili GRINS -> PM10 updates hash and paint.",
+        "Acqua terms index PFAS chip filters to 47 source terms; Cibo terms index exposes only domain-relevant chips and pointer to Acqua.",
+        "Aria PM2.5 variable layer shows 0-class distinct from missing support row and legend includes 0 class.",
+        "Share modal includes map snapshot, selected feature metric, accurate level/period/source/caveat, copy-link.",
+        "Dati e metodo modal shows internal-only/withheld banner, dynamic counts, evidence levels, limitations, missing requirements, atlas link.",
+        "Terms query/chip included in URL hash state.",
+        "No external network requests; all assets served from 127.0.0.1:8870."
+      ],
+      "screenshots": [
+        "desktop-final.png",
+        "mobile-final.png",
+        "desktop-detail.png",
+        "mobile-detail.png",
+        "desktop-search.png",
+        "mobile-search.png",
+        "desktop-info2.png",
+        "desktop-share2.png",
+        "desktop-acqua-pfas2.png",
+        "desktop-cibo2.png",
+        "desktop-station2.png",
+        "desktop-pm25-final.png",
+        "desktop-aria-flow.png"
+      ]
+    }
+  },
+  "independent_review": {
+    "reviewer_model": "ollama-cloud/mimo-v2.6-pro",
+    "scope": "citizen build projection, read-only API, frontend data-integrity/wording/security, tests",
+    "findings_total": 7,
+    "confirmed_defects": 4,
+    "concerns": 3,
+    "security_or_api_findings": 0,
+    "corrections": [
+      "F1 corrected: missing labels now name the missing datum (land value vs direct waste record value); waste legend adds direct-missing-value swatch; tooltip/detail/share use correct labels.",
+      "F2 corrected: station variable map paint/legend/tooltip/fallback/share distinguish 0 finite cells from absent support row (0 class shown and painted).",
+      "F3 corrected: static HTML/JS hardcoded municipality counts removed; info modal/detail render from meta.counts; station columns/days in meta derived from counts.",
+      "F4 corrected: Italian wording now states l'assenza di un record diretto è distinta dallo zero."
+    ],
+    "remaining_concerns": [
+      "C1: class labels use inclusive numeric ranges at endpoints; value exactly at a boundary goes to lower class consistently in map and fallback (display convention, not a scientific threshold).",
+      "C2: terms query/chip added to hash; no hashchange live listener (shared links restore on load).",
+      "C3: archive-directory exclusion is name-based defense-in-depth; the server still only reads explicit --data/--static-root allowlists."
+    ]
+  },
+  "scientific_and_publication_limits": {
+    "composite_score": false,
+    "health_risk_estimate": false,
+    "threshold_exceedance_assessed": false,
+    "external_network_requests": false,
+    "sealed_bundles_modified": false,
+    "acquisition_archive_modified": false,
+    "methodology_decisions_changed": false,
+    "methodology_queue_records": 22,
+    "methodology_pending": 22,
+    "approved_by_agents": 0
+  },
+  "limitations": [
+    "Internal prototype only; publication withheld and no release authorised.",
+    "Land and waste municipal layers rely on unapproved lexical candidate joins and separate vintages; explicit caveats shown.",
+    "Waste layer covers 7,384 of 7,762 direct records; 378 unmatched direct records are not shown; referrals/aggregates are not attributed.",
+    "4 invalid municipal geometries are omitted and listed in counts.",
+    "GRINS points and variable support are not monitoring coverage, concentrations or exceedances; eligible values withheld.",
+    "Acqua, Cibo, PFAS, Industrie and contaminated sites lack verified geographic data; terms index is non-geographic and source-lexical only.",
+    "Visual design acceptance remains with the project owner.",
+    "Screenshots and runtime data live outside Git under ws3-review/citizen/ and are not published."
+  ]
+}
