@@ -14,6 +14,8 @@ Resume from [implementation status and handoff](implementation-status.md) on `in
 - [Verification receipt](verification.json): executed checks and limits.
 - [Municipality Explorer receipt](municipality-explorer-receipt.json): internal
   query/API/browser acceptance, review corrections and acquisition leads.
+- [Station Explorer receipt](station-explorer-receipt.json): GRINS sealed build,
+  availability/registry acceptance, review corrections and documentation limits.
 - [First implementation contracts](implementation-contract.md) and
   [pinned atlas input index](atlas-inputs.json): approved implementation
   boundary and exact metadata inputs, with source blobs kept on the WS2 ref.

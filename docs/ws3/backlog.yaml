@@ -6,6 +6,7 @@ execution_evidence: implementation-status.md
 execution_receipt: implementation-receipt.json
 internal_milestone_receipt: internal-milestone-receipt.json
 municipality_explorer_receipt: municipality-explorer-receipt.json
+station_explorer_receipt: station-explorer-receipt.json
 agent_performance: agent-performance.json
 dependency_policy: All listed dependencies are required. Independent fixture work may run in parallel after REVIEW; public deployment additionally requires SIGNOFF.
 delivery_order:
@@ -153,6 +154,7 @@ packages:
       - Unit tests isolate an irregular land interval, preserved leading zeros, blocked vintage mismatch and no aggregate value on any referral.
   - id: STATIONS
     priority: P1
+    status: internal_build_query_api_and_browser_verified_release_pending
     owner: GRINS adapter developer and data steward
     delegation: builder
     depends_on: [CONTRACT, SEAL, GEOMETRY]
@@ -173,7 +175,7 @@ packages:
       - Exact and case/diacritic search return consistent stable pages and exclude all non-allowlisted fields and unapproved counts.
   - id: UI
     priority: P1
-    status: internal_atlas_and_municipality_verified_public_bundle_pending
+    status: internal_atlas_municipality_and_stations_verified_public_bundle_pending
     owner: frontend developer
     delegation: builder
     depends_on: [CONTRACT]

@@ -1,0 +1,57 @@
+{
+  "schema_version": 1,
+  "ws1_commit": "98d84eddb6f2394a3be406fc0df9aa1a85c7ad1e",
+  "ws2_commit": "f2c824fc23379c754d70a1116d46fa1ddbb1e283",
+  "grins_release": "zenodo-17605148",
+  "files": [
+    {
+      "name": "Station_registry_information.CSV",
+      "bytes": 78837,
+      "sha256": "3395c9599da61ac45695c1f19cb13665a1e5734806b5d6daa26cdb4b2a43b78c",
+      "role": "station_registry",
+      "snapshot_id": "a501ee2efcea2fc442abcfd90f73732a6d60e55ad3c22da995d46e3fc08cd39d"
+    },
+    {
+      "name": "GRINS_AQCLIM_points_Italy_y20132014.csv",
+      "bytes": 179147466,
+      "sha256": "5c227f7f5e549381b2673171201f0f5f013ae0a861cb9ab83309428ca0acd5a3",
+      "role": "daily_2013_2014",
+      "snapshot_id": "20d9f12c6027e96a04f1da29d2dd2aa41077d46ae04bef79e7831b6b0227a20f"
+    },
+    {
+      "name": "GRINS_AQCLIM_points_Italy_y20152016.csv",
+      "bytes": 194023032,
+      "sha256": "06f1bd31706b0a72c65abd19d3629b59fa656bb98f3cf996c6fddac45486cd0c",
+      "role": "daily_2015_2016",
+      "snapshot_id": "e30fda72de687f008c18217ad03bfb2ca435f54325e13f4fa6f6d660c0c5e794"
+    },
+    {
+      "name": "GRINS_AQCLIM_points_Italy_y20172018.csv",
+      "bytes": 200911846,
+      "sha256": "2ccf6008f6d3486d8785042ed1ff2b93e4ecd2690190ac6e0cc2b127f6d4dee3",
+      "role": "daily_2017_2018",
+      "snapshot_id": "739565eda1f23a61111c6634ee63ab02bd21fbf475c5747ed566535dd6ef9e14"
+    },
+    {
+      "name": "GRINS_AQCLIM_points_Italy_y20192020.csv",
+      "bytes": 205616090,
+      "sha256": "1e31a2b3f5348ea9d16778c9dcd85ca33932f2edb7fa8da553219658aeb29958",
+      "role": "daily_2019_2020",
+      "snapshot_id": "0764e85908b67536f36335edd3c87691db2601539c079c50a34f89e50b64373d"
+    },
+    {
+      "name": "GRINS_AQCLIM_points_Italy_y20212022.csv",
+      "bytes": 199518781,
+      "sha256": "975882323a6db7cf4931f5a97c453ef75029530c3cc995fd6774b2aaad81ad6b",
+      "role": "daily_2021_2022",
+      "snapshot_id": "acaddfa471c7f5f2084b9e26cfbb5fa3b559979038dd55411b00c1dc0fedc602"
+    },
+    {
+      "name": "GRINS_AQCLIM_points_Italy_y2023.csv",
+      "bytes": 93279418,
+      "sha256": "bc1d2cdf4fde4568e8f3948ea87ed1cce65af05340a465f5713ba27b67db01a7",
+      "role": "daily_2023",
+      "snapshot_id": "89c2c4f090bfcbb34795e97beb14fc9b10f9a2e1ae40424a390f147dc3d00fb0"
+    }
+  ]
+}

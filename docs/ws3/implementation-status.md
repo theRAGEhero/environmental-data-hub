@@ -202,10 +202,72 @@ download/SDI endpoints remained 503; no payload was acquired and no older
 edition was substituted. These leads require operator acquisition approvals;
 none block the internal platform.
 
-Next dependency-ready packages are `STATIONS` (GRINS registry/join; dependencies
-CONTRACT, SEAL and GEOMETRY satisfied) and `TERMS` (source-term discovery;
-CONTRACT and SEAL satisfied). Municipal publication gates (`MUNICIPAL-RELEASE`,
-`SCOPE`, `POLICY`, `PUBLISH`, `SIGNOFF`) remain human decisions.
+## Internal GRINS Monitoring Station Explorer milestone
+
+The internal GRINS Monitoring Station Explorer slice (`STATIONS`) is
+implemented and accepted for internal inspection only on
+`integration/ws2-evidence`; publication remains withheld. The
+[station explorer receipt](station-explorer-receipt.json) records the
+machine-readable evidence.
+
+- **Sealed build** (`src/edh/grins_build.py`): verifies the seven pinned
+  inputs from [grins-inputs.json](grins-inputs.json) (registry + six daily
+  partitions) with streaming SHA-256 before and after parsing, preserves the
+  actual source column order, validates headers/dates/orphans/unique day keys
+  and seals deterministic content-addressed Parquet artifacts (`stations`,
+  `station_grid`, `variable_support`, `counts.json`). Two builds with
+  different recipe hashes produced byte-identical artifacts.
+- **Query/API** (`src/edh/grins_query.py`, `src/edh/grins_api.py`): strict
+  counts/provenance validation with no constant fallbacks, cross-artifact
+  invariants, read-only SELECT queries, station search by code/name/ISTAT code,
+  profile/variables/summary endpoints, family filters with bound cursors,
+  non-disclosing 404s, 405 writes, JSON errors/security headers and no day-level
+  values.
+- **Internal browser** (`web/stations/`): Italian-first overview, search,
+  deep links, registry/coordinate cards, separate source-registry municipality
+  and pending geometric candidate, calendar-grid warning, AQ/CL variable
+  support table with filters and withheld eligibility, provenance/limitations
+  and pending methodology status; 390 px layout and same-origin requests
+  verified.
+
+Real sealed bundle `82f1d211d2f63d99c5d44439a0713c348ac22de09c45072d656b24c5e1f6afad`:
+744 stations (all coordinates valid), 2,988,648 unique station-day rows,
+4,017 dates (2013-01-01–2023-12-31), zero orphan/duplicate keys, 57 variables
+(48 AQ source-processed daily statistics + 9 CL ERA5/ERA5-Land reanalysis
+covariates), 42,408 support rows, `eligible_values` null/withheld. Verified
+per-column real expectations: `AQ_mean_NO2` 898,834 literal `NA` / 2,089,814
+finite parses; `AQ_mean_NH3` 2,986,930 `NA` / 1,718 finite parses; true-zero
+counts distinct. Representative station `STA.IT0063A` (Piombino) shows raw
+registry tokens, valid WGS84 coordinates, undocumented altitude unit, pending
+geometric candidate and complete-grid warning.
+
+Verification executed on 2026-12-29:
+
+- Full Python suite: `262 passed, 10 skipped` (optional geo libraries absent).
+- Station synthetic tests: `21 passed`.
+- Real-data acceptance (`../ws3-review/implementation/acceptance/milestone4/run_acceptance.py`):
+  `98 passed, 0 failed`, including query/API/security/read-only checks and
+  headless browser rendering; sealed bundle hashes unchanged.
+- Interactive headless Chromium (`run_interactive.py`): `22 passed, 0 failed`,
+  including search, profile/deep links, AQ/CL/all variable filters, grid status
+  translation, 390 px layout, same-origin-only requests and no runtime errors.
+
+Independent MiMo review reported 7 findings (2 confirmed defects, 5 concerns)
+and no blockers/high-severity issues; 6 were corrected with regression tests
+(UI grid-status enum alignment, ISTAT-code search, strict provenance/counts,
+cross-artifact invariants, daily input TOCTOU re-verification, reserved
+`summary` code), and the architecture `grins_station_day` day-key/reject-ledger
+divergence is documented as deferred future work. Real acceptance also exposed
+and fixed an adapter column-order assumption and a UI empty-family parameter
+bug. Researchers documented the official GRINS sources and unresolved unit/
+missingness caveats (CO unit conflict, altitude/Area comune units, literal `NA`
+observed but daily missing token not stated, imputation-uncertainty companion
+not acquired).
+
+Next dependency-ready package is `TERMS` (source-term discovery; dependencies
+CONTRACT and SEAL satisfied). Municipal and station publication gates
+(`MUNICIPAL-RELEASE`, `STATION-RELEASE`, `SCOPE`, `POLICY`, `PUBLISH`,
+`SIGNOFF`) and all 22 methodology decisions remain human decisions.
 
 ## Orchestrator handoff
 
@@ -241,13 +303,14 @@ children; EDH `builder` shell access is limited to `git status`, `git diff`,
 is limited to read-only `git status` and `git diff`. The lead stages only
 reviewed paths and reruns acceptance tests in the integration worktree.
 
-The municipality read model and internal browser are verified; continue with
-the GRINS station and source-term slices while validating release-qualified
-atlas assertions and handing the public projector an approved field/action
-policy before considering any public release. Acceptance logs stay outside Git
-beneath `ws3-review/implementation/`; the receipts preserve measured outcomes
-without copying operator logs, transcripts or data. No pending work assumes a
-main merge, network fetch, expenditure or live publication.
+The municipality and GRINS station read models and internal browsers are
+verified; continue with the source-term slice (`TERMS`) while validating
+release-qualified atlas assertions and handing the public projector an approved
+field/action policy before considering any public release. Acceptance logs stay
+outside Git beneath `ws3-review/implementation/`; the receipts preserve
+measured outcomes without copying operator logs, transcripts or data. No
+pending work assumes a main merge, network fetch, expenditure or live
+publication.
 
 ## Difficult acquisition sources
 

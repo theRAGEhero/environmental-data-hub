@@ -1,0 +1,259 @@
+{
+  "schema_version": 1,
+  "branch": "integration/ws2-evidence",
+  "milestone": "Internal GRINS Monitoring Station Explorer vertical slice",
+  "date": "2026-12-29",
+  "visibility": "internal_only",
+  "publication_state": "withheld",
+  "public_release": "not_authorized",
+  "historical_receipts": [
+    "implementation-receipt.json",
+    "internal-milestone-receipt.json",
+    "agent-performance.json",
+    "municipality-explorer-receipt.json"
+  ],
+  "source_bundle": {
+    "product_release": "82f1d211d2f63d99c5d44439a0713c348ac22de09c45072d656b24c5e1f6afad",
+    "grins_release": "zenodo-17605148",
+    "input_pin": "grins-inputs.json",
+    "input_files": 7,
+    "build_seconds": 180.57,
+    "artifacts_sha256": {
+      "stations.parquet": "4bf67d66df3489c6fe71a51ad34f14568ca656052a991dc5618f16d92d17cdc8",
+      "station_grid.parquet": "189a8f323348af52d9b2995c10483dc240e40cb39f682ab731c4c407f3ba9099",
+      "variable_support.parquet": "f95a008236fa5f6358e4cd6e13110e281a4be0d97a5b0ab948ca2a07c47450f7",
+      "counts.json": "32b06be9bc2b2f96382df6f566e07d59406a7ba55cc3e7d8552fa01e943e6cf6",
+      "manifest.json": "82f1d211d2f63d99c5d44439a0713c348ac22de09c45072d656b24c5e1f6afad"
+    },
+    "deterministic_artifacts_confirmed": "A prior build from the same inputs with a different recipe hash (header-order fix before TOCTOU hardening) produced byte-identical stations.parquet, station_grid.parquet, variable_support.parquet and counts.json.",
+    "bytes_unchanged_after_acceptance": true
+  },
+  "implemented": {
+    "build": "src/edh/grins_build.py",
+    "query_layer": "src/edh/grins_query.py",
+    "read_only_api": "src/edh/grins_api.py",
+    "browser_interface": [
+      "web/stations/index.html",
+      "web/stations/stations.css",
+      "web/stations/stations.js"
+    ],
+    "tests": [
+      "tests/test_grins_build.py",
+      "tests/test_grins_query.py",
+      "tests/test_grins_api.py"
+    ],
+    "capabilities": [
+      "Streaming verification of seven pinned GRINS inputs, immutable content-addressed sealed bundle, deterministic DuckDB Parquet artifacts and cross-artifact validation.",
+      "Registry station profile preserving all 15 raw source fields, coordinate/altitude parse status, separate registry municipality association and uncomputed geometric candidate.",
+      "Per-station calendar grid accounting (4017 slots, row/date counts, missing/duplicate keys) labelled as row grid, not observation coverage.",
+      "Per-station-variable structural support counts distinguishing literal NA, blank, non-finite, non-numeric, finite parse and true zero; eligible_values withheld null pending a reviewed rule; no day-level values stored or served.",
+      "AQ processed daily statistics separated from CL ERA5/ERA5-Land reanalysis covariates; documented CL/other-AQ units, CO unit conflict left unassigned, altitude/Area comune unit limits preserved.",
+      "Read-only HTTP API under /v1/releases/{product_release}/stations with search (code, municipality name, padded/raw ISTAT code), profile, variables family filter, summary, typed envelopes, non-disclosing errors, 405 writes, security headers and bounded cursors.",
+      "Accessible Italian-first internal station browser: overview, search, deep links, profile, coordinate text + indicative point SVG, separate municipality/geometric cards, grid warning, AQ/CL variable table with filters, provenance/limitations and pending methodology status."
+    ]
+  },
+  "checks": {
+    "python_suite": {
+      "status": "passed",
+      "passed": 262,
+      "failed": 0,
+      "skipped": 10,
+      "skip_reason": "Optional geometry libraries are not installed in the reused .venv.",
+      "seconds": 53.3,
+      "command": "PYTHONDONTWRITEBYTECODE=1 PYTHONPATH=src ./.venv/bin/python -m pytest -q -p no:cacheprovider"
+    },
+    "station_synthetic_tests": {
+      "status": "passed",
+      "passed": 21,
+      "failed": 0,
+      "command": "./.venv/bin/python -m pytest -q -o pythonpath=src tests/test_grins_build.py tests/test_grins_query.py tests/test_grins_api.py -p no:cacheprovider"
+    },
+    "real_data_acceptance": {
+      "status": "passed",
+      "checks_passed": 98,
+      "checks_failed": 0,
+      "evidence": "ws3-review/implementation/acceptance/milestone4/acceptance-results.json",
+      "verified_counts": {
+        "stations": 744,
+        "coordinate_status_valid": 744,
+        "station_types": {"background": 444, "industrial": 98, "traffic": 202},
+        "calendar_start": "2013-01-01",
+        "calendar_end": "2023-12-31",
+        "calendar_slots": 4017,
+        "station_day_rows": 2988648,
+        "unique_station_day_keys": 2988648,
+        "distinct_dates": 4017,
+        "orphan_rows": 0,
+        "duplicate_day_keys": 0,
+        "complete_calendar_grid_stations": 744,
+        "variables_total": 57,
+        "aq_variables": 48,
+        "cl_variables": 9,
+        "support_rows": 42408,
+        "grid_slots_total": 170352936,
+        "raw_missing_tokens_total": 96361092,
+        "finite_parse_values_total": 73991844,
+        "finite_zero_values_total": 527388,
+        "eligible_values": null,
+        "AQ_mean_NO2_literal_NA": 898834,
+        "AQ_mean_NO2_finite_parse": 2099814,
+        "AQ_mean_NH3_literal_NA": 2986930,
+        "AQ_mean_NH3_finite_parse": 1718
+      },
+      "representative_profile": "STA.IT0063A (Piombino): raw registry tokens, valid WGS84 coordinates 10.534167/42.939167, altitude unit undocumented, registry municipality PRO_COM_T 049012 separate from geometric candidate not_computed_pending_review, complete grid warning, 57 variable rows, CO units conflict unassigned, eligible_values withheld null, pending methodology reviews.",
+      "read_only_and_security": [
+        "Sealed GRINS bundle SHA-256 hashes unchanged after query/API/browser acceptance.",
+        "API POST/PUT/PATCH/DELETE/OPTIONS return 405 with Allow: GET, HEAD; HEAD returns no body.",
+        "Unknown station and traversal-like paths return non-disclosing 404; invalid family 400; repeated profile response byte-identical.",
+        "Search by ISTAT code works for padded 058091 and raw 58091 and preserves station-code priority.",
+        "Query outputs deterministic and free of absolute bundle/archive paths."
+      ]
+    },
+    "interactive_browser_acceptance": {
+      "status": "passed",
+      "checks_passed": 22,
+      "checks_failed": 0,
+      "evidence": "ws3-review/implementation/acceptance/milestone4/interactive-browser-result.json",
+      "coverage": [
+        "Overview real counts and grid warning; search/selection/URL deep link.",
+        "Real profile fields, coordinates, registry municipality vs pending geometric candidate, grid warning and translated complete_calendar_grid status.",
+        "AQ/CL/all variable filters (48/9/57 rows), CO unit conflict, withheld eligibility, pending methodology.",
+        "Indicative coordinate SVG role=img; 390 px no page overflow; table overflow contained; all requests same-origin; no runtime exceptions."
+      ]
+    }
+  },
+  "researcher_documentation": {
+    "sources": [
+      "GRINS AQCLIM Zenodo record 17605148 v2.0.3, DOI 10.5281/zenodo.17605148 (CC BY 4.0)",
+      "Fusta Moro, Fasso, Rodeschini (2026), Scientific Data 13:1491, DOI 10.1038/s41597-026-07712-3 (CC BY 4.0)",
+      "GRINS code repositories (AQ-EEA, WE-C3S)",
+      "Station_registry_information.CSV header/rows"
+    ],
+    "documented_scope": [
+      "Registry coordinates WGS84 EPSG:4326, Longitude then Latitude; altitude unit undocumented; Area comune unit inconsistent with raw magnitudes.",
+      "AQ columns are source-processed daily statistics from EEA hourly data with possible imputation, not raw measurements; imputation-uncertainty companion not acquired.",
+      "CL columns are ERA5/ERA5-Land reanalysis covariates, not station measurements; documented CL units.",
+      "AQ units conflict for CO (all-pollutant caption vs mg/m3 for CO in paper); left unassigned.",
+      "Literal NA observed in pinned scans; daily-file missing token not stated in official documentation.",
+      "Complete station-day grid is not observation coverage; no EEA station identity equivalence; no documented relocation history or coordinate accuracy."
+    ]
+  },
+  "independent_review": {
+    "reviewer_model": "ollama-cloud/mimo-v2.6-pro",
+    "reviewer_provider": "Ollama Cloud",
+    "scope": "GRINS build integrity, station query/API disclosure, unit/missingness semantics, registry vs geometric separation and UI state faithfulness.",
+    "findings_total": 7,
+    "confirmed_defects": 2,
+    "concerns": 5,
+    "false_positives": 0,
+    "corrections_verified": 6,
+    "documented_deferrals": 1,
+    "correction_cycle": 1,
+    "findings": [
+      {
+        "id": "D1",
+        "severity": "moderate",
+        "confidence": "confirmed_defect",
+        "summary": "UI grid-status label map recognised complete/partial instead of emitted complete_calendar_grid/partial_calendar_grid.",
+        "correction": "UI maps aligned and overview status-count rendering fixed; all status enums audited; browser acceptance asserts translated status.",
+        "regression_test": "Real acceptance DOM check plus interactive browser grid status check."
+      },
+      {
+        "id": "D2",
+        "severity": "minor_moderate",
+        "confidence": "confirmed_defect",
+        "summary": "Documented search by codice ISTAT was not implemented in station query.",
+        "correction": "Search now matches padded and raw registry municipality codes with deterministic ranking; tests for 058091/58091 and leading zeros.",
+        "regression_test": "tests/test_grins_query.py ISTAT-code search cases."
+      },
+      {
+        "id": "C1",
+        "severity": "low_moderate",
+        "confidence": "concern",
+        "summary": "Provenance/counts fallback substituted constants and per-station max for distinct dates when counts invalid.",
+        "correction": "Strict counts validation fails closed invalid_bundle; fallback substitutions removed; summary uses validated counts.",
+        "regression_test": "Invalid/oversized counts and provenance-derivation tests."
+      },
+      {
+        "id": "C2",
+        "severity": "low_moderate",
+        "confidence": "concern",
+        "summary": "Query semantic validation omitted cross-artifact build invariants.",
+        "correction": "Enforced grid_slots vs station grid rows, grid formulas, single registry snapshot/release and eligible_values IS NULL; tamper tests added.",
+        "regression_test": "Cross-artifact semantic tamper tests."
+      },
+      {
+        "id": "C3",
+        "severity": "low",
+        "confidence": "concern",
+        "summary": "Daily inputs were verified before parsing but not re-verified after parsing (TOCTOU).",
+        "correction": "Post-processing streaming size+SHA-256 re-verification per daily input; regression swap test added.",
+        "regression_test": "Daily input mutation between verification and parse/build failure test."
+      },
+      {
+        "id": "C4",
+        "severity": "low",
+        "confidence": "concern",
+        "summary": "Reserved summary route could shadow a station code named summary.",
+        "correction": "Reserved code summary rejected as invalid_code; summary route remains unambiguous; tests added.",
+        "regression_test": "Summary code rejection query/API tests."
+      },
+      {
+        "id": "C5",
+        "severity": "low",
+        "confidence": "concern",
+        "summary": "Architecture slice table describes grins_station_day day-key/reject ledger; current milestone emits aggregate grid/support only and aborts invalid rows.",
+        "correction": "Deferred/documented divergence: no day-level values are stored or served; day-key/reject-ledger emission remains future work if architecture adopts it.",
+        "regression_test": "Not applicable; documentation decision recorded."
+      }
+    ],
+    "orchestrator_integration_defects": [
+      {
+        "summary": "Real GRINS build failed because adapter assumed canonical column order; actual source orders AQ by pollutant/statistic and CL_blh last.",
+        "correction": "Adapter preserves actual source header order, requires cross-partition order consistency and keeps column_ordinal faithful; regression test added."
+      },
+      {
+        "summary": "Station UI sent family= empty for 'Tutte', rejected by API.",
+        "correction": "UI omits family parameter when all; real browser acceptance passes 57 variable rows."
+      }
+    ]
+  },
+  "models_used": [
+    {"role": "orchestrator", "provider": "ollama-cloud", "model": "deepseek-v4.1-flash:1214", "variant": "max"},
+    {"role": "builder", "provider": "ollama-cloud", "model": "deepseek-v4.1-flash:1214", "variant": "max", "assignment_rounds": 2},
+    {"role": "researcher", "provider": "ollama-cloud", "model": "deepseek-v4.1-flash:1214", "variant": "max", "sessions": 1},
+    {"role": "reviewer", "provider": "ollama-cloud", "model": "mimo-v2.6-pro", "variant": "default", "sessions": 1}
+  ],
+  "reported_costs": {
+    "status": "not_reported_by_harness",
+    "note": "Per-session billing was not surfaced by the subagent harness. No frontier models or paid services were invoked; historical agent-performance.json is preserved unchanged."
+  },
+  "archive_integrity": {
+    "raw_archive_modified": false,
+    "staged_inputs_copied_read_only": true,
+    "payloads_acquired": 0
+  },
+  "scientific_review_dependencies": {
+    "pending_decisions_total": 22,
+    "grins_reviews_pending": [
+      "ws3-grins-variable-support",
+      "ws3-grins-station-territory-context",
+      "ws3-public-release-disclosure"
+    ],
+    "approved_by_agents": 0
+  },
+  "limitations": [
+    "Internal inspection only (internal_only, publication withheld); not a public release.",
+    "No day-level numeric series, trends, exposure, health, regulatory or EEA-equivalence claims are served.",
+    "Eligible values remain withheld null pending a reviewed rule; finite parse values do not prove observation.",
+    "Imputation-uncertainty companion was not acquired; AQ unit conflict for CO and altitude/Area comune units remain unresolved.",
+    "Geometric municipality candidate is not computed; registry municipality association is source-only.",
+    "Architecture day-key/reject-ledger divergence (C5) remains documented future work.",
+    "Optional geometry tests (10) remain skipped in the reused .venv; no public release, main merge, external push or live acquisition was performed."
+  ],
+  "next_dependency_ready_work": [
+    "TERMS source-term discovery (CONTRACT and SEAL satisfied) for an internal source-scoped lexical index with pending semantic review.",
+    "Human/release gates remain open: STATION-RELEASE, SIGNOFF, SCOPE, POLICY, PUBLISH and all 22 methodology decisions.",
+    "Future station numeric series/plots require reviewed units, time support, imputation/gap and uncertainty rules."
+  ]
+}

@@ -69,7 +69,7 @@
     },
     "real_data_acceptance": {
       "status": "passed",
-      "checks_passed": 116,
+      "checks_passed": 122,
       "checks_failed": 0,
       "evidence": "ws3-review/implementation/acceptance/milestone3/acceptance-results.json",
       "verified_counts": {
