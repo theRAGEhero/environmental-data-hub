@@ -1,0 +1,95 @@
+{
+  "$schema": "https://opencode.ai/config.json",
+  "permissions": [
+    {
+      "action": "edit",
+      "resource": "decisions/*",
+      "effect": "deny"
+    },
+    {
+      "action": "edit",
+      "resource": "docs/ws3/atlas-inputs.json",
+      "effect": "deny"
+    },
+    {
+      "action": "edit",
+      "resource": "docs/ws3/municipality-inputs.json",
+      "effect": "deny"
+    },
+    {
+      "action": "edit",
+      "resource": "docs/ws3/internal-milestone-receipt.json",
+      "effect": "deny"
+    },
+    {
+      "action": "edit",
+      "resource": "docs/ws3/implementation-receipt.json",
+      "effect": "deny"
+    },
+    {
+      "action": "edit",
+      "resource": "docs/ws3/agent-performance.json",
+      "effect": "deny"
+    },
+    {
+      "action": "edit",
+      "resource": "docs/ws3/verification.json",
+      "effect": "deny"
+    },
+    {
+      "action": "edit",
+      "resource": "raw/*",
+      "effect": "deny"
+    }
+  ],
+  "agents": {
+    "builder": {
+      "permissions": [
+        {
+          "action": "shell",
+          "resource": "*",
+          "effect": "deny"
+        },
+        {
+          "action": "shell",
+          "resource": "git status *",
+          "effect": "allow"
+        },
+        {
+          "action": "shell",
+          "resource": "git diff *",
+          "effect": "allow"
+        },
+        {
+          "action": "shell",
+          "resource": "git rev-parse *",
+          "effect": "allow"
+        },
+        {
+          "action": "shell",
+          "resource": "./.venv/bin/python -m pytest *",
+          "effect": "allow"
+        }
+      ]
+    },
+    "reviewer": {
+      "permissions": [
+        {
+          "action": "shell",
+          "resource": "*",
+          "effect": "deny"
+        },
+        {
+          "action": "shell",
+          "resource": "git status *",
+          "effect": "allow"
+        },
+        {
+          "action": "shell",
+          "resource": "git diff *",
+          "effect": "allow"
+        }
+      ]
+    }
+  }
+}

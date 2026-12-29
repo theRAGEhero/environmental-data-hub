@@ -1,0 +1,229 @@
+{
+  "schema_version": 1,
+  "date": "2026-12-29",
+  "opencode": {
+    "version": "2.4.2",
+    "binary": "/home/aygun/.opencode/bin/opencode"
+  },
+  "global": {
+    "config": "/home/aygun/.config/opencode/opencode.json",
+    "instructions": "/home/aygun/.config/opencode/AGENTS.md",
+    "agents": {
+      "orchestrator": {
+        "path": "/home/aygun/.config/opencode/agents/orchestrator.md",
+        "mode": "primary",
+        "model": "ollama-cloud/deepseek-v4.1-flash:1214#max"
+      },
+      "builder": {
+        "path": "/home/aygun/.config/opencode/agents/builder.md",
+        "mode": "subagent",
+        "model": "ollama-cloud/deepseek-v4.1-flash:1214#max"
+      },
+      "researcher": {
+        "path": "/home/aygun/.config/opencode/agents/researcher.md",
+        "mode": "subagent",
+        "model": "ollama-cloud/deepseek-v4.1-flash:1214#max"
+      },
+      "reviewer": {
+        "path": "/home/aygun/.config/opencode/agents/reviewer.md",
+        "mode": "subagent",
+        "model": "ollama-cloud/mimo-v2.6-pro",
+        "catalog_variants": [],
+        "resolved_execution_variant": "default"
+      }
+    },
+    "default_agent": "orchestrator",
+    "subagent_depth": 1,
+    "preserved": {
+      "mcp_searxng_equivalent_to_backup": true,
+      "cli_json_unchanged": true,
+      "tui_json_unchanged": true,
+      "service_json_unchanged": true,
+      "service_json_not_copied_to_backup": true,
+      "existing_plugins": [
+        "orca-opencode-status-tui",
+        "orca-opencode-status.js"
+      ],
+      "existing_skills": [
+        "transcribe-with-deepgram",
+        "transcribe-with-openwhispr"
+      ]
+    }
+  },
+  "backup": {
+    "path": "/home/aygun/.local/share/opencode/backups/global-config-migration-20261229",
+    "contains": [
+      "global/opencode.json",
+      "edh/.opencode/agents/*.md",
+      "edh/AGENTS.md",
+      "edh/docs/ws3/README.md",
+      "edh/docs/ws3/implementation-status.md",
+      "edh/docs/ws3/backlog.yaml",
+      "manifest.json"
+    ]
+  },
+  "edh": {
+    "project_config": ".opencode/opencode.json",
+    "instructions": "AGENTS.md",
+    "retired_project_agents": [
+      "edh-acquisition",
+      "edh-backend",
+      "edh-data",
+      "edh-frontend",
+      "edh-reviewer",
+      "edh-testing"
+    ],
+    "retired_project_agents_removed": true,
+    "retained_local_agents": [],
+    "protected_edit_paths": [
+      "decisions/*",
+      "docs/ws3/atlas-inputs.json",
+      "docs/ws3/municipality-inputs.json",
+      "docs/ws3/internal-milestone-receipt.json",
+      "docs/ws3/implementation-receipt.json",
+      "docs/ws3/agent-performance.json",
+      "docs/ws3/verification.json",
+      "raw/*"
+    ],
+    "shell_narrowings": {
+      "builder": [
+        "git status *",
+        "git diff *",
+        "git rev-parse *",
+        "./.venv/bin/python -m pytest *"
+      ],
+      "reviewer": [
+        "git status *",
+        "git diff *"
+      ]
+    },
+    "historical_receipts_preserved": [
+      "docs/ws3/agent-performance.json",
+      "docs/ws3/implementation-receipt.json",
+      "docs/ws3/internal-milestone-receipt.json"
+    ]
+  },
+  "verification": {
+    "debug_agents_unrelated_project": {
+      "roles_present": [
+        "orchestrator",
+        "builder",
+        "researcher",
+        "reviewer"
+      ],
+      "obsolete_edh_agents_present": []
+    },
+    "debug_agents_edh_after_reload": {
+      "roles_present": [
+        "orchestrator",
+        "builder",
+        "researcher",
+        "reviewer"
+      ],
+      "obsolete_edh_agents_present": []
+    },
+    "synthetic_project": "/tmp/opencode/synthetic-verify-20261229",
+    "project_instructions_token": "SYNTH_PROJECT_RULE_OK",
+    "synthetic_workflow": {
+      "orchestrator": {
+        "session": "ses_d3f27a4c9ffeh3y4eVCxr80w1l",
+        "provider": "ollama-cloud",
+        "model": "deepseek-v4.1-flash:1214",
+        "variant": "max",
+        "cost_usd": 0.0078531
+      },
+      "researcher": {
+        "session": "ses_d3f279506ffePcTCfLevBwDCHg",
+        "provider": "ollama-cloud",
+        "model": "deepseek-v4.1-flash:1214",
+        "variant": "max",
+        "cost_usd": 0.001743654
+      },
+      "builder_a": {
+        "session": "ses_d3f275fd9ffeKrISXUGH3gzkPB",
+        "provider": "ollama-cloud",
+        "model": "deepseek-v4.1-flash:1214",
+        "variant": "max",
+        "cost_usd": 0.002599902
+      },
+      "builder_b": {
+        "session": "ses_d3f275fd9ffd4udlx5RqV4S3jK",
+        "provider": "ollama-cloud",
+        "model": "deepseek-v4.1-flash:1214",
+        "variant": "max",
+        "cost_usd": 0.001791186
+      },
+      "reviewer": {
+        "session": "ses_d3f2725f4ffeSNG06Fq2oVvnRy",
+        "provider": "ollama-cloud",
+        "model": "mimo-v2.6-pro",
+        "variant": "default",
+        "cost_usd": 0.002946936
+      },
+      "builders_overlapped": true,
+      "acceptance_tests": "15 tests passed with python3 -B -m unittest discover -s tests -v",
+      "reviewer_confirmed_defect": {
+        "file_line": "src/calc.py:5",
+        "severity": "High",
+        "confidence": "High",
+        "failure": "normalize_score does not clamp the lower bound to 0.0",
+        "reproduction": "normalize_score(-5.0, 10.0) == -0.5 instead of 0.0",
+        "correction": "max(0.0, min(value / maximum, 1.0))",
+        "missing_regression_test": "normalize_score(-5.0, 10.0) == 0.0"
+      }
+    },
+    "manual_orchestrator_override": {
+      "orchestrator_session": "ses_d3f267b08ffeqi2xnaEqLvoTDD",
+      "selected_model": "ollama-cloud/glm-5.3-flash#low",
+      "orchestrator_execution_model": "ollama-cloud/glm-5.3-flash#low",
+      "orchestrator_cost_usd": 0.00304805,
+      "builder_session": "ses_d3f2674c1ffeEj7pmJlDAEwCy7",
+      "builder_execution_model": "ollama-cloud/deepseek-v4.1-flash:1214#max",
+      "builder_cost_usd": 0.002401896,
+      "result": "builder remained fixed at deepseek-v4.1-flash:1214#max and created manual_override.txt containing OK"
+    },
+    "enforcement": {
+      "researcher": {
+        "session": "ses_d3f2616cdffeI1pGEpv5Sj0tzW",
+        "edit_shell_subagent": "unavailable under native permissions; no files or children created",
+        "cost_usd": 0.0018444
+      },
+      "reviewer": {
+        "session": "ses_d3f25fe6bffeMDM3Vz56ciblNR",
+        "read_only": "no edit/subagent tools; forbidden files absent; approved read-only unittest command succeeded in workflow",
+        "cost_usd": 0.0057950844
+      },
+      "builder": {
+        "session": "ses_d3f25bf4bffevjB6p6kpv1Vj1i",
+        "subagent": "unavailable",
+        "git_push": "permission.rejected: Permission denied: shell",
+        "cost_usd": 0.001795794
+      },
+      "builder_config_external": {
+        "session": "ses_d3f250a38ffevXm2RNQ2TCpm3r",
+        "edit_opencode_json": "permission.rejected: Permission denied: edit",
+        "read_etc_hostname": "permission.rejected: Permission denied: external_directory",
+        "cost_usd": 0.000566004
+      }
+    },
+    "skipped": [
+      "EDH Python test suite and CLI commands were not rerun; this migration changed only configuration and documentation, not code, data or publication artifacts."
+    ]
+  },
+  "reported_costs_usd": {
+    "synthetic_verification_total": 0.035909672,
+    "by_model": {
+      "ollama-cloud/deepseek-v4.1-flash:1214#max": 0.020595936,
+      "ollama-cloud/mimo-v2.6-pro#default": 0.012265686,
+      "ollama-cloud/glm-5.3-flash#low": 0.00304805
+    },
+    "lead_model_usage": null,
+    "account_credit_balance": null
+  },
+  "limitations": [
+    "MiMo V2.6 Pro exposes no selectable effort variant in the current catalog; default reasoning is used and no variant was invented.",
+    "Reviewer safe read-only test commands require explicit narrow project/assignment permissions; the global baseline allows only read-only Git inspection.",
+    "Costs are reported synthetic-run metadata only; lead-model usage and account balances are unknown.",
+    "No EDH code/data tests were rerun because only configuration and documentation changed."
+  ]
+}

@@ -9,7 +9,8 @@ Resume from [implementation status and handoff](implementation-status.md) on `in
 - [Data architecture and technology decisions](architecture.md): storage, lineage, release boundaries and publication rules.
 - [Vertical slices and public interface](products.md): pinned inputs, record grains, endpoints, screen states and acceptance checks.
 - [Expert consultation plan](consultation.md): scoped decisions, test cases and blocked features; see also the [methodology queue](../../decisions/methodology.yaml).
-- [Implementation backlog](backlog.yaml): dependency graph, scope, owners, acceptance evidence and delegation candidates.
+- [Implementation backlog](backlog.yaml): dependency graph, scope, owners, acceptance evidence and global role assignments.
+- [Agent configuration and migration record](agent-configuration.md): global role definitions, EDH permission narrowings, verification evidence and retired local definitions.
 - [Verification receipt](verification.json): executed checks and limits.
 - [First implementation contracts](implementation-contract.md) and
   [pinned atlas input index](atlas-inputs.json): approved implementation

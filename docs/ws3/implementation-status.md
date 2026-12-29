@@ -61,12 +61,12 @@ digests and request URLs; all entries remain withheld from publication.
 | `MUNICIPAL` | `bab4308`: two isolated builds produced the same sealed version. DuckDB verified 7,896 boundary identifiers, 7,892 valid shapes and 7,896 source land rows. Of 7,897 nonempty waste records, 7,762 are direct, 114 referrals, 20 aggregates and one footer; the physical blank record is preserved. A lexical audit found 7,896 padded land matches, 7,384 direct waste candidates and 114 referral candidates. All referral numeric fields are withheld in the artifact. |
 | `SCIENCE` | `23c75d5`: deterministic [consultation export](consultation.md) in Markdown and JSON. All 22 questions remain pending. |
 
-The [agent performance log](agent-performance.json) records model metadata,
-reported usage, correction cycles and acceptance checks. Ten DeepSeek
-implementation sessions reported USD 0.47156; one GLM 5.3 Flash review of
-acquisition resume reported USD 0.00710. The USD 0.47866 subtotal describes
-those runs only; lead-model usage and account credit balances are not
-included. GLM 5.4 and Astra were not used.
+The historical [agent performance log](agent-performance.json) records model
+metadata, reported usage, correction cycles and acceptance checks from the
+retired project-local role IDs. Ten DeepSeek implementation sessions reported
+USD 0.47156; one GLM 5.3 Flash review of acquisition resume reported USD
+0.00710. The USD 0.47866 subtotal describes those runs only; lead-model usage
+and account credit balances are not included. GLM 5.4 and Astra were not used.
 
 ## Rebuild the internal atlas
 
@@ -141,29 +141,37 @@ contract and its own acceptance.
 
 ## Orchestrator handoff
 
-OpenCode 2.4.2 loads [six native roles](../../.opencode/agents/). The five
-implementation roles now use `ollama-cloud/deepseek-v4.1-flash:1214#low`.
-The [implementation receipt](implementation-receipt.json) records the
-previous OpenCode Free runs; that historical evidence does not establish
-which provider executes subsequent runs. The provider-change check loaded all
-six roles with `opencode debug agents` and ran a read-only `SIGNOFF` check in
-session `ses_d430ee503ffeObRK03D5HwnHHO`. Its assistant execution metadata
-confirmed `ollama-cloud/deepseek-v4.1-flash:1214#low`; OpenCode reported
-approximately USD 0.0022 for the check.
+OpenCode 2.4.2 loads four global roles from `~/.config/opencode/agents/`:
+`orchestrator` (primary, preferred manually selectable model
+`ollama-cloud/deepseek-v4.1-flash:1214#max`), `builder` and `researcher`
+(`ollama-cloud/deepseek-v4.1-flash:1214#max`), and `reviewer`
+(`ollama-cloud/mimo-v2.6-pro`, Xiaomi MiMo V2.6 Pro via Ollama Cloud). The
+catalog exposes MiMo reasoning as a toggle with no selectable effort variants,
+so no variant is configured and the model's default reasoning mode is the
+maximum available; no variant ID was invented. `reviewer` is a different
+model family from `builder`. Global reusable rules live in
+`~/.config/opencode/AGENTS.md`; EDH-specific domain restrictions and permission
+narrowings live in `AGENTS.md` and `.opencode/opencode.json`. The six retired
+project-local EDH definitions were backed up outside discovery and removed
+after verification; see the [agent configuration migration
+record](agent-configuration.md) and its
+[machine-readable receipt](agent-configuration.json). Historical provider
+checks in the [implementation receipt](implementation-receipt.json) remain
+evidence of earlier OpenCode Free runs, not current configuration.
 
-Use DeepSeek with fixture tests and lead review for routine implementation.
-Use the configured `edh-reviewer` (`ollama-cloud/glm-5.3-flash#low`) selectively
-for an independent, read-only review of a specific disputed or consequential
-diff, such as a publication filter, a provenance invariant or a possible
-misleading join. Ordinary refactors and changes with conclusive fixtures do
-not need a second model. Consider `ollama-cloud/glm-5.4` only for a short,
-consequential decision that remains unresolved after targeted checks and
-cheaper review. It is not configured for automatic invocation; using it or
-Astra requires explicit user approval for the specific review. Neither model
-can authorize scientific interpretations, data reuse or publication.
-Agents cannot start children; they received synthetic fixtures, no archive
-access, and disjoint path assignments on the integration worktree. The lead
-stages only reviewed paths and reruns acceptance tests in that worktree.
+Use `builder` with fixture tests and lead review for routine implementation.
+Use `reviewer` selectively for an independent, read-only review of a specific
+disputed or consequential diff, such as a publication filter, a provenance
+invariant or a possible misleading join. Ordinary refactors and changes with
+conclusive fixtures do not need a second model. GLM 5.4, Astra and other
+frontier models are not configured and are never invoked automatically or
+silently substituted; using one requires explicit user approval for a targeted
+escalation and manual selection by the user. Neither model can authorize
+scientific interpretations, data reuse or publication. Subagents cannot start
+children; EDH `builder` shell access is limited to `git status`, `git diff`,
+`git rev-parse` and `./.venv/bin/python -m pytest`, and `reviewer` shell access
+is limited to read-only `git status` and `git diff`. The lead stages only
+reviewed paths and reruns acceptance tests in the integration worktree.
 
 Continue the municipality increment with a source-scoped read model.
 Validate release-qualified atlas assertions and hand the public projector an
