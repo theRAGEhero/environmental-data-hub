@@ -1,0 +1,121 @@
+{
+  "schema_version": 1,
+  "branch": "integration/ws2-evidence",
+  "milestone": "Internal atlas and first structural municipality build",
+  "visibility": "internal_only",
+  "historical_receipt": "implementation-receipt.json",
+  "agent_performance": "agent-performance.json",
+  "checks": {
+    "archive_integrity": {
+      "status": "passed",
+      "raw_payload_sizes_match": 83,
+      "raw_manifest_profile_hashes_match": 249,
+      "unexpected_raw_manifests": 0
+    },
+    "atlas": {
+      "status": "passed",
+      "code_commit": "123ced0",
+      "pinned_metadata_files": 6,
+      "byte_identical_builds": 2,
+      "preview_bytes": 269698,
+      "preview_sha256": "384f6aadade10f2835f7c31386159127519a4691770f164ae4ce2a61ba882344",
+      "catalogue_entries": 127,
+      "families": 49,
+      "snapshots": 83,
+      "publication_withheld_for_every_entry": true,
+      "browser": "Network-isolated Chromium passed synthetic fixtures and a 127-entry real preview with an exact GRINS registry snapshot check."
+    },
+    "acquisition": {
+      "status": "passed_for_tested_increments",
+      "code_commit": "1200905",
+      "targeted_tests_passed": 69,
+      "scope": "Resume proofs and standalone Socrata receipt classification. Live pagination, row identity at equal counts and publisher completeness are unverified."
+    },
+    "workbook_and_bundle_primitive": {
+      "status": "passed",
+      "code_commit": "d602509",
+      "worksheet": "Comuni_2006_2025",
+      "land_source_rows_including_header": 7897,
+      "header_cells": 42,
+      "source_cells": 331674,
+      "distinct_land_source_codes": 7896
+    },
+    "territory_and_waste_adapters": {
+      "status": "passed",
+      "code_commit": "744fc09",
+      "istat_boundary_vintage": "2026-01-01",
+      "istat_source_crs": "EPSG:32632",
+      "boundary_codes": 7896,
+      "valid_geometries": 7892,
+      "invalid_geometries_retained_with_null_wkb": 4,
+      "byte_identical_geoparquet_builds": 2,
+      "waste_source_year": 2024,
+      "waste_nonempty_records": 7897,
+      "waste_physical_blank_records": 1
+    },
+    "municipality_build": {
+      "status": "passed",
+      "code_commit": "bab4308",
+      "mode": "Offline CLI in a network-isolated sandbox with the archive mounted read-only; DuckDB autoload and autoinstall disabled for inspection.",
+      "input_pin": "municipality-inputs.json",
+      "snapshots": {
+        "boundary": "7d16fff216140083825a78f109b853c9b4263c7f400b68e154b12d454db5dc2d",
+        "land": "ac0a468cea31e2623fe0d3b02f0c2a32ef9529ef1a7130db7653a1fa104d6c6f",
+        "waste": "63099d12cfbe13da01bdb1ae14af4990b161e6086499af00b0750c16c423409f"
+      },
+      "version_id": "ced8a9e0a02a435306acc2d22e503f7d92fc69143693484f373b0965800986cd",
+      "runtime": "python-3.14.4+duckdb-1.5.6+pyshp-3.2.0+shapely-2.2.0+pyproj-3.8.0+geos-3.14.1+proj-9.8.1",
+      "build_seconds": [86.48, 78.68],
+      "identical_version_reused_after_rebuild": true,
+      "artifacts_verified_by_size_and_sha256": 4,
+      "boundary_identifiers": 7896,
+      "valid_geometries": 7892,
+      "land_rows": 7896,
+      "land_padded_lexical_candidates": 7896,
+      "waste_scope": {"direct": 7762, "referral": 114, "aggregate": 20, "footer": 1, "unknown": 1},
+      "waste_unknown_scope_reason": "empty_record",
+      "waste_lexical_candidates": {"direct": 7384, "referral": 114},
+      "direct_waste_rows_without_suffix_match": 378,
+      "referral_rows_with_numeric_values_in_artifact": 0,
+      "preliminary_attempts": [
+        "The initial combined CLI acceptance timed out at 180 seconds.",
+        "The provenance rerun spanned a recipe edit, so the version IDs differed despite identical artifact bytes; the final repeat held the recipe fixed."
+      ],
+      "limits": "Candidate counts are lexical; no approved crosswalk, profile service or browser profile was built."
+    },
+    "python_suite_with_geo": {
+      "status": "passed",
+      "passed": 229,
+      "failed": 0,
+      "skipped": 0,
+      "seconds": 20.99,
+      "command": "PYTHONDONTWRITEBYTECODE=1 PYTHONPATH=src python -m pytest -q -p no:cacheprovider"
+    },
+    "python_suite_without_geo": {
+      "status": "passed",
+      "passed": 219,
+      "failed": 0,
+      "skipped": 10,
+      "skip_reason": "Optional geometry libraries are not installed.",
+      "seconds": 19.79
+    },
+    "methodology": {
+      "status": "passed",
+      "code_commit": "23c75d5",
+      "byte_identical_markdown_and_json": true,
+      "pending_records": 22,
+      "approved_by_agents": 0
+    },
+    "publisher_probes": {
+      "status": "attempted",
+      "head_checked_at": "2026-12-28T14:07:56Z",
+      "landing_http_status": 200,
+      "resolver_factsheets_and_discodata_http_status": 503,
+      "payloads_acquired": 0
+    },
+    "public_release": {
+      "status": "not_run",
+      "open_gates": ["SCOPE", "POLICY", "PUBLISH", "SIGNOFF"]
+    }
+  }
+}

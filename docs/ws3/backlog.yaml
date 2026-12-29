@@ -4,6 +4,8 @@ integration_branch: integration/ws2-evidence
 default_package_status: pending
 execution_evidence: implementation-status.md
 execution_receipt: implementation-receipt.json
+internal_milestone_receipt: internal-milestone-receipt.json
+agent_performance: agent-performance.json
 dependency_policy: All listed dependencies are required. Independent fixture work may run in parallel after REVIEW; public deployment additionally requires SIGNOFF.
 delivery_order:
   - Architecture sign-off and selective WS2 evidence integration.
@@ -51,7 +53,7 @@ packages:
       - Unknown rights and unknown completeness cannot validate a release or completeness claim respectively.
   - id: SEAL
     priority: P0
-    status: in_progress
+    status: immutable_internal_bundle_verified
     owner: platform engineer
     delegation: lead
     depends_on: [CONTRACT]
@@ -62,7 +64,7 @@ packages:
       - Reader pinned through interrupted build sees one complete version; forged/partial output never becomes current, prior bytes and failed receipt stay available.
   - id: ACQUISITION
     priority: P0
-    status: in_progress
+    status: resume_verified_source_connectors_pending
     owner: WS1 acquisition maintainer
     delegation: lead
     depends_on: [CONTRACT]
@@ -73,7 +75,7 @@ packages:
       - Genuine CSV with JSON content type is accepted; JSON error body or truncated table/archive is rejected/quarantined; ambiguous fetch cannot upgrade historical assurance.
   - id: COMPONENTS
     priority: P0
-    status: inventory_verified_cell_materialization_pending
+    status: inventory_and_selected_xlsx_cells_verified
     owner: structural adapter developer
     delegation: cheap_model
     depends_on: [CONTRACT]
@@ -84,7 +86,7 @@ packages:
       - Listed/selected/processed counts and worksheet lineage are separately reproducible; 2,219 XLSX sheets and 43 historical selections can be reconciled in corpus checks.
   - id: GEOMETRY
     priority: P0
-    status: in_progress
+    status: pinned_istat_topology_and_geoparquet_verified
     owner: geospatial developer with steward review
     delegation: cheap_model
     depends_on: [CONTRACT]
@@ -125,7 +127,7 @@ packages:
       - Test withdrawal/rollback with cached release, required attribution, text-safe handling and public process access only to approved output.
   - id: ATLAS
     priority: P1
-    status: internal_catalogue_verified
+    status: real_internal_browser_verified
     owner: data product developer
     delegation: cheap_model
     depends_on: [CONTRACT, SEAL, EVIDENCE, COMPONENTS]
@@ -137,13 +139,14 @@ packages:
       - Reject relationship projections with absent endpoint pins, implicit eligibility or mixed row/token denominators; preserve untested hypotheses internally.
   - id: MUNICIPAL
     priority: P1
+    status: sealed_internal_build_verified_profile_pending
     owner: municipality adapter developer and data steward
     delegation: cheap_model
     depends_on: [CONTRACT, SEAL, GEOMETRY, COMPONENTS]
     scope: Implement two source-specific ISPRA fact layouts and ISTAT context against approved fixture and pin contracts.
     output: Municipality projection and traceable report on candidates, invalid geometry, referrals and unmatched rows.
     acceptance:
-      - Reproduce 7,896 land code matches, 7,384 direct waste label suffix matches before actual link approval and the complete 7,897-row waste accounting.
+      - Reproduce 7,896 land code matches, 7,384 direct waste label suffix matches before actual link approval and account for 7,897 nonempty waste records plus one physical blank record.
       - Unit tests isolate an irregular land interval, preserved leading zeros, blocked vintage mismatch and no aggregate value on any referral.
   - id: STATIONS
     priority: P1
@@ -167,7 +170,7 @@ packages:
       - Exact and case/diacritic search return consistent stable pages and exclude all non-allowlisted fields and unapproved counts.
   - id: UI
     priority: P1
-    status: synthetic_atlas_verified
+    status: internal_atlas_verified_public_bundle_pending
     owner: frontend developer
     delegation: cheap_model
     depends_on: [CONTRACT]
@@ -228,6 +231,7 @@ packages:
       - An unapproved field and its distinct terms and counts are absent from both listing and download.
   - id: SCIENCE
     priority: P2
+    status: consultation_export_verified
     owner: designated specialists and publisher stewards
     delegation: human
     depends_on: [REVIEW]

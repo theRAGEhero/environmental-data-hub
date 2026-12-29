@@ -7,7 +7,7 @@ is reviewed on `integration/ws2-evidence` in the sibling
 branch descends from WS3 and identifies the original WS2 evidence by commit
 and content hash. No main merge or production release has been approved.
 
-## What is running
+## First implementation baseline
 
 | Backlog package | Verified increment and what remains |
 |---|---|
@@ -27,6 +27,46 @@ snapshot locations are in [the slice specifications](products.md).
 All 22 entries in the [methodology queue](../../decisions/methodology.yaml)
 remain pending. Scientific interpretations, licensing/privacy approvals and
 publication are separate human decisions.
+
+## Internal atlas and P0 structural acceptance
+
+The internal atlas milestone is accepted. The P0 checks needed for this
+offline milestone and the first municipality build have passed. Live
+source-completeness evidence, publication controls and source-scope decisions
+still have their own acceptance gates in [the backlog](backlog.yaml).
+The [internal milestone receipt](internal-milestone-receipt.json) records the
+current checks and the scope of each result. The full Python suite passed
+229 tests with the geo extra; without it, 219 passed and 10 were skipped.
+
+The [local atlas](../../web/atlas/index.html) now accepts a preview file
+generated from the same sealed metadata. After preparing `"$build/evidence"`
+as shown below, run:
+
+```bash
+umask 077
+PYTHONPATH=src python -m edh.atlas_preview --evidence-dir "$build/evidence" \
+  --pin docs/ws3/atlas-inputs.json > "$build/acceptance/atlas-preview.json"
+```
+
+Open the static atlas and select this file. The browser test loaded 127 real
+metadata records and inspected an exact GRINS snapshot reference with the
+network disabled. The preview excludes raw data, private paths, archive
+digests and request URLs; all entries remain withheld from publication.
+
+| Backlog package | Verified this cycle |
+|---|---|
+| `ACQUISITION` | `1200905`: an unpinned interrupted prefix only resumes with matching strong GET representation evidence and an exact range; legacy publisher-pinned inputs still require the final checksum. The Socrata receipt classifier is fixture-tested; its network connector, pagination and publisher completeness remain open. |
+| `COMPONENTS` / `SEAL` | `d602509`: selected-sheet cell evidence and immutable internal artifact builds. The pinned ISPRA land worksheet has 7,896 distinct code lexemes and 331,674 cells read. Formula and cache are kept separate; no formulas are evaluated. There is no public release pointer. |
+| `GEOMETRY` | `744fc09`: pinned ISTAT GeoParquet was byte-identical across two builds. All 7,896 municipality codes were retained; four invalid shapes are flagged with no output geometry. Optional geospatial dependencies are declared in `.[geo]`. |
+| `MUNICIPAL` | `bab4308`: two isolated builds produced the same sealed version. DuckDB verified 7,896 boundary identifiers, 7,892 valid shapes and 7,896 source land rows. Of 7,897 nonempty waste records, 7,762 are direct, 114 referrals, 20 aggregates and one footer; the physical blank record is preserved. A lexical audit found 7,896 padded land matches, 7,384 direct waste candidates and 114 referral candidates. All referral numeric fields are withheld in the artifact. |
+| `SCIENCE` | `23c75d5`: deterministic [consultation export](consultation.md) in Markdown and JSON. All 22 questions remain pending. |
+
+The [agent performance log](agent-performance.json) records model metadata,
+reported usage, correction cycles and acceptance checks. Ten DeepSeek
+implementation sessions reported USD 0.47156; one GLM 5.3 Flash review of
+acquisition resume reported USD 0.00710. The USD 0.47866 subtotal describes
+those runs only; lead-model usage and account credit balances are not
+included. GLM 5.4 and Astra were not used.
 
 ## Rebuild the internal atlas
 
@@ -57,6 +97,48 @@ testing with a reused editable environment, set `PYTHONPATH=src` (or pytest
 `-o pythonpath=src`) to test the **current** worktree. The prototype can be
 opened directly as a local HTML file, with no server.
 
+## Build and inspect the internal municipality bundle
+
+Install with `python -m pip install -e '.[test,geo]'` for the geometry adapter
+and its tests. In a private
+directory outside Git and the archive, stage the three flat files listed in
+[the input pin](municipality-inputs.json). Find each source under
+`raw/<dataset-id>/<snapshot-id>/<filename>` using the staged WS2
+`snapshot-lock.json` from the atlas instructions. Use the existing snapshots;
+the build validates the filenames, sizes, digests and evidence commits before
+creating outputs.
+
+```bash
+umask 077
+build=../ws3-review/implementation
+PYTHONPATH=src python -m edh.municipality_build \
+  --inputs "$build/municipality-inputs" --pin docs/ws3/municipality-inputs.json \
+  --output-root "$build/acceptance/municipality"
+```
+
+In the `version_dir` printed by the CLI, `boundaries.parquet` holds the ISTAT
+registry and its valid native geometries, `land.parquet` holds the two exact
+2025 workbook fields with cell locators and raw values, and `waste.parquet`
+holds separate source reporting scopes for 2024. `counts.json` records
+exceptions and structural counts, and `manifest.json` binds the inputs,
+recipe, runtime and artifacts to the version ID. An identical rebuild
+checks the existing version before reporting it as reused. These are
+internal files for local DuckDB inspection from within that version directory:
+
+```sql
+SELECT geometry_status, count(*) FROM read_parquet('boundaries.parquet') GROUP BY 1;
+SELECT count(*), count(DISTINCT pro_com) FROM read_parquet('land.parquet');
+SELECT scope, count(*) FROM read_parquet('waste.parquet') GROUP BY 1;
+```
+
+The three sources retain separate grains and vintages. Lexical matches are
+audit counts and do not authorize a vintage-aligned link. The real bundle
+rebuilt in 86.48 s and 78.68 s locally; the second run reused the verified
+version. The local acceptance receipt and bundle are in
+`../ws3-review/implementation/acceptance/milestone2/municipality-batched.q8mn0i/`.
+A municipality endpoint or browser profile still requires a projection
+contract and its own acceptance.
+
 ## Orchestrator handoff
 
 OpenCode 2.4.2 loads [six native roles](../../.opencode/agents/). The five
@@ -83,12 +165,25 @@ Agents cannot start children; they received synthetic fixtures, no archive
 access, and disjoint path assignments on the integration worktree. The lead
 stages only reviewed paths and reruns acceptance tests in that worktree.
 
-Proceed in order: finish the P0 structural/receipt increments needed for the
-next products, validate release-qualified atlas assertions, then hand the
-public projector an approved field/action policy. Prepare municipality and
-GRINS fixture jobs in parallel once their stated dependencies are met.
+Continue the municipality increment with a source-scoped read model.
+Validate release-qualified atlas assertions and hand the public projector an
+approved field/action policy before considering a public release. The GRINS
+fixture work remains independent once its stated dependencies are met.
 Acceptance logs stay outside Git beneath `ws3-review/implementation/`;
-the [implementation receipt](implementation-receipt.json) preserves measured
-outcomes without copying transcripts or data. The full integration suite
-passed 108 tests. No pending
-work assumes a main merge, network fetch, expenditure or live publication.
+the receipts preserve measured outcomes without copying operator logs,
+transcripts or data. No pending work assumes a main merge, network fetch,
+expenditure or live publication.
+
+## Difficult acquisition sources
+
+The 2026 Waterbase Water Quality ICM [edition page](https://www.eea.europa.eu/en/datahub/datahubitem-view/fbf3717c-cd7b-4785-933a-d0cf510542e1)
+documents coverage through 2025; it does not verify an Italy-filtered extract.
+A bounded HEAD probe on 2026-12-28 returned 200 for that page and the EEA
+industrial reporting landing page, and 503 for the Waterbase edition
+resolver, its factsheet, Discodata and the industrial factsheet. No file
+was acquired. Keep these routes unverified for acquisition. Next, look for a
+publisher-confirmed alternative for that exact edition or a national/regional
+source that improves groundwater coverage; do not silently substitute an old
+edition. National hydrography and facility-level releases remain discovery
+priorities. These leads do not gate the existing pinned atlas or ISTAT/ISPRA
+structural work.
