@@ -1,6 +1,6 @@
 {
   "schema_version": 2,
-  "date": "2026-12-29",
+  "date": "2026-12-30",
   "branch": "citizen/immersive-experience",
   "worktree": "Inquinamento-citizen",
   "milestone": "Terra Italia v2 — environmental data activation, local basemap, thematic visual language, citizen communication and temporal exploration",
@@ -435,5 +435,29 @@
     "FoodEx2 MTX 12.0 labels are non-release-matched and rights unresolved; SSD2 2026 catalogue not release-matched; internal use only.",
     "ARPA Puglia 2024/2025 drinking-water intake-only resources excluded; other regional water datasets remain operator handoff leads.",
     "Screenshots, runtime data, vocabulary and validation logs live outside Git under ws3-review/citizen/ and are not published."
-  ]
+  ],
+  "geographic_alignment_correction": {
+    "status": "fixed_and_validated",
+    "date": "2026-12-30",
+    "document": "docs/citizen/geographic-validation.md",
+    "root_causes": [
+      "MapLibre image source coordinates were in bottom-left-first order instead of required top-left/top-right/bottom-right/bottom-left -> terrain vertically flipped.",
+      "Equirectangular terrain raster stretched linearly in Web Mercator by MapLibre image source -> latitude-dependent interior misalignment (~3.2 deg at Italy ~350 km).",
+      "Terrain crop truncated one source row (1680x1169 instead of exact 1680x1170) -> ~0.03 deg vertical scale error."
+    ],
+    "fix": [
+      "scripts/citizen_terrain.py: exact crop (4950,720,6630,1890), warp rows to Web Mercator EPSG:3857 -> terrain.jpg 1680x1820.",
+      "src/edh/citizen_basemap.py: TERRAIN_HEIGHT=1820, Mercator fallback warp, sources.json terrain projection metadata.",
+      "web/citizen/citizen.js: BASEMAP_TERRAIN_BOUNDS = [[-15,66],[41,66],[41,27],[-15,27]].",
+      "Tests and docs updated."
+    ],
+    "validated": [
+      "ISTAT EPSG:32632->EPSG:4326 transform: 12/12 independent city centres inside correct municipality polygons; municipality union vs Natural Earth 10m regions 98.57%/99.14% area overlap, median boundary distance 0.44 km, p90 1.58 km.",
+      "Terrain browser pixel validation at 10 independent land/sea reference points (Roma, Milano, Sardegna, Sicilia, Corsica, Po Valley vs Tyrrhenian, Adriatic, Gulf of Genoa, Ionian): screenshot RGB matches terrain.jpg and land/sea sign correct.",
+      "Environmental point layers verified against municipality polygons and known places; Veneto EPSG:3003, MOSAICO EPSG:32632 transforms correct; MOSAICO source coordinate anomalies preserved/disclosed.",
+      "Desktop 1440x900 and mobile 390x844 screenshots at national, regional (Sardinia, Sicily, north) and local (Venice, Rome, Sardinia) zoom: screenshots-alignment/."
+    ],
+    "screenshots_directory": "/home/aygun/Documents/Environmental-Data-Hub/ws3-review/citizen/screenshots-alignment/",
+    "data_unchanged_except_basemap_terrain": true
+  }
 }

@@ -59,7 +59,13 @@ reading. Zip members are extracted to temporary directories only; the archive
 is never modified. Legacy 5-argument `build_citizen_data` / `build_meta` calls
 remain supported for tests. `scripts/citizen_terrain.py` reproduces the pale
 terrain JPEG from the Natural Earth 1:50m shaded-relief TIFF; the generated
-`terrain.jpg` is pinned in the external basemap source directory.
+`terrain.jpg` is pinned in the external basemap source directory; it is
+pre-warped from the Natural Earth equirectangular raster to Web Mercator
+(EPSG:3857, 1680×1820 over lon [-15,41] / lat [27,66]) because MapLibre image
+sources interpolate linearly in Web Mercator, and the image-source corners are
+supplied in MapLibre's required top-left/top-right/bottom-right/bottom-left
+order. All vector layers and environmental points remain EPSG:4326 lon/lat
+converted to MapLibre Web Mercator at runtime.
 
 ## Implemented layers (19)
 
@@ -115,7 +121,7 @@ glyphs, tiles or requests.
 - Puglia 2023 drinking-water counts are analysis records, not compliance rates;
   no coordinates or municipal geometry join.
 - `decisions/methodology.yaml` remains unchanged with 22 pending requests.
-  Concrete evidence for consultations is in `docs/citizen/methodology-evidence.md`.
+  Concrete evidence for consultations is in `docs/citizen/methodology-evidence.md`; geographic alignment investigation and zoom-level validation: `docs/citizen/geographic-validation.md`.
 
 ## Known blockers
 
@@ -156,4 +162,4 @@ glyphs, tiles or requests.
 - Acceptance record: `docs/citizen/acceptance.json`.
 - Data contract: `docs/citizen/data-contract.md`; activation matrix:
   `docs/citizen/implementation-matrix.md`; consultation evidence:
-  `docs/citizen/methodology-evidence.md`.
+  `docs/citizen/methodology-evidence.md`; geographic alignment investigation and zoom-level validation: `docs/citizen/geographic-validation.md`.

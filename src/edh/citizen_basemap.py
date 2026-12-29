@@ -47,8 +47,9 @@ TERRAIN_FILE = "terrain.jpg"
 TERRAIN_TIFF = "NE1_50M_SR_W/NE1_50M_SR_W.tif"
 TERRAIN_TIFF_WORLD_FILE = "NE1_50M_SR_W/NE1_50M_SR_W.tfw"
 TERRAIN_WIDTH = 1680
-TERRAIN_HEIGHT = 1169
+TERRAIN_HEIGHT = 1820  # Web Mercator aspect for 56° lon x [27°, 66°] lat
 TERRAIN_JPEG_QUALITY = 82
+TERRAIN_PROJECTION = "EPSG:3857 (Web Mercator)"
 
 REGION_NAME_MAP = {"Apulia": "Puglia", "Sicily": "Sicilia"}
 LABEL_TYPE_ORDER = ("country", "region", "city", "mountain", "lake", "river")
@@ -937,12 +938,13 @@ def _prepare_terrain(
             image = cropped.convert("RGB")
         resampling = getattr(
             getattr(Image, "Resampling", Image), "LANCZOS", 1)
-        image = image.resize((TERRAIN_WIDTH, TERRAIN_HEIGHT), resampling)
+        image = image.resize((TERRAIN_WIDTH, image.height), resampling)
         image = ImageEnhance.Color(image).enhance(0.42)
         image = ImageEnhance.Contrast(image).enhance(0.92)
         image = ImageEnhance.Brightness(image).enhance(1.08)
         tint = Image.new("RGB", image.size, (232, 239, 236))
         image = Image.blend(image, tint, 0.32)
+        image = _warp_terrain_to_mercator(image)
     except BasemapError:
         raise
     except Exception as exc:
@@ -963,6 +965,46 @@ def _prepare_terrain(
         if len(data) <= 500 * 1024 or quality <= 60:
             return data
     return data
+
+
+def _mercator_y(latitude: float) -> float:
+    return math.log(
+        math.tan(math.pi / 4.0 + math.radians(latitude) / 2.0)
+    )
+
+
+def _warp_terrain_to_mercator(image: Any) -> Any:
+    """Warp an equirectangular crop of BOUNDS to linear Web Mercator rows.
+
+    MapLibre image sources interpolate texture rows linearly in Web Mercator,
+    so the source raster must be warped by latitude before serving.
+    """
+    from PIL import Image  # type: ignore
+
+    west, south, east, north = BOUNDS
+    source_width, source_height = image.size
+    latitude_span = north - south
+    degrees_per_row = latitude_span / source_height
+    m_top = _mercator_y(north)
+    m_bottom = _mercator_y(south)
+    output = Image.new("RGB", (TERRAIN_WIDTH, TERRAIN_HEIGHT))
+    for row in range(TERRAIN_HEIGHT):
+        fraction = (row + 0.5) / TERRAIN_HEIGHT
+        mercator = m_top - fraction * (m_top - m_bottom)
+        latitude = math.degrees(
+            2.0 * math.atan(math.exp(mercator)) - math.pi / 2.0
+        )
+        source_row = (north - latitude) / degrees_per_row - 0.5
+        lower = int(math.floor(source_row))
+        weight = source_row - lower
+        lower = max(0, min(source_height - 1, lower))
+        upper = max(0, min(source_height - 1, lower + 1))
+        lower_strip = image.crop((0, lower, source_width, lower + 1))
+        if upper != lower and weight > 0:
+            upper_strip = image.crop((0, upper, source_width, upper + 1))
+            lower_strip = Image.blend(lower_strip, upper_strip, weight)
+        output.paste(lower_strip, (0, row))
+    return output
 
 
 def _terrain_crop_pixels(
@@ -1049,6 +1091,11 @@ def build_basemap(
         "attribution": ATTRIBUTION,
         "generated_by": GENERATED_BY,
         "sources": [records[name] for name in sorted(records)],
+        "terrain": {
+            "projection": TERRAIN_PROJECTION,
+            "lonlat_bounds": BOUNDS_LIST,
+            "pixel_size": [TERRAIN_WIDTH, TERRAIN_HEIGHT],
+        },
     }
 
     outputs: dict[str, bytes] = {

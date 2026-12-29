@@ -26,7 +26,9 @@
 
   const ITALY_BOUNDS = [[6.5, 35.4], [18.7, 47.1]];
   const EUROPE_BOUNDS = [[-16, 26], [42, 67]];
-  const BASEMAP_TERRAIN_BOUNDS = [[-15, 27], [41, 27], [41, 66], [-15, 66]];
+  // MapLibre image source corner order: top-left, top-right, bottom-right, bottom-left.
+  // terrain.jpg is pre-warped to Web Mercator over lon [-15,41], lat [27,66].
+  const BASEMAP_TERRAIN_BOUNDS = [[-15, 66], [41, 66], [41, 27], [-15, 27]];
   const BASEMAP_ATTRIBUTION = "Natural Earth (pubblico dominio) — naturalearthdata.com";
   const ATTRIBUTION_SHORT = "Natural Earth (pubblico dominio) · Dati locali";
 

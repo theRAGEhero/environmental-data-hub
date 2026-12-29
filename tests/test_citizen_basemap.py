@@ -851,6 +851,11 @@ def test_build_basemap_end_to_end_and_deterministic(tmp_path):
     assert sources_doc["bounds"] == [-15, 27, 41, 66]
     assert sources_doc["attribution"] == ATTRIBUTION
     assert sources_doc["generated_by"] == "edh.citizen_basemap"
+    assert sources_doc["terrain"] == {
+        "projection": "EPSG:3857 (Web Mercator)",
+        "lonlat_bounds": [-15, 27, 41, 66],
+        "pixel_size": [1680, 1820],
+    }
     listed = sources_doc["sources"]
     assert [entry["filename"] for entry in listed] == sorted(
         entry["filename"] for entry in listed)

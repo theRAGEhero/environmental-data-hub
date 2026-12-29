@@ -584,7 +584,8 @@ def test_js_basemap_style_terrain_vectors_attribution_maxbounds(js_text):
     assert 'BASEMAP_ATTRIBUTION = "Natural Earth (pubblico dominio) — naturalearthdata.com"' in js_text
     assert 'ATTRIBUTION_SHORT = "Natural Earth (pubblico dominio) · Dati locali"' in js_text
     assert "customAttribution: ATTRIBUTION_SHORT" in js_text
-    assert "const BASEMAP_TERRAIN_BOUNDS = [[-15, 27], [41, 27], [41, 66], [-15, 66]];" in js_text
+    assert "const BASEMAP_TERRAIN_BOUNDS = [[-15, 66], [41, 66], [41, 27], [-15, 27]];" in js_text
+    assert "top-left, top-right, bottom-right, bottom-left" in js_text
     assert 'type: "image"' in js_text
     assert "coordinates: BASEMAP_TERRAIN_BOUNDS" in js_text
     assert 'url: DATA_PATHS.basemapTerrain' in js_text
