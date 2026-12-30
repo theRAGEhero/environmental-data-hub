@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="referrer" content="no-referrer">
   <meta name="description" content="Terra Italia: mappa interattiva per scoprire i dati ambientali dell'Italia, comune per comune.">
-  <meta name="theme-color" content="#d7e7e8">
+  <meta name="theme-color" content="#cfe2e4">
   <title>Terra Italia — Mappa ambientale dell'Italia</title>
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="vendor/maplibre-gl.css">
@@ -22,6 +22,7 @@
     <div id="cluster-badges" class="cluster-badges" aria-hidden="true"></div>
     <div class="map-atmosphere" aria-hidden="true"></div>
     <div id="map-tooltip" class="map-tooltip" aria-hidden="true" hidden></div>
+    <div id="scale-context" class="scale-context" role="status" aria-live="polite" hidden></div>
 
     <div id="loading-overlay" class="loading-overlay" role="status" aria-live="polite">
       <div class="loading-card">
@@ -180,6 +181,8 @@
         </div>
       </div>
       <div id="legend-body" class="legend-body">
+        <p id="legend-context" class="legend-context" hidden></p>
+        <div id="legend-mode" class="legend-mode" role="group" aria-label="Modalità di visualizzazione" hidden></div>
         <p id="legend-unit" class="legend-unit" hidden></p>
         <p id="legend-note" class="legend-note" hidden></p>
         <div id="legend-uncertainty" class="legend-uncertainty" hidden></div>
@@ -188,6 +191,10 @@
         <details id="filter-details" class="filter-details" open>
           <summary>Filtri</summary>
           <div id="layer-selectors" class="layer-selectors" hidden></div>
+        </details>
+        <details id="legend-method" class="legend-method" hidden>
+          <summary>Note sul metodo</summary>
+          <div id="legend-method-body"></div>
         </details>
         <div id="layer-status" class="layer-status" role="status" aria-live="polite" hidden></div>
         <div class="legend-foot">

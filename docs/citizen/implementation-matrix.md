@@ -130,3 +130,37 @@ archive snapshots.
   landscape widths with 0 exceptions/console errors/external requests. Details
   and screenshots in `docs/citizen/README.md` and
   `docs/citizen/acceptance.json`.
+
+## Terra Italia v3.1 addendum (2026-12-30)
+
+Targeted visual/functional refinement over the same verified archive and
+sealed bundles; no acquisition, back-end redesign, main merge or deployment.
+
+- **Seamless cartography:** continuous Natural Earth base installed in both
+  PMTiles and fallback modes; PMTiles detail layers are polygon-only for fills
+  with ocean matched to sea, landuse fading in from regional zoom, raised road
+  minzooms and no extract-boundary layers. Local labels from PMTiles `places`
+  and named `water` layers use local fonts. Terni/Castelfiorentino blue bands
+  were confirmed as a mixed-geometry fill-layer defect (river LineStrings
+  filled as areas), not genuine water polygons or a coordinate error; fill
+  layers now filter `$type == "Polygon"` and river lines render as lines.
+  Coordinates and publisher identifiers were not modified.
+- **Thematic visibility:** municipal choropleth fill-opacity floor ~0.44 at
+  default intensity, optional 35–100% opacity slider, stronger national
+  municipal boundaries, and a local-scale note that the colour describes the
+  whole municipality.
+- **Environmental visualization modes:** thematic default (actual values /
+  availability / administrative classifications, unclustered numeric markers,
+  composition clusters for MOSAICO) and neutral monitoring-coverage counts.
+  Missing/sentinel/censored/uncertain encodings remain distinct; no spatial
+  averages, interpolation or synthetic scores.
+- **Legend/share/food:** selected-period legend headers, human context,
+  concise qualifications, expandable method notes, plain-Italian copy,
+  simplified class labels with exact values retained, observation-first share
+  cards with map attribution/location and secondary technical IDs, prominent
+  timestamped charts, and EFSA food-category exploration over existing
+  top-60/top-12 aggregates in a dedicated non-geographic statistics view.
+  FoodEx2 rights/release-match remains an internal-only blocker; food counts
+  are not prevalence, exposure or compliance.
+- **Tests/evidence:** see `docs/citizen/acceptance.json` (`v31_milestone`)
+  and `ws3-review/citizen/screenshots-v31/`.

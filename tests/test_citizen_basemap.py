@@ -328,19 +328,54 @@ def test_build_city_labels_applies_scalerank_and_italian_population_filter():
     assert roma["minzoom"] == 3.4
     assert roma["size"] == 3
     assert roma["rank"] == 2
-    assert roma["maxzoom"] == 12
+    assert roma["maxzoom"] == 14
     assert roma["lon"] == 12.496 and roma["lat"] == 41.903
     assert "source_name" not in bari
     assert bari["minzoom"] == 5.6
     assert bari["size"] == 1
+    assert bari["maxzoom"] == 14
     assert piccola["rank"] == 8
     assert piccola["minzoom"] == 7.0
     assert piccola["size"] == 1
+    assert piccola["maxzoom"] == 14
     assert "source_name" not in piccola
     assert londra["source_name"] == "London"
     assert londra["minzoom"] == 3.4
     assert londra["size"] == 3
     assert londra["rank"] == 1
+    assert londra["maxzoom"] == 14
+
+
+def test_build_city_labels_keep_cities_to_local_zoom():
+    features = [
+        {
+            "type": "Feature",
+            "properties": {
+                "NAME": "Rome",
+                "SCALERANK": 2,
+                "ISO_A2": "IT",
+                "POP_MAX": 2000000,
+                "LONGITUDE": 12.496366,
+                "LATITUDE": 41.902782,
+            },
+            "geometry": None,
+        },
+        {
+            "type": "Feature",
+            "properties": {
+                "NAME": "Terni",
+                "SCALERANK": 8,
+                "ISO_A2": "IT",
+                "POP_MAX": 110000,
+                "LONGITUDE": 12.646361,
+                "LATITUDE": 42.563616,
+            },
+            "geometry": None,
+        },
+    ]
+    labels = build_city_labels(features)
+    assert [label["name"] for label in labels] == ["Roma", "Terni"]
+    assert all(label["maxzoom"] == 14 for label in labels)
 
 
 def test_finalize_labels_dedupes_sorts_and_assigns_stable_ids():
@@ -834,7 +869,8 @@ def test_build_basemap_end_to_end_and_deterministic(tmp_path):
     assert by_type["region"]["Puglia"]["rank"] == 1
     assert by_type["region"]["Puglia"]["size"] == 2
     assert by_type["city"]["Piccola"]["minzoom"] == 7.0
-    assert by_type["city"]["Roma"]["maxzoom"] == 12
+    assert by_type["city"]["Roma"]["maxzoom"] == 14
+    assert all(item["maxzoom"] == 14 for item in by_type["city"].values())
     assert by_type["mountain"]["Alpi"]["minzoom"] == 4.8
     assert by_type["mountain"]["Alpi"]["size"] == 2
     assert by_type["mountain"]["Appennino ligure"]["minzoom"] == 5.4

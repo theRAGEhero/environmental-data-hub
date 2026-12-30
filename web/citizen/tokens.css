@@ -113,16 +113,16 @@ html[data-style="atlas"][data-theme="light"] {
   --focus: #0a5c48;
   --focus-ring: rgba(10, 92, 72, 0.28);
 
-  --sea: #d7e7e8;
-  --land: #f5f1e6;
-  --map-sea: #d7e7e8;
-  --map-land: #f5f1e6;
-  --map-water: #b9d6d9;
+  --sea: #cfe2e4;
+  --land: #f7f2e6;
+  --map-sea: #cfe2e4;
+  --map-land: #f7f2e6;
+  --map-water: #a8cfd6;
   --map-ink: #13332b;
-  --map-label: rgba(19, 51, 43, 0.8);
-  --map-label-soft: rgba(27, 62, 52, 0.68);
-  --map-label-halo: rgba(251, 248, 242, 0.96);
-  --map-label-halo-soft: rgba(251, 248, 242, 0.8);
+  --map-label: rgba(19, 51, 43, 0.92);
+  --map-label-soft: rgba(27, 62, 52, 0.82);
+  --map-label-halo: rgba(251, 248, 242, 0.98);
+  --map-label-halo-soft: rgba(251, 248, 242, 0.9);
 
   --cluster-bg: rgba(253, 251, 246, 0.94);
   --cluster-border: rgba(19, 51, 43, 0.42);
@@ -172,16 +172,16 @@ html[data-style="atlas"][data-theme="dark"] {
   --focus: #8fd6bc;
   --focus-ring: rgba(143, 214, 188, 0.3);
 
-  --sea: #0d2528;
+  --sea: #0b2225;
   --land: #1b3834;
-  --map-sea: #0d2528;
+  --map-sea: #0b2225;
   --map-land: #1b3834;
-  --map-water: #16414a;
+  --map-water: #123f4a;
   --map-ink: #eef4ef;
-  --map-label: rgba(232, 243, 236, 0.86);
-  --map-label-soft: rgba(210, 230, 220, 0.7);
-  --map-label-halo: rgba(8, 26, 23, 0.92);
-  --map-label-halo-soft: rgba(8, 26, 23, 0.7);
+  --map-label: rgba(232, 243, 236, 0.94);
+  --map-label-soft: rgba(210, 230, 220, 0.84);
+  --map-label-halo: rgba(8, 26, 23, 0.96);
+  --map-label-halo-soft: rgba(8, 26, 23, 0.86);
 
   --cluster-bg: rgba(16, 34, 30, 0.92);
   --cluster-border: rgba(228, 242, 234, 0.45);
@@ -362,16 +362,16 @@ html[data-style="contrast"][data-theme="dark"] {
     --chip-bg: rgba(255, 255, 255, 0.07);
     --focus: #8fd6bc;
     --focus-ring: rgba(143, 214, 188, 0.3);
-    --sea: #0d2528;
+    --sea: #0b2225;
     --land: #1b3834;
-    --map-sea: #0d2528;
+    --map-sea: #0b2225;
     --map-land: #1b3834;
-    --map-water: #16414a;
+    --map-water: #123f4a;
     --map-ink: #eef4ef;
-    --map-label: rgba(232, 243, 236, 0.86);
-    --map-label-soft: rgba(210, 230, 220, 0.7);
-    --map-label-halo: rgba(8, 26, 23, 0.92);
-    --map-label-halo-soft: rgba(8, 26, 23, 0.7);
+    --map-label: rgba(232, 243, 236, 0.94);
+    --map-label-soft: rgba(210, 230, 220, 0.84);
+    --map-label-halo: rgba(8, 26, 23, 0.96);
+    --map-label-halo-soft: rgba(8, 26, 23, 0.86);
     --cluster-bg: rgba(16, 34, 30, 0.92);
     --cluster-border: rgba(228, 242, 234, 0.45);
     --cluster-text: #eef4ef;

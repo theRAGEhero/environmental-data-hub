@@ -1,9 +1,10 @@
 "use strict";
 
 /* Terra Italia — downloadable local share card.
-   Draws a canvas preview with the map snapshot (when available) or a
-   neutral cartographic fallback, the active observation, source and the
-   methodological/uncertainty qualification. No external requests. */
+   Draws a 1200×675 canvas preview with the map snapshot (or a neutral
+   cartographic fallback), map attribution and geographic plate, the primary
+   environmental observation, source and the methodological/uncertainty
+   qualification. No external requests. */
 
 (function () {
   const CARD_W = 1200;
@@ -17,6 +18,62 @@
   const CARD_ACCENT = "#f2b28d";
   const CARD_METRIC = "#ffe0b8";
   const CARD_LINE = "rgba(255, 255, 255, 0.16)";
+  const DEFAULT_MAP_ATTRIBUTION = "© OpenStreetMap contributors · Protomaps · Natural Earth (pubblico dominio)";
+  const DEFAULT_CAVEAT = "Dati dichiarati dalle fonti; nessuna valutazione di rischio.";
+
+  const BODY_PROFILES = [
+    {
+      kickerSize: 11,
+      kickerLine: 14,
+      titleSize: 30,
+      titleLine: 32,
+      valueSize: 46,
+      valueLine: 48,
+      locationSize: 15.5,
+      locationLine: 19,
+      parameterSize: 13,
+      parameterLine: 16,
+      sourceSize: 12,
+      sourceLine: 15,
+      qualificationSize: 11.5,
+      qualificationLine: 14,
+      gaps: { kicker: 0, title: 6, value: 5, location: 4, parameter: 3, source: 3, qualification: 3 },
+    },
+    {
+      kickerSize: 10.5,
+      kickerLine: 13,
+      titleSize: 29,
+      titleLine: 31,
+      valueSize: 45,
+      valueLine: 46,
+      locationSize: 15,
+      locationLine: 18,
+      parameterSize: 13,
+      parameterLine: 15,
+      sourceSize: 12,
+      sourceLine: 14,
+      qualificationSize: 11.5,
+      qualificationLine: 13.5,
+      gaps: { kicker: 0, title: 4, value: 4, location: 3, parameter: 2, source: 2, qualification: 2 },
+    },
+    {
+      kickerSize: 10.5,
+      kickerLine: 11,
+      titleSize: 28,
+      titleLine: 28,
+      valueSize: 44,
+      valueLine: 42,
+      locationSize: 15,
+      locationLine: 16,
+      parameterSize: 13,
+      parameterLine: 14,
+      sourceSize: 12,
+      sourceLine: 13,
+      qualificationSize: 11.5,
+      qualificationLine: 12.5,
+      gaps: { kicker: 0, title: 2, value: 2, location: 1, parameter: 1, source: 1, qualification: 1 },
+    },
+  ];
 
   function cleanText(value, fallback) {
     const raw = value === null || value === undefined ? "" : String(value).trim();
@@ -26,16 +83,30 @@
 
   function buildCardModel(input) {
     const src = input && typeof input === "object" ? input : {};
+    const caveat = cleanText(src.caveat, DEFAULT_CAVEAT);
+    const uncertainty = cleanText(src.uncertainty, "");
+    const legacyQualification = uncertainty ? caveat + " " + uncertainty : caveat;
+    const value = cleanText(src.value, "") || cleanText(src.metric, "");
+    const location = cleanText(src.location, "");
     const model = {
       title: cleanText(src.title, "Terra Italia"),
       subtitle: cleanText(src.subtitle, ""),
-      metric: cleanText(src.metric, ""),
+      kicker: cleanText(src.kicker, ""),
+      value: value,
+      metric: value,
+      location: location,
+      dateLine: cleanText(src.dateLine, ""),
+      parameter: cleanText(src.parameter, ""),
       selectors: cleanText(src.selectors, ""),
       layerLabel: cleanText(src.layerLabel, "—"),
       period: cleanText(src.period, "—"),
       source: cleanText(src.source, "—"),
-      caveat: cleanText(src.caveat, "Dati dichiarati dalle fonti; nessuna valutazione di rischio."),
-      uncertainty: cleanText(src.uncertainty, ""),
+      qualification: cleanText(src.qualification, "") || legacyQualification,
+      caveat: caveat,
+      uncertainty: uncertainty,
+      secondaryMeta: cleanText(src.secondaryMeta, ""),
+      mapAttribution: cleanText(src.mapAttribution, DEFAULT_MAP_ATTRIBUTION),
+      mapLocationLabel: cleanText(src.mapLocationLabel, location),
       internalBadge: cleanText(src.internalBadge, "Dati interni di prova — non pubblicabili"),
       localNote: cleanText(src.localNote, "Anteprima locale — non pubblicabile"),
       mapCanvas: src.mapCanvas || null,
@@ -46,7 +117,10 @@
   }
 
   function setFont(ctx, weight, size, family) {
-    const fam = family === "display" ? "Newsreader, Georgia, serif" : "Manrope, system-ui, sans-serif";
+    let fam;
+    if (family === "display") fam = "Newsreader, Georgia, serif";
+    else if (family === "mono") fam = "ui-monospace, SFMono-Regular, Menlo, Consolas, monospace";
+    else fam = "Manrope, system-ui, sans-serif";
     ctx.font = String(weight) + " " + String(size) + "px " + fam;
   }
 
@@ -101,7 +175,108 @@
     return cy;
   }
 
+  function drawRoundedRect(ctx, x, y, w, h, r) {
+    const radius = Math.max(0, Math.min(r, w / 2, h / 2));
+    ctx.beginPath();
+    if (typeof ctx.arcTo === "function") {
+      ctx.moveTo(x + radius, y);
+      ctx.arcTo(x + w, y, x + w, y + h, radius);
+      ctx.arcTo(x + w, y + h, x, y + h, radius);
+      ctx.arcTo(x, y + h, x, y, radius);
+      ctx.arcTo(x, y, x + w, y, radius);
+    } else {
+      ctx.moveTo(x, y);
+      ctx.lineTo(x + w, y);
+      ctx.lineTo(x + w, y + h);
+      ctx.lineTo(x, y + h);
+    }
+    ctx.closePath();
+  }
+
+  function drawMapFade(ctx) {
+    const fade = ctx.createLinearGradient(0, MAP_H - 70, 0, MAP_H);
+    fade.addColorStop(0, "rgba(15, 53, 43, 0)");
+    fade.addColorStop(1, "rgba(15, 53, 43, 0.92)");
+    ctx.fillStyle = fade;
+    ctx.fillRect(0, MAP_H - 70, CARD_W, 70);
+  }
+
+  function drawMapAttribution(ctx, text) {
+    const raw = cleanText(text, "");
+    if (!raw) return;
+    ctx.save();
+    ctx.textBaseline = "middle";
+    ctx.textAlign = "left";
+    setFont(ctx, 600, 11);
+    const maxW = 620;
+    const lines = wrapLines(ctx, raw, maxW, 2);
+    if (!lines.length) {
+      ctx.restore();
+      return;
+    }
+    let textW = 0;
+    for (let i = 0; i < lines.length; i++) {
+      const w = ctx.measureText(lines[i]).width;
+      if (w > textW) textW = w;
+    }
+    const padX = 7;
+    const padY = 4;
+    const lineH = 13;
+    const boxW = Math.min(maxW, Math.ceil(textW)) + padX * 2;
+    const boxH = lines.length * lineH + padY * 2;
+    const boxX = CARD_W - 20 - boxW;
+    const boxY = MAP_H - 14 - boxH;
+    ctx.fillStyle = "rgba(8, 30, 24, 0.72)";
+    drawRoundedRect(ctx, boxX, boxY, boxW, boxH, 6);
+    ctx.fill();
+    ctx.fillStyle = "#fffdf8";
+    ctx.shadowColor = "rgba(0, 0, 0, 0.6)";
+    ctx.shadowBlur = 3;
+    ctx.shadowOffsetY = 1;
+    for (let j = 0; j < lines.length; j++) {
+      ctx.fillText(lines[j], boxX + padX, boxY + padY + lineH / 2 + j * lineH, maxW);
+    }
+    ctx.restore();
+  }
+
+  function drawMapLocationPlate(ctx, label) {
+    const raw = cleanText(label, "");
+    if (!raw) return;
+    ctx.save();
+    setFont(ctx, 700, 15);
+    const maxTextW = 416;
+    const lines = wrapLines(ctx, raw, maxTextW, 1);
+    if (!lines.length) {
+      ctx.restore();
+      return;
+    }
+    const text = lines[0];
+    const textW = Math.min(maxTextW, ctx.measureText(text).width);
+    const padX = 12;
+    const plateW = Math.ceil(textW) + padX * 2;
+    const plateH = 32;
+    const plateX = 20;
+    const plateY = MAP_H - 14 - plateH;
+    ctx.fillStyle = "rgba(8, 30, 24, 0.84)";
+    drawRoundedRect(ctx, plateX, plateY, plateW, plateH, 8);
+    ctx.fill();
+    ctx.strokeStyle = "rgba(255, 253, 248, 0.28)";
+    ctx.lineWidth = 1;
+    ctx.stroke();
+    ctx.fillStyle = "#fffdf8";
+    ctx.textBaseline = "middle";
+    ctx.textAlign = "left";
+    ctx.fillText(text, plateX + padX, plateY + plateH / 2 + 0.5, maxTextW);
+    ctx.restore();
+  }
+
+  function drawMapOverlays(ctx, model) {
+    drawMapLocationPlate(ctx, model.mapLocationLabel);
+    drawMapAttribution(ctx, model.mapAttribution);
+  }
+
   function drawMapSnapshot(ctx, model) {
+    let drawn = false;
     const canvas = model.mapCanvas || model.fallbackCanvas;
     if (canvas && canvas.width > 0 && canvas.height > 0) {
       try {
@@ -119,17 +294,14 @@
           sy = Math.round((canvas.height - sh) / 2);
         }
         ctx.drawImage(canvas, sx, sy, sw, sh, 0, 0, CARD_W, MAP_H);
-        const fade = ctx.createLinearGradient(0, MAP_H - 70, 0, MAP_H);
-        fade.addColorStop(0, "rgba(15, 53, 43, 0)");
-        fade.addColorStop(1, "rgba(15, 53, 43, 0.92)");
-        ctx.fillStyle = fade;
-        ctx.fillRect(0, MAP_H - 70, CARD_W, 70);
-        return;
+        drawn = true;
       } catch (err) {
-        /* fall through to neutral fallback */
+        drawn = false;
       }
     }
-    drawFallbackMap(ctx, model.palette);
+    if (!drawn) drawFallbackMap(ctx, model.palette);
+    drawMapFade(ctx);
+    drawMapOverlays(ctx, model);
   }
 
   function drawFallbackMap(ctx, palette) {
@@ -203,15 +375,139 @@
     ctx.restore();
   }
 
+  function sourceDisplayText(source) {
+    const text = cleanText(source, "");
+    if (!text) return "";
+    if (/^fonte\b/i.test(text)) return text;
+    return "Fonte: " + text;
+  }
+
+  function resolveSecondaryMeta(model) {
+    if (model.secondaryMeta) return model.secondaryMeta;
+    const bits = [];
+    if (model.layerLabel && model.layerLabel !== "—") bits.push("Livello: " + model.layerLabel);
+    if (model.period && model.period !== "—") bits.push("Periodo: " + model.period);
+    if (model.selectors) bits.push(model.selectors);
+    if (model.subtitle) bits.push(model.subtitle);
+    return bits.join(" · ");
+  }
+
+  function buildBodySections(ctx, model, profile, padX, maxW) {
+    const out = [];
+    function push(kind, text, opts) {
+      const raw = cleanText(text, "");
+      if (!raw) return;
+      setFont(ctx, opts.weight, opts.size, opts.family);
+      const width = opts.width || maxW;
+      const lines = wrapLines(ctx, raw, width, opts.maxLines);
+      if (!lines.length) return;
+      out.push({
+        kind: kind,
+        lines: lines,
+        weight: opts.weight,
+        size: opts.size,
+        family: opts.family,
+        lineHeight: opts.lineHeight,
+        color: opts.color,
+        x: opts.x !== undefined ? opts.x : padX,
+        width: width,
+        gapBefore: opts.gapBefore || 0,
+        barX: opts.barX,
+      });
+    }
+    push("kicker", model.kicker ? model.kicker.toUpperCase() : "", {
+      weight: 800,
+      size: profile.kickerSize,
+      family: "sans",
+      lineHeight: profile.kickerLine,
+      color: CARD_ACCENT,
+      maxLines: 1,
+      gapBefore: profile.gaps.kicker,
+    });
+    push("title", model.title, {
+      weight: 650,
+      size: profile.titleSize,
+      family: "display",
+      lineHeight: profile.titleLine,
+      color: CARD_INK,
+      maxLines: 2,
+      gapBefore: profile.gaps.title,
+    });
+    push("value", model.value, {
+      weight: 600,
+      size: profile.valueSize,
+      family: "display",
+      lineHeight: profile.valueLine,
+      color: CARD_METRIC,
+      maxLines: 2,
+      gapBefore: profile.gaps.value,
+      x: padX + 18,
+      width: maxW - 18,
+      barX: padX,
+    });
+    const locationText = [model.location, model.dateLine]
+      .filter(function (part) {
+        return !!part;
+      })
+      .join(" · ");
+    push("location", locationText, {
+      weight: 700,
+      size: profile.locationSize,
+      family: "sans",
+      lineHeight: profile.locationLine,
+      color: CARD_INK,
+      maxLines: 1,
+      gapBefore: profile.gaps.location,
+    });
+    push("parameter", model.parameter, {
+      weight: 600,
+      size: profile.parameterSize,
+      family: "sans",
+      lineHeight: profile.parameterLine,
+      color: CARD_MUTED,
+      maxLines: 2,
+      gapBefore: profile.gaps.parameter,
+    });
+    push("source", sourceDisplayText(model.source), {
+      weight: 600,
+      size: profile.sourceSize,
+      family: "sans",
+      lineHeight: profile.sourceLine,
+      color: CARD_MUTED,
+      maxLines: 2,
+      gapBefore: profile.gaps.source,
+    });
+    push("qualification", model.qualification, {
+      weight: 600,
+      size: profile.qualificationSize,
+      family: "sans",
+      lineHeight: profile.qualificationLine,
+      color: CARD_MUTED,
+      maxLines: 3,
+      gapBefore: profile.gaps.qualification,
+    });
+    return out;
+  }
+
+  function measureBodySections(sections) {
+    let total = 0;
+    for (let i = 0; i < sections.length; i++) {
+      if (i > 0) total += sections[i].gapBefore;
+      total += sections[i].lines.length * sections[i].lineHeight;
+    }
+    return total;
+  }
+
   function drawShareCard(canvas, model) {
     if (!canvas || !canvas.getContext) return canvas;
+    const card = buildCardModel(model);
     canvas.width = CARD_W;
     canvas.height = CARD_H;
     const ctx = canvas.getContext("2d");
     if (!ctx) return canvas;
     ctx.clearRect(0, 0, CARD_W, CARD_H);
 
-    drawMapSnapshot(ctx, model);
+    drawMapSnapshot(ctx, card);
 
     const bodyY = MAP_H;
     const bodyH = CARD_H - MAP_H;
@@ -223,77 +519,90 @@
 
     const padX = 42;
     const maxW = CARD_W - padX * 2;
-    let y = bodyY + 34;
+    ctx.save();
+    ctx.textBaseline = "middle";
+    ctx.textAlign = "left";
 
-    drawBrand(ctx, padX, y - 20);
+    const topY = bodyY + 28;
+    drawBrand(ctx, padX, topY - 18);
     ctx.fillStyle = CARD_INK;
-    ctx.textBaseline = "alphabetic";
     setFont(ctx, 600, 20, "display");
-    ctx.fillText("Terra Italia", padX + 48, y);
+    ctx.fillText("Terra Italia", padX + 48, topY);
     ctx.fillStyle = CARD_ACCENT;
-    setFont(ctx, 800, 11);
-    ctx.fillText("ANTEPRIMA LOCALE · DATI INTERNI", padX + 166, y - 3);
-    y += 34;
+    setFont(ctx, 800, 10.5);
+    ctx.textAlign = "right";
+    ctx.fillText("ANTEPRIMA LOCALE · DATI INTERNI", CARD_W - padX, topY, Math.min(520, maxW * 0.55));
+    ctx.textAlign = "left";
 
-    ctx.fillStyle = CARD_INK;
-    setFont(ctx, 650, 34, "display");
-    const titleLines = wrapLines(ctx, model.title, maxW, 2);
-    y = drawLines(ctx, titleLines, padX, y, 36, maxW);
-    if (model.subtitle) {
-      ctx.fillStyle = CARD_MUTED;
-      setFont(ctx, 650, 15);
-      const subLines = wrapLines(ctx, model.subtitle, maxW, 1);
-      y = drawLines(ctx, subLines, padX, y + 2, 18, maxW);
-    }
-    y += 8;
-
-    if (model.metric) {
-      ctx.fillStyle = CARD_ACCENT;
-      ctx.fillRect(padX, y - 14, 4, 22);
-      ctx.fillStyle = CARD_METRIC;
-      setFont(ctx, 600, 21, "display");
-      const metricLines = wrapLines(ctx, model.metric, maxW - 14, 2);
-      y = drawLines(ctx, metricLines, padX + 14, y, 23, maxW - 14);
-    }
-
-    if (model.selectors) {
-      ctx.fillStyle = CARD_MUTED;
-      setFont(ctx, 650, 12.5);
-      const selLines = wrapLines(ctx, model.selectors, maxW, 1);
-      y = drawLines(ctx, selLines, padX, y + 6, 16, maxW);
-      y += 2;
+    const footerText = card.internalBadge + " · " + card.localNote;
+    const footerY = CARD_H - 20;
+    const secondaryText = resolveSecondaryMeta(card);
+    let secondaryLines = [];
+    let secondaryY = footerY;
+    let contentBottom = footerY - 14;
+    if (secondaryText) {
+      setFont(ctx, 800, 12);
+      const footerW = ctx.measureText(footerText).width;
+      setFont(ctx, 600, 10, "mono");
+      const secW = ctx.measureText(secondaryText).width;
+      if (footerW + 24 + secW <= maxW) {
+        secondaryLines = [secondaryText];
+        secondaryY = footerY;
+      } else {
+        setFont(ctx, 600, 10, "mono");
+        secondaryLines = wrapLines(ctx, secondaryText, maxW, 1);
+        secondaryY = footerY - 17;
+        contentBottom = secondaryY - 12;
+      }
     }
 
-    ctx.strokeStyle = CARD_LINE;
-    ctx.lineWidth = 1;
-    ctx.beginPath();
-    ctx.moveTo(padX, y + 4);
-    ctx.lineTo(CARD_W - padX, y + 4);
-    ctx.stroke();
-    y += 22;
+    const contentTop = bodyY + 52;
+    const available = contentBottom - contentTop;
+    let sections = [];
+    for (let i = 0; i < BODY_PROFILES.length; i++) {
+      sections = buildBodySections(ctx, card, BODY_PROFILES[i], padX, maxW);
+      if (measureBodySections(sections) <= available) break;
+    }
+    const sectionGaps = Math.max(0, sections.length - 1);
+    const spare = available - measureBodySections(sections);
+    const gapBonus = sectionGaps > 0 && spare > 0 ? Math.min(12, Math.floor(spare / sectionGaps)) : 0;
 
-    setFont(ctx, 700, 12.5);
-    const metaBits = [
-      "Livello: " + model.layerLabel,
-      "Periodo: " + model.period,
-      "Fonte: " + model.source,
-    ];
-    ctx.fillStyle = CARD_INK;
-    const metaLines = wrapLines(ctx, metaBits.join("  ·  "), maxW, 2);
-    y = drawLines(ctx, metaLines, padX, y, 16, maxW);
-    y += 5;
+    let cursor = contentTop;
+    for (let i = 0; i < sections.length; i++) {
+      const sec = sections[i];
+      if (i > 0) cursor += sec.gapBefore + gapBonus;
+      const blockH = sec.lines.length * sec.lineHeight;
+      if (sec.barX !== undefined) {
+        const barH = Math.max(24, Math.min(blockH - 10, 50));
+        const barY = cursor + (blockH - barH) / 2;
+        ctx.fillStyle = CARD_ACCENT;
+        drawRoundedRect(ctx, sec.barX, barY, 5, barH, 2.5);
+        ctx.fill();
+      }
+      ctx.fillStyle = sec.color;
+      setFont(ctx, sec.weight, sec.size, sec.family);
+      for (let j = 0; j < sec.lines.length; j++) {
+        const lineY = cursor + sec.lineHeight * j + sec.lineHeight / 2;
+        ctx.fillText(sec.lines[j], sec.x, lineY, sec.width);
+      }
+      cursor += blockH;
+    }
 
-    setFont(ctx, 600, 12);
-    ctx.fillStyle = CARD_MUTED;
-    const caveatText = model.uncertainty ? model.caveat + " " + model.uncertainty : model.caveat;
-    const caveatLines = wrapLines(ctx, caveatText, maxW, 3);
-    y = drawLines(ctx, caveatLines, padX, y, 15, maxW);
-
-    const footerY = CARD_H - 28;
     ctx.fillStyle = CARD_ACCENT;
-    setFont(ctx, 800, 12.5);
-    const footer = model.internalBadge + " · " + model.localNote;
-    ctx.fillText(footer, padX, footerY, maxW);
+    setFont(ctx, 800, 12);
+    ctx.textAlign = "left";
+    ctx.fillText(footerText, padX, footerY, maxW);
+    if (secondaryLines.length) {
+      ctx.fillStyle = CARD_MUTED;
+      setFont(ctx, 600, 10, "mono");
+      ctx.textAlign = "right";
+      for (let k = 0; k < secondaryLines.length; k++) {
+        const lineY = secondaryY + (k - (secondaryLines.length - 1)) * 12;
+        ctx.fillText(secondaryLines[k], CARD_W - padX, lineY, maxW);
+      }
+      ctx.textAlign = "left";
+    }
+    ctx.restore();
     return canvas;
   }
 

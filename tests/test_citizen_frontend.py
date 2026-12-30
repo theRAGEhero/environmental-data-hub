@@ -237,6 +237,7 @@ def test_html_required_structure_roles_and_single_category_nav(shell, html_text)
         "map-labels",
         "cluster-badges",
         "map-tooltip",
+        "scale-context",
         "loading-overlay",
         "loading-text",
         "error-overlay",
@@ -271,13 +272,17 @@ def test_html_required_structure_roles_and_single_category_nav(shell, html_text)
         "legend-layers",
         "legend-toggle",
         "legend-body",
+        "legend-context",
         "legend-unit",
+        "legend-mode",
         "legend-note",
         "legend-uncertainty",
         "legend-items",
         "legend-status-items",
         "filter-details",
         "layer-selectors",
+        "legend-method",
+        "legend-method-body",
         "layer-status",
         "legend-source",
         "legend-caveat",
@@ -475,7 +480,9 @@ def test_css_tokens_local_fonts_themes_and_directions(tokens_text, all_css_text,
     assert 'data-theme="light"' in tokens_text
     assert "prefers-color-scheme: dark" in tokens_text
     assert "--sea:" in tokens_text and "--land:" in tokens_text and "--ink:" in tokens_text
-    assert "#d7e7e8" in tokens_text
+    assert "#cfe2e4" in tokens_text
+    assert "#a8cfd6" in tokens_text
+    assert "#0b2225" in tokens_text and "#123f4a" in tokens_text
     assert "data-style" in all_css_text
 
     assert ":focus-visible" in css_text
@@ -506,6 +513,16 @@ def test_css_tokens_local_fonts_themes_and_directions(tokens_text, all_css_text,
         ".info-substance-card",
         ".share-local-note",
         ".theme-icon-sun",
+        ".scale-context",
+        ".legend-context",
+        ".legend-mode",
+        ".legend-method",
+        ".cluster-badge-bar",
+        ".detail-card--chart-prominent",
+        ".share-card--rendered .share-card-body",
+        ".map-label--locality",
+        "body.dashboard-open .scale-context",
+        "body.dashboard-open .legend-card",
     ):
         assert selector in css_text, selector
     assert ".category-tabs" not in css_text, "dead v2 duplicate category tabs CSS should be removed"
@@ -689,12 +706,13 @@ def test_js_cartography_pmtiles_fallback_attribution_and_palettes(cartography_te
     assert "type: \"image\"" in cartography_text
     assert '"/data/basemap/terrain.jpg"' in cartography_text
     for layer_id in (
+        "basemap-ne-land",
         "basemap-pmtiles-earth",
         "basemap-pmtiles-landuse",
+        "basemap-pmtiles-water-ocean",
         "basemap-pmtiles-water",
+        "basemap-pmtiles-water-rivers",
         "basemap-pmtiles-rivers",
-        "basemap-pmtiles-boundaries-country",
-        "basemap-pmtiles-boundaries-region",
         "basemap-pmtiles-road-highway",
         "basemap-pmtiles-road-major",
         "basemap-pmtiles-road-minor",
@@ -704,6 +722,9 @@ def test_js_cartography_pmtiles_fallback_attribution_and_palettes(cartography_te
         "basemap-pmtiles-buildings",
     ):
         assert layer_id in cartography_text, layer_id
+    assert "basemap-pmtiles-boundaries" not in cartography_text
+    assert '["==", "$type", "Polygon"]' in cartography_text
+    assert '["==", "$type", "LineString"]' in cartography_text
     for ne_layer in ("basemap-countries-line", "basemap-regions-line", "basemap-lakes-fill", "basemap-rivers-line", "basemap-terrain"):
         assert ne_layer in cartography_text, ne_layer
     for palette_token in ("light:", "dark:", "atlas:", "contrast:", "sea:", "land:", "water:", "roadFill:", "clusterFill:"):
@@ -768,7 +789,9 @@ def test_js_labels_and_cluster_badges(cartography_text, js_text, css_text):
 def test_js_clustering_config_neutral_clusters_and_legends(js_text, css_text):
     assert "cluster: true" in js_text
     assert "clusterRadius: 40" in js_text
+    assert "clusterRadius: 38" in js_text
     assert "clusterMaxZoom: 10" in js_text
+    assert "cluster: false" in js_text
     assert 'filter: ["has", "point_count"]' in js_text
     assert 'filter: ["!", ["has", "point_count"]]' in js_text
     assert 'const CLUSTER_HIT_FILL = "rgba(0, 0, 0, 0)";' in js_text
@@ -782,10 +805,27 @@ def test_js_clustering_config_neutral_clusters_and_legends(js_text, css_text):
     assert "getClusterExpansionZoom" in js_text
     assert ".cluster-badge" in css_text
     assert "cluster-badge" in js_text or "cluster-badge" in _read(CARTOGRAPHY_PATH)
+    assert ".cluster-badge-bar" in css_text
+    assert "cluster-badge-seg" in _read(CARTOGRAPHY_PATH)
+    # Default thematic numeric layers are unclustered and use value-driven
+    # computed radii (MapLibre rejects nested zoom interpolation in radius).
+    assert ': (computed.radiusPaint || ["get", "__radius"]);' in js_text
+    assert "ringRadius = [\"+\", [\"get\", \"__radius\"], 2];" in js_text
+    assert "__statusIndex" in js_text
+    assert "clusterComposition" in js_text
+    assert 'clusterProperties[keys[i]] = ["+", ["case", ["==", ["get", "__statusIndex"], i], 1, 0]]' in js_text
+    assert '"__nOther"' in js_text
+    assert '["<", ["get", "__statusIndex"], 0]' in js_text
+    assert "MOSAICO_CLUSTER_NOTE" in js_text
+    assert "COVERAGE_CLUSTER_NOTE" in js_text
+    assert "Composizione degli stati amministrativi documentati; non indica gravità, rischio o prevalenza." in js_text
+    assert "N elementi raggruppati in questa vista; conteggio neutro, non un valore ambientale o una gravità." in js_text
+    assert "Vista Copertura: conteggi neutri di stazioni/punti; i colori dei valori non sono mostrati." in js_text
     # cluster numbers must not use concentration colours
-    cluster_layer = re.search(r'id: clusterId,.*?\n      \}\);', js_text, re.S)
+    cluster_layer = re.search(r'id: clusterId,.*?\n\s*\}\);', js_text, re.S)
     assert cluster_layer, "dynamic cluster layer not found"
     assert "__color" not in cluster_layer.group(0)
+    assert '"circle-color": coverage ? FALLBACK_STATION_COLOR : ["get", "__color"]' in js_text
 
 
 def test_js_environmental_encoding_uncertainty_and_filters(js_text):
@@ -827,6 +867,7 @@ def test_js_environmental_encoding_uncertainty_and_filters(js_text):
         "Fuori dal comune indicato",
         "Comuni senza geometria",
         "Classi di visualizzazione (quantili), non soglie.",
+        "CLASS_VIZ_FIXED_NOTE",
         "CLASS_FIXED_NOTE",
         "Unità: ",
         "state.uncertainty",
@@ -903,7 +944,7 @@ def test_js_hash_state_selection_point_uncertainty_theme_and_share(js_text, html
     assert keys == [
         "layer", "category", "lat", "lng", "zoom", "comune", "station", "point", "substance",
         "period", "terms_q", "terms_chip", "param", "time", "date", "year", "matrix", "status",
-        "uncertainty", "theme", "style", "discovery",
+        "uncertainty", "view", "opacity", "explore", "food", "theme", "style", "discovery",
     ]
     assert "window.location.hash" in js_text
     assert "URLSearchParams" in js_text
@@ -916,7 +957,8 @@ def test_js_hash_state_selection_point_uncertainty_theme_and_share(js_text, html
         'params.set("zoom"', 'params.set("period"', 'params.set("substance"', 'params.set("comune"',
         'params.set("station"', 'params.set("point"', 'params.set("terms_q"', 'params.set("terms_chip"',
         'params.set("param"', 'params.set("time"', 'params.set("date"', 'params.set("year"',
-        'params.set("matrix"', 'params.set("status"', 'params.set("uncertainty"', 'params.set("theme"',
+        'params.set("matrix"', 'params.set("status"', 'params.set("uncertainty"', 'params.set("view"',
+        'params.set("opacity"', 'params.set("explore"', 'params.set("food"', 'params.set("theme"',
         'params.set("style"', 'params.set("discovery"',
     ):
         assert param in js_text, param
@@ -1230,7 +1272,8 @@ def test_js_strict_thematic_hiding_clustering_and_clear_on_non_geo(js_text):
     assert '"stations-cluster"' in stations.group(0)
     assert "municipalities-fill" not in stations.group(0)
     assert "hideAllThematicLayers();\n        addOrUpdateDynamicMapLayer" in js_text
-    assert "runtime.layers = { cluster: clusterId, circle: circleId, ring: ringId, ring2: ring2Id, halo: haloId, hit: hitId }" in js_text
+    assert "runtime.layers = { circle: circleId, ring: ringId, ring2: ring2Id, halo: haloId, hit: hitId };" in js_text
+    assert "if (doCluster) runtime.layers.cluster = clusterId;" in js_text
     assert "source.setData(computed.fc)" in js_text
     assert "clearSelectionOnly({ close: true })" in js_text
     assert "function resetMapState" in js_text
@@ -1503,3 +1546,313 @@ def test_v3_review_followup_fixes(js_text, css_text, responsive_text):
     # Touch targets at 360/390 stay 44px.
     small_block = responsive_text[responsive_text.index("@media (max-width: 390px)"):]
     assert "width: 44px" in small_block
+
+
+# ---------------------------------------------------------------------------
+# v3.1 frontend refinements
+# ---------------------------------------------------------------------------
+
+
+def test_v31_cartography_continuous_ne_and_attribution(js_text, cartography_text):
+    assert "carto.buildNaturalEarthSourceDefs(!pmtilesConfig)" in js_text
+    assert "neSourceDefs[sourceId]" in js_text
+    install = re.search(r"function installNeOnMap\(mapInstance\) \{.*?\n  \}", js_text, re.S)
+    assert install, "installNeOnMap not found"
+    assert 'includeTerrain: basemapMode === "natural-earth" || pmtilesFailed' in install.group(0)
+    load_basemap = re.search(r"function loadBasemap\(mapInstance\) \{.*?\n  \}", js_text, re.S)
+    assert load_basemap, "loadBasemap not found"
+    assert "installNeOnMap(mapInstance);" in load_basemap.group(0)
+    assert "if (neBasemapData) installNeOnMap(mapInstance)" not in js_text
+    assert 'if (basemapMode === "natural-earth" || pmtilesFailed) installNeOnMap' not in js_text
+    failure = re.search(r"function handlePmtilesFailure\(reasonDetail\) \{.*?\n  \}", js_text, re.S)
+    assert failure and "removePmtiles" in failure.group(0)
+    assert "installNeOnMap(map)" in failure.group(0)
+    assert 'attrEl.setAttribute("title", attributionAriaLabel())' in js_text
+    assert 'attrEl.setAttribute("aria-label", attributionAriaLabel())' in js_text
+    assert "dettagli in Dati e metodo" in js_text
+    assert "basemap-ne-land" in cartography_text
+    assert "basemap-pmtiles-water-ocean" in cartography_text
+    assert "basemap-pmtiles-water-rivers" in cartography_text
+    assert "basemap-pmtiles-boundaries" not in cartography_text
+    assert '["==", "$type", "Polygon"]' in cartography_text
+    assert '["==", "$type", "LineString"]' in cartography_text
+    assert 'const stations = { type: "geojson", data: mapStationData, promoteId: "code", cluster: false }' not in js_text  # object is multiline
+    stations_source = re.search(r"stations: \{\s*type: \"geojson\",\s*data: mapStationData,\s*promoteId: \"code\",\s*cluster: false,\s*\}", js_text, re.S)
+    assert stations_source, "initial stations source must be unclustered"
+
+
+def test_v31_choropleth_opacity_scale_context_and_boundaries(js_text, css_text, responsive_text):
+    assert "15, 0.02" not in js_text
+    helper = re.search(r"function choroplethFillOpacity\(\) \{.*?\n  \}", js_text, re.S)
+    assert helper, "choroplethFillOpacity helper missing"
+    body = helper.group(0)
+    assert "clampOpacity(state.opacity)" in body
+    assert "[4, 0.94], [7, 0.88], [9, 0.72], [10, 0.62], [11, 0.56], [12, 0.52], [13, 0.48], [14, 0.45], [15, 0.44]" in body
+    assert "stop[1] * mult" in body
+    assert js_text.count("choroplethFillOpacity()") >= 3  # definition + buildMapStyle + applyChoroplethToMap
+    assert "state.opacity" in js_text and "clampOpacity" in js_text
+    assert 'params.set("opacity"' in js_text
+    assert "opacity: state.opacity" in js_text
+    assert 'min: "0.35"' in js_text and 'max: "1"' in js_text and 'step: "0.05"' in js_text
+    assert "Intensità del colore" in js_text
+    assert "selector-opacity-display" in js_text
+    assert "applyChoroplethToMap(activeLayer)" in js_text
+    assert "4, 0.4, 6, 0.6, 8, 0.85, 10, 1.15, 12, 1.7, 14, 2.3" in js_text
+    assert "function updateScaleContext" in js_text
+    assert "SCALE_CONTEXT_TEXT" in js_text
+    assert "Valore comunale · il colore descrive l'intero comune, non singoli edifici o particelle." in js_text
+    assert "zoom) >= 10.5" in js_text or ">= 10.5" in js_text
+    assert ".scale-context" in css_text
+    assert "role=\"status\"" in _read(HTML_PATH)
+    assert "body.legend-expanded .scale-context" in responsive_text
+    assert "position: fixed" in css_text
+
+
+def test_v31_environmental_modes_coverage_and_composition(js_text):
+    assert "vizMode: \"thematic\"" in js_text
+    assert 'params.set("view", "coverage")' in js_text
+    assert 'h.view === "coverage"' in js_text
+    assert "function ensureStationsMapMode(mode)" in js_text
+    assert "ensureStationsMapMode(wanted)" in js_text
+    assert "function setVizMode(mode)" in js_text
+    assert "function renderLegendMode(layer)" in js_text
+    assert "function legendModeSpec(layer)" in js_text
+    assert 'thematicLabel: "Valori"' in js_text
+    assert 'thematicLabel: "Disponibilità"' in js_text
+    assert 'thematicLabel: "Classificazioni"' in js_text
+    assert "function activeClusterComposition()" in js_text
+    assert "activeClusterLayerIds()" in js_text
+    assert "composition: activeClusterComposition()" in js_text
+    assert "function activeClusterComposition()" in js_text
+    assert "map.getLayer(runtime.layers.cluster)" in js_text
+    assert "map.getLayer(\"stations-cluster\")" in js_text
+    assert "cluster: true, clusterRadius: 40, clusterMaxZoom: 10" in js_text
+    assert "cluster: true, clusterRadius: 38, clusterMaxZoom: 10" in js_text
+    assert "cluster: false" in js_text
+    assert "clusterProperties" in js_text
+    assert '"__n" + index' in js_text and '"__nOther"' in js_text
+    assert "__statusIndex" in js_text
+    assert "const wantedMode = state.vizMode === \"coverage\" ? \"coverage\" : \"thematic\"" in js_text
+    assert "runtime.mapMode !== wantedMode" in js_text
+    assert "runtime.mapMode = wantedMode" in js_text
+    assert "runtime.clusterMeta" in js_text
+    assert "coverage ? FALLBACK_STATION_COLOR : [\"get\", \"__color\"]" in js_text
+    assert "Vista Copertura: conteggi neutri di stazioni/punti; i colori dei valori non sono mostrati." in js_text
+    assert "Composizione degli stati amministrativi documentati; non indica gravità, rischio o prevalenza." in js_text
+    assert "Punti/stazioni (conteggio neutro)" in js_text
+    assert "Raggruppamento: numero di elementi" in js_text
+    assert "clusterMeta" in js_text
+    assert "buildMosaicoComputed" in js_text and "statusIndexByValue" in js_text
+    assert "clusterComposition" in js_text
+    assert "MOSAICO_CONVENTIONAL_RING" in js_text and "MOSAICO_OUTSIDE_RING" in js_text
+
+
+def test_v31_legend_context_method_plain_italian_and_class_labels(js_text, html_text, css_text):
+    for element_id in ("legend-context", "legend-mode", "legend-method", "legend-method-body", "scale-context"):
+        assert f'id="{element_id}"' in html_text, element_id
+    assert 'class="legend-mode" role="group"' in html_text
+    assert "<details id=\"legend-method\"" in html_text
+    assert "function selectedPeriodText(layer, runtime)" in js_text
+    assert "function legendContextText(layer, runtime)" in js_text
+    assert "function plainQualification(layer)" in js_text
+    assert "function classLegendLabel(c)" in js_text
+    assert "function classLegendRawLabel(c)" in js_text
+    assert "function simplifyClassLabel(label)" in js_text
+    assert "function renderLegendMode" in js_text
+    assert "formatItDateTime(state.time)" in js_text
+    assert "formatItDate(state.date)" in js_text
+    assert "currentMatrixLabel(layer, runtime)" in js_text
+    assert "Categoria di alimento · conteggi di record tra i " in js_text
+    assert "Il colore descrive l'intero comune, non singoli edifici o particelle." in js_text
+    assert "Vista Copertura: conteggi neutri" in js_text
+    assert "legend-method" in js_text and "legendMethodBody" in js_text
+    assert "dom.legendMethod.hidden = methodParts.length === 0" in js_text
+    assert "function plainItalian(text)" in js_text
+    for replacement in (
+        "abbinamento per codice comunale non ancora verificato",
+        "abbinamento per codice comunale",
+        "abbinamento per codice non ancora verificato",
+        "abbinamento provvisorio",
+        "data di riferimento",
+        "classi di colore",
+    ):
+        assert replacement in js_text, replacement
+    assert "/join\\s+lessicale\\s+candidato/gi" in js_text
+    assert "const raw = plainItalian(text);" in js_text
+    assert "legend-context" in css_text and "legend-mode" in css_text and "legend-method" in css_text
+    assert "min-height: 44px" in css_text or "min-height: 44px" in _read(RESPONSIVE_PATH)
+    assert "WATER_NO_AGG_NOTE" in js_text and "EEA_TIME_NOTE" in js_text
+    assert "CLASS_VIZ_NOTE" in js_text and "CLASS_FIXED_NOTE" in js_text
+    assert "Intervalli esatti delle classi:" in js_text
+
+
+def test_v31_discovery_short_context_mobile(js_text, content_text):
+    assert "shortContext" in content_text
+    assert 'shortContext: raw.shortContext ? plainItalian(String(raw.shortContext)) : ""' in js_text
+    assert "shortContext: \"Solo Veneto;" in js_text
+    assert "const contextText = isCompactViewport()" in js_text
+    assert "entry.shortContext || entry.context" in js_text
+    assert "entry.context || entry.shortContext" in js_text
+    assert "function isCompactViewport()" in js_text
+
+
+def test_v31_share_card_structured_model_and_preview(js_text, css_text):
+    assert "function buildShareModel(layer, runtime)" in js_text
+    for token in (
+        "kicker: model.kicker",
+        "title: titleText",
+        "value: metricText",
+        "location: sanitizePrimaryCopy(model.location)",
+        "dateLine: model.dateLine",
+        "parameter: selectorText",
+        "source: model.source",
+        "qualification: qualificationText",
+        "uncertainty: uncertaintyText",
+        "secondaryMeta: sanitizePrimaryCopy(model.secondaryMeta)",
+        "layerLabel: model.layerLabel",
+        "period: model.period",
+        "mapAttribution: model.mapAttribution || activeAttributionText()",
+        "mapLocationLabel: model.mapLocationLabel",
+        "internalBadge: INTERNAL_BADGE",
+        'localNote: "Anteprima locale — non pubblicabile"',
+    ):
+        assert token in js_text, token
+    assert 'dom.shareCard.classList.toggle("share-card--rendered", hasRendered)' in js_text
+    assert "share-card--rendered .share-card-body" in css_text
+    rendered_css = re.search(r"\.share-card--rendered \.share-card-body\s*\{([^}]*)\}", css_text)
+    assert rendered_css and "display: none" in rendered_css.group(1)
+    assert "function isTechnicalIdentifierValue" in js_text
+    assert "function meaningfulPointName" in js_text
+    assert "Località non indicata dalla fonte" in js_text
+    assert "Comune non indicato dalla fonte" in js_text
+    assert "PFAS nelle acque sotterranee" in js_text
+    assert "PFAS nelle acque superficiali" in js_text
+    assert "PFAS nelle sorgenti o risorgive" in js_text
+    assert "Pesticidi nei fiumi del Veneto" in js_text
+    assert "Pesticidi nei laghi del Veneto" in js_text
+    assert "Acque sotterranee in Friuli-Venezia Giulia" in js_text
+    assert "Acque superficiali in Friuli-Venezia Giulia" in js_text
+    assert "Acque sotterranee in Lombardia" in js_text
+    assert "Il valore è comunale, non per singoli edifici o particelle." in js_text
+    assert "ID punto " in js_text
+    assert "Codice stazione " in js_text
+    # Technical ids must not lead titles: titles are human headlines or layer labels.
+    assert "title: String(p.code" not in js_text
+    assert "title = p.code" not in js_text
+    assert "dom.shareImage.alt = \"Anteprima locale della scheda: \"" in js_text
+    for dom_field in ("shareCardTitle", "shareCardSubtitle", "shareCardSelectors", "shareCardCaveat", "shareCardMetric"):
+        assert dom_field in js_text, dom_field
+    assert 'id="share-card-title"' in _read(HTML_PATH) and 'id="share-card-subtitle"' in _read(HTML_PATH)
+
+
+def test_v31_chart_prominence_order_in_details(js_text, css_text, responsive_text):
+    eea = js_text[js_text.index("function renderEeaDetail"):js_text.index("function renderStationSeriesDetail")]
+    assert "detail-card--chart-prominent" in eea
+    assert "Serie oraria grezza · tutti i valori del periodo" in eea
+    assert eea.index("body.append(uncCallout);") < eea.index("detail-card--chart-prominent") < eea.index("appendSubstanceExplanation(body, pollutant.name") < eea.index('const grid = el("dl", { class: "detail-kv-grid" })')
+    assert eea.index("body.append(chartWrap);") < eea.index('const grid = el("dl", { class: "detail-kv-grid" })')
+    series = js_text[js_text.index("function renderStationSeriesDetail"):js_text.index("function renderWaterDetail")]
+    assert "detail-card--chart-prominent" in series
+    assert series.index('body.append(el("p", { class: "detail-note", text: SERIES_NO_AGG_NOTE') < series.index("detail-card--chart-prominent") < series.index("body.append(chartWrap);") < series.index("appendSubstanceExplanation(body, pollutant.name")
+    water = js_text[js_text.index("function renderWaterDetail"):js_text.index("function mosaicoDateText")]
+    assert "detail-card--chart-prominent" in water
+    assert water.index("body.append(el(\"p\", { class: \"detail-note\", text: WATER_NO_AGG_NOTE }));") < water.index("detail-card--chart-prominent") < water.index("body.append(chartWrap);") < water.index("appendSubstanceExplanation(body, param.name")
+    assert water.index("body.append(chartWrap);") < water.index("const historyWrap")
+    assert "connect: false" in water
+    assert "censorY:" in water and 'variant: "censor"' in water
+    prominent = re.search(r"\.detail-card--chart-prominent\s*\{([^}]*)\}", css_text)
+    assert prominent and "border-color: var(--green)" in prominent.group(1)
+    assert ".detail-card--chart-prominent .chart-svg" in css_text
+    assert "max-height: 260px" in css_text
+    assert "max-height: 220px" in responsive_text
+
+
+def test_v31_food_exploration_and_statistics_view(js_text, css_text, responsive_text):
+    assert "function buildEfsaFoodIndex(data)" in js_text
+    assert "efsaFoodIndexCache" in js_text and "new WeakMap()" in js_text
+    assert "dashboard-explore-param" in js_text and "dashboard-explore-food" in js_text
+    assert 'id: "dashboard-explore-param"' in js_text and 'id: "dashboard-explore-food"' in js_text
+    assert '"aria-pressed"' in js_text
+    assert "dashboard-food" in js_text
+    assert "Esplora per" in js_text
+    assert "function renderEfsaFoodDashboardContent" in js_text
+    assert "Categoria di alimento · conteggi di record tra i " in js_text
+    assert "inclusi nella vista; non esaustivo" in js_text
+    assert "non concentrazioni, prevalenza, esposizione o rischio né conformità" in js_text
+    assert "EFSA_FOOD_INDEX_NOTE" in js_text
+    assert "top-60" in js_text and "top-12" in js_text
+    assert "non esaustiva" in js_text
+    assert "diritti d'uso del vocabolario FoodEx2 non chiariti" in js_text
+    assert "vista solo interna, non pubblicabile" in js_text
+    assert "Non prevalenza" not in js_text
+    food_renderer = js_text[js_text.index("function renderEfsaFoodDashboardContent"):js_text.index("function renderDashboardContent")]
+    assert "monthly" not in food_renderer
+    assert "dashboardUnitsText" not in food_renderer
+    assert "appendChartDetails" in food_renderer
+    assert "dashboardStatusLabel" in food_renderer
+    assert "food_categories" in js_text
+    assert "function buildSelectorSummary" in js_text
+    assert "function buildShareMetric" in js_text
+    assert "Alimento: " in js_text
+    for selector in (
+        "body.dashboard-open .map,",
+        "body.dashboard-open .map-labels,",
+        "body.dashboard-open .cluster-badges,",
+        "body.dashboard-open .map-atmosphere,",
+        "body.dashboard-open .map-tooltip,",
+        "body.dashboard-open .maplibregl-ctrl-bottom-right,",
+        "body.dashboard-open .scale-context,",
+        "body.dashboard-open .legend-card",
+    ):
+        assert selector in css_text, selector
+    assert "visibility: hidden" in css_text and "pointer-events: none" in css_text
+    assert "body.dashboard-open #app" in css_text
+    media_desktop = responsive_text[responsive_text.index("@media (min-width: 761px)"):responsive_text.index("@media (max-width: 1160px)")]
+    assert "body.dashboard-open .dashboard-panel" in media_desktop
+    assert "width: min(980px, calc(100vw - 48px))" in media_desktop
+    assert "left: 50%" in media_desktop
+    assert "transform: translate(-50%, 12px)" in media_desktop
+    assert "transform: translate(-50%, 0)" in media_desktop
+    assert "prefers-reduced-motion: reduce" in responsive_text
+    assert "transition: none !important" in responsive_text
+
+
+def test_v31_tokens_cartography_alignment_and_attribution_css(tokens_text, css_text, responsive_text, html_text):
+    assert "--sea: #cfe2e4;" in tokens_text
+    assert "--land: #f7f2e6;" in tokens_text
+    assert "--map-water: #a8cfd6;" in tokens_text
+    assert "--sea: #0b2225;" in tokens_text
+    assert "--map-water: #123f4a;" in tokens_text
+    assert 'name="theme-color" content="#cfe2e4"' in html_text
+    assert "html[data-style=\"contrast\"]" in tokens_text
+    assert "#233a4b" in tokens_text  # contrast sea token preserved
+    assert ".map-label--locality" in css_text
+    assert "max-width: 360px" in css_text
+    assert "text-overflow: ellipsis" in css_text
+    attrib = re.search(r"\.maplibregl-ctrl-attrib-inner\s*\{([^}]*)\}", css_text)
+    assert attrib and "max-width: 360px" in attrib.group(1) and "text-overflow: ellipsis" in attrib.group(1)
+    assert "max-width: 250px" in responsive_text
+    assert "min-height: 44px" in responsive_text
+    assert "pointer-events: none" in css_text
+    assert "backdrop-filter" in css_text
+    assert "env(safe-area-inset-bottom" in tokens_text or "env(safe-area-inset-bottom" in responsive_text
+
+
+def test_js_class_method_note_matches_layer_provenance(js_text):
+    assert "classVizNote(layer)" in js_text
+    assert 'layer.kind === "municipality_choropleth" || layer.kind === "station_variables"' in js_text
+    assert 'const CLASS_VIZ_FIXED_NOTE = "Classi di visualizzazione (intervalli fissi), non soglie.";' in js_text
+    assert 'const CLASS_VIZ_NOTE = "Classi di visualizzazione (quantili), non soglie.";' in js_text
+    assert 'addMethod(classVizNote(layer));' in js_text
+    assert "Stazioni escluse: \" + fmtNum(unmatched, 0)" in js_text
+
+
+def test_js_ne_fill_layers_and_simplified_class_labels(cartography_text, js_text):
+    import re as _re
+    for layer_id in ("basemap-ne-land", "basemap-lakes-fill"):
+        pattern = r'id: "' + _re.escape(layer_id) + r'".*?\n    \};'
+        m = _re.search(pattern, cartography_text, _re.S)
+        assert m, layer_id
+        assert 'filter: ["==", "$type", "Polygon"]' in m.group(0), layer_id
+    assert "maximumFractionDigits: 2, minimumFractionDigits: 0" in js_text
+    assert "function simplifyClassLabel" in js_text

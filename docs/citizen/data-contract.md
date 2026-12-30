@@ -738,3 +738,38 @@ never altered.
 - Verification: tests `tests/test_citizen_charts.py` (15 Node-executed
   behavioral tests) and `tests/test_citizen_frontend.py` (32 checks) complement
   the existing build/environment/basemap/API tests.
+
+## Terra Italia v3.1 frontend refinements (2026-12-30)
+
+No new data files, API routes, datasets, acquisition steps or backend
+redesign were introduced in v3.1.
+
+- **Visualization classes.** `suolo-consumo` `LAND_CLASSES` colours were
+  adjusted for thematic contrast (`#f7e3b5`, `#f2c97a`, `#eaa94d`, `#dd852d`,
+  `#c6611e`, `#9f3f1a`, `#71240f`) with the same numeric intervals and labels;
+  displayed legend boundaries may be shortened for readability while the exact
+  original boundaries remain in tooltips, method notes and data tables.
+  `suolo-consumo.caveat_short` now states the municipal-code match in plain
+  Italian without changing its meaning (`abbinamento per codice comunale non
+  ancora verificato ai confini ISTAT 2026-01-01`).
+- **Client-side visualization modes.** Point layers gain a UI-only
+  `thematic` / `coverage` mode. `thematic` (default) shows existing computed
+  values/classifications and censoring/uncertainty encodings; numeric layers
+  are drawn unclustered and MOSAICO uses client-side `clusterProperties` to
+  summarize the documented administrative-status composition of a cluster.
+  `coverage` draws neutral count clusters and neutral markers. No new numeric
+  field, aggregation, interpolation, score or threshold is produced.
+- **Local labels.** PMTiles `places` and named `water` features are read from
+  already-served local tiles and rendered as DOM labels with local fonts; no
+  glyph files or external requests are added.
+- **Food category exploration.** The EFSA dashboards add a client-side view
+  built strictly from existing `parameters[].food_categories[]` entries (top
+  60 parameters and top-12 foods per parameter as already present in the
+  derived JSON). The UI states that the view is non-exhaustive and preserves
+  the FoodEx2 MTX 12.0 / SSD2 rights blocker: labels come from the internal
+  vocabulary, are not release-matched to 2024 and are internal-only. No new
+  food categories, units, concentrations, geography or prevalence/compliance
+  claims are introduced.
+- **Dedicated statistics view.** Non-geographic dashboards hide the map and
+  its controls and open a centered/statistics sheet; this is presentation-only
+  and does not alter the contract.

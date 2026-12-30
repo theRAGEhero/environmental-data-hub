@@ -13,6 +13,21 @@
     right: calc(min(var(--dashboard-w), 860px) + 32px + var(--safe-right));
   }
 
+  body.dashboard-open .dashboard-panel {
+    width: min(980px, calc(100vw - 48px));
+    max-width: min(980px, calc(100vw - 48px));
+    left: 50%;
+    right: auto;
+    max-height: calc(100dvh - var(--topbar-top) - var(--topbar-h) - 36px);
+    transform: translate(-50%, 12px);
+    opacity: 0;
+  }
+
+  body.dashboard-open .dashboard-panel.is-open {
+    transform: translate(-50%, 0);
+    opacity: 1;
+  }
+
   .explorer-panel {
     max-height: calc(100dvh - var(--topbar-top) - var(--topbar-h) - 150px);
   }
@@ -295,6 +310,25 @@
     border-radius: var(--radius-md);
   }
 
+  .scale-context {
+    left: calc(12px + var(--safe-left));
+    right: calc(12px + var(--safe-right));
+    bottom: calc(88px + var(--safe-bottom));
+    max-width: none;
+    transform: none;
+    font-size: 10px;
+  }
+
+  body.legend-expanded .scale-context {
+    bottom: calc(56dvh + 24px + var(--safe-bottom));
+  }
+
+  body.detail-open .scale-context,
+  body.sheet-open .scale-context {
+    opacity: 0;
+    visibility: hidden;
+  }
+
   .legend-card.is-collapsed {
     right: auto;
     max-width: calc(100vw - 88px);
@@ -349,6 +383,18 @@
 
   .legend-status-items .legend-label {
     font-size: 10px;
+  }
+
+  .legend-mode-btn {
+    min-height: 44px;
+    padding: 7px 10px;
+    font-size: 11px;
+  }
+
+  .legend-method > summary {
+    min-height: 44px;
+    padding: 8px 10px;
+    font-size: 11px;
   }
 
   .legend-source {
@@ -536,6 +582,10 @@
 
   .detail-metric {
     font-size: 31px;
+  }
+
+  .detail-card--chart-prominent .chart-svg {
+    max-height: 220px;
   }
 
   .detail-acc > summary,

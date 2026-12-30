@@ -106,7 +106,7 @@ with light/dark mode independent of the atlas/contrast style choice.
 
 | Candidate | Coverage | Visual impact | Informational usefulness | Scientific defensibility | Verdict |
 |---|---|---|---|---|---|
-| `suolo-consumo` | National, 7,892 valid municipal geometries (4 omitted), ISPRA/SNPA 2025 | Very high: fills Italy, immediate pattern | High: "my comune" percentages, official annual source | Source-reported `%` of municipal territory; visualization quantile classes, not thresholds; lexical candidate join disclosed | **Default** |
+| `suolo-consumo` | National, 7,892 valid municipal geometries (4 omitted), ISPRA/SNPA 2025 | Very high: fills Italy, immediate pattern | High: "my comune" percentages, official annual source | Source-reported `%` of municipal territory; fixed visualization classes (intervals), not thresholds; lexical candidate join disclosed | **Default** |
 | `aria-eea` | National, 632/648 stations, Jan 2024 hourly | Medium at national scale: 632 points can be sparse | High: real hourly observations, time exploration, 7 pollutants | Candidate station-code→GRINS crosswalk unapproved; raw hourly no averaging; validity/sentinel decisions pending | Featured discovery, not default until crosswalk/semantics reviewed |
 | `acqua-pfas-veneto` | Veneto only, 1,373 points, 2013–2026 | High local density | Very high public interest; matrices/sums/censoring | Solid internal source display; regional coverage must not imply national | Discovery, not default |
 | `siti-mosaico` | National, 17,545 procedure records | Medium: points | Useful "where procedures are" | Administrative procedures, not unique sites/severity; 1,995 conventional coordinates; 1,262 outside indicated municipality; licence unresolved | Discovery, not default |
@@ -160,3 +160,63 @@ validity/sentinel methodology.
   methodology questions in `decisions/methodology.yaml`.
 - The prototype remains `internal_only` / `withheld`; no public deployment or
   data redistribution is authorised.
+
+## 7. Terra Italia v3.1 refinement decisions (2026-12-30)
+
+The v3.1 milestone is a targeted refinement of the existing map-first
+experience; it adds no new themes, datasets, acquisition campaigns or backend
+redesign.
+
+- **Seamless atlas base.** Natural Earth vectors are always installed as the
+  continuous pan-European/Mediterranean base (land, lakes, rivers, country and
+  region boundaries), and the pinned Protomaps PMTiles extract supplies local
+  landuse, water, roads and buildings only where available. Ocean polygons
+  match the background sea; fill layers are polygon-only; landuse fades in
+  from regional zoom; road minzooms avoid national/European extract edges.
+  This removes the visible rectangular coverage boundary and restores
+  neighbouring-country land without modifying coordinates.
+- **Local labels with local fonts.** PMTiles `places` and named `water`
+  features feed the existing DOM label overlay (Manrope/Newsreader, no glyph
+  PBFs or network); local towns, villages, neighbourhoods and rivers appear
+  at z11–14 alongside global Natural Earth labels.
+- **Thematic visibility at all scales.** The municipal choropleth opacity no
+  longer collapses to 0.02 at z15: it has a floor of about 0.44 at default
+  intensity, an optional 35–100% intensity slider, and a compact local-scale
+  note stating that the colour describes the whole municipality, not
+  buildings or parcels. Municipal boundary thickness at national scale is
+  increased.
+- **Values and classifications before counts.** Point layers have two
+  explicit visualization modes:
+  - default **thematic** mode shows actual measured values / availability /
+    administrative classifications with their existing sequential or
+    categorical encodings, missing/censored/uncertain distinction, and
+    geography-uncertainty rings. Numeric point layers are unclustered so real
+    measurements are visible at national scale; MOSAICO keeps composition
+    clusters whose stacked bar shows the distribution of documented
+    administrative statuses (not severity or prevalence).
+  - **coverage** mode shows neutral station/sampling-point count clusters for
+    monitoring coverage only, clearly labelled as non-environmental counts.
+  No spatial averages, interpolated surfaces or synthetic scores were added.
+- **Simpler legend, fuller method.** The legend prioritises human-readable
+  parameter, actual selected date/time/year/matrix, unit, colour scale,
+  geographic coverage, concise qualifications and source; detailed
+  methodological prose and exact numeric class intervals move into an
+  expandable "Note sul metodo" section. Technical phrasing such as
+  "join lessicale candidato" is rendered in plain Italian with the same
+  meaning; simplified boundary labels retain exact values in tooltips and
+  method notes.
+- **Observation-first sharing.** The exported canvas card prioritises the
+  environmental observation (e.g. "PFAS nelle acque sotterranee", the measured
+  value and unit, documented municipality/locality, observation date,
+  parameter identity, source, essential caveat) and moves technical
+  identifiers to secondary metadata; map snapshots include attribution and a
+  documented location plate. The preview shows the exported card once rather
+  than duplicating all fields in HTML. Historical charts move up in detail
+  panels while keeping timestamp axes and censoring semantics.
+- **Food and non-geographic statistics.** EFSA dashboards remain counts-only
+  and gain exploration by food category alongside contaminant, built strictly
+  from the existing top-60-parameter/top-12-food aggregates (explicitly
+  disclosed as non-exhaustive; no prevalence/compliance/exposure inference;
+  FoodEx2 rights and release-match remain unresolved internal blockers).
+  Non-geographic dashboards open in a dedicated statistics view with the map
+  hidden instead of an irrelevant map background.

@@ -1,10 +1,10 @@
-# Terra Italia — citizen-facing environmental discovery (v3)
+# Terra Italia — citizen-facing environmental discovery (v3.1)
 
 Internal, read-only citizen frontend for the Environmental Data Hub. The map is
-the homepage: Italy is framed at national scale over a local multiscale basemap
-(optional Protomaps OpenStreetMap-derived PMTiles with a Natural Earth
-public-domain fallback), with the municipal land-consumption layer already
-drawn. Five themes (Suolo, Aria, Acqua, Cibo, Siti contaminati) expose actual
+the homepage: Italy is framed at national scale over a seamless local
+multiscale basemap (continuous Natural Earth public-domain base with an
+optional pinned Protomaps OpenStreetMap-derived PMTiles local detail overlay),
+with the municipal land-consumption layer already drawn. Five themes (Suolo, Aria, Acqua, Cibo, Siti contaminati) expose actual
 source-reported environmental measurements or administrative classifications,
 with compact legends, selectors, legends/units/periods, timestamped historical
 charts, shareable state, downloadable view cards, plain-language substance
@@ -72,7 +72,7 @@ supplied in MapLibre's required top-left/top-right/bottom-right/bottom-left
 order. All vector layers and environmental points remain EPSG:4326 lon/lat
 converted to MapLibre Web Mercator at runtime.
 
-## Frontend structure (v3)
+## Frontend structure (v3.1)
 
 The v2 monolith was split incrementally without a framework migration:
 
@@ -82,10 +82,10 @@ The v2 monolith was split incrementally without a framework migration:
 | `web/citizen/tokens.css` | Design tokens, `atlas` (default editorial) and `contrast` map directions, light/dark themes, local `@font-face` tokens |
 | `web/citizen/citizen.css` | Components, layout, legend, sheets, detail hierarchy, charts/tables, share card, modals |
 | `web/citizen/responsive.css` | 360/390/430/768 mobile + tablet, short landscape, reduced-motion rules |
-| `web/citizen/cartography.js` | Local PMTiles protocol/style, progressive vector layers, theme-aware paint, Natural Earth fallback, DOM labels and neutral cluster badges |
+| `web/citizen/cartography.js` | Local PMTiles protocol/style, continuous Natural Earth base plus polygon-safe PMTiles detail, theme-aware paint, fallback relief, PMTiles/NE DOM labels (local fonts) and neutral/composition cluster badges |
 | `web/citizen/charts.js` | Pure timestamp-based chart model + accessible SVG renderer + underlying data table; scatter for irregular series, gap-broken line for regular series, censored markers distinct |
 | `web/citizen/content.js` | Plain-Italian substance glossary, discovery views with coverage/period/context, limitations copy |
-| `web/citizen/share-card.js` | Local canvas share card (map snapshot/drawn fallback, main observation, location, date, source, caveat, internal/local-preview badges) and PNG download |
+| `web/citizen/share-card.js` | Observation-first local canvas share card (map snapshot/drawn fallback with attribution + location plate, measured value, location, date, parameter, source, concise qualification, secondary technical metadata, internal/local-preview badges) and PNG download |
 | `web/citizen/citizen.js` | Application state, hash/deep links, lazy loading, layer computations, clustering/overlap chooser, uncertainty filters, details, search, terms, info, sharing |
 | `web/citizen/vendor/` | MapLibre GL JS 4.7.1, PMTiles 4.5.0 client + licences; local fonts |
 
@@ -128,29 +128,47 @@ and [geographic-validation.md](geographic-validation.md).
   `edh.citizen_basemap` from the external source directory, recorded in
   `basemap/sources.json`, and served locally with HTTP Range by the read-only
   server. The 1.2 GB archive is external, not in Git and not publicly served.
-- **Natural Earth fallback:** the existing public-domain 1:50m/10m vectors and
-  pre-warped shaded-relief image remain and are used automatically if PMTiles
-  metadata/archive is absent or fails. Alignment corrections from
-  `geographic-validation.md` are preserved.
-- **Progressive detail:** vector layers render earth/landcover/landuse, water,
-  restrained boundaries, road hierarchy (casing/fill, bridges/tunnels) and
-  buildings from local zoom; labels remain a local DOM overlay (Natural Earth
-  `labels.json`), because no glyph PBFs or remote fonts are used. Streets and
-  neighbourhood **geometry** are present at local zoom; named street and
-  neighbourhood labels are a known limitation.
+- **Continuous base + fallback:** Natural Earth land, lakes, rivers, country
+  and region boundary vectors are always installed as the continuous
+  pan-European/Mediterranean base in both PMTiles and fallback modes. The
+  1:50m/10m public-domain vectors and pre-warped shaded-relief image remain the
+  automatic fallback if PMTiles metadata/archive is absent or fails; alignment
+  corrections from `geographic-validation.md` are preserved (`basemap-terrain`
+  is shown only in fallback mode to avoid an extract seam).
+- **Seamless PMTiles detail:** fill layers are polygon-only (`$type ==
+  "Polygon"`), ocean polygons match the background sea colour exactly, water
+  polygons (`kind` `water`/`lake`) use the water colour, and river/canal
+  LineStrings are drawn only by line layers. This fixes the v3 rectangular
+  extract boundary and the false broad blue bands at Terni/Castelfiorentino
+  (confirmed as river lines rendered by a mixed-geometry fill layer, not
+  genuine water polygons or a coordinate error; see
+  `geographic-validation.md`). `landuse`/`natural` fade in from zoom 8, road
+  minzooms start at 7/9/10.5/12, and extract-edge boundary layers were removed
+  in favour of continuous Natural Earth boundaries.
+- **Progressive detail and labels:** vector layers render earth/landcover/
+  landuse, water, restrained Natural Earth boundaries, road hierarchy
+  (casing/fill, bridges/tunnels) and buildings from local zoom. Labels remain a
+  local DOM overlay using local OFL Manrope/Newsreader fonts (no glyph PBFs or
+  remote fonts): Natural Earth `labels.json` through zoom 14 plus local
+  PMTiles `places` and named `water` labels with zoom caps, population/rank
+  ordering, deduplication and collision checks. Named street labels remain a
+  known limitation.
 - **Encoding:** one active thematic view; sequential blue concentration classes
-  with legend method statement ("classi di visualizzazione (quantili), non
-  soglie", fixed per pollutant/parameter for temporal comparability); distinct
-  encodings for numeric values, below-quantification amber rings, missing/
-  not-determined/other-text hollow markers, EEA source-validity borders,
-  candidate-crosswalk/uncertain-position rings, categorical administrative
-  statuses (non-semantic palette) and monitoring locations. Warning red is not
-  used for categorical admin status or numeric classes.
-- **Clustering:** dense point layers cluster at national/regional scale using
-  neutral light count badges (transparent hit circles); counts mean grouped
-  stations/records, never pollution severity (stated in legend/tooltip/context).
-  Individual observations appear at local zoom; overlapping records open a
-  compact chooser in the detail sheet.
+  with legend method statement (concise legend, exact intervals in expandable
+  method notes; fixed per pollutant/parameter for temporal comparability);
+  distinct encodings for numeric values, below-quantification amber rings,
+  missing/not-determined/other-text hollow markers, EEA source-validity
+  borders, candidate-crosswalk/uncertain-position rings, categorical
+  administrative statuses (non-semantic palette) and monitoring locations.
+  Warning red is not used for categorical admin status or numeric classes.
+- **Visualization modes:** point layers default to **thematic** mode showing
+  actual measured values/availability/classifications: numeric layers are drawn
+  unclustered with computed value radii (missing/sentinel/censored/uncertain
+  markers preserved); MOSAICO keeps composition clusters whose stacked colour
+  bar and count show the distribution of documented administrative statuses
+  (not severity/prevalence). An explicit **coverage** mode shows neutral
+  station/sampling-point count clusters and neutral markers only. Overlapping
+  records open the compact chooser in the detail sheet.
 - **Themes/directions:** `atlas` editorial atlas (default) and `contrast`
   high-contrast map, each with light and dark mode; `#theme-toggle` cycles
   light/dark, `#style-select` in "Dati e metodo" switches direction; persisted
@@ -158,11 +176,26 @@ and [geographic-validation.md](geographic-validation.md).
   uses instant camera jumps. Key text contrast measured 6.09–17.04:1 across
   atlas/contrast light/dark token pairs.
 
+- **Thematic visibility and simplification (v3.1):** municipal choropleth
+  fill opacity has a floor of ~0.44 at default intensity (old curve reached
+  0.02 at z15), with a 35–100% intensity slider and a local-scale note that
+  the colour describes the whole municipality, not buildings or parcels;
+  national municipal boundaries are stronger. Legends show human parameter
+  names, actual selected date/time/year/matrix, unit, coverage, concise
+  qualification and source, with detailed prose and exact class intervals in
+  expandable "Note sul metodo"; technical wording is rendered in plain Italian
+  with the same meaning. Share cards prioritise the observation and keep
+  technical IDs in secondary metadata; previews show the exported image once.
+  Non-geographic dashboards open in a dedicated statistics view with the map
+  hidden; EFSA dashboards add food-category exploration over existing
+  top-60/top-12 aggregates (non-exhaustive disclosed; FoodEx2 rights/release
+  match remains an internal-only blocker).
+
 ## Scientific integrity and gates
 
 - No aggregation across time, matrices, parameters or sources; no interpolation,
   thresholds, composite scores, health-risk or exposure inference. Displayed
-  classes are visualization classes (quantiles or source categories), not
+  classes are visualization classes (quantiles, fixed intervals or source categories), not
   regulatory thresholds.
 - Missing, sentinel (`-9999`), below-limit/`<…`, not-determined `(-)` and text
   codes remain distinct from zero and from each other. Water charts plot only
@@ -217,11 +250,11 @@ non-blocking error while the basemap remains usable.
 
 ## Verification
 
-- Primary Python suite (no optional geo deps): **511 passed, 22 skipped**
+- Primary Python suite (no optional geo deps): **524 passed, 22 skipped**
   (`./.venv/bin/python -m pytest -q`).
-- Full geo environment suite (shapely/pyproj): **531 passed, 2 skipped**
+- Full geo environment suite (shapely/pyproj): **544 passed, 2 skipped**
   (`PYTHONPATH=src ../Inquinamento-ws2/.venv/bin/python -m pytest -q`).
-- Frontend acceptance checks: **32 passed** (includes Node syntax and
+- Frontend acceptance checks: **43 passed** (includes Node syntax and
   const-reassignment guard across all app JS).
 - Chart/content behavioral tests: **15 passed** (Node-executed chart model and
   DOM renderer/table scenarios: Jan/Feb/Dec elapsed-time spacing, same-day
@@ -242,9 +275,21 @@ non-blocking error while the basemap remains usable.
   motion exercised. Touch targets measured 44–46 px at mobile widths.
 - Desktop/mobile before/after screenshots and diagnostics are outside Git under
   `ws3-review/citizen/screenshots-v3/before/` and
-  `ws3-review/citizen/screenshots-v3/after/` (including national homepage, air,
-  PFAS, MOSAICO, food, local zoom, chart details, share card, light/dark,
-  atlas/contrast, mobile, tablet and landscape).
+  `ws3-review/citizen/screenshots-v3/after/` (v3 baseline) and
+  `ws3-review/citizen/screenshots-v31/before/` and
+  `ws3-review/citizen/screenshots-v31/after/` (comparable v3.1 set: national
+  homepage light/dark, EEA national/local/coverage, PFAS, MOSAICO
+  thematic/coverage, Venice land consumption z10/z12/z14, Terni,
+  Castelfiorentino, food parameter/food mode, mobile homepage/detail/food/
+  discovery, exported share cards).
+- v3.1 browser CDP verification: 21 captured states at 1440×900 and 390×844
+  with 0 runtime exceptions, 0 console errors, 0 console warnings and 0
+  external requests; pixel continuity check confirmed identical sea colour
+  inside/outside the old extract; local labels visible at z12.5; cluster click
+  zoom and overlapping-record chooser exercised; opacity slider, legend mode
+  switch, food view and share-card export exercised. Initial transfer measured
+  8,481,923 B / 26 resources, DOMContentLoaded/load ≈192/204 ms; no
+  horizontal overflow at 390px.
 - Independent review by Xiaomi MiMo V2.6 Pro (fixed reviewer model) covered
   temporal charts, geographic uncertainty, clustering/encoding, cartography and
   API security, scientific communication, hash/mobile/share and tests. It
@@ -257,6 +302,20 @@ non-blocking error while the basemap remains usable.
   accepted for the internal local server. No substantive scientific
   communication, uncertainty-disclosure or API-security defects were found.
   Findings and resolutions are recorded in `docs/citizen/acceptance.json`.
+- v3.1 independent review by Xiaomi MiMo V2.6 Pro (fixed reviewer model,
+  read-only static review of changed paths and evidence): three confirmed
+  findings were fixed: legends mislabelled fixed municipal/waste/availability
+  classes as "quantili" (now a provenance-aware fixed-intervals note), docs
+  claimed an OSM copyright hyperlink that the text-only CSP-safe attribution
+  control does not implement (docs corrected and licensing question routed to
+  human review), and an EEA uncertainty count duplicated "stazioni escluse".
+  Four low concerns were also addressed: Natural Earth land/lake fill layers
+  now carry `$type == "Polygon"` guards, simplified class bounds use consistent
+  two-decimal formatting (exact intervals retained in tooltips/method notes),
+  MOSAICO composition descriptors include an explicit unclassified-status
+  bucket, and the documented base stack order was corrected. Regression checks
+  cover the class-note provenance, NE fill guards and cluster composition
+  expression. Findings/resolutions are recorded in `docs/citizen/acceptance.json`.
 - Acceptance record: `docs/citizen/acceptance.json`.
 - Data contract: `docs/citizen/data-contract.md`; activation matrix:
   `docs/citizen/implementation-matrix.md`; design comparison:
@@ -275,17 +334,20 @@ non-blocking error while the basemap remains usable.
   water layers show sampling points, not river lines.
 - **Cartography:** The PMTiles archive is optional external runtime data
   (~1.11 GiB); without it the app falls back to Natural Earth, losing local
-  street/building detail. Vector text labels for streets/neighbourhoods are not
-  rendered because no glyph PBFs are bundled; geometry-only local cartography
-  plus Natural Earth DOM labels is the current contract. 3D terrain/DEM is
-  deferred; 2D was prioritised. Redistribution/public deployment of the
-  OpenStreetMap-derived archive requires human licensing review (currently
-  internal-only/withheld).
+  street/building detail. Local town/village and river/lake labels now come
+  from loaded PMTiles source features rendered as DOM overlays with local
+  fonts; named street labels are still not rendered because no glyph PBFs are
+  bundled. 3D terrain/DEM is deferred; 2D was prioritised. Redistribution or
+  public deployment of the OpenStreetMap-derived archive requires human
+  licensing review (currently internal-only/withheld).
 - **Documentary:** Puglia 2024/2025 drinking-water resources lack analytical
   results; ARPA Toscana sensor scope and Trentino encoding/scope unresolved;
   FVG NO₂/Puglia air/FVG-Lombardia duplicate mechanisms need publisher
   clarification; GRINS variable support/coordinates; MOSAICO release/epoch
-  dates; SSD2/FoodEx2 release match.
+  dates; SSD2/FoodEx2 release match. EFSA food-category exploration is limited
+  to the top-60 parameters and top-12 foods per parameter already in the
+  derived data and is explicitly non-exhaustive; FoodEx2 MTX 12.0 rights and
+  release matching remain unresolved internal-only blockers.
 - **Scientific decisions:** pending methodology requests on EEA flags/sentinels
   and candidate crosswalk, soil lexical candidate join, air/water qualifiers,
   Lombardia fields, PFAS/pesticide censoring, MOSAICO status/coverage, duplicates

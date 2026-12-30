@@ -1307,3 +1307,34 @@ def test_legacy_build_meta_with_basemap_adds_summary_and_source():
         "layers", "substances", "counts", "sources", "limitations",
         "missing_requirements", "basemap",
     }
+
+
+def test_v31_land_classes_colors_and_plain_caveat_short():
+    assert [
+        (item["min"], item["max"], item["label"], item["color"])
+        for item in LAND_CLASSES
+    ] == [
+        (0, 2, "0–2%", "#f7e3b5"),
+        (2, 5, "2–5%", "#f2c97a"),
+        (5, 10, "5–10%", "#eaa94d"),
+        (10, 20, "10–20%", "#dd852d"),
+        (20, 35, "20–35%", "#c6611e"),
+        (35, 55, "35–55%", "#9f3f1a"),
+        (55, 100, "55–100%", "#71240f"),
+    ]
+    counts = _fake_v2_counts()
+    meta = build_meta(
+        counts,
+        v2=True,
+        environment=_fake_v2_environment(),
+    )
+    layer = meta["layers"]["suolo-consumo"]
+    assert layer["classes"] == list(LAND_CLASSES)
+    assert layer["caveat_short"] == (
+        "Consumo di suolo ISPRA/SNPA 2025; abbinamento per codice comunale "
+        "non ancora verificato ai confini ISTAT 2026-01-01; classi di colore "
+        "non soglie."
+    )
+    assert "join lessicale" not in layer["caveat_short"]
+    assert "candidato" not in layer["caveat_short"].lower()
+    assert "vintage" not in layer["caveat_short"].lower()

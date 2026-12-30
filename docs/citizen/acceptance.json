@@ -706,5 +706,211 @@
     ],
     "screenshots_after_directory": "ws3-review/citizen/screenshots-v3/after/",
     "screenshots_before_directory": "ws3-review/citizen/screenshots-v3/before/"
+  },
+  "v31_milestone": {
+    "date": "2026-12-30",
+    "objective": "Terra Italia v3.1 targeted visual and cartographic refinement over v3 (base commit eaedb35), preserving architecture, navigation, scientific safeguards and existing functionality.",
+    "visibility": "internal_only",
+    "publication_state": "withheld",
+    "main_merge_or_external_push": false,
+    "no_new_environmental_acquisition_or_backend_redesign": true,
+    "no_acque_pulite_modification": true,
+    "defects_fixed": {
+      "seamless_cartography": "Continuous Natural Earth base always installed in PMTiles and fallback modes; PMTiles detail fills polygon-only ($type Polygon), ocean matched to sea colour p.sea, water polygons only water/lake, river lines only line layers, landuse/natural fade in from zoom 8, roads minzoom raised, extract-boundary layers removed; terrain only in fallback. Light/dark atlas palettes harmonised.",
+      "terni_castelfiorentino_blue_areas": "Confirmed rendering/classification defect, not genuine water polygons and not a coordinate error: v3 basemap-pmtiles-water fill layer had no geometry-type filter and the PMTiles water source-layer is mixed-geometry; river/canal LineStrings (Nera/Velino/Elsa) were filled as broad polygons. Live MapLibre check reproduced the band by filtering fill to kind==river and removed it by hiding fill. Fix: polygon-only fill filters; river lines rendered only by line layers. Source coordinates untouched.",
+      "thematic_visibility": "Municipal choropleth fill-opacity floor ~0.44 at default intensity (old 0.02 at z15), optional 35-100% opacity control persisted in state/hash, stronger national municipal boundary widths, local-scale map note that colour describes the whole municipality, legend note updated.",
+      "environmental_information_modes": "Added thematic (default) and coverage modes for point layers. Default thematic shows actual measured values/availability/administrative classifications, numeric layers unclustered with computed value radii, MOSAICO composition clusters via clusterProperties; coverage shows neutral count clusters/markers. Missing/sentinel/censored/uncertain encodings preserved; no spatial averages/interpolation/synthetic scores.",
+      "visual_direction": "Atlas Dark used as impact reference, light theme retained and harmonised; stronger boundaries/labels/water contrast; local PMTiles places/water DOM labels with local OFL fonts; compact attribution shortened and given accessible title/aria; no new themes, no permanent chrome enlargement.",
+      "legends_discovery": "Selected date/period headers, human parameter/coverage context, unit-only display, concise qualification, expandable Note sul metodo with detailed prose and exact class intervals, plain-Italian replacements preserving meaning, simplified class labels with exact values retained, compact note/limits chip, shortened mobile discovery context via content.js shortContext.",
+      "measurement_details_share": "Observation-first canvas card hierarchy for PFAS/water/EEA/ARPA/MOSAICO/municipalities/GRINS/dashboards; technical IDs moved to secondary metadata; map attribution and documented location plate drawn on exported map; preview shows exported card once (share-card--rendered hides duplicate HTML body); historical charts moved earlier/prominent with timestamp axes and censoring semantics retained; water/EEA detail titles humanised.",
+      "food_statistics_view": "EFSA dashboards gain client-side explore-by-food mode built strictly from existing parameters[].food_categories[] (top-60/top-12 non-exhaustive disclosed); counts only, no prevalence/exposure/compliance claims; FoodEx2 rights/release-match blocker retained in UI/docs; non-geographic dashboards open in a dedicated centred statistics view with map/controls hidden."
+    },
+    "checks": {
+      "python_suite_primary": {
+        "command": "./.venv/bin/python -m pytest -q",
+        "result": "524 passed, 22 skipped",
+        "date": "2026-12-30"
+      },
+      "python_suite_with_geo": {
+        "command": "PYTHONPATH=src ../Inquinamento-ws2/.venv/bin/python -m pytest -q",
+        "result": "544 passed, 2 skipped",
+        "date": "2026-12-30"
+      },
+      "frontend_static_acceptance": {
+        "command": "./.venv/bin/python -m pytest -q tests/test_citizen_frontend.py",
+        "result": "43 passed",
+        "includes": "Node syntax and const-reassignment guards across all app JS"
+      },
+      "real_data_build": {
+        "result": "Rebuilt deterministically with geo build venv via run_citizen.py start --rebuild",
+        "labels_city_maxzoom": 14,
+        "land_classes_colors": [
+          "#f7e3b5",
+          "#f2c97a",
+          "#eaa94d",
+          "#dd852d",
+          "#c6611e",
+          "#9f3f1a",
+          "#71240f"
+        ],
+        "suolo_caveat_short_plain": true,
+        "api_range_check": "GET /data/basemap/italy.pmtiles Range bytes=0-6 -> 206 with Accept-Ranges/Content-Range verified"
+      },
+      "browser_cdp": {
+        "viewports": "1440x900 desktop, 390x844 mobile",
+        "states": 21,
+        "exceptions": 0,
+        "console_errors": 0,
+        "console_warnings": 0,
+        "external_requests": 0,
+        "horizontal_overflow": false,
+        "pixel_continuity_check": "National map sea colour identical inside/outside old PMTiles extract (199,218,220); land continuous with no rectangular boundary; Terni/Castelfiorentino screenshots show narrow river lines and no false blue bands.",
+        "interactions_verified": [
+          "choropleth opacity slider updates fill-opacity and hash",
+          "cluster click zooms from 4.68 to 7",
+          "MOSAICO overlapping record chooser shows two candidates",
+          "legend mode switch thematic/coverage neutral clusters",
+          "food explore-by-food mode",
+          "mobile short discovery context",
+          "PFAS share card export and rendered-only preview",
+          "local labels and water labels at local zoom"
+        ],
+        "screenshots_before_directory": "ws3-review/citizen/screenshots-v31/before/",
+        "screenshots_after_directory": "ws3-review/citizen/screenshots-v31/after/",
+        "screenshots_note": "Before screenshots captured from base commit eaedb35 served with the same rebuilt data; after screenshots captured from the v3.1 worktree."
+      },
+      "performance": {
+        "initial_transfer_bytes": 8481923,
+        "resources": 26,
+        "domContentLoaded_ms": 192.2,
+        "loadEvent_ms": 203.8,
+        "canvas_present": true,
+        "overlay_hidden": true,
+        "used_js_heap_bytes": 39398629,
+        "note": "Comparable to v3 8.33 MB / 26 resources; no external requests; local labels read from loaded tiles."
+      }
+    },
+    "screenshots_after": [
+      "home-light",
+      "home-dark",
+      "eea-national",
+      "eea-local",
+      "pfas-veneto",
+      "mosaico-national",
+      "venice-z10",
+      "venice-z12",
+      "venice-z14",
+      "terni-local",
+      "castelfiorentino-local",
+      "food-contaminants",
+      "food-food",
+      "mobile-home",
+      "mobile-pfas-detail",
+      "desktop-pfas-detail",
+      "mosaico-coverage",
+      "eea-coverage",
+      "stations",
+      "mobile-food",
+      "mobile-pfas-discovery",
+      "share-card-pfas",
+      "share-modal-pfas"
+    ],
+    "screenshots_before": [
+      "home-light",
+      "home-dark",
+      "eea-national",
+      "eea-local",
+      "pfas-veneto",
+      "mosaico-national",
+      "venice-z10",
+      "venice-z12",
+      "venice-z14",
+      "terni-local",
+      "castelfiorentino-local",
+      "food-contaminants",
+      "mobile-home",
+      "mobile-pfas-detail",
+      "desktop-pfas-detail",
+      "share-card-pfas",
+      "share-modal-pfas"
+    ],
+    "scientific_and_publication_limits": {
+      "internal_only_withheld": true,
+      "no_spatial_average_interpolation_or_score": true,
+      "no_prevalence_exposure_compliance_claims": true,
+      "food_view_non_exhaustive_top60_top12_disclosed": true,
+      "foodex2_rights_release_match_blocker": "Unresolved; labels internal-only and non-release-matched; exploration restricted to existing derived aggregates.",
+      "coordinates_modified": false,
+      "methodology_queue_unchanged": 22,
+      "class_method_notes_provenance_aware": true,
+      "ne_fill_layers_polygon_guarded": true
+    },
+    "remaining_limitations": [
+      "PMTiles archive remains optional external internal-only data (~1.11 GiB); fallback retains Natural Earth without local street geometry.",
+      "Named street/neighbourhood labels now come from PMTiles places/water DOM overlays; no glyph PBFs are bundled and no external fonts/glyphs are used.",
+      "Food exploration is limited to existing top-60 parameters/top-12 foods per parameter aggregates; FoodEx2 MTX 12.0 rights and 2024 release-match remain unresolved internal blockers.",
+      "Attribution is text-only by CSP/local-only design; whether a linked OSM copyright page is required for any future public release is an open human licensing question."
+    ],
+    "independent_review": {
+      "status": "completed",
+      "reviewer_model": "Xiaomi MiMo V2.6 Pro via Ollama Cloud (fixed reviewer model)",
+      "method": "Read-only static review of changed paths and acceptance evidence; reviewer shell permissions were denied so diff/pytest/browser reruns were not available to reviewer.",
+      "confirmed_defects": [
+        {
+          "id": "D1",
+          "severity": "medium",
+          "summary": "Legends labeled fixed municipal/waste/availability classes as quantili.",
+          "resolution": "Added provenance-aware classVizNote(layer): municipality_choropleth and station_variables use CLASS_VIZ_FIXED_NOTE (intervalli fissi); pollutant/water layers retain quantili; regression test added."
+        },
+        {
+          "id": "D2",
+          "severity": "medium",
+          "summary": "cartography.md claimed OSM attribution was hyperlinked to openstreetmap.org/copyright, while CSP/local-only policy and tests forbid external URLs in app JS.",
+          "resolution": "Docs corrected to text-only attribution with full text exposed via title/aria-label and info modal; whether a copyright hyperlink is required for future public release remains a human licensing-review question."
+        },
+        {
+          "id": "D3",
+          "severity": "low",
+          "summary": "EEA uncertainty count rendered 'Stazioni escluse: 16 stazioni escluse'.",
+          "resolution": "Changed to 'Stazioni escluse: 16'; regression assertion added."
+        }
+      ],
+      "concerns_addressed": [
+        {
+          "id": "C1",
+          "severity": "low",
+          "summary": "Natural Earth land/lake fill layers lacked polygon geometry guards.",
+          "resolution": "Added $type == Polygon filters to basemap-ne-land and basemap-lakes-fill plus static regression checks."
+        },
+        {
+          "id": "C2",
+          "severity": "low",
+          "summary": "Simplified class labels could round shared bounds inconsistently.",
+          "resolution": "simplifyClassLabel now uses consistent 2-decimal formatting for simplified tokens; exact original intervals remain in tooltips and method notes."
+        },
+        {
+          "id": "C3",
+          "severity": "low",
+          "summary": "MOSAICO composition bars excluded unclassified statuses from bar sums while count included them.",
+          "resolution": "clusterComposition now appends an explicit __nOther 'Stato non classificato o non disponibile' bucket and clusterProperties counts statusIndex < 0 into it."
+        },
+        {
+          "id": "C4",
+          "severity": "low",
+          "summary": "Docs described fallback terrain before lakes/rivers while code places terrain before lakes/rivers in fallback stack.",
+          "resolution": "Documentation stack order corrected to background sea -> NE land -> fallback terrain -> NE lakes/rivers -> PMTiles detail -> NE boundaries -> thematic."
+        }
+      ],
+      "substantive_areas_clean": [
+        "PMTiles filter syntax and polygon-only fill guards",
+        "continuous NE base / fallback / seam logic",
+        "visualization modes and scientific safeguards",
+        "share card hierarchy and attribution warnings",
+        "food/statistics view and blockers",
+        "plain-Italian copy and exact interval escape hatch",
+        "local-only/CSP/font licence invariants"
+      ],
+      "limitations": "Reviewer could not run git diff, pytest or browser/pixel evidence checks; orchestrator verified those separately. Scientific, methodological, licensing and publication decisions remain for human review."
+    }
   }
 }

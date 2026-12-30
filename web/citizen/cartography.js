@@ -20,7 +20,7 @@
   const BASEMAP_ATTRIBUTION_NE = "Natural Earth (pubblico dominio) — naturalearthdata.com";
   const ATTRIBUTION_SHORT_NE = "Natural Earth (pubblico dominio) · Dati locali";
   const PMTILES_SOURCE_ATTRIBUTION = "© OpenStreetMap contributors · Protomaps";
-  const ATTRIBUTION_PMTILES = "© OpenStreetMap contributors · Protomaps · Etichette Natural Earth (pubblico dominio) · Dati locali";
+  const ATTRIBUTION_PMTILES = "© OpenStreetMap contributors · Protomaps · Natural Earth";
 
   const PMTILES_SOURCE_ID = "basemap-pmtiles";
   const PMTILES_PATH = "/data/basemap/italy.pmtiles";
@@ -30,26 +30,33 @@
   const NE_RIVERS_SOURCE = "basemap-rivers";
   const NE_LAKES_SOURCE = "basemap-lakes";
   const NE_REGIONS_SOURCE = "basemap-regions";
+  const NE_SOURCE_IDS = {
+    countries: NE_COUNTRIES_SOURCE,
+    lakes: NE_LAKES_SOURCE,
+    rivers: NE_RIVERS_SOURCE,
+    regions: NE_REGIONS_SOURCE,
+    terrain: NE_TERRAIN_ID,
+  };
 
   const PALETTES = {
     light: {
       atlas: {
-        sea: "#d7e7e8",
-        land: "#f5f1e6",
-        landuse: "#e9ecd9",
-        park: "#dce6cf",
-        urban: "#ece5d8",
-        water: "#b9d6d9",
-        waterLine: "#7fabb3",
-        boundaryCountry: "rgba(19, 51, 43, 0.34)",
-        boundaryRegion: "rgba(19, 51, 43, 0.20)",
-        roadCasing: "#d9d2c2",
+        sea: "#cfe2e4",
+        land: "#f7f2e6",
+        landuse: "#ecebdc",
+        park: "#dbe6cf",
+        urban: "#efe6d7",
+        water: "#a8cfd6",
+        waterLine: "#5b94a1",
+        boundaryCountry: "rgba(19, 51, 43, 0.52)",
+        boundaryRegion: "rgba(19, 51, 43, 0.28)",
+        roadCasing: "#d6cebc",
         roadFill: "#fffdf7",
-        roadMajor: "#f7efe0",
+        roadMajor: "#f6eddc",
         roadMinor: "#fffdf8",
         path: "#d8c8ad",
         rail: "#c4bcae",
-        building: "#e8e0d1",
+        building: "#e9e0cf",
         reliefOpacity: 0.96,
         clusterFill: "#2c6a5a",
         clusterStroke: "#fffdf8",
@@ -128,15 +135,15 @@
     },
     dark: {
       atlas: {
-        sea: "#0d2528",
+        sea: "#0b2225",
         land: "#1b3834",
         landuse: "#22423c",
         park: "#2a4a3c",
         urban: "#2c3e38",
-        water: "#16414a",
-        waterLine: "#4f8f9c",
-        boundaryCountry: "rgba(232, 243, 236, 0.42)",
-        boundaryRegion: "rgba(232, 243, 236, 0.24)",
+        water: "#123f4a",
+        waterLine: "#5da0ae",
+        boundaryCountry: "rgba(232, 243, 236, 0.50)",
+        boundaryRegion: "rgba(232, 243, 236, 0.28)",
         roadCasing: "#0f2422",
         roadFill: "#b9c9bf",
         roadMajor: "#93a89e",
@@ -281,17 +288,40 @@
     };
   }
 
+  function buildNaturalEarthSourceDefs(includeTerrain) {
+    const emptyCollection = function () {
+      return { type: "FeatureCollection", features: [] };
+    };
+    const defs = {};
+    defs[NE_COUNTRIES_SOURCE] = { type: "geojson", data: emptyCollection() };
+    defs[NE_LAKES_SOURCE] = { type: "geojson", data: emptyCollection() };
+    defs[NE_RIVERS_SOURCE] = { type: "geojson", data: emptyCollection() };
+    defs[NE_REGIONS_SOURCE] = { type: "geojson", data: emptyCollection() };
+    if (includeTerrain) {
+      defs[NE_TERRAIN_ID] = {
+        type: "image",
+        url: TERRAIN_URL,
+        coordinates: BASEMAP_TERRAIN_BOUNDS,
+      };
+    }
+    return defs;
+  }
+
   function buildPmtilesLayers(p) {
     const roadsBase = {
       "line-cap": "round",
       "line-join": "round",
     };
+    const polygonOnly = ["==", "$type", "Polygon"];
+    const waterPolygonFilter = ["all", ["==", "$type", "Polygon"], ["any", ["==", "kind", "water"], ["==", "kind", "lake"]]];
+    const riverLineFilter = ["all", ["==", "$type", "LineString"], ["any", ["==", "kind", "river"], ["==", "kind", "stream"], ["==", "kind", "canal"], ["==", "kind", "drain"]]];
     return [
       {
         id: "basemap-pmtiles-earth",
         type: "fill",
         source: PMTILES_SOURCE_ID,
         "source-layer": "earth",
+        filter: polygonOnly,
         paint: { "fill-color": p.land, "fill-opacity": 1 },
       },
       {
@@ -299,9 +329,10 @@
         type: "fill",
         source: PMTILES_SOURCE_ID,
         "source-layer": "landuse",
+        filter: polygonOnly,
         paint: {
           "fill-color": ["match", ["get", "kind"], ["park", "wood", "grass", "forest", "garden", "nature_reserve", "scrub"], p.park, ["residential", "commercial", "industrial", "urban", "suburb", "retail"], p.urban, p.landuse],
-          "fill-opacity": ["interpolate", ["linear"], ["zoom"], 5, 0.32, 11, 0.72],
+          "fill-opacity": ["interpolate", ["linear"], ["zoom"], 8, 0, 10, 0.34, 12, 0.62],
         },
       },
       {
@@ -309,27 +340,51 @@
         type: "fill",
         source: PMTILES_SOURCE_ID,
         "source-layer": "natural",
+        filter: polygonOnly,
         paint: {
           "fill-color": ["match", ["get", "kind"], ["wood", "forest", "grassland", "scrub", "wetland", "heath"], p.park, p.landuse],
-          "fill-opacity": ["interpolate", ["linear"], ["zoom"], 5, 0.28, 11, 0.66],
+          "fill-opacity": ["interpolate", ["linear"], ["zoom"], 8, 0, 10, 0.26, 12, 0.48],
         },
+      },
+      {
+        id: "basemap-pmtiles-water-ocean",
+        type: "fill",
+        source: PMTILES_SOURCE_ID,
+        "source-layer": "water",
+        filter: ["all", ["==", "$type", "Polygon"], ["==", "kind", "ocean"]],
+        paint: { "fill-color": p.sea, "fill-opacity": 1 },
       },
       {
         id: "basemap-pmtiles-water",
         type: "fill",
         source: PMTILES_SOURCE_ID,
         "source-layer": "water",
-        paint: { "fill-color": p.water, "fill-opacity": 0.96 },
+        filter: waterPolygonFilter,
+        paint: { "fill-color": p.water, "fill-opacity": 1 },
       },
       {
         id: "basemap-pmtiles-water-line",
         type: "line",
         source: PMTILES_SOURCE_ID,
         "source-layer": "water",
+        filter: waterPolygonFilter,
         paint: {
           "line-color": p.waterLine,
           "line-width": ["interpolate", ["linear"], ["zoom"], 5, 0.35, 12, 1.15],
-          "line-opacity": 0.72,
+          "line-opacity": 0.55,
+        },
+      },
+      {
+        id: "basemap-pmtiles-water-rivers",
+        type: "line",
+        source: PMTILES_SOURCE_ID,
+        "source-layer": "water",
+        filter: riverLineFilter,
+        layout: roadsBase,
+        paint: {
+          "line-color": p.waterLine,
+          "line-width": ["interpolate", ["linear"], ["zoom"], 6, 0.35, 10, 1.0, 13, 2.2],
+          "line-opacity": ["interpolate", ["linear"], ["zoom"], 6, 0.35, 10, 0.75],
         },
       },
       {
@@ -337,7 +392,7 @@
         type: "line",
         source: PMTILES_SOURCE_ID,
         "source-layer": "physical_line",
-        filter: ["match", ["get", "kind"], ["river", "stream", "canal", "drain"], true, false],
+        filter: riverLineFilter,
         layout: roadsBase,
         paint: {
           "line-color": p.waterLine,
@@ -346,41 +401,16 @@
         },
       },
       {
-        id: "basemap-pmtiles-boundaries-country",
-        type: "line",
-        source: PMTILES_SOURCE_ID,
-        "source-layer": "boundaries",
-        filter: ["match", ["get", "kind"], ["country"], true, false],
-        layout: roadsBase,
-        paint: {
-          "line-color": p.boundaryCountry,
-          "line-width": ["interpolate", ["linear"], ["zoom"], 3, 0.5, 7, 1.0, 12, 1.6],
-        },
-      },
-      {
-        id: "basemap-pmtiles-boundaries-region",
-        type: "line",
-        source: PMTILES_SOURCE_ID,
-        "source-layer": "boundaries",
-        filter: ["match", ["get", "kind"], ["region", "state", "province"], true, false],
-        minzoom: 5,
-        layout: roadsBase,
-        paint: {
-          "line-color": p.boundaryRegion,
-          "line-width": ["interpolate", ["linear"], ["zoom"], 5, 0.4, 10, 1.0, 13, 1.4],
-        },
-      },
-      {
         id: "basemap-pmtiles-road-highway-casing",
         type: "line",
         source: PMTILES_SOURCE_ID,
         "source-layer": "roads",
-        minzoom: 5,
-        filter: ["match", ["get", "kind"], ["highway"], true, false],
+        minzoom: 7,
+        filter: ["==", "kind", "highway"],
         layout: roadsBase,
         paint: {
           "line-color": p.roadCasing,
-          "line-width": ["interpolate", ["linear"], ["zoom"], 5, 1.4, 10, 4.0, 13, 8.0],
+          "line-width": ["interpolate", ["linear"], ["zoom"], 7, 1.5, 10, 4.0, 13, 8.0],
         },
       },
       {
@@ -388,12 +418,12 @@
         type: "line",
         source: PMTILES_SOURCE_ID,
         "source-layer": "roads",
-        minzoom: 5,
-        filter: ["match", ["get", "kind"], ["highway"], true, false],
+        minzoom: 7,
+        filter: ["==", "kind", "highway"],
         layout: roadsBase,
         paint: {
           "line-color": p.roadFill,
-          "line-width": ["interpolate", ["linear"], ["zoom"], 5, 0.8, 10, 2.4, 13, 5.0],
+          "line-width": ["interpolate", ["linear"], ["zoom"], 7, 0.85, 10, 2.4, 13, 5.0],
         },
       },
       {
@@ -401,12 +431,12 @@
         type: "line",
         source: PMTILES_SOURCE_ID,
         "source-layer": "roads",
-        minzoom: 7,
-        filter: ["match", ["get", "kind"], ["major_road"], true, false],
+        minzoom: 9,
+        filter: ["==", "kind", "major_road"],
         layout: roadsBase,
         paint: {
           "line-color": p.roadCasing,
-          "line-width": ["interpolate", ["linear"], ["zoom"], 7, 0.8, 11, 2.6, 13, 4.8],
+          "line-width": ["interpolate", ["linear"], ["zoom"], 9, 0.9, 11, 2.6, 13, 4.8],
         },
       },
       {
@@ -414,12 +444,12 @@
         type: "line",
         source: PMTILES_SOURCE_ID,
         "source-layer": "roads",
-        minzoom: 7,
-        filter: ["match", ["get", "kind"], ["major_road"], true, false],
+        minzoom: 9,
+        filter: ["==", "kind", "major_road"],
         layout: roadsBase,
         paint: {
           "line-color": p.roadMajor,
-          "line-width": ["interpolate", ["linear"], ["zoom"], 7, 0.45, 11, 1.6, 13, 3.2],
+          "line-width": ["interpolate", ["linear"], ["zoom"], 9, 0.5, 11, 1.6, 13, 3.2],
         },
       },
       {
@@ -427,12 +457,12 @@
         type: "line",
         source: PMTILES_SOURCE_ID,
         "source-layer": "roads",
-        minzoom: 9.5,
-        filter: ["match", ["get", "kind"], ["minor_road"], true, false],
+        minzoom: 10.5,
+        filter: ["==", "kind", "minor_road"],
         layout: roadsBase,
         paint: {
           "line-color": p.roadMinor,
-          "line-width": ["interpolate", ["linear"], ["zoom"], 9.5, 0.35, 12, 1.0, 13, 1.8],
+          "line-width": ["interpolate", ["linear"], ["zoom"], 10.5, 0.35, 12, 1.0, 13, 1.8],
           "line-opacity": 0.9,
         },
       },
@@ -441,12 +471,12 @@
         type: "line",
         source: PMTILES_SOURCE_ID,
         "source-layer": "roads",
-        minzoom: 11,
-        filter: ["match", ["get", "kind"], ["path"], true, false],
+        minzoom: 11.5,
+        filter: ["==", "kind", "path"],
         layout: roadsBase,
         paint: {
           "line-color": p.path,
-          "line-width": ["interpolate", ["linear"], ["zoom"], 11, 0.4, 13, 1.1],
+          "line-width": ["interpolate", ["linear"], ["zoom"], 11.5, 0.4, 13, 1.1],
           "line-dasharray": [2, 2],
           "line-opacity": 0.8,
         },
@@ -456,12 +486,12 @@
         type: "line",
         source: PMTILES_SOURCE_ID,
         "source-layer": "roads",
-        minzoom: 9,
-        filter: ["match", ["get", "kind"], ["rail"], true, false],
+        minzoom: 10,
+        filter: ["==", "kind", "rail"],
         layout: roadsBase,
         paint: {
           "line-color": p.rail,
-          "line-width": ["interpolate", ["linear"], ["zoom"], 9, 0.5, 13, 1.4],
+          "line-width": ["interpolate", ["linear"], ["zoom"], 10, 0.5, 13, 1.4],
           "line-opacity": 0.8,
         },
       },
@@ -470,12 +500,12 @@
         type: "line",
         source: PMTILES_SOURCE_ID,
         "source-layer": "roads",
-        minzoom: 11,
-        filter: ["all", ["==", ["get", "bridge"], true], ["match", ["get", "kind"], ["highway", "major_road"], true, false]],
+        minzoom: 12,
+        filter: ["all", ["==", "bridge", true], ["any", ["==", "kind", "highway"], ["==", "kind", "major_road"]]],
         layout: roadsBase,
         paint: {
           "line-color": p.roadCasing,
-          "line-width": ["interpolate", ["linear"], ["zoom"], 11, 2.2, 13, 5.2],
+          "line-width": ["interpolate", ["linear"], ["zoom"], 12, 2.2, 13, 5.2],
           "line-opacity": 0.85,
         },
       },
@@ -484,12 +514,12 @@
         type: "line",
         source: PMTILES_SOURCE_ID,
         "source-layer": "roads",
-        minzoom: 11,
-        filter: ["all", ["==", ["get", "tunnel"], true], ["match", ["get", "kind"], ["highway", "major_road"], true, false]],
+        minzoom: 12,
+        filter: ["all", ["==", "tunnel", true], ["any", ["==", "kind", "highway"], ["==", "kind", "major_road"]]],
         layout: roadsBase,
         paint: {
           "line-color": p.roadMinor,
-          "line-width": ["interpolate", ["linear"], ["zoom"], 11, 1.4, 13, 3.2],
+          "line-width": ["interpolate", ["linear"], ["zoom"], 12, 1.4, 13, 3.2],
           "line-opacity": 0.55,
           "line-dasharray": [2, 1.5],
         },
@@ -500,6 +530,7 @@
         source: PMTILES_SOURCE_ID,
         "source-layer": "buildings",
         minzoom: 13,
+        filter: polygonOnly,
         paint: {
           "fill-color": p.building,
           "fill-opacity": 0.85,
@@ -516,79 +547,141 @@
     };
   }
 
+  function buildTerrainLayer(p) {
+    return {
+      id: "basemap-terrain",
+      type: "raster",
+      source: NE_TERRAIN_ID,
+      paint: { "raster-opacity": p.reliefOpacity, "raster-fade-duration": 0 },
+    };
+  }
+
+  function buildNeLandLayer(p) {
+    return {
+      id: "basemap-ne-land",
+      type: "fill",
+      source: NE_COUNTRIES_SOURCE,
+      filter: ["==", "$type", "Polygon"],
+      paint: { "fill-color": p.land, "fill-opacity": 1 },
+    };
+  }
+
+  function buildLakesFillLayer(p) {
+    return {
+      id: "basemap-lakes-fill",
+      type: "fill",
+      source: NE_LAKES_SOURCE,
+      filter: ["==", "$type", "Polygon"],
+      paint: { "fill-color": p.water, "fill-opacity": 0.85 },
+    };
+  }
+
+  function buildLakesLineLayer(p) {
+    return {
+      id: "basemap-lakes-line",
+      type: "line",
+      source: NE_LAKES_SOURCE,
+      layout: { "line-join": "round" },
+      paint: { "line-color": p.waterLine, "line-width": 0.5, "line-opacity": 0.6 },
+    };
+  }
+
+  function buildRiversLineLayer(p) {
+    return {
+      id: "basemap-rivers-line",
+      type: "line",
+      source: NE_RIVERS_SOURCE,
+      layout: { "line-join": "round", "line-cap": "round" },
+      paint: {
+        "line-color": p.waterLine,
+        "line-width": ["interpolate", ["linear"], ["zoom"], 4, 0.3, 7, 0.7, 10, 1.5],
+        "line-opacity": 0.55,
+      },
+    };
+  }
+
+  function buildCountriesLineLayer(p) {
+    return {
+      id: "basemap-countries-line",
+      type: "line",
+      source: NE_COUNTRIES_SOURCE,
+      layout: { "line-join": "round", "line-cap": "round" },
+      paint: {
+        "line-color": p.boundaryCountry,
+        "line-width": ["interpolate", ["linear"], ["zoom"], 3, 0.45, 6, 0.8, 9, 1.15],
+      },
+    };
+  }
+
+  function buildRegionsLineLayer(p) {
+    return {
+      id: "basemap-regions-line",
+      type: "line",
+      source: NE_REGIONS_SOURCE,
+      minzoom: 5.2,
+      layout: { "line-join": "round", "line-cap": "round" },
+      paint: {
+        "line-color": p.boundaryRegion,
+        "line-width": ["interpolate", ["linear"], ["zoom"], 5.2, 0.5, 8, 0.85, 11, 1.2],
+      },
+    };
+  }
+
   function buildInitialBasemapLayers(palette, pmtilesConfig) {
-    const layers = [buildBackgroundLayer(palette)];
+    const p = palette || resolvePalette("light", "atlas");
+    const layers = [buildBackgroundLayer(p), buildNeLandLayer(p)];
+    if (!pmtilesConfig) layers.push(buildTerrainLayer(p));
+    layers.push(buildLakesFillLayer(p), buildLakesLineLayer(p), buildRiversLineLayer(p));
     if (pmtilesConfig) {
-      const pmLayers = buildPmtilesLayers(palette);
+      const pmLayers = buildPmtilesLayers(p);
       for (const layer of pmLayers) layers.push(layer);
     }
+    layers.push(buildCountriesLineLayer(p), buildRegionsLineLayer(p));
     return layers;
   }
 
   function buildNaturalEarthLayers(p) {
     return [
-      {
-        id: "basemap-terrain",
-        type: "raster",
-        source: NE_TERRAIN_ID,
-        paint: { "raster-opacity": p.reliefOpacity, "raster-fade-duration": 0 },
-      },
-      {
-        id: "basemap-countries-line",
-        type: "line",
-        source: NE_COUNTRIES_SOURCE,
-        layout: { "line-join": "round", "line-cap": "round" },
-        paint: {
-          "line-color": p.boundaryCountry,
-          "line-width": ["interpolate", ["linear"], ["zoom"], 3, 0.35, 6, 0.7, 9, 1.1],
-        },
-      },
-      {
-        id: "basemap-rivers-line",
-        type: "line",
-        source: NE_RIVERS_SOURCE,
-        layout: { "line-join": "round", "line-cap": "round" },
-        paint: {
-          "line-color": p.waterLine,
-          "line-width": ["interpolate", ["linear"], ["zoom"], 4, 0.3, 7, 0.7, 10, 1.5],
-          "line-opacity": 0.55,
-        },
-      },
-      {
-        id: "basemap-lakes-fill",
-        type: "fill",
-        source: NE_LAKES_SOURCE,
-        paint: { "fill-color": p.water, "fill-opacity": 0.72 },
-      },
-      {
-        id: "basemap-lakes-line",
-        type: "line",
-        source: NE_LAKES_SOURCE,
-        layout: { "line-join": "round" },
-        paint: { "line-color": p.waterLine, "line-width": 0.5, "line-opacity": 0.6 },
-      },
-      {
-        id: "basemap-regions-line",
-        type: "line",
-        source: NE_REGIONS_SOURCE,
-        minzoom: 5.2,
-        layout: { "line-join": "round", "line-cap": "round" },
-        paint: {
-          "line-color": p.boundaryRegion,
-          "line-width": ["interpolate", ["linear"], ["zoom"], 5.2, 0.45, 8, 0.8, 11, 1.15],
-        },
-      },
+      buildNeLandLayer(p),
+      buildTerrainLayer(p),
+      buildLakesFillLayer(p),
+      buildLakesLineLayer(p),
+      buildRiversLineLayer(p),
+      buildCountriesLineLayer(p),
+      buildRegionsLineLayer(p),
     ];
   }
 
+  function mapHasSource(mapInstance, sourceId) {
+    if (!mapInstance || typeof mapInstance.getSource !== "function") return false;
+    try {
+      return !!mapInstance.getSource(sourceId);
+    } catch (err) {
+      return false;
+    }
+  }
+
+  function mapHasLayer(mapInstance, layerId) {
+    if (!mapInstance || typeof mapInstance.getLayer !== "function") return false;
+    try {
+      return !!mapInstance.getLayer(layerId);
+    } catch (err) {
+      return false;
+    }
+  }
+
   function addLayerBefore(mapInstance, layerDef, beforeId) {
-    if (!mapInstance || !mapInstance.getStyle || mapInstance.getLayer(layerDef.id)) return;
-    if (beforeId && mapInstance.getLayer(beforeId)) mapInstance.addLayer(layerDef, beforeId);
-    else mapInstance.addLayer(layerDef);
+    if (!mapInstance || typeof mapInstance.addLayer !== "function" || mapHasLayer(mapInstance, layerDef.id)) return;
+    try {
+      if (beforeId && mapHasLayer(mapInstance, beforeId)) mapInstance.addLayer(layerDef, beforeId);
+      else mapInstance.addLayer(layerDef);
+    } catch (err) {
+      console.warn("Livello basemap non aggiunto", layerDef.id, err);
+    }
   }
 
   function addSourceIfMissing(mapInstance, sourceId, sourceDef) {
-    if (!mapInstance || mapInstance.getSource(sourceId)) return false;
+    if (!mapInstance || typeof mapInstance.addSource !== "function" || mapHasSource(mapInstance, sourceId)) return false;
     try {
       mapInstance.addSource(sourceId, sourceDef);
       return true;
@@ -598,35 +691,65 @@
     }
   }
 
+  function setGeojsonSource(mapInstance, sourceId, data) {
+    const valid = data && Array.isArray(data.features);
+    if (mapHasSource(mapInstance, sourceId)) {
+      if (!valid) return;
+      try {
+        const source = mapInstance.getSource(sourceId);
+        if (source && typeof source.setData === "function") source.setData(data);
+      } catch (err) {
+        console.warn("Dati sorgente basemap non aggiornati", sourceId, err);
+      }
+      return;
+    }
+    addSourceIfMissing(mapInstance, sourceId, {
+      type: "geojson",
+      data: valid ? data : { type: "FeatureCollection", features: [] },
+    });
+  }
+
+  function firstPmtilesLayerId(mapInstance, p) {
+    const defs = buildPmtilesLayers(p);
+    for (const def of defs) {
+      if (mapHasLayer(mapInstance, def.id)) return def.id;
+    }
+    return null;
+  }
+
   function installNaturalEarth(mapInstance, data, opts) {
     if (!mapInstance) return;
     const options = opts || {};
     const p = resolvePalette(options.theme, options.styleName);
-    const beforeId = options.beforeId || null;
     const payload = data || {};
+    const explicitBeforeId = options.beforeId || null;
+    const beforeId = explicitBeforeId || (mapHasLayer(mapInstance, "municipalities-fill") ? "municipalities-fill" : null);
     try {
-      addSourceIfMissing(mapInstance, NE_TERRAIN_ID, {
-        type: "image",
-        url: options.terrainUrl || TERRAIN_URL,
-        coordinates: BASEMAP_TERRAIN_BOUNDS,
-      });
-      if (payload.countries && Array.isArray(payload.countries.features)) {
-        addSourceIfMissing(mapInstance, NE_COUNTRIES_SOURCE, { type: "geojson", data: payload.countries });
-      }
-      if (payload.rivers && Array.isArray(payload.rivers.features)) {
-        addSourceIfMissing(mapInstance, NE_RIVERS_SOURCE, { type: "geojson", data: payload.rivers });
-      }
-      if (payload.lakes && Array.isArray(payload.lakes.features)) {
-        addSourceIfMissing(mapInstance, NE_LAKES_SOURCE, { type: "geojson", data: payload.lakes });
-      }
-      if (payload.regions && Array.isArray(payload.regions.features)) {
-        addSourceIfMissing(mapInstance, NE_REGIONS_SOURCE, { type: "geojson", data: payload.regions });
+      setGeojsonSource(mapInstance, NE_COUNTRIES_SOURCE, payload.countries);
+      setGeojsonSource(mapInstance, NE_REGIONS_SOURCE, payload.regions);
+      setGeojsonSource(mapInstance, NE_LAKES_SOURCE, payload.lakes);
+      setGeojsonSource(mapInstance, NE_RIVERS_SOURCE, payload.rivers);
+      const pmtilesFirst = firstPmtilesLayerId(mapInstance, p);
+      const pmtilesActive = !!pmtilesFirst || mapHasSource(mapInstance, PMTILES_SOURCE_ID);
+      const includeTerrain = options.includeTerrain === undefined ? !pmtilesActive : options.includeTerrain !== false;
+      if (includeTerrain && !mapHasSource(mapInstance, NE_TERRAIN_ID)) {
+        addSourceIfMissing(mapInstance, NE_TERRAIN_ID, {
+          type: "image",
+          url: options.terrainUrl || TERRAIN_URL,
+          coordinates: BASEMAP_TERRAIN_BOUNDS,
+        });
       }
       const defs = buildNaturalEarthLayers(p);
       for (const def of defs) {
-        const sourceId = def.source;
-        if (!mapInstance.getSource(sourceId)) continue;
-        addLayerBefore(mapInstance, def, beforeId);
+        if (def.id === NE_TERRAIN_ID && !includeTerrain) continue;
+        if (mapHasLayer(mapInstance, def.id)) {
+          setPaintFor(mapInstance, def.id, def.paint);
+          continue;
+        }
+        if (!mapHasSource(mapInstance, def.source)) continue;
+        const isBoundary = def.id === "basemap-countries-line" || def.id === "basemap-regions-line";
+        const insertBefore = isBoundary ? beforeId : (pmtilesFirst || beforeId);
+        addLayerBefore(mapInstance, def, insertBefore);
       }
     } catch (err) {
       console.warn("Basemap Natural Earth non aggiunta", err);
@@ -634,38 +757,50 @@
   }
 
   function removePmtiles(mapInstance) {
-    if (!mapInstance || !mapInstance.getStyle) return;
+    if (!mapInstance) return;
     try {
-      const style = mapInstance.getStyle();
+      const style = typeof mapInstance.getStyle === "function" ? mapInstance.getStyle() : null;
       const layers = style && Array.isArray(style.layers) ? style.layers : [];
       const ids = [];
       for (const layer of layers) {
-        if (layer && typeof layer.id === "string" && layer.id.indexOf("basemap-pmtiles-") === 0) ids.push(layer.id);
+        if (layer && typeof layer.id === "string" && layer.id.indexOf("basemap-pmtiles-") === 0 && ids.indexOf(layer.id) === -1) ids.push(layer.id);
+      }
+      const knownDefs = buildPmtilesLayers(resolvePalette("light", "atlas"));
+      for (const def of knownDefs) {
+        if (ids.indexOf(def.id) === -1 && mapHasLayer(mapInstance, def.id)) ids.push(def.id);
       }
       for (const id of ids) {
-        if (mapInstance.getLayer(id)) mapInstance.removeLayer(id);
+        if (mapHasLayer(mapInstance, id)) mapInstance.removeLayer(id);
       }
-      if (mapInstance.getSource(PMTILES_SOURCE_ID)) mapInstance.removeSource(PMTILES_SOURCE_ID);
+      if (mapHasSource(mapInstance, PMTILES_SOURCE_ID)) mapInstance.removeSource(PMTILES_SOURCE_ID);
     } catch (err) {
       console.warn("Rimozione PMTiles non riuscita", err);
     }
   }
 
   function hasPmtilesLayers(mapInstance) {
-    if (!mapInstance || !mapInstance.getStyle) return false;
+    if (!mapInstance) return false;
     try {
-      const style = mapInstance.getStyle();
-      const layers = style && Array.isArray(style.layers) ? style.layers : [];
-      return layers.some(function (layer) {
-        return layer && typeof layer.id === "string" && layer.id.indexOf("basemap-pmtiles-") === 0;
-      });
+      if (typeof mapInstance.getStyle === "function") {
+        const style = mapInstance.getStyle();
+        const layers = style && Array.isArray(style.layers) ? style.layers : [];
+        const found = layers.some(function (layer) {
+          return layer && typeof layer.id === "string" && layer.id.indexOf("basemap-pmtiles-") === 0;
+        });
+        if (found) return true;
+      }
     } catch (err) {
-      return false;
+      /* fall through to known layer ids */
     }
+    const knownDefs = buildPmtilesLayers(resolvePalette("light", "atlas"));
+    for (const def of knownDefs) {
+      if (mapHasLayer(mapInstance, def.id)) return true;
+    }
+    return false;
   }
 
   function setPaintFor(mapInstance, layerId, paint) {
-    if (!mapInstance || !mapInstance.getLayer(layerId) || !paint) return;
+    if (!mapInstance || !mapHasLayer(mapInstance, layerId) || !paint) return;
     for (const key of Object.keys(paint)) {
       try {
         mapInstance.setPaintProperty(layerId, key, paint[key]);
@@ -679,16 +814,16 @@
     if (!mapInstance) return;
     const p = resolvePalette(theme, styleName);
     try {
-      if (mapInstance.getLayer("background")) {
+      if (mapHasLayer(mapInstance, "background")) {
         mapInstance.setPaintProperty("background", "background-color", p.sea);
       }
       const pmDefs = buildPmtilesLayers(p);
       for (const def of pmDefs) {
-        if (mapInstance.getLayer(def.id)) setPaintFor(mapInstance, def.id, def.paint);
+        if (mapHasLayer(mapInstance, def.id)) setPaintFor(mapInstance, def.id, def.paint);
       }
       const neDefs = buildNaturalEarthLayers(p);
       for (const def of neDefs) {
-        if (mapInstance.getLayer(def.id)) setPaintFor(mapInstance, def.id, def.paint);
+        if (mapHasLayer(mapInstance, def.id)) setPaintFor(mapInstance, def.id, def.paint);
       }
     } catch (err) {
       console.warn("Tema basemap non aggiornato", err);
@@ -708,6 +843,7 @@
   let labelContainer = null;
   let labelsRaf = 0;
   let labelMap = null;
+  const dynamicLabelNodes = new Map();
 
   function isMajorCityLabel(item) {
     if (!item || item.type !== "city") return false;
@@ -744,8 +880,354 @@
     return node;
   }
 
+  function normalizeLabelName(name) {
+    return String(name === null || name === undefined ? "" : name)
+      .trim()
+      .replace(/\s+/g, " ")
+      .toLocaleLowerCase("it");
+  }
+
+  function finiteNumberOrNull(value) {
+    if (value === null || value === undefined || value === "") return null;
+    const number = Number(value);
+    return Number.isFinite(number) ? number : null;
+  }
+
+  function coordinatePair(value) {
+    if (!Array.isArray(value) || value.length < 2) return null;
+    const lon = Number(value[0]);
+    const lat = Number(value[1]);
+    if (!Number.isFinite(lon) || !Number.isFinite(lat)) return null;
+    return [lon, lat];
+  }
+
+  function pointFromGeometry(geometry) {
+    if (!geometry) return null;
+    if (geometry.type === "Point") return coordinatePair(geometry.coordinates);
+    if (geometry.type === "MultiPoint" && Array.isArray(geometry.coordinates)) {
+      for (const coordinate of geometry.coordinates) {
+        const pair = coordinatePair(coordinate);
+        if (pair) return pair;
+      }
+    }
+    return null;
+  }
+
+  function lineLength(coords) {
+    if (!Array.isArray(coords)) return 0;
+    let total = 0;
+    for (let i = 1; i < coords.length; i++) {
+      const a = coordinatePair(coords[i - 1]);
+      const b = coordinatePair(coords[i]);
+      if (!a || !b) continue;
+      const dx = b[0] - a[0];
+      const dy = b[1] - a[1];
+      total += Math.sqrt(dx * dx + dy * dy);
+    }
+    return total;
+  }
+
+  function polylineMidpoint(coords) {
+    if (!Array.isArray(coords) || !coords.length) return null;
+    if (coords.length === 1) return coordinatePair(coords[0]);
+    const segments = [];
+    let total = 0;
+    for (let i = 1; i < coords.length; i++) {
+      const a = coordinatePair(coords[i - 1]);
+      const b = coordinatePair(coords[i]);
+      if (!a || !b) continue;
+      const dx = b[0] - a[0];
+      const dy = b[1] - a[1];
+      const length = Math.sqrt(dx * dx + dy * dy);
+      segments.push({ a: a, b: b, length: length });
+      total += length;
+    }
+    if (!segments.length) return coordinatePair(coords[0]);
+    if (total === 0) return coordinatePair(segments[0].a);
+    let target = total / 2;
+    for (let i = 0; i < segments.length; i++) {
+      const segment = segments[i];
+      if (target <= segment.length || i === segments.length - 1) {
+        const ratio = segment.length > 0 ? Math.max(0, Math.min(1, target / segment.length)) : 0;
+        return [
+          segment.a[0] + (segment.b[0] - segment.a[0]) * ratio,
+          segment.a[1] + (segment.b[1] - segment.a[1]) * ratio,
+        ];
+      }
+      target -= segment.length;
+    }
+    return segments[segments.length - 1].b;
+  }
+
+  function midpointOfLongestLine(geometry) {
+    if (!geometry) return null;
+    let parts;
+    if (geometry.type === "LineString") parts = [geometry.coordinates];
+    else if (geometry.type === "MultiLineString") parts = Array.isArray(geometry.coordinates) ? geometry.coordinates : [];
+    else return null;
+    let bestPart = null;
+    let bestLength = -1;
+    for (const part of parts) {
+      if (!Array.isArray(part) || part.length < 2) continue;
+      const length = lineLength(part);
+      if (length > bestLength) {
+        bestLength = length;
+        bestPart = part;
+      }
+    }
+    if (!bestPart) return null;
+    return polylineMidpoint(bestPart);
+  }
+
+  function ringAverage(ring) {
+    if (!Array.isArray(ring) || !ring.length) return null;
+    let count = ring.length;
+    const first = coordinatePair(ring[0]);
+    const last = coordinatePair(ring[count - 1]);
+    if (count > 1 && first && last && first[0] === last[0] && first[1] === last[1]) count -= 1;
+    let sumLon = 0;
+    let sumLat = 0;
+    let used = 0;
+    for (let i = 0; i < count; i++) {
+      const pair = coordinatePair(ring[i]);
+      if (!pair) continue;
+      sumLon += pair[0];
+      sumLat += pair[1];
+      used++;
+    }
+    if (!used) return null;
+    return [sumLon / used, sumLat / used];
+  }
+
+  function polygonLabelPoint(geometry) {
+    if (!geometry) return null;
+    let polygons;
+    if (geometry.type === "Polygon") polygons = [geometry.coordinates];
+    else if (geometry.type === "MultiPolygon") polygons = Array.isArray(geometry.coordinates) ? geometry.coordinates : [];
+    else return null;
+    let bestPoint = null;
+    let bestArea = -1;
+    for (const polygon of polygons) {
+      if (!Array.isArray(polygon) || !polygon.length) continue;
+      const outer = polygon[0];
+      if (!Array.isArray(outer) || !outer.length) continue;
+      const point = ringAverage(outer);
+      if (!point) continue;
+      let minLon = Infinity;
+      let minLat = Infinity;
+      let maxLon = -Infinity;
+      let maxLat = -Infinity;
+      for (const position of outer) {
+        const pair = coordinatePair(position);
+        if (!pair) continue;
+        if (pair[0] < minLon) minLon = pair[0];
+        if (pair[0] > maxLon) maxLon = pair[0];
+        if (pair[1] < minLat) minLat = pair[1];
+        if (pair[1] > maxLat) maxLat = pair[1];
+      }
+      const area = Number.isFinite(minLon) && Number.isFinite(maxLon) && Number.isFinite(minLat) && Number.isFinite(maxLat) ? (maxLon - minLon) * (maxLat - minLat) : 0;
+      if (area > bestArea) {
+        bestArea = area;
+        bestPoint = point;
+      }
+    }
+    return bestPoint;
+  }
+
+  function firstText(value) {
+    if (Array.isArray(value)) {
+      for (const item of value) {
+        if (typeof item === "string" && item.trim()) return item.trim();
+      }
+      return "";
+    }
+    return typeof value === "string" ? value.trim() : "";
+  }
+
+  function hasPmtilesLabelSource(mapInstance) {
+    return mapHasSource(mapInstance, PMTILES_SOURCE_ID);
+  }
+
+  function queryPmtilesSourceLayer(mapInstance, sourceLayer) {
+    if (!mapInstance || typeof mapInstance.querySourceFeatures !== "function") return [];
+    try {
+      const features = mapInstance.querySourceFeatures(PMTILES_SOURCE_ID, { sourceLayer: sourceLayer });
+      return Array.isArray(features) ? features : [];
+    } catch (err) {
+      return [];
+    }
+  }
+
+  function collectPmtilesPlaceCandidates(mapInstance, zoom) {
+    const features = queryPmtilesSourceLayer(mapInstance, "places");
+    const candidates = [];
+    for (const feature of features) {
+      const props = feature && feature.properties ? feature.properties : {};
+      const rawName = props["name:it"] || props.name;
+      const name = rawName === null || rawName === undefined ? "" : String(rawName).trim();
+      if (!name) continue;
+      const kindDetail = firstText(props.kind_detail).toLowerCase();
+      let group = "";
+      if (kindDetail === "city" || kindDetail === "town") group = "city";
+      else if (kindDetail === "village" || kindDetail === "hamlet" || kindDetail === "quarter") group = "village";
+      else if (kindDetail === "suburb" || kindDetail === "neighbourhood") group = "suburb";
+      else continue;
+      const minZoomValue = finiteNumberOrNull(props.min_zoom);
+      const minZoom = minZoomValue === null ? 11 : minZoomValue;
+      let threshold;
+      if (group === "city") threshold = Math.max(4.5, minZoom);
+      else if (group === "village") threshold = Math.max(10, minZoom);
+      else threshold = Math.max(12.5, minZoom);
+      if (zoom < threshold) continue;
+      const point = pointFromGeometry(feature.geometry);
+      if (!point) continue;
+      const normalized = normalizeLabelName(name);
+      if (!normalized) continue;
+      const populationRank = finiteNumberOrNull(props.population_rank);
+      const population = finiteNumberOrNull(props.population);
+      candidates.push({
+        type: "city",
+        name: name,
+        lon: point[0],
+        lat: point[1],
+        minzoom: threshold,
+        maxzoom: 24,
+        rank: populationRank !== null ? populationRank : 100,
+        size: group === "city" ? 2 : 1,
+        groupPriority: group === "city" ? 0 : group === "village" ? 1 : 2,
+        populationRank: populationRank,
+        population: population,
+        dynamicKey: normalized + "|" + point[0].toFixed(3) + "|" + point[1].toFixed(3),
+      });
+    }
+    candidates.sort(function (a, b) {
+      if (a.groupPriority !== b.groupPriority) return a.groupPriority - b.groupPriority;
+      const ar = a.populationRank !== null ? a.populationRank : -Infinity;
+      const br = b.populationRank !== null ? b.populationRank : -Infinity;
+      if (ar !== br) return br - ar;
+      const ap = a.population !== null ? a.population : -Infinity;
+      const bp = b.population !== null ? b.population : -Infinity;
+      if (ap !== bp) return bp - ap;
+      if (a.minzoom !== b.minzoom) return a.minzoom - b.minzoom;
+      return a.name.localeCompare(b.name, "it");
+    });
+    return candidates;
+  }
+
+  function collectPmtilesWaterCandidates(mapInstance, zoom) {
+    const features = queryPmtilesSourceLayer(mapInstance, "water");
+    const rivers = [];
+    const lakes = [];
+    for (const feature of features) {
+      const props = feature && feature.properties ? feature.properties : {};
+      const rawName = props["name:it"] || props.name;
+      const name = rawName === null || rawName === undefined ? "" : String(rawName).trim();
+      if (!name) continue;
+      const normalized = normalizeLabelName(name);
+      if (!normalized) continue;
+      const kind = firstText(props.kind).toLowerCase();
+      const geometry = feature.geometry;
+      const geometryType = geometry && geometry.type;
+      const minZoomValue = finiteNumberOrNull(props.min_zoom);
+      if (geometryType === "LineString" || geometryType === "MultiLineString") {
+        if (kind !== "river" && kind !== "canal" && kind !== "stream") continue;
+        const minZoom = minZoomValue === null ? 9 : minZoomValue;
+        const threshold = Math.max(9, minZoom);
+        if (zoom < threshold) continue;
+        const point = midpointOfLongestLine(geometry);
+        if (!point) continue;
+        rivers.push({
+          type: "river",
+          name: name,
+          lon: point[0],
+          lat: point[1],
+          minzoom: threshold,
+          maxzoom: 24,
+          rank: 100,
+          size: 1,
+          groupPriority: 0,
+          populationRank: null,
+          population: null,
+          dynamicKey: normalized + "|" + point[0].toFixed(3) + "|" + point[1].toFixed(3),
+        });
+      } else if (geometryType === "Polygon" || geometryType === "MultiPolygon") {
+        if (kind !== "water" && kind !== "lake") continue;
+        const minZoom = minZoomValue === null ? 8 : minZoomValue;
+        const threshold = Math.max(8, minZoom);
+        if (zoom < threshold) continue;
+        const point = polygonLabelPoint(geometry);
+        if (!point) continue;
+        lakes.push({
+          type: "lake",
+          name: name,
+          lon: point[0],
+          lat: point[1],
+          minzoom: threshold,
+          maxzoom: 24,
+          rank: 100,
+          size: 1,
+          groupPriority: 0,
+          populationRank: null,
+          population: null,
+          dynamicKey: normalized + "|" + point[0].toFixed(3) + "|" + point[1].toFixed(3),
+        });
+      }
+    }
+    rivers.sort(function (a, b) {
+      if (a.minzoom !== b.minzoom) return a.minzoom - b.minzoom;
+      return a.name.localeCompare(b.name, "it");
+    });
+    lakes.sort(function (a, b) {
+      if (a.minzoom !== b.minzoom) return a.minzoom - b.minzoom;
+      return a.name.localeCompare(b.name, "it");
+    });
+    return { rivers: rivers, lakes: lakes };
+  }
+
+  function placeDynamicLabel(mapInstance, candidate, accepted, w, h) {
+    let pt;
+    try {
+      pt = mapInstance.project([candidate.lon, candidate.lat]);
+    } catch (err) {
+      return false;
+    }
+    if (!pt || !Number.isFinite(pt.x) || !Number.isFinite(pt.y)) return false;
+    if (pt.x < -40 || pt.x > w + 40 || pt.y < -20 || pt.y > h + 20) return false;
+    const fontSize = candidate.type === "city" ? (candidate.size === 3 ? 12.5 : candidate.size === 1 ? 9.5 : 10.5) : 9.5;
+    const boxW = candidate.name.length * fontSize * 0.55 + 10;
+    const boxH = fontSize * 1.3 + 5;
+    const rect = [pt.x - boxW / 2, pt.y - boxH / 2, pt.x + boxW / 2, pt.y + boxH / 2];
+    for (let j = 0; j < accepted.length; j++) {
+      const other = accepted[j].rect;
+      if (rect[0] < other[2] + 4 && rect[2] > other[0] - 4 && rect[1] < other[3] + 4 && rect[3] > other[1] - 4) return false;
+    }
+    accepted.push({ rect: rect, item: candidate, typeKey: candidate.type });
+    let node = dynamicLabelNodes.get(candidate.dynamicKey);
+    const className = "map-label map-label--" + candidate.type + " map-label--size" + candidate.size;
+    if (!node) {
+      node = makeLabelNode(candidate.type, candidate.size, candidate.name);
+      dynamicLabelNodes.set(candidate.dynamicKey, node);
+      labelContainer.appendChild(node);
+    } else {
+      if (node.className !== className) node.className = className;
+      if (node.textContent !== candidate.name) node.textContent = candidate.name;
+    }
+    node.style.left = pt.x.toFixed(1) + "px";
+    node.style.top = pt.y.toFixed(1) + "px";
+    node.classList.add("is-visible");
+    return true;
+  }
+
+  function clearDynamicLabelNodes() {
+    for (const node of dynamicLabelNodes.values()) {
+      if (node && node.parentNode) node.parentNode.removeChild(node);
+    }
+    dynamicLabelNodes.clear();
+  }
+
   function clearMapLabels() {
     labelItems = [];
+    clearDynamicLabelNodes();
     if (labelContainer) labelContainer.replaceChildren();
   }
 
@@ -795,11 +1277,14 @@
     for (const item of labelItems) {
       if (item.el) item.el.classList.remove("is-visible");
     }
+    for (const node of dynamicLabelNodes.values()) {
+      if (node) node.classList.remove("is-visible");
+    }
   }
 
   function scheduleMapLabels(mapInstance) {
     if (mapInstance) labelMap = mapInstance;
-    if (!labelMap || !labelItems.length) return;
+    if (!labelMap || (!labelItems.length && !labelContainer)) return;
     if (labelsRaf) return;
     labelsRaf = window.requestAnimationFrame(function () {
       labelsRaf = 0;
@@ -809,11 +1294,12 @@
 
   function updateMapLabels(mapInstance, opts) {
     const options = opts || {};
-    if (!mapInstance || !labelContainer || !labelItems.length) return;
+    if (!mapInstance || !labelContainer) return;
     if (options.hide) {
       hideAllMapLabels();
       return;
     }
+    if (!labelItems.length && !hasPmtilesLabelSource(mapInstance) && !dynamicLabelNodes.size) return;
     const zoom = mapInstance.getZoom();
     const w = mapInstance.getCanvas().clientWidth || window.innerWidth;
     const h = mapInstance.getCanvas().clientHeight || window.innerHeight;
@@ -877,6 +1363,65 @@
     for (const item of labelItems) {
       if (!shown.has(item) && item.el) item.el.classList.remove("is-visible");
     }
+    const dynamicUsedKeys = new Set();
+    const dynamicCandidateKeys = new Set();
+    const acceptedNames = new Set();
+    for (const item of shown) acceptedNames.add(normalizeLabelName(item.name));
+    if (hasPmtilesLabelSource(mapInstance)) {
+      let placeCap = 40;
+      if (zoom <= 10) placeCap = 12;
+      else if (zoom <= 11.5) placeCap = 20;
+      else if (zoom <= 13) placeCap = 32;
+      const placeCandidates = collectPmtilesPlaceCandidates(mapInstance, zoom);
+      let placeCount = 0;
+      for (const candidate of placeCandidates) {
+        if (placeCount >= placeCap || count >= cap) break;
+        if (dynamicCandidateKeys.has(candidate.dynamicKey)) continue;
+        dynamicCandidateKeys.add(candidate.dynamicKey);
+        const normalized = normalizeLabelName(candidate.name);
+        if (!normalized || acceptedNames.has(normalized)) continue;
+        if (!placeDynamicLabel(mapInstance, candidate, accepted, w, h)) continue;
+        acceptedNames.add(normalized);
+        dynamicUsedKeys.add(candidate.dynamicKey);
+        placeCount++;
+        count++;
+      }
+      const waterCandidates = collectPmtilesWaterCandidates(mapInstance, zoom);
+      let riverCount = 0;
+      for (const candidate of waterCandidates.rivers) {
+        if (riverCount >= 8 || count >= cap) break;
+        if (dynamicCandidateKeys.has(candidate.dynamicKey)) continue;
+        dynamicCandidateKeys.add(candidate.dynamicKey);
+        const normalized = normalizeLabelName(candidate.name);
+        if (!normalized || acceptedNames.has(normalized)) continue;
+        if (!placeDynamicLabel(mapInstance, candidate, accepted, w, h)) continue;
+        acceptedNames.add(normalized);
+        dynamicUsedKeys.add(candidate.dynamicKey);
+        riverCount++;
+        count++;
+      }
+      let lakeCount = 0;
+      for (const candidate of waterCandidates.lakes) {
+        if (lakeCount >= 6 || count >= cap) break;
+        if (dynamicCandidateKeys.has(candidate.dynamicKey)) continue;
+        dynamicCandidateKeys.add(candidate.dynamicKey);
+        const normalized = normalizeLabelName(candidate.name);
+        if (!normalized || acceptedNames.has(normalized)) continue;
+        if (!placeDynamicLabel(mapInstance, candidate, accepted, w, h)) continue;
+        acceptedNames.add(normalized);
+        dynamicUsedKeys.add(candidate.dynamicKey);
+        lakeCount++;
+        count++;
+      }
+    }
+    for (const entry of Array.from(dynamicLabelNodes.entries())) {
+      const key = entry[0];
+      const node = entry[1];
+      if (!dynamicUsedKeys.has(key)) {
+        if (node && node.parentNode) node.parentNode.removeChild(node);
+        dynamicLabelNodes.delete(key);
+      }
+    }
   }
 
   /* ------------------------------------------------------------------ */
@@ -893,9 +1438,54 @@
     clusterBadgeEls.clear();
   }
 
-  function updateClusterBadges(mapInstance, container, layerIds) {
+  function updateNeutralClusterBadge(el, text) {
+    const signature = "count|" + text;
+    if (el.__terraBadgeSignature === signature) return;
+    el.textContent = text;
+    el.__terraBadgeSignature = signature;
+  }
+
+  function updateCompositionClusterBadge(el, info, text, composition) {
+    const keys = composition && Array.isArray(composition.keys) ? composition.keys : [];
+    const colors = composition && Array.isArray(composition.colors) ? composition.colors : [];
+    const props = info.feature && info.feature.properties ? info.feature.properties : {};
+    const counts = [];
+    let total = 0;
+    for (let i = 0; i < keys.length; i++) {
+      const value = Number(props[keys[i]]);
+      const count = Number.isFinite(value) && value > 0 ? value : 0;
+      counts.push(count);
+      total += count;
+    }
+    const signature = "composition|" + text + "|" + counts.join(",") + "|" + colors.join(",");
+    if (el.__terraBadgeSignature === signature) return;
+    el.textContent = "";
+    const bar = document.createElement("span");
+    bar.className = "cluster-badge-bar";
+    bar.setAttribute("aria-hidden", "true");
+    for (let i = 0; i < counts.length; i++) {
+      if (counts[i] <= 0) continue;
+      const seg = document.createElement("span");
+      seg.className = "cluster-badge-seg";
+      const fraction = total > 0 ? counts[i] / total : 0;
+      seg.style.flexGrow = String(counts[i]);
+      seg.style.width = (fraction * 100).toFixed(2) + "%";
+      seg.style.background = colors[i] || "currentColor";
+      bar.appendChild(seg);
+    }
+    const countEl = document.createElement("span");
+    countEl.className = "cluster-badge-count";
+    countEl.textContent = text;
+    el.appendChild(bar);
+    el.appendChild(countEl);
+    el.__terraBadgeSignature = signature;
+  }
+
+  function updateClusterBadges(mapInstance, container, layerIds, options) {
     if (!mapInstance || !container) return;
     clusterContainer = container;
+    const opts = options || {};
+    const composition = opts.composition && typeof opts.composition === "object" ? opts.composition : null;
     const next = new Map();
     const ids = Array.isArray(layerIds) ? layerIds : [];
     for (const layerId of ids) {
@@ -938,7 +1528,8 @@
         container.appendChild(el);
       }
       const text = countFormatter.format(info.count);
-      if (el.textContent !== text) el.textContent = text;
+      if (composition) updateCompositionClusterBadge(el, info, text, composition);
+      else updateNeutralClusterBadge(el, text);
       el.classList.remove("is-hidden");
       el.style.left = pt.x.toFixed(1) + "px";
       el.style.top = pt.y.toFixed(1) + "px";
@@ -970,10 +1561,12 @@
     ATTRIBUTION_PMTILES: ATTRIBUTION_PMTILES,
     PMTILES_SOURCE_ATTRIBUTION: PMTILES_SOURCE_ATTRIBUTION,
     PMTILES_SOURCE_ID: PMTILES_SOURCE_ID,
+    NE_SOURCE_IDS: NE_SOURCE_IDS,
     getMapPalette: getMapPalette,
     getPalette: resolvePalette,
     preparePmtiles: preparePmtiles,
     buildPmtilesSource: buildPmtilesSource,
+    buildNaturalEarthSourceDefs: buildNaturalEarthSourceDefs,
     buildInitialBasemapLayers: buildInitialBasemapLayers,
     installNaturalEarth: installNaturalEarth,
     applyBasemapTheme: applyBasemapTheme,

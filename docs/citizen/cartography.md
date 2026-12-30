@@ -75,13 +75,92 @@ PMTiles + MapLibre example
 ## Licensing and attribution
 
 - OpenStreetMap data in the PMTiles archive is an ODbL Produced Work; visible
-  attribution `© OpenStreetMap contributors` is shown (linked to
-  `https://openstreetmap.org/copyright` in the attribution control) along with
-  the Protomaps credit. Natural Earth is public domain ("Made with Natural
-  Earth" optional). MapLibre GL JS is BSD-3-Clause; PMTiles client is
+  attribution is shown as plain text `© OpenStreetMap contributors` in the
+  compact attribution control, with the full source string and "dettagli in
+  Dati e metodo" exposed via title/aria-label, along with the Protomaps and
+  Natural Earth credits. The UI deliberately embeds no external URLs/links
+  (CSP and local-only policy); whether a hyperlink to the OSM copyright page
+  is required for any future public release is a human licensing-review
+  question and is not decided here. Natural Earth is public domain ("Made with
+  Natural Earth" optional). MapLibre GL JS is BSD-3-Clause; PMTiles client is
   BSD-3-Clause; Protomaps basemap style code is BSD-3-Clause/CC0 design, and
   modified styles must not be named "Protomaps".
 - The archive is internal runtime data, not tracked in Git, not publicly
   served, and not redistributed. Any future public deployment requires a
   human licensing/redistribution review; this milestone does not authorise
   public distribution.
+
+## Terra Italia v3.1 — seamless base and local labels (2026-12-30)
+
+### Confirmed defects found in the v3 code and 26 desktop/mobile screenshots
+
+1. **Rectangular PMTiles coverage boundary.** Natural Earth was installed
+   only as a fallback when PMTiles failed. In PMTiles mode the map started from
+   only the `background` sea colour plus PMTiles layers. At national/European
+   zoom the low-zoom tiles cover a rectangular tile extent; land existed only
+   inside that extent, PMTiles ocean polygons were painted with the lake/water
+   colour (`#b9d6d9`) instead of the sea background (`#d7e7e8`), and
+   `landuse`/`natural` tints were visible across the extract rectangle. This
+   produced the visible rectangular boundary and missing neighbouring-country
+   land at national and European zooms.
+2. **Terni and Castelfiorentino blue bands were a rendering/classification
+   defect, not genuine water polygons.** The PMTiles `water` source-layer is
+   mixed-geometry: river and canal *line* features (`kind: "river"`/`"canal"`)
+   share the layer with water *polygon* features (`kind: "water"`/`"lake"`).
+   The v3 `basemap-pmtiles-water` fill layer had no geometry-type filter.
+   Live MapLibre 4.7.1 queries showed that filtering this fill layer to
+   `kind == "river"` reproduced the same broad blue band from the Elsa/Nera
+   river LineStrings, while hiding the fill layer removed it. The source
+   coordinates were correct; the fill layer was effectively rendering river
+   lines as filled areas. The same mixed-geometry risk applied to `earth`
+   (which also contains cliff lines at high zoom).
+3. **Missing local labels.** The Natural Earth 50m label set contains only 21
+   Italian populated places (and its city labels ended at zoom 12); no local
+   town/village or river/lake names were available at z12–14 because glyph
+   PBFs are not bundled.
+
+### Implemented fix
+
+- **Continuous Natural Earth base always installed.** `buildMapStyle` adds
+  Natural Earth GeoJSON sources (countries/regions/lakes/rivers) and
+  `loadBasemap` always installs `installNaturalEarth` after data load in both
+  PMTiles and fallback modes. The base stack is: background sea → Natural
+  Earth land fill → (fallback only) pre-warped terrain relief → Natural Earth
+  lakes/rivers → PMTiles detail layers → Natural Earth country/region
+  boundary lines → thematic layers.
+- **PMTiles detail overlay with correct geometry filters.** All PMTiles fill
+  layers now filter to polygons only (`$type == "Polygon"`): `earth`,
+  `landuse`, `natural`, `water`, `buildings`. Ocean polygons are a separate
+  `basemap-pmtiles-water-ocean` layer painted with the exact `p.sea` colour;
+  water polygons (`kind` `water`/`lake`) are painted with `p.water`; river
+  lines are drawn only by line layers from `water` LineStrings and
+  `physical_line`. PMTiles `earth` uses the same `p.land` colour as the
+  Natural Earth land fill, so the extract edge is colour-continuous.
+  `landuse`/`natural` fade in from opacity 0 at zoom 8; roads start at zoom 7
+  (minor 10.5, bridges/tunnels 12); buildings at 13. PMTiles boundary layers
+  were removed from the default stack because they stop at the extract edge;
+  Natural Earth country/region boundary lines are continuous everywhere.
+- **Fallback preserved.** If the PMTiles archive fails, `removePmtiles`
+  removes only the `basemap-pmtiles-*` layers/source; the Natural Earth base
+  remains and the terrain relief layer is added.
+- **Local geographic labels (DOM, local fonts, no glyph PBFs).** In addition
+  to the Natural Earth label overlay, `updateMapLabels` queries loaded PMTiles
+  `places` (`city`/`town`/`village`/`hamlet`/`suburb`/`neighbourhood`, with
+  `name:it`/`name`, respecting `min_zoom`) and named `water` features (river
+  and canal lines at their midpoint; lake/water polygons at their centroid).
+  Candidate labels are capped per zoom, sorted by place rank/population,
+  deduplicated against static labels, collision-checked against the same
+  rectangle set, and removed cleanly on movement/reset. They use the local
+  OFL Manrope/Newsreader font stack. Natural Earth city labels remain
+  available through zoom 14 (`citizen_basemap.py`).
+- **Refined atlas palettes.** Light atlas sea/land/water were deepened and
+  harmonised (`#cfe2e4` / `#f7f2e6` / `#a8cfd6`) with stronger boundaries;
+  dark atlas uses `#0b2225` / `#1b3834` / `#123f4a`. Contrast style is
+  unchanged. No coordinates were modified; no external tiles, glyphs, sprites
+  or network requests were added.
+- **Composition-aware cluster badges.** `updateClusterBadges` accepts an
+  optional composition descriptor (keys, colours, labels) and renders a small
+  stacked colour bar plus count inside the same neutral `.cluster-badge`
+  container; without composition it renders the neutral count badge.
+  MOSAICO uses this to show the documented administrative-status composition
+  of a cluster without implying contamination severity.

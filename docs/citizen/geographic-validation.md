@@ -176,3 +176,35 @@ map UI instead of being silently corrected:
   precise contamination locations. The 1,995 conventional-coordinate flags and
   1,262 outside-municipality flags are reported as counts, not accuracy radii
   or corrections.
+
+## Terra Italia v3.1 — Terni and Castelfiorentino blue-area investigation (2026-12-30)
+
+Two local screenshots (Terni and Castelfiorentino, `siti-mosaico` at
+zoom ≈12.5) showed broad blue bands along the Nera/Velino and Elsa river
+corridors that looked unlike normal river widths. The investigation did not
+change any coordinate.
+
+- **What the source data contains.** The pinned PMTiles `water` source-layer
+  is mixed-geometry. At Terni it contains genuine water polygons
+  (`kind: "water"`, `kind_detail: "river"|"lake"|"basin"`), river/canal
+  *LineString/MultiLineString* features (`kind: "river"|"canal"`, including
+  named `Nera`, `Velino`, `Canale Recentino`), and small water polygons
+  (e.g. basins). At Castelfiorentino the `kind: "water"` /
+  `kind_detail: "river"` polygon has an area of about 0.108 km² over a
+  ~3 km × 4.6 km bbox (a normal narrow river corridor), while the named
+  `Elsa` river is a LineString. No coordinate transformation was wrong.
+- **Confirmed rendering/classification cause.** The v3 style applied a
+  `fill` layer (`basemap-pmtiles-water`) to the whole mixed-geometry `water`
+  source-layer without a geometry-type filter. Live MapLibre 4.7.1 checks:
+  hiding the fill layer removed the broad blue band; setting the fill filter
+  to `kind == "river"` painted the same broad band in red from the
+  LineString river features. In other words, the fill layer effectively
+  filled closed river lines as areas. The `earth` source-layer has the same
+  mixed-geometry risk (it contains cliff LineStrings at high zoom).
+- **Fix.** Fill layers now filter to `$type == "Polygon"`; ocean polygons
+  are painted with the exact background sea colour; water polygons
+  (`kind` `water`/`lake`) are painted with the water colour; river/canal
+  lines are drawn only by line layers. The Terni/Castelfiorentino screenshots
+  after the fix show narrow river lines and genuine small water polygons
+  without the false filled bands. Geographic coordinates and source
+  identifiers were untouched.

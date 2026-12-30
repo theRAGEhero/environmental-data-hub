@@ -345,11 +345,15 @@ svg {
 }
 
 .maplibregl-ctrl-attrib-inner {
-  max-width: 300px;
+  max-width: 360px;
   padding: 2px 8px;
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
+}
+
+.maplibregl-ctrl-attrib.maplibregl-compact {
+  max-width: 386px;
 }
 
 .maplibregl-ctrl-attrib a {
@@ -381,11 +385,11 @@ svg {
   transform: translate(-50%, -50%);
   white-space: nowrap;
   font-family: var(--font-ui);
-  font-weight: 700;
+  font-weight: 750;
   line-height: 1.05;
   letter-spacing: 0.005em;
   color: var(--map-label);
-  text-shadow: 0 0 3px var(--map-label-halo), 0 0 7px var(--map-label-halo-soft), 0 1px 1px var(--map-label-halo);
+  text-shadow: 0 0 2px var(--map-label-halo), 0 0 6px var(--map-label-halo), 0 1px 2px var(--map-label-halo-soft);
   will-change: left, top;
   pointer-events: none;
 }
@@ -414,6 +418,12 @@ svg {
   font-size: 10.5px;
   font-weight: 750;
   color: var(--map-label);
+}
+
+.map-label--locality {
+  font-size: 9.5px;
+  font-weight: 650;
+  color: var(--map-label-soft);
 }
 
 .map-label--mountain {
@@ -450,11 +460,13 @@ svg {
   left: 0;
   top: 0;
   display: flex;
+  flex-direction: column;
   align-items: center;
   justify-content: center;
+  gap: 3px;
   min-width: 32px;
-  height: 32px;
-  padding: 0 8px;
+  min-height: 32px;
+  padding: 4px 8px;
   border-radius: 999px;
   transform: translate(-50%, -50%);
   background: var(--cluster-bg);
@@ -471,6 +483,27 @@ svg {
   will-change: left, top;
 }
 
+.cluster-badge-bar {
+  display: flex;
+  width: 26px;
+  height: 4px;
+  border-radius: 999px;
+  overflow: hidden;
+  background: var(--line);
+}
+
+.cluster-badge-seg {
+  display: block;
+  height: 100%;
+  min-width: 2px;
+}
+
+.cluster-badge-count {
+  font-size: 11px;
+  font-weight: 750;
+  line-height: 1;
+}
+
 .cluster-badge.is-hidden {
   display: none;
 }
@@ -478,6 +511,31 @@ svg {
 body.dashboard-open .map-labels,
 body.dashboard-open .cluster-badges {
   opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+.scale-context {
+  position: fixed;
+  left: 50%;
+  bottom: calc(18px + var(--safe-bottom));
+  z-index: var(--z-legend);
+  max-width: min(520px, calc(100vw - 32px));
+  padding: 6px 12px;
+  border-radius: var(--radius-pill);
+  background: var(--glass-strong);
+  border: 1px solid var(--glass-border);
+  box-shadow: var(--shadow-sm);
+  color: var(--ink-soft);
+  font-family: var(--font-ui);
+  font-size: 10.5px;
+  font-weight: 700;
+  line-height: 1.35;
+  text-align: center;
+  transform: translateX(-50%);
+  -webkit-backdrop-filter: var(--panel-blur);
+  backdrop-filter: var(--panel-blur);
+  pointer-events: none;
 }
 
 /* ------------------------------------------------------------------ */
@@ -1197,11 +1255,105 @@ body.dashboard-open .cluster-badges {
   gap: 8px;
 }
 
+.legend-context {
+  font-size: 10px;
+  font-weight: 700;
+  line-height: 1.35;
+  color: var(--muted);
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+
 .legend-unit {
   font-size: 10.5px;
   font-weight: 800;
   line-height: 1.35;
   color: var(--ink-soft);
+  overflow-wrap: anywhere;
+}
+
+.legend-mode {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+  padding: 2px;
+  border-radius: var(--radius-xs);
+  background: var(--chip-bg);
+  border: 1px solid var(--line);
+}
+
+.legend-mode-btn {
+  flex: 1 1 0;
+  min-height: 28px;
+  padding: 4px 9px;
+  border-radius: calc(var(--radius-xs) - 2px);
+  font-size: 10px;
+  font-weight: 800;
+  line-height: 1.2;
+  color: var(--ink-soft);
+  background: transparent;
+  border: 1px solid transparent;
+  transition: background 0.16s ease, color 0.16s ease, border-color 0.16s ease;
+}
+
+.legend-mode-btn:hover {
+  background: var(--surface-soft);
+}
+
+.legend-mode-btn.is-active {
+  background: var(--green);
+  border-color: var(--green-deep);
+  color: var(--paper);
+}
+
+.legend-method {
+  border-radius: var(--radius-xs);
+  border: 1px solid var(--line);
+  background: var(--surface-soft);
+  overflow: hidden;
+}
+
+.legend-method > summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  min-height: 32px;
+  padding: 6px 9px;
+  cursor: pointer;
+  font-size: 10px;
+  font-weight: 800;
+  color: var(--green-deep);
+  list-style: none;
+}
+
+.legend-method > summary::-webkit-details-marker {
+  display: none;
+}
+
+.legend-method > summary::after {
+  content: "+";
+  flex: none;
+  font-size: 13px;
+  line-height: 1;
+}
+
+.legend-method[open] > summary::after {
+  content: "–";
+}
+
+.legend-method-body,
+#legend-method-body {
+  padding: 0 9px 8px;
+  font-size: 9.5px;
+  line-height: 1.45;
+  color: var(--muted);
+  overflow-wrap: anywhere;
+}
+
+#legend-method-body p {
+  margin-top: 4px;
+  white-space: normal;
   overflow-wrap: anywhere;
 }
 
@@ -2474,6 +2626,30 @@ body.dashboard-open .cluster-badges {
 /* Dashboard sheet (non-geographic layers)                             */
 /* ------------------------------------------------------------------ */
 
+body.dashboard-open {
+  background: linear-gradient(180deg, var(--paper) 0%, var(--sea) 100%);
+}
+
+body.dashboard-open #app {
+  background: linear-gradient(180deg, var(--paper) 0%, var(--sea) 100%);
+}
+
+body.dashboard-open .map,
+body.dashboard-open .map-labels,
+body.dashboard-open .cluster-badges,
+body.dashboard-open .map-atmosphere,
+body.dashboard-open .map-tooltip,
+body.dashboard-open .maplibregl-ctrl-bottom-right,
+body.dashboard-open .maplibregl-control-container,
+body.dashboard-open .scale-context,
+body.dashboard-open .legend-card {
+  visibility: hidden;
+  pointer-events: none;
+}
+body.dashboard-open .maplibregl-control-container {
+  display: none !important;
+}
+
 .dashboard-panel {
   position: fixed;
   top: calc(var(--topbar-top) + var(--topbar-h) + 10px);
@@ -2890,6 +3066,16 @@ body.dashboard-open .cluster-badges {
   border-radius: var(--radius-sm);
   background: var(--surface-soft);
   border: 1px solid var(--line);
+}
+
+.detail-card--chart-prominent {
+  border-color: var(--green);
+  box-shadow: inset 3px 0 0 var(--green);
+  background: var(--surface);
+}
+
+.detail-card--chart-prominent .chart-svg {
+  max-height: 260px;
 }
 
 .detail-card-head {
@@ -4177,6 +4363,10 @@ body.dashboard-open .cluster-badges {
 .share-card-body {
   padding: 16px 18px 17px;
   background: linear-gradient(160deg, var(--share-bg-a) 0%, var(--share-bg-b) 100%);
+}
+
+.share-card--rendered .share-card-body {
+  display: none;
 }
 
 .share-brand {

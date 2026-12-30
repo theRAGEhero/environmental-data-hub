@@ -398,7 +398,7 @@ def build_city_labels(
             "lon": lon,
             "lat": lat,
             "minzoom": city_minzoom(scalerank),
-            "maxzoom": 12,
+            "maxzoom": 14,
             "rank": scalerank,
             "size": city_label_size(scalerank),
         }

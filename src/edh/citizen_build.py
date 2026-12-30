@@ -96,13 +96,13 @@ TERM_ALLOWED_FIELDS = (
 )
 
 LAND_CLASSES = (
-    {"min": 0, "max": 2, "label": "0–2%", "color": "#fff3dc"},
-    {"min": 2, "max": 5, "label": "2–5%", "color": "#fdd9a0"},
-    {"min": 5, "max": 10, "label": "5–10%", "color": "#f9b866"},
-    {"min": 10, "max": 20, "label": "10–20%", "color": "#ef9235"},
-    {"min": 20, "max": 35, "label": "20–35%", "color": "#dd6f1f"},
-    {"min": 35, "max": 55, "label": "35–55%", "color": "#b94f18"},
-    {"min": 55, "max": 100, "label": "55–100%", "color": "#82320f"},
+    {"min": 0, "max": 2, "label": "0–2%", "color": "#f7e3b5"},
+    {"min": 2, "max": 5, "label": "2–5%", "color": "#f2c97a"},
+    {"min": 5, "max": 10, "label": "5–10%", "color": "#eaa94d"},
+    {"min": 10, "max": 20, "label": "10–20%", "color": "#dd852d"},
+    {"min": 20, "max": 35, "label": "20–35%", "color": "#c6611e"},
+    {"min": 35, "max": 55, "label": "35–55%", "color": "#9f3f1a"},
+    {"min": 55, "max": 100, "label": "55–100%", "color": "#71240f"},
 )
 
 WASTE_CLASSES = (
@@ -2083,8 +2083,9 @@ def _build_meta_layers(
         "suolo-consumo": {
             "license": None,
             "caveat_short": (
-                "Consumo di suolo ISPRA/SNPA 2025; join lessicale candidato "
-                "ai confini ISTAT 2026-01-01; classi non soglie."
+                "Consumo di suolo ISPRA/SNPA 2025; abbinamento per codice "
+                "comunale non ancora verificato ai confini ISTAT 2026-01-01; "
+                "classi di colore non soglie."
             ),
         },
         "suolo-rifiuti": {
