@@ -19,6 +19,10 @@ from edh.citizen_basemap import (
     BOUNDS_LIST,
     CLIP_BBOX,
     LABEL_TYPE_ORDER,
+    PMTILES_ATTRIBUTION,
+    PMTILES_FILE,
+    PMTILES_LICENSE,
+    PMTILES_SIDECAR_FILE,
     BasemapError,
     build_basemap,
     build_city_labels,
@@ -704,6 +708,7 @@ def test_build_basemap_end_to_end_and_deterministic(tmp_path):
     }
     assert summary_a["counts"]["labels_total"] == 18
     assert sorted(summary_a["files"]) == expected_files
+    assert "pmtiles" not in summary_a
     for filename in expected_files:
         data = (output_a / "basemap" / filename).read_bytes()
         assert summary_a["files"][filename]["bytes"] == len(data)
@@ -856,6 +861,7 @@ def test_build_basemap_end_to_end_and_deterministic(tmp_path):
         "lonlat_bounds": [-15, 27, 41, 66],
         "pixel_size": [1680, 1820],
     }
+    assert "pmtiles" not in sources_doc
     listed = sources_doc["sources"]
     assert [entry["filename"] for entry in listed] == sorted(
         entry["filename"] for entry in listed)
@@ -883,3 +889,194 @@ def test_build_basemap_missing_source_file_raises_or_fails_cleanly(tmp_path):
     with pytest.raises(
         BasemapError, match="ne_50m_admin_0_countries.geojson"):
         build_basemap(source, tmp_path / "out")
+
+
+def test_build_basemap_optional_pmtiles_copy_metadata_and_determinism(
+    tmp_path,
+):
+    pytest.importorskip("shapely")
+    source = _synthetic_source(tmp_path)
+    payload = b"PMTiles" + bytes(range(128))
+    (source / PMTILES_FILE).write_bytes(payload)
+    payload_sha = hashlib.sha256(payload).hexdigest()
+    sidecar = {
+        "source": "Protomaps Basemap v4 (OpenStreetMap-derived)",
+        "source_url": "https://build.protomaps.com/20261230.pmtiles",
+        "build_date": "2026-12-30",
+        "bbox": [6.63, 36.62, 18.52, 47.09],
+        "maxzoom": 13,
+        "bytes": len(payload),
+        "sha256": payload_sha,
+        "custom_operator_note": "kept deterministically",
+    }
+    (source / PMTILES_SIDECAR_FILE).write_text(
+        json.dumps(sidecar), encoding="utf-8"
+    )
+    source_hashes = {
+        path.name: hashlib.sha256(path.read_bytes()).hexdigest()
+        for path in source.iterdir()
+    }
+    output_a = tmp_path / "out_pm_a"
+    output_b = tmp_path / "out_pm_b"
+
+    summary_a = build_basemap(source, output_a)
+    summary_b = build_basemap(source, output_b)
+
+    expected_files = sorted([
+        "countries.geojson", "italy.pmtiles", "italy_regions.geojson",
+        "labels.json", "lakes.geojson", "rivers.geojson", "sources.json",
+        "terrain.jpg",
+    ])
+    for output in (output_a, output_b):
+        basemap_dir = output / "basemap"
+        assert sorted(path.name for path in basemap_dir.iterdir()) == (
+            expected_files
+        )
+        assert (basemap_dir / PMTILES_FILE).read_bytes() == payload
+    assert summary_a == summary_b
+    assert sorted(summary_a["files"]) == expected_files
+    assert summary_a["files"][PMTILES_FILE] == {
+        "bytes": len(payload),
+        "sha256": payload_sha,
+    }
+    pmtiles = summary_a["pmtiles"]
+    assert pmtiles["filename"] == PMTILES_FILE
+    assert pmtiles["bytes"] == len(payload)
+    assert pmtiles["sha256"] == payload_sha
+    assert pmtiles["source"] == (
+        "Protomaps Basemap v4 (OpenStreetMap-derived)"
+    )
+    assert pmtiles["source_url"] == (
+        "https://build.protomaps.com/20261230.pmtiles"
+    )
+    assert pmtiles["build_date"] == "2026-12-30"
+    assert pmtiles["bbox"] == [6.63, 36.62, 18.52, 47.09]
+    assert pmtiles["maxzoom"] == 13
+    assert pmtiles["license"] == PMTILES_LICENSE
+    assert pmtiles["attribution"] == PMTILES_ATTRIBUTION
+    assert pmtiles["custom_operator_note"] == "kept deterministically"
+    sources_doc = json.loads(
+        (output_a / "basemap" / "sources.json").read_text(encoding="utf-8")
+    )
+    assert sources_doc["pmtiles"] == pmtiles
+    raw_sources = (output_a / "basemap" / "sources.json").read_bytes()
+    assert canonical_json_bytes(sources_doc) == raw_sources
+    assert {
+        path.name: hashlib.sha256(path.read_bytes()).hexdigest()
+        for path in source.iterdir()
+    } == source_hashes
+
+
+def test_build_basemap_pmtiles_defaults_without_sidecar(tmp_path):
+    pytest.importorskip("shapely")
+    source = _synthetic_source(tmp_path)
+    payload = b"PMTiles" + b"z" * 16
+    (source / PMTILES_FILE).write_bytes(payload)
+    summary = build_basemap(source, tmp_path / "out")
+    pmtiles = summary["pmtiles"]
+    assert pmtiles["filename"] == PMTILES_FILE
+    assert pmtiles["bytes"] == len(payload)
+    assert pmtiles["sha256"] == hashlib.sha256(payload).hexdigest()
+    assert pmtiles["source"] == (
+        "Protomaps Basemap v4 (OpenStreetMap-derived)"
+    )
+    assert pmtiles["attribution"] == PMTILES_ATTRIBUTION
+    assert pmtiles["license"] == PMTILES_LICENSE
+    assert pmtiles["source_url"] is None
+    assert pmtiles["build_date"] is None
+    assert pmtiles["bbox"] is None
+    assert pmtiles["maxzoom"] is None
+
+
+def test_build_basemap_rejects_invalid_pmtiles_magic_and_sidecar(tmp_path):
+    pytest.importorskip("shapely")
+    source = _synthetic_source(tmp_path)
+    pmtiles_path = source / PMTILES_FILE
+    sidecar_path = source / PMTILES_SIDECAR_FILE
+    output = tmp_path / "out_bad_magic"
+    pmtiles_path.write_bytes(b"NotPmTiles" + b"0" * 32)
+    with pytest.raises(BasemapError, match="magic"):
+        build_basemap(source, output)
+    assert not (output / "basemap").exists()
+
+    payload = b"PMTiles" + b"1" * 32
+    pmtiles_path.write_bytes(payload)
+    sidecar_path.write_text("{not json", encoding="utf-8")
+    output = tmp_path / "out_bad_sidecar"
+    with pytest.raises(BasemapError, match="sidecar|JSON"):
+        build_basemap(source, output)
+    assert not (output / "basemap").exists()
+
+    sidecar_path.write_text(
+        json.dumps({"sha256": "0" * 64}), encoding="utf-8"
+    )
+    output = tmp_path / "out_bad_sidecar_hash"
+    with pytest.raises(BasemapError, match="sha256"):
+        build_basemap(source, output)
+    assert not (output / "basemap").exists()
+
+    sidecar_path.write_text(json.dumps([1, 2, 3]), encoding="utf-8")
+    output = tmp_path / "out_bad_sidecar_object"
+    with pytest.raises(BasemapError, match="JSON object"):
+        build_basemap(source, output)
+    assert not (output / "basemap").exists()
+
+
+def _load_tiles_script():
+    script_path = (
+        Path(__file__).resolve().parents[1]
+        / "scripts"
+        / "citizen_basemap_tiles.py"
+    )
+    spec = importlib.util.spec_from_file_location(
+        "citizen_basemap_tiles_test", script_path
+    )
+    module = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(module)
+    return module
+
+
+def test_citizen_basemap_tiles_script_verify_sidecar_and_extract(
+    tmp_path, capsys
+):
+    module = _load_tiles_script()
+    # The pinned constant is for the real archive; this synthetic fixture has
+    # its own sidecar/argument hash, so clear it for the fixture checks.
+    module.EXPECTED_SHA256 = ""
+    pmtiles = tmp_path / "italy.pmtiles"
+    payload = b"PMTiles" + b"q" * 48
+    pmtiles.write_bytes(payload)
+    result = module.verify_pmtiles(pmtiles)
+    assert result["filename"] == "italy.pmtiles"
+    assert result["bytes"] == len(payload)
+    assert result["sha256"] == hashlib.sha256(payload).hexdigest()
+    assert result["verified"] is False
+
+    bad = tmp_path / "bad.pmtiles"
+    bad.write_bytes(b"BAD" + b"q" * 48)
+    with pytest.raises(module.TilesError, match="magic"):
+        module.verify_pmtiles(bad)
+
+    document = module.build_sidecar_document(pmtiles)
+    assert document["sha256"] == hashlib.sha256(payload).hexdigest()
+    assert document["bytes"] == len(payload)
+    assert document["bbox"] == module.BBOX
+    written = module.write_sidecar(pmtiles, document)
+    assert written == tmp_path / "italy.pmtiles.json"
+    verified = module.verify_pmtiles(pmtiles)
+    assert verified["verified"] is True
+    assert verified["expected_sha256"] == hashlib.sha256(payload).hexdigest()
+    with pytest.raises(module.TilesError, match="sha256 mismatch"):
+        module.verify_pmtiles(pmtiles, "0" * 64)
+
+    assert module.main([
+        "extract",
+        "--pmtiles-bin", "/usr/bin/pmtiles",
+        "--output", str(tmp_path / "out.pmtiles"),
+    ]) == 0
+    captured = capsys.readouterr().out
+    assert "/usr/bin/pmtiles extract" in captured
+    assert "https://build.protomaps.com/20261230.pmtiles" in captured
+    assert "--bbox=6.63,36.62,18.52,47.09" in captured
+    assert "--maxzoom=13" in captured
+    assert not (tmp_path / "out.pmtiles").exists()

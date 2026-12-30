@@ -20,9 +20,12 @@ ranking or compliance tool.
 
 ## What the prototype contains
 
-- A **map-first interface** with Italy framed at national scale over a local
-  Natural Earth public-domain basemap (1:50m/10m vectors, shaded relief and DOM
-  labels); no external tiles, glyphs or runtime network requests are required.
+- A **map-first consumer interface** with Italy framed at national scale over
+  a local multiscale basemap: an optional pinned Protomaps OpenStreetMap-derived
+  PMTiles vector extract (local HTTP Range, ODbL attribution) with the Natural
+  Earth public-domain fallback (1:50m/10m vectors, shaded relief and DOM
+  labels). No external tiles, glyphs, runtime network requests or paid mapping
+  services are used; the optional archive stays external and internal-only.
 - **19 layers** across five themes: **Suolo** (land consumption, municipal
   waste), **Aria** (EEA observations, ARPA FVG, ARPA Puglia, GRINS stations and
   variable availability), **Acqua** (Veneto PFAS and river/lake pesticides,
@@ -30,10 +33,13 @@ ranking or compliance tool.
   water counts and source-term index), **Cibo** (EFSA/Ministero della Salute
   contaminants and pesticide residue counts, and term index), and **Siti**
   (ISPRA MOSAICO administrative procedure records).
-- **Raw source-reported values** with selectors, legends, units, periods,
-  historical charts, progressive method notes, quality caveats and shareable
-  URL state. Values are shown as reported or as source categories; source
-  qualifiers, flags and missing/below-limit categories remain distinct.
+- **Raw source-reported values** with compact legends, collapsible filters,
+  timestamp-based historical charts and accessible data tables, plain-language
+  substance explanations, coverage/period discovery views, progressive method
+  notes, quality caveats, downloadable share cards and shareable URL state.
+  Values are shown as reported or as source categories; source qualifiers,
+  flags, missing/below-limit categories and provisional/uncertain positions
+  remain distinct and visible.
 - A **read-only hardened local server** on `127.0.0.1:8870` that serves only
   allowlisted files from the static frontend and the derived data directory,
   sets CSP/security headers, and never reads the raw archive at serving time.
@@ -42,8 +48,11 @@ ranking or compliance tool.
 
 ## Start here
 
-- [Terra Italia v2 technical overview](docs/citizen/README.md)
+- [Terra Italia v3 technical overview](docs/citizen/README.md)
 - [Data contract](docs/citizen/data-contract.md)
+- [Design comparison](docs/citizen/design-comparison.md)
+- [Cartography decision](docs/citizen/cartography.md)
+- [Substance glossary](docs/citizen/substance-glossary.md)
 - [Implementation matrix](docs/citizen/implementation-matrix.md)
 - [Geographic validation](docs/citizen/geographic-validation.md)
 - [Methodology evidence](docs/citizen/methodology-evidence.md)
@@ -87,8 +96,10 @@ redistributable** with this repository:
 - the raw data archive at `WORKSPACE/environmental-data-storage/`;
 - the internal EFSA vocabulary file under
   `WORKSPACE/ws3-review/citizen/vocab/`;
-- the local Natural Earth basemap source under
-  `WORKSPACE/ws3-review/citizen/basemap-source/`.
+- the local Natural Earth basemap source and optional pinned
+  `italy.pmtiles` (+ `italy.pmtiles.json` sidecar) under
+  `WORKSPACE/ws3-review/citizen/basemap-source/` (the PMTiles archive is
+  optional; Natural Earth remains the fallback).
 
 Derived data, build logs, server logs and PID files are written outside Git
 under `WORKSPACE/ws3-review/citizen/`. The runner derives `REPO` from its own
@@ -116,10 +127,9 @@ Primary suite without optional geo libraries:
 PYTHONPATH=src .venv/bin/python -m pytest -q
 ```
 
-Last verified: **504 passed, 17 skipped** (optional geo libraries absent). A
-geo-enabled environment (shapely/pyproj) historically recorded **520 passed,
-1 skipped**, as documented in
-[`docs/citizen/acceptance.json`](docs/citizen/acceptance.json).
+Last verified (v3): **511 passed, 22 skipped** (optional geo libraries absent).
+A geo-enabled environment (shapely/pyproj) recorded **531 passed, 2 skipped**,
+as documented in [`docs/citizen/acceptance.json`](docs/citizen/acceptance.json).
 
 ## Scientific integrity limits
 
@@ -137,7 +147,11 @@ geo-enabled environment (shapely/pyproj) historically recorded **520 passed,
   duplicates are disclosed and excluded only from display series with counts
   in quality notes. No source data are fabricated.
 - MOSAICO points are administrative procedure records, not unique contaminated
-  sites or severity measures; no prevalence or risk map is produced.
+  sites or severity measures; 1,995 conventional-coordinate records and 1,262
+  records outside the indicated primary municipality are flagged, filterable
+  and disclosed without changing source coordinates; no prevalence or risk map
+  is produced. EEA station positions remain a provisional candidate crosswalk
+  clearly marked in the interface.
 - EFSA dashboards show counts only: no concentration scale, production
   geography, exposure/risk/compliance claim or multi-year trend. Puglia 2023
   drinking-water counts are analysis records, not compliance rates.
@@ -157,12 +171,17 @@ geo-enabled environment (shapely/pyproj) historically recorded **520 passed,
 - Sealed bundles, archive snapshots and derived data are not in Git and are not
   redistributed here.
 - Code is covered by the repository's existing MIT `LICENSE` (final ownership
-  decision pending); third-party MapLibre (BSD-3-Clause) and font (OFL-1.1)
-  licence files are kept in `web/citizen/`. No public redistribution of the
-  prototype or data is permitted.
+  decision pending); third-party MapLibre (BSD-3-Clause), PMTiles client
+  (BSD-3-Clause) and font (OFL-1.1) licence files are kept in
+  `web/citizen/`. The optional local Protomaps basemap PMTiles archive is
+  OpenStreetMap-derived (ODbL, attribution `© OpenStreetMap contributors ·
+  Protomaps`), stays external under `ws3-review/citizen/basemap-source/`, is
+  not redistributed and is served only by the internal read-only server. No
+  public redistribution of the prototype, data or basemap archive is permitted.
 - **Excluded from Git:** generated derived data, desktop/mobile screenshots and
-  diagnostics, basemap source/terrain derivatives, sealed bundles, raw archive
-  snapshots, vocabulary, logs, private configuration and local environments.
+  diagnostics, basemap source/terrain derivatives and the optional local
+  `italy.pmtiles` archive, sealed bundles, raw archive snapshots, vocabulary,
+  logs, private configuration and local environments.
 
 ## Main branch
 

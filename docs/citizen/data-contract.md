@@ -591,3 +591,150 @@ fetch anything at runtime or build time; only read `source_dir`.
 - Numeric formatting with Italian locale (`Intl.NumberFormat('it-IT')`) and
   Italian dates/months; preserve raw source strings in detail; units
   superscripted explicitly.
+
+## Terra Italia v3 addendum (2026-12-30)
+
+The v3 milestone keeps every v2 source/value contract above and adds the
+following interface, projection and serving additions. Source coordinates are
+never altered.
+
+### Projection additions
+
+- `aria_eea.geojson` feature properties add
+  `coordinate_uncertainty: "candidate_crosswalk"` alongside
+  `crosswalk: "station_code_candidate"`. The 632/648 match and 16 excluded
+  counts are unchanged.
+- `mosaico.geojson` feature properties add:
+  - `municipality_match`: `"inside"` | `"outside"` | `"unknown"` (primary
+    `municipality_code` point-in-polygon against ISTAT 2026-01-01 municipality
+    geometries; secondary codes not treated as inside);
+  - `outside_municipality`: boolean;
+  - `coordinate_uncertainty`: `"none"` | `"conventional"` |
+    `"outside_municipality"` | `"conventional_outside_municipality"` |
+    `"unknown_municipality_geometry"`.
+- `mosaico.json` `counts` and `quality` add `municipality_match`
+  (`{inside, outside, unknown}`), `outside_municipality`,
+  `municipality_geometry_unavailable` and `coordinate_uncertainty` counts. On
+  the pinned 2024 snapshot: inside 16,278, outside 1,262, unknown 5 (17,545
+  total). These are flags only; coordinates remain verbatim.
+- `mosaico_points` layer description/caveat/limitations disclose the 1,262
+  outside-municipality records, 5 unknown geometry records and provisional
+  position nature.
+- MOSAICO categorical class colours are non-semantic (no red/green severity
+  implication): Contaminato `#6d4c8f`, Potenzialmente contaminato `#c47f2c`,
+  Non contaminato `#3f7f7a`, In attesa di accertamenti analitici `#4f78a8`,
+  Non disponibile `#6b7280`. Water status legend `numeric` is blue `#1d5f8a`;
+  concentration visualisation classes remain the sequential blue ramp.
+
+### Basemap projection additions (optional PMTiles)
+
+- `edh.citizen_basemap.build_basemap(source_dir, out)` accepts optional
+  `italy.pmtiles` (regular file, magic `PMTiles`, size <= 8 GiB) and optional
+  sidecar `italy.pmtiles.json` in `source_dir`. It verifies magic/sidecar
+  SHA-256 and byte count by streaming (never loads the archive into memory),
+  copies bytes atomically to `out/basemap/italy.pmtiles`, and records metadata
+  under `sources.json["pmtiles"]`:
+  `{filename, bytes, sha256, source, source_url, build_date, bbox, minzoom,
+  maxzoom, license, attribution, ...sidecar fields}`. Summary `files` includes
+  `italy.pmtiles` and `summary["pmtiles"]` carries the same metadata. When
+  absent, the existing seven Natural Earth files/output are unchanged.
+- `scripts/citizen_basemap_tiles.py` is an operator-only verification/sidecar/
+  extract helper (pinned source URL `https://build.protomaps.com/20261230.pmtiles`,
+  bbox `[6.63, 36.62, 18.52, 47.09]`, maxzoom 13, pinned SHA-256
+  `462e4446a53532d77d185e18d69255821429067061ff9e04d3aae3a60b0a6865`). It is
+  never called by the build or server and never downloads unless its explicit
+  `extract --execute` command is invoked by an operator.
+
+### Read-only server additions
+
+- `STATIC_ROUTES` adds exact allowlisted local assets: `/tokens.css`,
+  `/responsive.css`, `/content.js`, `/charts.js`, `/cartography.js`,
+  `/share-card.js`, `/vendor/pmtiles.js`, `/vendor/pmtiles.LICENSE.txt`;
+  existing files/routes stay.
+- `/data/basemap/italy.pmtiles` is a dedicated exact route (not in
+  `DATA_ROUTES`), served from `basemap/italy.pmtiles` with streaming HTTP
+  `Range` support: GET/HEAD, `200`/`206`/`416`, `Accept-Ranges: bytes`,
+  `Content-Type: application/vnd.pmtiles`, no `Content-Encoding`,
+  `Content-Range`, `Content-Length`, security headers, 8 GiB cap,
+  symlink/non-regular rejection, 404 when absent, 405 for other methods.
+
+### Frontend v3 contract
+
+- Files/scripts: `index.html` links `tokens.css`, `citizen.css`,
+  `responsive.css`; scripts defer in order `vendor/maplibre-gl.js`,
+  `vendor/pmtiles.js`, `content.js`, `charts.js`, `cartography.js`,
+  `share-card.js`, `citizen.js`. All assets remain local, same-origin, CSP
+  compatible, no inline handlers/styles/eval/innerHTML/external URLs.
+- Default homepage layer: `suolo-consumo` (Suolo) after documented evaluation
+  in `design-comparison.md`. Default category `suolo`; `aria-eea` is a featured
+  discovery view (`no2`, `2024-01-15T12:00:00`). `HOME_LAYER`/`HOME_CATEGORY`
+  constants remain easy to change.
+- Hash keys: `layer, category, lat, lng, zoom, comune, station, point,
+  substance, period, terms_q, terms_chip, param, time, date, year, matrix,
+  status, uncertainty, theme, style, discovery`. Selected point (`point`) is
+  restored with detail open; camera in hash always wins over auto-fit, and
+  selection without a camera centers the selected feature. Share URL is
+  canonical `origin + pathname + #hash` (no transient query string).
+- Lazy loading: initial load fetches `meta.json` and small basemap metadata/
+  labels before map init; `municipalities.geojson`, `stations.geojson`,
+  `terms.json`, `atlas.json` and active layer data are cached lazy promises;
+  `terms.json`/`stations.geojson`/`atlas.json` are not requested for the
+  default choropleth. Secondary failures show a non-blocking error and leave
+  the basemap usable.
+- Cartography (`cartography.js`): optional PMTiles vector source via vendored
+  pmtiles protocol with URL built from `location.origin`; progressive
+  earth/landcover/landuse/water/boundaries/roads/buildings layers; theme-aware
+  atlas/contrast/light/dark paint; Natural Earth raster+vector fallback;
+  attribution switches (`© OpenStreetMap contributors · Protomaps · Etichette
+  Natural Earth (pubblico dominio) · Dati locali` when PMTiles active, Natural
+  Earth fallback otherwise). DOM labels from `labels.json`; no glyph PBFs.
+- Point layers use GeoJSON clustering (`clusterRadius: 40`,
+  `clusterMaxZoom: 10`) with transparent hit circles and neutral DOM
+  `.cluster-badge` count labels; cluster counts denote grouped stations/records,
+  not severity. Local zoom reveals individual points; click queries a ~12 px
+  viewport window and shows `.detail-candidate-btn` chooser when multiple
+  records match.
+- Visual encodings: EEA validity borders (white/orange), candidate crosswalk
+  amber ring, MOSAICO conventional amber ring and outside/unknown violet ring,
+  water below-quantification amber hollow ring, not-determined/other-text/no-
+  sample/missing distinct hollow/gray/violet, categorical admin statuses.
+  MOSAICO uncertainty filter buttons (`[data-uncertainty-value]`: all,
+  conventional, outside, uncertain) live in the collapsible `Filtri` section,
+  persist in hash and update legend counts/filter text.
+- Charts (`charts.js`): `TerraCharts.buildLineChartModel/Figure` use actual
+  observation timestamps (`t`) for x positions; preserve same-day duplicates and
+  missing gaps; model `mode` is `line` only for regular series (>=4 numeric
+  points, >=75% intervals within 0.5–1.5x median, max interval <=6x median) and
+  gap-broken; otherwise `scatter` (all water histories pass `connect:false`).
+  Censored samples have `variant:"censor"` + numeric `censorY` and never
+  connect; below-limit values without a numeric limit are not positioned on the
+  scale (kept in table/count). `buildChartDataTable` renders all observations
+  with raw/status/date/unit; EEA/FVG/Puglia/water details use these APIs.
+- Content (`content.js`): plain-Italian `SUBSTANCES`, `getSubstanceInfo`,
+  `DISCOVERY` (pfas, pm10, siti, suolo, potabile, eea, emissioni), `LIMITS`,
+  `GLOSSARY_INTRO`, `GLOSSARY_SOURCES`; no external URLs in JS; wording and
+  citations documented in `docs/citizen/substance-glossary.md`.
+- Share (`share-card.js`): canvas 1200×675 card with map snapshot or drawn
+  fallback, title, main observation/metric, location, selectors, period,
+  source, caveat, uncertainty qualification and internal/local-preview badges;
+  preview in `#share-image`, download via `#share-download` (PNG). Copy-link
+  note states local-only instance limitation; no localhost URL presented as
+  publicly accessible.
+- Visual directions/themes: `html[data-style="atlas|contrast"]` and
+  `html[data-theme="light|dark"]` in `tokens.css`; `#theme-toggle` persists
+  light/dark; `#style-select` in info modal switches direction; hash records
+  explicit theme/style. `prefers-reduced-motion` uses jumpTo/no transitions.
+- Mobile breakpoint aligns JS/CSS at 768 px; at <=430/390/360 topbar icon
+  buttons and category pills are 44px high, legend starts collapsed and uses
+  two columns when expanded; discovery selection collapses the legend; detail
+  and dashboard are bottom sheets (62dvh/68dvh) leaving the map visible; short
+  landscape (<=900×<=520) collapses legend and places context/legend without
+  overlap.
+- Detail hierarchy: large primary value/status + unit, human-readable Italian
+  date/location, plain-language substance explanation and "cosa possiamo/non
+  possiamo concludere" from `content.js`, chart + data table, source, visible
+  limitations, technical identifiers in `<details>` "Dati tecnici e
+  identificativi".
+- Verification: tests `tests/test_citizen_charts.py` (15 Node-executed
+  behavioral tests) and `tests/test_citizen_frontend.py` (32 checks) complement
+  the existing build/environment/basemap/API tests.

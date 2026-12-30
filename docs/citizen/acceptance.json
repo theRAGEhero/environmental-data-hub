@@ -1,9 +1,9 @@
 {
-  "schema_version": 2,
+  "schema_version": 3,
   "date": "2026-12-30",
   "branch": "citizen/immersive-experience",
   "worktree": "Inquinamento-citizen",
-  "milestone": "Terra Italia v2 — environmental data activation, local basemap, thematic visual language, citizen communication and temporal exploration",
+  "milestone": "Terra Italia v3 — consumer experience, multiscale cartography, temporal chart correction, geographic uncertainty visibility, mobile and sharing",
   "visibility": "internal_only",
   "publication_state": "withheld",
   "public_release": "not_authorized",
@@ -18,12 +18,22 @@
     ],
     "frontend": [
       "web/citizen/index.html",
+      "web/citizen/tokens.css",
       "web/citizen/citizen.css",
+      "web/citizen/responsive.css",
+      "web/citizen/content.js",
+      "web/citizen/charts.js",
+      "web/citizen/cartography.js",
+      "web/citizen/share-card.js",
       "web/citizen/citizen.js",
-      "web/citizen/favicon.svg"
+      "web/citizen/favicon.svg",
+      "web/citizen/vendor/pmtiles.js",
+      "web/citizen/vendor/pmtiles.LICENSE.txt"
     ],
     "scripts": [
-      "scripts/citizen_terrain.py"
+      "scripts/citizen_terrain.py",
+      "scripts/run_citizen.py",
+      "scripts/citizen_basemap_tiles.py"
     ],
     "docs": [
       "docs/citizen/README.md",
@@ -31,15 +41,18 @@
       "docs/citizen/implementation-matrix.md",
       "docs/citizen/methodology-evidence.md",
       "docs/citizen/acceptance.json",
-      "docs/ws3/acquisition-handoff.md"
+      "docs/citizen/design-comparison.md",
+      "docs/citizen/cartography.md",
+      "docs/citizen/substance-glossary.md",
+      "docs/citizen/geographic-validation.md"
     ],
     "tests": [
-      "tests/conftest.py",
       "tests/test_citizen_environment.py",
       "tests/test_citizen_basemap.py",
       "tests/test_citizen_build.py",
       "tests/test_citizen_api.py",
-      "tests/test_citizen_frontend.py"
+      "tests/test_citizen_frontend.py",
+      "tests/test_citizen_charts.py"
     ],
     "layers_total": 19,
     "categories": [
@@ -73,32 +86,31 @@
       "cibo-indice"
     ],
     "basemap": {
-      "source": "Natural Earth 50m/10m vectors + 50m shaded relief (public domain)",
-      "local_assets": [
+      "primary": "Optional pinned Protomaps Basemap v4 PMTiles extract of Italy, served locally with HTTP Range; OpenStreetMap-derived (ODbL) + Protomaps attribution; external, internal-only, not in Git",
+      "source_url": "https://build.protomaps.com/20261230.pmtiles",
+      "bbox": [
+        6.63,
+        36.62,
+        18.52,
+        47.09
+      ],
+      "maxzoom": 13,
+      "archive_bytes": 1193071580,
+      "sha256": "462e4446a53532d77d185e18d69255821429067061ff9e04d3aae3a60b0a6865",
+      "fallback": "Natural Earth 50m/10m vectors + pre-warped 50m shaded relief (public domain)",
+      "local_runtime_files": [
         "basemap/terrain.jpg",
         "basemap/countries.geojson",
         "basemap/italy_regions.geojson",
         "basemap/lakes.geojson",
         "basemap/rivers.geojson",
         "basemap/labels.json",
-        "basemap/sources.json"
+        "basemap/sources.json",
+        "basemap/italy.pmtiles"
       ],
-      "counts": {
-        "countries": 68,
-        "regions": 20,
-        "lakes": 218,
-        "rivers": 203,
-        "labels_total": 580,
-        "labels_by_type": {
-          "country": 61,
-          "region": 20,
-          "city": 188,
-          "mountain": 21,
-          "lake": 94,
-          "river": 196
-        }
-      },
-      "external_runtime_requests": false
+      "attribution": "© OpenStreetMap contributors · Protomaps · Etichette Natural Earth (pubblico dominio) · Dati locali",
+      "street_labels": false,
+      "street_label_note": "Vector street/water/building geometry is rendered locally; named street/neighbourhood labels are not rendered because no glyph PBFs are bundled (Natural Earth DOM labels remain)."
     },
     "discovery_paths": [
       {
@@ -136,6 +148,26 @@
         "label": "Emissioni industriali — non disponibili",
         "supported": false
       }
+    ],
+    "default_home_layer": "suolo-consumo",
+    "featured_air_discovery_layer": "aria-eea",
+    "visual_directions": [
+      "atlas (default)",
+      "contrast"
+    ],
+    "themes": [
+      "light",
+      "dark",
+      "system preference"
+    ],
+    "discovery_views": [
+      "PFAS Veneto — Solo Veneto · 1.373 punti · 2013–2026",
+      "PM10 FVG — Friuli-Venezia Giulia · serie giornaliere 2005–2026",
+      "MOSAICO procedures — Italia · 17.545 record di procedura · 2024 (not unique sites)",
+      "Land consumption — Italia · comuni ISTAT 2026-01-01 · 2025",
+      "Puglia drinking water — Solo Puglia · 229 comuni · 2023 (counts, not compliance rates)",
+      "EEA air January 2024 — Italia · 632 stazioni (posizione provvisoria) · gennaio 2024",
+      "Emissioni industriali — non disponibili"
     ]
   },
   "data_activation": {
@@ -281,87 +313,311 @@
   "checks": {
     "python_suite_primary": {
       "status": "passed",
-      "passed": 504,
-      "skipped": 17,
+      "passed": 511,
+      "skipped": 22,
       "failed": 0,
       "command": "./.venv/bin/python -m pytest -q",
       "note": "Primary venv lacks optional pyproj/shapely; geo-dependent tests skip cleanly."
     },
     "python_suite_with_geo": {
       "status": "passed",
-      "passed": 520,
-      "skipped": 1,
+      "passed": 531,
+      "skipped": 2,
       "failed": 0,
       "command": "PYTHONPATH=src ../Inquinamento-ws2/.venv/bin/python -m pytest -q"
     },
     "real_data_build": {
       "status": "passed",
       "output": "ws3-review/citizen/data",
-      "command": "./Inquinamento-citizen/.venv/bin/python ws3-review/citizen/run_citizen.py build",
-      "files": 51,
+      "command": "./.venv/bin/python scripts/run_citizen.py start --rebuild",
+      "files": 52,
       "top_level_files": 44,
-      "basemap_files": 7,
+      "basemap_files": 8,
       "layers": 19,
       "sources": 36,
       "snapshot_sha256_verified": true,
       "sealed_bundles_verified": true,
       "archive_modified": false,
+      "pmtiles": {
+        "copied": true,
+        "bytes": 1193071580,
+        "sha256": "462e4446a53532d77d185e18d69255821429067061ff9e04d3aae3a60b0a6865",
+        "sources_json_record": true
+      },
       "deterministic_rebuild": {
         "status": "passed",
-        "identical_files": 51,
-        "evidence": "ws3-review/citizen/acceptance/data-sha256-before.txt / data-sha256-after.txt"
+        "identical_files": 52,
+        "evidence": "ws3-review/citizen/acceptance/v3/data-sha-before.txt / data-sha-after.txt"
       },
-      "independent_verifier": "ws3-review/citizen/verify_citizen.py -> ok true, no errors, no -9999 leakage, mosaico 17545 WGS84 points, efsa 81576/937309, basemap labels 580",
-      "http_allowlist_check": "51/51 data files served 200 with correct size/content type; path traversal and unknown routes 404"
+      "independent_verifier": "ws3-review/citizen/verify_citizen.py -> ok true, 52 files, no errors, no -9999 leakage, mosaico 17545 points, outside_municipality 1262, municipality_match inside 16278/outside 1262/unknown 5, EEA coordinate_uncertainty candidate_crosswalk, PMTiles 1193071580 bytes",
+      "http_allowlist_check": "All static/data exact routes served 200; /data/basemap/italy.pmtiles Range bytes=0-6 -> 206 Content-Range bytes 0-6/1193071580, Accept-Ranges bytes, no Content-Encoding; unknown/traversal/symlink cases rejected.",
+      "evidence": "ws3-review/citizen/acceptance/v3/verify-citizen.json"
     },
     "browser_cdp": {
       "status": "passed",
-      "method": "Chromium headless via CDP with MapLibre WebGL (SwiftShader), desktop 1440x900 and mobile 390x844",
-      "diagnostics_directory": "ws3-review/citizen/screenshots-v2/",
-      "runs": [
-        "final-desktop-initial",
-        "final-desktop-pfas",
-        "final-desktop-eea",
-        "final-desktop-eea-detail",
-        "final-desktop-aria-fvg",
-        "final-desktop-siti",
-        "final-desktop-cibo",
-        "final-desktop-potabile",
-        "final-desktop-share",
-        "final-desktop-info",
-        "final-desktop-pfas-detail",
-        "final-desktop-fvg-detail",
-        "final-desktop-terms",
-        "final-desktop-flows",
-        "final-mobile-initial",
-        "final-mobile-panel",
-        "final-mobile-pfas-panel",
-        "final-mobile-cibo",
-        "final-mobile-detail"
+      "method": "Chromium headless via CDP with MapLibre WebGL (SwiftShader), cache disabled",
+      "viewports": [
+        "1440x900 desktop",
+        "390x844 mobile",
+        "360x800 mobile",
+        "430x932 mobile",
+        "768x1024 tablet",
+        "844x390 landscape"
+      ],
+      "diagnostics_directory": "ws3-review/citizen/screenshots-v3/after/",
+      "before_screenshots_directory": "ws3-review/citizen/screenshots-v3/before/",
+      "evidence": [
+        "ws3-review/citizen/acceptance/v3/check-desktop-results.json",
+        "ws3-review/citizen/acceptance/v3/check-mobile-results.json",
+        "ws3-review/citizen/acceptance/v3/capture-final-results.json",
+        "ws3-review/citizen/acceptance/v3/check-a11y-results.json"
       ],
       "runtime_exceptions_all_runs": 0,
       "console_errors_all_runs": 0,
-      "network_failures_all_runs": 0,
       "external_requests_all_runs": 0,
       "horizontal_overflow_runs": 0,
       "verified_interactions": [
-        "Initial map-first homepage on basemap with Suolo land-consumption choropleth and all 5 categories + discovery strip; no search/form required.",
-        "Discovery paths: PFAS Veneto, Aria FVG historical series, MOSAICO sites, Suolo consumption, Puglia drinking-water dashboard; disabled emissioni chip marked non disponibili.",
-        "Strict thematic switching: municipality fill hidden for Aria/Acqua/Cibo/Siti/terms/dashboard; only active layer source visible; non-geographic dashboards show basemap only.",
-        "EEA selector change (NO2->PM2.5), time slider, station detail with raw hourly chart and sentinel/validity handling; station-hour collision disclosure in detail for affected PM10 stations (F1).",
-        "FVG air date/station chart, water layers parameter/year/matrix selectors, matrix switching (FVG surface fiumi/laghi), MOSAICO status chips and procedure detail.",
-        "PFAS detail via hash: chart before table, fixed 3-column raw history table without horizontal scroll, censored `<` distinct, share state restored.",
-        "Cibo EFSA chemical/pesticide dashboards (counts only, progressive notes) and Puglia drinking-water dashboard (counts not compliance rates); map remains visible beside/below sheets.",
-        "Search Aglie, Suolo rifiuti, GRINS station/variable layers, Acqua terms index and PFAS chips, layer notes, info modal and share modal all function without errors.",
-        "Mobile 390x844: category strip fits, bottom sheet shows active layer + selectors, mobile detail keeps map visible, legend/attribution compact, no horizontal overflow."
+        "Default homepage: Suolo land-consumption choropleth, Italy framed, 47 visible labels, no search/form required; desktop and mobile.",
+        "Category switching and discovery: Aria EEA national clusters + uncertainty callout, EEA discovery context + no2/2024-01-15T12:00, PFAS Veneto (Solo Veneto coverage), PM10 FVG, MOSAICO, land consumption, Puglia drinking water, disabled emissions chip.",
+        "Temporal charts: EEA station 744-hour series rendered as gap-broken line (34 path segments, 708 numeric dots, actual timestamps); PFAS point with 4 numeric + 12 below-loq without numeric limits rendered as scatter with 4 dots, 0 censor points on scale and note/table preserving 12 below-limit rows; EEA details table 745 rows; PFAS history table 17 rows.",
+        "Overlapping records: PFAS Brenzone 4-record chooser; MOSAICO Terni 11-record chooser with readable compact buttons and selected-record detail.",
+        "MOSAICO uncertainty filter: outside filter active, legend shows Filtro attivo, cluster count updates; deep link point=m-72 opens Castelfiorentino detail with Fuori dal comune indicato + position explanation.",
+        "Share: PFAS numeric point 23000187 card preview shows 143 ng/L, date, source, caveat/internal badges; canonical local URL preserves layer/camera/point/selectors; PNG download produced terra-italia-anteprima.png (669,834 B).",
+        "Deep-link camera restoration with selected point; theme toggle and atlas/contrast style switch; search Roma via keyboard opens municipality; Escape closes info modal; keyboard category activation; reduced-motion preference active with no errors.",
+        "Blocked /data/aria_eea_no2.json: visible error state, basemap canvas remains usable, legend stays; no exception.",
+        "Mobile: no overflow at 360/390/430/768; touch targets 44–46 px; legend collapsed initial; discovery collapses legend; detail bottom sheet 523px of 844 (map visible); dashboard 574px of 844; mixed water chart/table readable; landscape legend collapsed/no overlap."
       ],
       "limitations": [
-        "Automated visual checks are supplemented by manual inspection of final screenshots; final visual acceptance remains with the project owner.",
-        "Chromium headless uses SwiftShader WebGL; screenshots are not a substitute for owner browser rendering."
+        "Automated visual checks are supplemented by manual screenshot inspection; final visual acceptance remains with the project owner.",
+        "Chromium headless uses SwiftShader WebGL; screenshots are not a substitute for owner browser rendering.",
+        "Named street/neighbourhood labels are not rendered (geometry only); no 3D terrain."
       ]
+    },
+    "frontend_static_acceptance": {
+      "status": "passed",
+      "passed": 32,
+      "command": "./.venv/bin/python -m pytest -q tests/test_citizen_frontend.py",
+      "note": "Includes Node syntax check and const-reassignment guard across all app JS."
+    },
+    "chart_behavioral": {
+      "status": "passed",
+      "passed": 15,
+      "command": "./.venv/bin/python -m pytest -q tests/test_citizen_charts.py",
+      "method": "Node-executed pure chart model + minimal DOM shim renderer/table scenarios",
+      "coverage": [
+        "Jan/Feb/Dec elapsed-time spacing not array-index",
+        "multiple same-date/timestamp observations preserved",
+        "missing dates/gaps not interpolated; irregular series scatter",
+        "regular 744-hour hourly + multi-year daily long series line with gap breaks",
+        "censored/below-quantification distinct, never zero/never connected",
+        "negative and all-equal y scales",
+        "accessible title/desc/aria/tooltips and underlying data table",
+        "no inline style attributes",
+        "aria-label modality matches scatter/line mode and unreachable censor-limit fallback covered"
+      ]
+    },
+    "performance": {
+      "status": "measured",
+      "date": "2026-12-30",
+      "method": "Local headless Chromium via CDP, cache disabled, 127.0.0.1; desktop 1440x900 and mobile 390x844",
+      "before": {
+        "desktop": {
+          "canvas_present_ms": 696,
+          "loading_overlay_hidden_ms": 5092,
+          "transfer_bytes": 11569018,
+          "resources": 19
+        },
+        "mobile": {
+          "canvas_present_ms": 580,
+          "loading_overlay_hidden_ms": 3394,
+          "transfer_bytes": 11569018,
+          "resources": 19
+        }
+      },
+      "after": {
+        "desktop": {
+          "canvas_present_ms": 521,
+          "loading_overlay_hidden_ms": 1028,
+          "transfer_bytes": 8330166,
+          "resources": 26
+        },
+        "mobile": {
+          "canvas_present_ms": 482,
+          "loading_overlay_hidden_ms": 1202,
+          "transfer_bytes": 8330166,
+          "resources": 26
+        }
+      },
+      "variance_note": "Repeated after-runs varied locally: canvas 396–521 ms; overlay 858–1,432 ms.",
+      "lazy_loading": "Initial load fetches meta.json + small basemap metadata/labels before map init; stations.geojson, terms.json and atlas.json are not requested on the default choropleth; active-layer data is cached lazy promises.",
+      "evidence": "ws3-review/citizen/performance/{before,after}-{desktop,mobile}.json"
+    },
+    "geographic_uncertainty": {
+      "status": "passed",
+      "eea": {
+        "features": 632,
+        "candidate_crosswalk": true,
+        "excluded_unmatched": 16,
+        "flag": "coordinate_uncertainty=candidate_crosswalk",
+        "ui": "amber outer ring + legend uncertainty callout + detail/share qualification; no coordinate correction"
+      },
+      "mosaico": {
+        "features": 17545,
+        "municipality_match": {
+          "inside": 16278,
+          "outside": 1262,
+          "unknown": 5
+        },
+        "outside_municipality": 1262,
+        "conventional_coordinates": 1995,
+        "municipality_geometry_unavailable": 5,
+        "coordinate_uncertainty": {
+          "conventional": 1995,
+          "outside_municipality": 1262,
+          "conventional_outside_municipality": 0,
+          "unknown_municipality_geometry": 4,
+          "none": 14284
+        },
+        "ui": "conventional amber / outside-unknown violet rings; uncertainty filter (all/conventional/outside/uncertain); counts/explanation in legend/detail/share; coordinates verbatim"
+      }
+    },
+    "accessibility": {
+      "status": "passed",
+      "focus_visible": "Skip link, map canvas, attribution, map controls, brand, search input and actions expose visible focus indicators on Tab.",
+      "keyboard": "Search combobox results navigable; Enter selects Roma and restores detail; Escape closes modal; Enter on category pill activates layer.",
+      "contrast_token_pairs": {
+        "atlas_light_ink_paper": 12.9,
+        "atlas_light_muted_paper": 6.09,
+        "atlas_light_accent_paper": 6.34,
+        "atlas_dark_ink_paper": 14.64,
+        "atlas_dark_muted_paper": 8.77,
+        "atlas_dark_accent_paper": 6.71,
+        "contrast_light_ink_paper": 17.04,
+        "contrast_light_muted_paper": 6.84,
+        "contrast_dark_ink_paper": 16.67,
+        "contrast_dark_muted_paper": 9.52
+      },
+      "reduced_motion": "prefers-reduced-motion reduce sets transitions off and uses instant camera jumps; verified matchMedia active and interactions error-free.",
+      "touch_targets": "44–46 px at 360/390/430/768 mobile/tablet widths.",
+      "aria_mode_fix": "Figure aria-label modality follows actual line/scatter mode; tests/test_citizen_charts.py asserts scatter label does not claim linee."
     }
   },
   "independent_review": {
+    "status": "completed",
+    "reviewer_model": "ollama-cloud/mimo-v2.6-pro (Xiaomi MiMo V2.6 Pro)",
+    "method": "Read-only static inspection of in-scope source/tests/docs; reviewer shell was denied so tests/rebuild/screenshots were not independently reproduced; orchestrator CDP/pytest evidence was available but not independently re-run.",
+    "findings_total": 4,
+    "confirmed_defects": 1,
+    "concerns": 3,
+    "findings": [
+      {
+        "id": "D1",
+        "severity": "minor",
+        "confidence": "confirmed",
+        "summary": "Static \"Grafico a linee\" aria-labels could contradict data-driven scatter rendering for irregular series.",
+        "status": "fixed",
+        "correction": "charts.js now rewrites aria-label modality to match model.mode; citizen.js caller aria labels made modality-neutral; regression test added for irregular series + custom line ariaLabel and censor-limit value fallback.",
+        "missing_regression_test": "Added in tests/test_citizen_charts.py."
+      },
+      {
+        "id": "C1",
+        "severity": "low",
+        "confidence": "concern",
+        "summary": "citizen_api returns 416 for malformed/multi-range Range headers (RFC 9110 would ignore syntactically invalid Range and return 200).",
+        "status": "accepted_concern",
+        "correction": "Internal local server; bundled pmtiles client issues single well-formed ranges; 416 behavior is pinned by tests and fails closed without data exposure. Documented as accepted RFC nuance, optional future refinement.",
+        "missing_regression_test": "None unless RFC conformance becomes a requirement."
+      },
+      {
+        "id": "C2",
+        "severity": "low",
+        "confidence": "concern",
+        "summary": "Shapely <2 STRtree.query returns geometries; int(hit) failure was silently skipped, which could mislabel all MOSAICO points outside.",
+        "status": "fixed",
+        "correction": "Non-integer STRtree hits now raise CitizenBuildError requiring shapely >=2 instead of silently mislabeling. Current geo suite (shapely 2.2) produces inside 16,278/outside 1,262/unknown 5.",
+        "missing_regression_test": "Version-floor failure is loud; existing geo tests cover current Shapely 2 behavior."
+      },
+      {
+        "id": "C3",
+        "severity": "very_low",
+        "confidence": "concern",
+        "summary": "Unused showAllMarkers option and unreachable censor-with-value/no-censorY classification.",
+        "status": "fixed",
+        "correction": "Removed unused showAllMarkers option; classifySample now treats numeric value on a censor/below_loq sample as censorY limit marker (never numeric concentration); regression test added.",
+        "missing_regression_test": "Added in tests/test_citizen_charts.py."
+      }
+    ],
+    "areas_no_substantive_findings": [
+      "Temporal timestamp spacing, same-day/missing/gap/scatter/line behavior, tables/tooltips",
+      "Geographic uncertainty fields/markers/filters/detail/share; coordinates unchanged",
+      "Neutral clustering/cluster counts and distinct encodings; non-warning categorical palette",
+      "PMTiles local protocol/fallback/attribution and API allowlist/path/symlink/range security; PMTiles build validation/operator script",
+      "Scientific communication, coverage labels, internal/withheld and local-only share wording, 22 pending decisions",
+      "Hash/deep-link/mobile/share structure and test coverage"
+    ],
+    "remaining_concerns": [
+      "C1 RFC Range nuance accepted for internal local server.",
+      "Reviewer could not run shell/tests or read external screenshots/performance evidence; browser rendering, share-canvas taint and 1.19 GB streaming were verified by orchestrator CDP evidence/code reading only.",
+      "Citation years/URLs in substance glossary were not externally re-verified by reviewer."
+    ],
+    "limitations": "Static review only; no methodology/licensing/publication approval implied."
+  },
+  "scientific_and_publication_limits": {
+    "composite_score": false,
+    "health_risk_estimate": false,
+    "exposure_inference": false,
+    "threshold_exceedance_assessed": false,
+    "interpolation_or_aggregation": false,
+    "external_network_requests": false,
+    "sealed_bundles_modified": false,
+    "acquisition_archive_modified": false,
+    "methodology_decisions_changed": false,
+    "methodology_queue_records": 22,
+    "methodology_pending": 22,
+    "approved_by_agents": 0,
+    "uncertain_positions_presented_as_verified": false,
+    "restricted_data_redistributed": false
+  },
+  "limitations": [
+    "Internal prototype only; publication withheld and no release authorised.",
+    "Suolo land and waste municipal layers rely on unapproved lexical candidate joins and separate vintages; explicit caveats shown.",
+    "4 invalid municipal geometries omitted; waste referrals/aggregates not attributed; 378 unmatched direct waste records not shown.",
+    "GRINS registry/availability only; numeric daily GRINS series remain withheld pending eligibility review.",
+    "EEA station coordinates are an interim candidate code crosswalk to GRINS registry (632/648); 16 unmatched stations excluded and listed; official EEA station metadata acquisition blocked (403/503 on 2026-12-29).",
+    "National hydrography not acquired: river/lake water layers show sampling points, not river lines.",
+    "FoodEx2 MTX 12.0 labels are non-release-matched and rights unresolved; SSD2 2026 catalogue not release-matched; internal use only.",
+    "ARPA Puglia 2024/2025 drinking-water intake-only resources excluded; other regional water datasets remain operator handoff leads.",
+    "Screenshots, runtime data, vocabulary and validation logs live outside Git under ws3-review/citizen/ and are not published.",
+    "V3: PMTiles archive (~1.11 GiB) is optional external runtime data; without it cartography falls back to Natural Earth and loses local street/building detail.",
+    "V3: street/neighbourhood names are not rendered (no glyph PBFs); only geometry + Natural Earth DOM labels. 3D terrain deferred.",
+    "V3: EEA station positions remain provisional candidate crosswalk and are marked uncertain; soil lexical candidate join remains unapproved; both remain internal-only.",
+    "V3: browser checks used headless SwiftShader Chromium; owner visual acceptance remains final."
+  ],
+  "geographic_alignment_correction": {
+    "status": "fixed_and_validated",
+    "date": "2026-12-30",
+    "document": "docs/citizen/geographic-validation.md",
+    "root_causes": [
+      "MapLibre image source coordinates were in bottom-left-first order instead of required top-left/top-right/bottom-right/bottom-left -> terrain vertically flipped.",
+      "Equirectangular terrain raster stretched linearly in Web Mercator by MapLibre image source -> latitude-dependent interior misalignment (~3.2 deg at Italy ~350 km).",
+      "Terrain crop truncated one source row (1680x1169 instead of exact 1680x1170) -> ~0.03 deg vertical scale error."
+    ],
+    "fix": [
+      "scripts/citizen_terrain.py: exact crop (4950,720,6630,1890), warp rows to Web Mercator EPSG:3857 -> terrain.jpg 1680x1820.",
+      "src/edh/citizen_basemap.py: TERRAIN_HEIGHT=1820, Mercator fallback warp, sources.json terrain projection metadata.",
+      "web/citizen/citizen.js: BASEMAP_TERRAIN_BOUNDS = [[-15,66],[41,66],[41,27],[-15,27]].",
+      "Tests and docs updated."
+    ],
+    "validated": [
+      "ISTAT EPSG:32632->EPSG:4326 transform: 12/12 independent city centres inside correct municipality polygons; municipality union vs Natural Earth 10m regions 98.57%/99.14% area overlap, median boundary distance 0.44 km, p90 1.58 km.",
+      "Terrain browser pixel validation at 10 independent land/sea reference points (Roma, Milano, Sardegna, Sicilia, Corsica, Po Valley vs Tyrrhenian, Adriatic, Gulf of Genoa, Ionian): screenshot RGB matches terrain.jpg and land/sea sign correct.",
+      "Environmental point layers verified against municipality polygons and known places; Veneto EPSG:3003, MOSAICO EPSG:32632 transforms correct; MOSAICO source coordinate anomalies preserved/disclosed.",
+      "Desktop 1440x900 and mobile 390x844 screenshots at national, regional (Sardinia, Sicily, north) and local (Venice, Rome, Sardinia) zoom: screenshots-alignment/."
+    ],
+    "screenshots_directory": "ws3-review/citizen/screenshots-alignment/",
+    "data_unchanged_except_basemap_terrain": true
+  },
+  "v2_independent_review": {
     "reviewer_model": "ollama-cloud/mimo-v2.6-pro (Xiaomi MiMo V2.6 Pro)",
     "scope": "citizen_environment.py, citizen_basemap.py, citizen_build.py, citizen_api.py, citizen frontend, tests, contract/matrix/evidence docs, generated data and screenshot evidence",
     "findings_total": 5,
@@ -411,53 +667,44 @@
     ],
     "security_or_api_findings": 0
   },
-  "scientific_and_publication_limits": {
-    "composite_score": false,
-    "health_risk_estimate": false,
-    "exposure_inference": false,
-    "threshold_exceedance_assessed": false,
-    "interpolation_or_aggregation": false,
-    "external_network_requests": false,
-    "sealed_bundles_modified": false,
-    "acquisition_archive_modified": false,
-    "methodology_decisions_changed": false,
-    "methodology_queue_records": 22,
-    "methodology_pending": 22,
-    "approved_by_agents": 0
-  },
-  "limitations": [
-    "Internal prototype only; publication withheld and no release authorised.",
-    "Suolo land and waste municipal layers rely on unapproved lexical candidate joins and separate vintages; explicit caveats shown.",
-    "4 invalid municipal geometries omitted; waste referrals/aggregates not attributed; 378 unmatched direct waste records not shown.",
-    "GRINS registry/availability only; numeric daily GRINS series remain withheld pending eligibility review.",
-    "EEA station coordinates are an interim candidate code crosswalk to GRINS registry (632/648); 16 unmatched stations excluded and listed; official EEA station metadata acquisition blocked (403/503 on 2026-12-29).",
-    "National hydrography not acquired: river/lake water layers show sampling points, not river lines.",
-    "FoodEx2 MTX 12.0 labels are non-release-matched and rights unresolved; SSD2 2026 catalogue not release-matched; internal use only.",
-    "ARPA Puglia 2024/2025 drinking-water intake-only resources excluded; other regional water datasets remain operator handoff leads.",
-    "Screenshots, runtime data, vocabulary and validation logs live outside Git under ws3-review/citizen/ and are not published."
-  ],
-  "geographic_alignment_correction": {
-    "status": "fixed_and_validated",
-    "date": "2026-12-30",
-    "document": "docs/citizen/geographic-validation.md",
-    "root_causes": [
-      "MapLibre image source coordinates were in bottom-left-first order instead of required top-left/top-right/bottom-right/bottom-left -> terrain vertically flipped.",
-      "Equirectangular terrain raster stretched linearly in Web Mercator by MapLibre image source -> latitude-dependent interior misalignment (~3.2 deg at Italy ~350 km).",
-      "Terrain crop truncated one source row (1680x1169 instead of exact 1680x1170) -> ~0.03 deg vertical scale error."
+  "v3_milestone": {
+    "design_comparison": "docs/citizen/design-comparison.md",
+    "design_decision": "Direction A editorial atlas default; contrast high-contrast opt-in; light/dark themes retained. Land consumption kept default after documented evaluation (not path dependence); aria-eea featured discovery until crosswalk/semantics reviewed.",
+    "cartography": "docs/citizen/cartography.md",
+    "substance_glossary": "docs/citizen/substance-glossary.md",
+    "chart_correction": "buildLineChartModel/Figure uses actual observation timestamps for x positions, preserves same-day records/missing periods, scatter for irregular/water, gap-broken line for regular air, censored distinct and never zero/connected, data tables/tooltips accessible.",
+    "geographic_uncertainty": "EEA candidate crosswalk and MOSAICO conventional/outside/unknown flagged and visible with distinct markers, filters, explanations; coordinates unchanged.",
+    "performance_summary": "Overlay hidden 5092→1028 ms desktop, 3394→1202 ms mobile; initial transfer 11.57→8.33 MB; map canvas present 696→521 ms desktop, 580→482 ms mobile.",
+    "screenshots_after": [
+      "desktop-home",
+      "desktop-air",
+      "desktop-aria-eea",
+      "desktop-pfas",
+      "desktop-mosaico",
+      "desktop-mosaico-detail",
+      "desktop-mosaico-uncertain",
+      "desktop-food",
+      "desktop-local",
+      "desktop-detail-eea-chart",
+      "desktop-detail-pfas-chart",
+      "desktop-share",
+      "desktop-home-dark",
+      "desktop-home-contrast",
+      "desktop-info-contrast-dark",
+      "desktop-error-state",
+      "mobile-home",
+      "mobile-pfas",
+      "mobile-detail",
+      "mobile-food",
+      "mobile-legend",
+      "tablet-home",
+      "landscape-home",
+      "landscape-pfas",
+      "share-card-download",
+      "mobile360_home",
+      "mobile430_home"
     ],
-    "fix": [
-      "scripts/citizen_terrain.py: exact crop (4950,720,6630,1890), warp rows to Web Mercator EPSG:3857 -> terrain.jpg 1680x1820.",
-      "src/edh/citizen_basemap.py: TERRAIN_HEIGHT=1820, Mercator fallback warp, sources.json terrain projection metadata.",
-      "web/citizen/citizen.js: BASEMAP_TERRAIN_BOUNDS = [[-15,66],[41,66],[41,27],[-15,27]].",
-      "Tests and docs updated."
-    ],
-    "validated": [
-      "ISTAT EPSG:32632->EPSG:4326 transform: 12/12 independent city centres inside correct municipality polygons; municipality union vs Natural Earth 10m regions 98.57%/99.14% area overlap, median boundary distance 0.44 km, p90 1.58 km.",
-      "Terrain browser pixel validation at 10 independent land/sea reference points (Roma, Milano, Sardegna, Sicilia, Corsica, Po Valley vs Tyrrhenian, Adriatic, Gulf of Genoa, Ionian): screenshot RGB matches terrain.jpg and land/sea sign correct.",
-      "Environmental point layers verified against municipality polygons and known places; Veneto EPSG:3003, MOSAICO EPSG:32632 transforms correct; MOSAICO source coordinate anomalies preserved/disclosed.",
-      "Desktop 1440x900 and mobile 390x844 screenshots at national, regional (Sardinia, Sicily, north) and local (Venice, Rome, Sardinia) zoom: screenshots-alignment/."
-    ],
-    "screenshots_directory": "ws3-review/citizen/screenshots-alignment/",
-    "data_unchanged_except_basemap_terrain": true
+    "screenshots_after_directory": "ws3-review/citizen/screenshots-v3/after/",
+    "screenshots_before_directory": "ws3-review/citizen/screenshots-v3/before/"
   }
 }

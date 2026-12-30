@@ -94,3 +94,39 @@ interpretations. Raw snapshots remain in `environmental-data-storage/`
 - FoodEx2 MTX 12.0 vocabulary from `openefsa/foodex2-sca-backend` has no declared licence → internal lookup only; publication withheld pending rights clarification.
 - EEA station coordinates would come from EEA (CC BY 4.0) once obtainable; interim GRINS (CC BY 4.0) crosswalk disclosed.
 - ARPA Veneto/IODL/CC BY/CC0/CC-BY-4.0 attribution kept in sources; no publication.
+
+## Terra Italia v3 addendum (2026-12-30)
+
+The v3 milestone does not acquire new environmental datasets; it changes the
+consumer interface, cartography and disclosure layer over the same verified
+archive snapshots.
+
+- **Geographic uncertainty flags.** EEA features carry
+  `coordinate_uncertainty:"candidate_crosswalk"` in addition to the 632/648
+  candidate crosswalk disclosure (16 excluded). MOSAICO features carry
+  point-in-polygon `municipality_match` (`inside` 16,278 / `outside` 1,262 /
+  `unknown` 5), `outside_municipality`, and `coordinate_uncertainty` flags in
+  `mosaico.geojson`/`mosaico.json`; coordinates are unchanged. The UI renders
+  distinct uncertainty rings, explanations, counts and an uncertainty filter.
+- **Local multiscale basemap.** An optional pinned Protomaps Basemap v4 PMTiles
+  extract of Italy (bbox `[6.63,36.62,18.52,47.09]`, maxzoom 13, 1.11 GiB) is
+  copied/verified by `edh.citizen_basemap` and served by
+  `edh.citizen_api` with HTTP Range. Natural Earth remains the fallback. The
+  archive is OpenStreetMap-derived (ODbL, `© OpenStreetMap contributors ·
+  Protomaps`), external, internal-only, not redistributed, and not tracked in
+  Git. See `docs/citizen/cartography.md`.
+- **Frontend v3.** Map-first consumer redesign with one compact category rail,
+  collapsible legend/filters, contextual discovery with coverage/period,
+  neutral count-only clusters, local overlapping-record chooser, timestamped
+  chart module (`charts.js`), plain-language substance glossary
+  (`content.js`, `docs/citizen/substance-glossary.md`), canvas share cards
+  (`share-card.js`), atlas/contrast directions and light/dark themes
+  (`tokens.css`), responsive mobile/tablet/landscape layout
+  (`responsive.css`), and lazy loading of secondary data. See
+  `docs/citizen/design-comparison.md` and `docs/citizen/data-contract.md`.
+- **Verification.** Primary suite 511 passed / 22 skipped; geo suite 531 passed
+  / 2 skipped; frontend 32 checks; chart/content 15 Node-executed behavioral
+  tests; real rebuild plus browser CDP checks at desktop, mobile, tablet and
+  landscape widths with 0 exceptions/console errors/external requests. Details
+  and screenshots in `docs/citizen/README.md` and
+  `docs/citizen/acceptance.json`.

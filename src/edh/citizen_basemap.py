@@ -17,10 +17,15 @@ and no timestamps.
 
 from __future__ import annotations
 
+import errno
 import hashlib
 import io
 import json
 import math
+import os
+import re
+import stat
+import tempfile
 from pathlib import Path
 from types import SimpleNamespace
 from typing import Any, Iterable, Mapping
@@ -30,6 +35,23 @@ BOUNDS_LIST = [-15, 27, 41, 66]
 CLIP_BBOX = (-16.0, 26.0, 42.0, 67.0)
 ATTRIBUTION = "Natural Earth (pubblico dominio) — naturalearthdata.com"
 GENERATED_BY = "edh.citizen_basemap"
+
+PMTILES_FILE = "italy.pmtiles"
+PMTILES_SIDECAR_FILE = "italy.pmtiles.json"
+MAX_PMTILES_BYTES = 8 * 1024 * 1024 * 1024
+MAX_PMTILES_SIDECAR_BYTES = 1024 * 1024
+PMTILES_SOURCE = "Protomaps Basemap v4 (OpenStreetMap-derived)"
+PMTILES_ATTRIBUTION = "© OpenStreetMap contributors"
+PMTILES_LICENSE = (
+    "ODbL (OpenStreetMap data); Protomaps basemap code BSD-3-Clause / design CC0"
+)
+_SHA256_HEX = re.compile(r"[0-9a-fA-F]{64}")
+_OPEN_FLAGS = (
+    os.O_RDONLY
+    | getattr(os, "O_NOFOLLOW", 0)
+    | getattr(os, "O_NONBLOCK", 0)
+    | getattr(os, "O_CLOEXEC", 0)
+)
 
 COORD_DIGITS = 3
 COUNTRY_TOLERANCE = 0.02
@@ -877,6 +899,288 @@ def _file_record(filename: str, raw: bytes) -> dict[str, Any]:
     }
 
 
+def _open_regular_file(
+    path: Path, label: str, max_bytes: int
+) -> tuple[int, os.stat_result]:
+    try:
+        descriptor = os.open(path, _OPEN_FLAGS)
+    except FileNotFoundError as error:
+        raise BasemapError(f"{label} is missing") from error
+    except OSError as error:
+        if error.errno == errno.ELOOP:
+            raise BasemapError(
+                f"{label} must be a regular file, not a symlink"
+            ) from error
+        raise BasemapError(f"{label} cannot be opened") from error
+    try:
+        info = os.fstat(descriptor)
+    except OSError as error:
+        os.close(descriptor)
+        raise BasemapError(f"{label} cannot be inspected") from error
+    if not stat.S_ISREG(info.st_mode):
+        os.close(descriptor)
+        raise BasemapError(f"{label} is not a regular file")
+    if info.st_size <= 0:
+        os.close(descriptor)
+        raise BasemapError(f"{label} is empty")
+    if info.st_size > max_bytes:
+        os.close(descriptor)
+        raise BasemapError(
+            f"{label} exceeds the maximum size of {max_bytes} bytes"
+        )
+    return descriptor, info
+
+
+def _read_regular_bytes(
+    path: Path, label: str, max_bytes: int
+) -> bytes:
+    descriptor, info = _open_regular_file(path, label, max_bytes)
+    try:
+        with os.fdopen(descriptor, "rb", closefd=False) as handle:
+            data = handle.read(max_bytes + 1)
+        after = os.fstat(descriptor)
+    except OSError as error:
+        raise BasemapError(f"{label} cannot be read") from error
+    finally:
+        os.close(descriptor)
+    if (
+        len(data) != info.st_size
+        or after.st_size != info.st_size
+        or after.st_mtime_ns != info.st_mtime_ns
+        or after.st_ino != info.st_ino
+    ):
+        raise BasemapError(f"{label} changed while being read")
+    if len(data) > max_bytes:
+        raise BasemapError(
+            f"{label} exceeds the maximum size of {max_bytes} bytes"
+        )
+    return data
+
+
+def _load_pmtiles_sidecar(source_dir: Path) -> dict[str, Any]:
+    path = source_dir / PMTILES_SIDECAR_FILE
+    if not path.exists() and not path.is_symlink():
+        return {}
+    raw = _read_regular_bytes(
+        path, PMTILES_SIDECAR_FILE, MAX_PMTILES_SIDECAR_BYTES
+    )
+    try:
+        document = json.loads(raw.decode("utf-8"))
+    except (UnicodeDecodeError, json.JSONDecodeError) as error:
+        raise BasemapError(
+            f"{PMTILES_SIDECAR_FILE} is not valid JSON: {error}"
+        ) from error
+    if not isinstance(document, dict):
+        raise BasemapError(
+            f"{PMTILES_SIDECAR_FILE} must contain a JSON object"
+        )
+    return document
+
+
+def _validate_pmtiles_sidecar(document: Mapping[str, Any]) -> None:
+    if "sha256" in document:
+        value = document["sha256"]
+        if not isinstance(value, str) or _SHA256_HEX.fullmatch(value) is None:
+            raise BasemapError(
+                f"{PMTILES_SIDECAR_FILE} sha256 must be a 64-char hex digest"
+            )
+    if "bytes" in document:
+        value = document["bytes"]
+        if isinstance(value, bool) or not isinstance(value, int) or value < 0:
+            raise BasemapError(
+                f"{PMTILES_SIDECAR_FILE} bytes must be a non-negative integer"
+            )
+    for key in (
+        "filename",
+        "source",
+        "source_url",
+        "build_date",
+        "license",
+        "attribution",
+    ):
+        if key in document:
+            value = document[key]
+            if value is not None and not isinstance(value, str):
+                raise BasemapError(
+                    f"{PMTILES_SIDECAR_FILE} {key} must be a string or null"
+                )
+    if "bbox" in document and document["bbox"] is not None:
+        bbox = document["bbox"]
+        if not isinstance(bbox, (list, tuple)) or len(bbox) != 4:
+            raise BasemapError(
+                f"{PMTILES_SIDECAR_FILE} bbox must be four numbers"
+            )
+        for coordinate in bbox:
+            if (
+                isinstance(coordinate, bool)
+                or not isinstance(coordinate, (int, float))
+                or not math.isfinite(float(coordinate))
+            ):
+                raise BasemapError(
+                    f"{PMTILES_SIDECAR_FILE} bbox must be four finite numbers"
+                )
+    if "maxzoom" in document and document["maxzoom"] is not None:
+        value = document["maxzoom"]
+        if (
+            isinstance(value, bool)
+            or not isinstance(value, int)
+            or not 0 <= value <= 24
+        ):
+            raise BasemapError(
+                f"{PMTILES_SIDECAR_FILE} maxzoom must be an integer 0-24"
+            )
+
+
+def _prepare_pmtiles(source_dir: Path) -> dict[str, Any] | None:
+    """Validate and hash optional ``italy.pmtiles`` without keeping bytes."""
+    path = source_dir / PMTILES_FILE
+    if not path.exists() and not path.is_symlink():
+        return None
+    descriptor, info = _open_regular_file(
+        path, PMTILES_FILE, MAX_PMTILES_BYTES
+    )
+    try:
+        with os.fdopen(descriptor, "rb", closefd=False) as handle:
+            magic = handle.read(7)
+            if magic != b"PMTiles":
+                raise BasemapError(
+                    f"{PMTILES_FILE} is not a PMTiles archive "
+                    "(invalid magic bytes)"
+                )
+            handle.seek(0)
+            digest = hashlib.sha256()
+            total = 0
+            while True:
+                chunk = handle.read(1024 * 1024)
+                if not chunk:
+                    break
+                digest.update(chunk)
+                total += len(chunk)
+        after = os.fstat(descriptor)
+    except BasemapError:
+        raise
+    except OSError as error:
+        raise BasemapError(f"{PMTILES_FILE} cannot be read") from error
+    finally:
+        os.close(descriptor)
+    if (
+        total != info.st_size
+        or after.st_size != info.st_size
+        or after.st_mtime_ns != info.st_mtime_ns
+        or after.st_ino != info.st_ino
+    ):
+        raise BasemapError(f"{PMTILES_FILE} changed while being read")
+    digest_hex = digest.hexdigest()
+    sidecar = _load_pmtiles_sidecar(source_dir)
+    _validate_pmtiles_sidecar(sidecar)
+    if "sha256" in sidecar and sidecar["sha256"].lower() != digest_hex:
+        raise BasemapError(
+            f"{PMTILES_SIDECAR_FILE} sha256 does not match {PMTILES_FILE}"
+        )
+    if "bytes" in sidecar and sidecar["bytes"] != info.st_size:
+        raise BasemapError(
+            f"{PMTILES_SIDECAR_FILE} bytes does not match {PMTILES_FILE}"
+        )
+    metadata: dict[str, Any] = {
+        "filename": PMTILES_FILE,
+        "bytes": int(info.st_size),
+        "sha256": digest_hex,
+        "source": PMTILES_SOURCE,
+        "source_url": None,
+        "build_date": None,
+        "bbox": None,
+        "maxzoom": None,
+        "license": PMTILES_LICENSE,
+        "attribution": PMTILES_ATTRIBUTION,
+    }
+    for key in sorted(sidecar):
+        if key in {"filename", "bytes", "sha256"}:
+            continue
+        metadata[key] = sidecar[key]
+    for key, default in (
+        ("source", PMTILES_SOURCE),
+        ("attribution", PMTILES_ATTRIBUTION),
+        ("license", PMTILES_LICENSE),
+    ):
+        value = metadata.get(key)
+        if not isinstance(value, str) or not value.strip():
+            metadata[key] = default
+    metadata["filename"] = PMTILES_FILE
+    metadata["bytes"] = int(info.st_size)
+    metadata["sha256"] = digest_hex
+    return metadata
+
+
+def _copy_pmtiles_atomic(
+    source_dir: Path, destination: Path, metadata: Mapping[str, Any]
+) -> None:
+    path = source_dir / PMTILES_FILE
+    descriptor, info = _open_regular_file(
+        path, PMTILES_FILE, MAX_PMTILES_BYTES
+    )
+    temporary: Path | None = None
+    try:
+        if int(info.st_size) != int(metadata["bytes"]):
+            raise BasemapError(
+                f"{PMTILES_FILE} changed after verification"
+            )
+        with os.fdopen(descriptor, "rb", closefd=False) as handle:
+            if handle.read(7) != b"PMTiles":
+                raise BasemapError(
+                    f"{PMTILES_FILE} is not a PMTiles archive "
+                    "(invalid magic bytes)"
+                )
+            handle.seek(0)
+            destination.parent.mkdir(parents=True, exist_ok=True)
+            temp_descriptor, temp_name = tempfile.mkstemp(
+                dir=destination.parent,
+                prefix=f".{destination.name}.",
+                suffix=".tmp",
+            )
+            temporary = Path(temp_name)
+            digest = hashlib.sha256()
+            total = 0
+            try:
+                with os.fdopen(temp_descriptor, "wb") as target:
+                    temp_descriptor = -1
+                    while True:
+                        chunk = handle.read(1024 * 1024)
+                        if not chunk:
+                            break
+                        target.write(chunk)
+                        digest.update(chunk)
+                        total += len(chunk)
+                    target.flush()
+                    os.fsync(target.fileno())
+            finally:
+                if temp_descriptor >= 0:
+                    os.close(temp_descriptor)
+            after = os.fstat(descriptor)
+            if (
+                total != info.st_size
+                or after.st_size != info.st_size
+                or after.st_mtime_ns != info.st_mtime_ns
+                or after.st_ino != info.st_ino
+            ):
+                raise BasemapError(
+                    f"{PMTILES_FILE} changed while being copied"
+                )
+            if digest.hexdigest() != metadata["sha256"]:
+                raise BasemapError(
+                    f"{PMTILES_FILE} hash changed during copy"
+                )
+            os.replace(temporary, destination)
+            temporary = None
+    except BasemapError:
+        raise
+    except OSError as error:
+        raise BasemapError(f"{PMTILES_FILE} could not be copied") from error
+    finally:
+        os.close(descriptor)
+        if temporary is not None:
+            temporary.unlink(missing_ok=True)
+
+
 def _load_geojson_features(
     source_dir: Path,
     filename: str,
@@ -1048,12 +1352,14 @@ def build_basemap(
 ) -> dict[str, Any]:
     """Build the deterministic local Natural Earth basemap assets.
 
-    Reads only ``source_dir`` and writes only the seven basemap files under
-    ``output_dir/basemap/``. Returns a summary with bounds, attribution,
-    output file sizes/hashes and feature/label counts.
+    Reads only ``source_dir`` and writes the seven Natural Earth basemap
+    files under ``output_dir/basemap/`` plus, when present in ``source_dir``,
+    a validated copy of ``italy.pmtiles``. Returns a summary with bounds,
+    attribution, output file sizes/hashes and feature/label counts.
     """
     source, basemap_dir = _resolve_paths(source_dir, output_dir)
     _shapely()
+    pmtiles_metadata = _prepare_pmtiles(source)
 
     records: dict[str, dict[str, Any]] = {}
     countries_source = _load_geojson_features(
@@ -1097,6 +1403,8 @@ def build_basemap(
             "pixel_size": [TERRAIN_WIDTH, TERRAIN_HEIGHT],
         },
     }
+    if pmtiles_metadata is not None:
+        sources_document["pmtiles"] = dict(pmtiles_metadata)
 
     outputs: dict[str, bytes] = {
         TERRAIN_FILE: terrain_bytes,
@@ -1121,6 +1429,10 @@ def build_basemap(
     }
 
     basemap_dir.mkdir(parents=True, exist_ok=True)
+    if pmtiles_metadata is not None:
+        _copy_pmtiles_atomic(
+            source, basemap_dir / PMTILES_FILE, pmtiles_metadata
+        )
     for filename in sorted(outputs):
         (basemap_dir / filename).write_bytes(outputs[filename])
 
@@ -1129,16 +1441,22 @@ def build_basemap(
                         if label["type"] == label_type)
         for label_type in LABEL_TYPE_ORDER
     }
-    return {
+    summary_files = {
+        filename: {
+            "bytes": len(outputs[filename]),
+            "sha256": hashlib.sha256(outputs[filename]).hexdigest(),
+        }
+        for filename in sorted(outputs)
+    }
+    if pmtiles_metadata is not None:
+        summary_files[PMTILES_FILE] = {
+            "bytes": int(pmtiles_metadata["bytes"]),
+            "sha256": pmtiles_metadata["sha256"],
+        }
+    summary: dict[str, Any] = {
         "bounds": list(BOUNDS_LIST),
         "attribution": ATTRIBUTION,
-        "files": {
-            filename: {
-                "bytes": len(outputs[filename]),
-                "sha256": hashlib.sha256(outputs[filename]).hexdigest(),
-            }
-            for filename in sorted(outputs)
-        },
+        "files": summary_files,
         "counts": {
             "countries": len(country_features),
             "regions": len(region_features),
@@ -1148,3 +1466,6 @@ def build_basemap(
             "labels_total": len(labels),
         },
     }
+    if pmtiles_metadata is not None:
+        summary["pmtiles"] = dict(pmtiles_metadata)
+    return summary

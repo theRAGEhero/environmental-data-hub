@@ -140,3 +140,39 @@ No arbitrary visual offsets were applied.
   `desktop-local-sardinia.png`, `mobile-national.png`,
   `mobile-local-venice.png`, `basemap-only.png`); updated functional
   screenshots in `ws3-review/citizen/screenshots-v2/final-*`.
+
+## Terra Italia v3 — geographic uncertainty made visible (2026-12-30)
+
+The v3 interface preserves every source coordinate and the alignment fixes
+above. Uncertain positions are now disclosed in the data projection and in the
+map UI instead of being silently corrected:
+
+- **EEA monitoring stations.** Every `aria_eea.geojson` feature carries
+  `coordinate_uncertainty: "candidate_crosswalk"` alongside the existing
+  `crosswalk: "station_code_candidate"`; 632/648 station codes were matched to
+  the GRINS registry and 16 remain excluded. The map renders an outer
+  uncertainty ring on these stations, the legend/detail explain that the
+  position is provisional (candidate station-code crosswalk to GRINS, not
+  verified by EEA), and the qualification is carried into share cards/state.
+  No coordinate is moved.
+- **MOSAICO procedure records.** At build time the primary municipality polygon
+  (`municipalities.geojson` ISTAT 2026-01-01 boundaries) is checked against
+  each transformed point's `municipality_code` using a point-in-polygon test.
+  Each feature receives `municipality_match` (`inside`/`outside`/`unknown`),
+  `outside_municipality` (bool) and `coordinate_uncertainty` (`none`,
+  `conventional`, `outside_municipality`,
+  `conventional_outside_municipality`, `unknown_municipality_geometry`).
+  Counts in `mosaico.json` (`municipality_match`, `outside_municipality`,
+  `municipality_geometry_unavailable`, `coordinate_uncertainty`) disclose the
+  result: 16,278 inside, 1,262 outside the indicated primary municipality,
+  and 5 records whose municipality code has no geometry in the valid set
+  (17,545 records total). These are flags only; source coordinates are
+  preserved verbatim and no record is reassigned.
+- **UI treatment.** Conventional-coordinate records and records outside the
+  indicated municipality get distinct marker rings/badges and a position-quality
+  filter (all / conventional / outside / any uncertain), separate from
+  contamination-status colours. Detail panels, legend notes and share cards
+  explain that these are provisional/administrative positions, not verified
+  precise contamination locations. The 1,995 conventional-coordinate flags and
+  1,262 outside-municipality flags are reported as counts, not accuracy radii
+  or corrections.

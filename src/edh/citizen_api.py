@@ -14,6 +14,7 @@ import argparse
 import errno
 import json
 import os
+import re
 import stat
 import sys
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
@@ -25,6 +26,10 @@ INTERNAL_VISIBILITY = "internal_only"
 PUBLICATION_STATE = "withheld"
 MAX_STATIC_BYTES = 32 * 1024 * 1024
 MAX_DATA_BYTES = 128 * 1024 * 1024
+MAX_PMTILES_BYTES = 8 * 1024 * 1024 * 1024
+PMTILES_ROUTE = "/data/basemap/italy.pmtiles"
+PMTILES_RELATIVE = "basemap/italy.pmtiles"
+PMTILES_CHUNK_BYTES = 1024 * 1024
 
 REPO_ROOT = Path(__file__).resolve().parents[2]
 DEFAULT_STATIC_ROOT = REPO_ROOT / "web" / "citizen"
@@ -32,11 +37,19 @@ DEFAULT_STATIC_ROOT = REPO_ROOT / "web" / "citizen"
 STATIC_ROUTES = {
     "/": "index.html",
     "/index.html": "index.html",
+    "/tokens.css": "tokens.css",
     "/citizen.css": "citizen.css",
+    "/responsive.css": "responsive.css",
+    "/content.js": "content.js",
+    "/charts.js": "charts.js",
+    "/cartography.js": "cartography.js",
+    "/share-card.js": "share-card.js",
     "/citizen.js": "citizen.js",
     "/favicon.svg": "favicon.svg",
     "/vendor/maplibre-gl.js": "vendor/maplibre-gl.js",
     "/vendor/maplibre-gl.css": "vendor/maplibre-gl.css",
+    "/vendor/pmtiles.js": "vendor/pmtiles.js",
+    "/vendor/pmtiles.LICENSE.txt": "vendor/pmtiles.LICENSE.txt",
     "/fonts/manrope-latin-wght-normal.woff2": (
         "fonts/manrope-latin-wght-normal.woff2"
     ),
@@ -108,6 +121,8 @@ CONTENT_TYPES = {
     ".woff2": "font/woff2",
     ".json": "application/json; charset=utf-8",
     ".geojson": "application/geo+json",
+    ".txt": "text/plain; charset=utf-8",
+    ".pmtiles": "application/vnd.pmtiles",
 }
 
 SECURITY_HEADERS = (
@@ -234,6 +249,81 @@ def _read_asset(
     return data
 
 
+def _open_asset_fd(
+    root: Path, relative: str, max_bytes: int
+) -> tuple[int, os.stat_result] | None:
+    try:
+        resolved_root = Path(root).resolve(strict=True)
+    except (OSError, RuntimeError):
+        return None
+    if not resolved_root.is_dir():
+        return None
+    if "environmental-data-storage" in resolved_root.parts:
+        return None
+    relative_path = Path(relative)
+    parent = relative_path.parent
+    try:
+        parent_path = (resolved_root / parent).resolve(strict=False)
+    except (OSError, RuntimeError):
+        return None
+    if (
+        parent_path != resolved_root
+        and resolved_root not in parent_path.parents
+    ):
+        return None
+    candidate = resolved_root / relative_path
+    flags = (
+        os.O_RDONLY
+        | getattr(os, "O_NOFOLLOW", 0)
+        | getattr(os, "O_NONBLOCK", 0)
+        | getattr(os, "O_CLOEXEC", 0)
+    )
+    try:
+        descriptor = os.open(candidate, flags)
+    except OSError:
+        return None
+    try:
+        info = os.fstat(descriptor)
+    except OSError:
+        os.close(descriptor)
+        return None
+    if not stat.S_ISREG(info.st_mode) or info.st_size > max_bytes:
+        os.close(descriptor)
+        return None
+    return descriptor, info
+
+
+def _parse_range_header(value: str, size: int) -> tuple[int, int] | None:
+    if not isinstance(value, str):
+        return None
+    match = re.fullmatch(
+        r"bytes=(\d*)-(\d*)", value.strip(), re.IGNORECASE
+    )
+    if match is None:
+        return None
+    start_text, end_text = match.groups()
+    if not start_text and not end_text:
+        return None
+    try:
+        if start_text and end_text:
+            start = int(start_text)
+            end = int(end_text)
+            if start > end or start >= size:
+                return None
+            return start, min(end, size - 1)
+        if start_text:
+            start = int(start_text)
+            if start >= size:
+                return None
+            return start, size - 1
+        suffix = int(end_text)
+        if suffix <= 0 or size <= 0:
+            return None
+        return max(0, size - suffix), size - 1
+    except (ValueError, OverflowError):
+        return None
+
+
 class _CitizenHandler(BaseHTTPRequestHandler):
     protocol_version = "HTTP/1.1"
     server_version = "edh-citizen-api"
@@ -342,6 +432,9 @@ class _CitizenHandler(BaseHTTPRequestHandler):
             or any(ord(char) < 0x20 or ord(char) == 0x7F for char in raw_path)
         ):
             raise _ApiError(404, "not_found", "Risorsa non disponibile.")
+        if raw_path == PMTILES_ROUTE:
+            self._serve_pmtiles()
+            return
         static_relative = STATIC_ROUTES.get(raw_path)
         if static_relative is not None:
             self._serve_asset(
@@ -410,6 +503,99 @@ class _CitizenHandler(BaseHTTPRequestHandler):
             raise _ApiError(404, "not_found", "Risorsa non disponibile.")
         content_type = CONTENT_TYPES[Path(relative).suffix]
         self._send_bytes(200, content, content_type)
+
+    def _send_stream(
+        self,
+        status: int,
+        descriptor: int,
+        offset: int,
+        length: int,
+        content_type: str,
+        *,
+        headers: tuple[tuple[str, str], ...] = (),
+    ) -> None:
+        try:
+            if getattr(self, "request_version", None) in (
+                None, "", "HTTP/0.9",
+            ):
+                self.request_version = self.protocol_version
+            self.send_response(status)
+            self.send_header("Content-Type", content_type)
+            self.send_header("Content-Length", str(length))
+            for name, value in SECURITY_HEADERS:
+                self.send_header(name, value)
+            for name, value in headers:
+                self.send_header(name, value)
+            self.end_headers()
+            if getattr(self, "command", None) == "HEAD" or length == 0:
+                return
+            os.lseek(descriptor, offset, os.SEEK_SET)
+            remaining = length
+            while remaining > 0:
+                chunk = os.read(
+                    descriptor, min(PMTILES_CHUNK_BYTES, remaining)
+                )
+                if not chunk:
+                    break
+                self.wfile.write(chunk)
+                remaining -= len(chunk)
+        except OSError:
+            return
+
+    def _serve_pmtiles(self) -> None:
+        opened = _open_asset_fd(
+            self.server.data_root, PMTILES_RELATIVE, MAX_PMTILES_BYTES
+        )
+        if opened is None:
+            raise _ApiError(404, "not_found", "Risorsa non disponibile.")
+        descriptor, info = opened
+        try:
+            size = int(info.st_size)
+            range_headers = self.headers.get_all("Range") or []
+            start = 0
+            end = size - 1
+            status = 200
+            extra_headers: list[tuple[str, str]] = [
+                ("Accept-Ranges", "bytes")
+            ]
+            if len(range_headers) > 1:
+                raise _ApiError(
+                    416,
+                    "range_not_satisfiable",
+                    "Intervallo non soddisfacibile.",
+                    headers=(
+                        ("Content-Range", f"bytes */{size}"),
+                        ("Accept-Ranges", "bytes"),
+                    ),
+                )
+            if range_headers:
+                parsed = _parse_range_header(range_headers[0], size)
+                if parsed is None:
+                    raise _ApiError(
+                        416,
+                        "range_not_satisfiable",
+                        "Intervallo non soddisfacibile.",
+                        headers=(
+                            ("Content-Range", f"bytes */{size}"),
+                            ("Accept-Ranges", "bytes"),
+                        ),
+                    )
+                start, end = parsed
+                status = 206
+                extra_headers.append((
+                    "Content-Range", f"bytes {start}-{end}/{size}"
+                ))
+            content_length = 0 if size == 0 else end - start + 1
+            self._send_stream(
+                status,
+                descriptor,
+                start,
+                content_length,
+                CONTENT_TYPES[".pmtiles"],
+                headers=tuple(extra_headers),
+            )
+        finally:
+            os.close(descriptor)
 
 
 class _CitizenHTTPServer(ThreadingHTTPServer):

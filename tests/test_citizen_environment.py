@@ -11,6 +11,7 @@ import pytest
 from edh.citizen_build import CitizenBuildError, canonical_json_bytes
 from edh.citizen_environment import (
     EEA_POLLUTANTS,
+    MOSAICO_CLASSES,
     PFAS_PARAMETERS,
     RIVERS_PARAMETERS,
     WATER_STATUS_LEGEND,
@@ -270,6 +271,14 @@ def test_visualization_classes_are_quantile_display_classes():
     assert equal_classes[0]["label"] == "≤ 0"
     assert equal_classes[-1]["label"] == "> 0"
     assert WATER_STATUS_LEGEND[0]["id"] == "numeric"
+    assert WATER_STATUS_LEGEND[0]["color"] == "#1d5f8a"
+    assert [item["color"] for item in MOSAICO_CLASSES] == [
+        "#6d4c8f",
+        "#c47f2c",
+        "#3f7f7a",
+        "#4f78a8",
+        "#6b7280",
+    ]
     assert EEA_POLLUTANTS[0]["id"] == "no2"
 
 
@@ -354,6 +363,7 @@ def test_build_eea_air_synthetic_parquet_series(tmp_path):
     assert props["code"] == "IT0001A"
     assert props["source_id"] == "STA.IT0001A"
     assert props["crosswalk"] == "station_code_candidate"
+    assert props["coordinate_uncertainty"] == "candidate_crosswalk"
     assert props["altitude"] == 37.0
     quality = result["layer"]["quality"]
     assert "-9999 è una sentinella esclusa" in result["layer"]["caveat"]
@@ -1061,11 +1071,23 @@ def test_build_mosaico_synthetic_transform_flags_and_duplicate_ids(tmp_path):
         "01/01/1970 00:00:00 (UTC)"
     )
     assert first["properties"]["conventional_coordinates"] is False
+    assert first["properties"]["municipality_match"] == "unknown"
+    assert first["properties"]["outside_municipality"] is False
+    assert first["properties"]["coordinate_uncertainty"] == (
+        "unknown_municipality_geometry"
+    )
     assert second["properties"]["activation_date"] == "2018-12-31"
     assert second["properties"]["activation_date_epoch_1970"] is False
     assert second["properties"]["conventional_coordinates"] is True
+    assert second["properties"]["municipality_match"] == "unknown"
+    assert second["properties"]["outside_municipality"] is False
+    assert second["properties"]["coordinate_uncertainty"] == "conventional"
     assert second["properties"]["secondary_municipality_codes"] == "055032"
     assert third["properties"]["secondary_municipality_codes"] == ""
+    assert third["properties"]["municipality_match"] == "unknown"
+    assert third["properties"]["coordinate_uncertainty"] == (
+        "unknown_municipality_geometry"
+    )
     assert second["properties"]["municipality"] == "Terni"
     assert second["properties"]["procedure_status"] == (
         "Caratterizzazione conclusa"
@@ -1086,11 +1108,221 @@ def test_build_mosaico_synthetic_transform_flags_and_duplicate_ids(tmp_path):
     assert data["counts"]["by_region"] == {"Lazio": 1, "Umbria": 2}
     assert data["counts"]["conventional_coordinates"] == 1
     assert data["counts"]["epoch_1970_dates"] == 1
+    assert data["counts"]["municipality_match"] == {
+        "inside": 0, "outside": 0, "unknown": 3,
+    }
+    assert data["counts"]["outside_municipality"] == 0
+    assert data["counts"]["municipality_geometry_unavailable"] == 3
+    assert data["counts"]["coordinate_uncertainty"] == {
+        "none": 0,
+        "conventional": 1,
+        "outside_municipality": 0,
+        "conventional_outside_municipality": 0,
+        "unknown_municipality_geometry": 2,
+    }
     assert data["quality"]["duplicate_id_rows"] == 2
     assert data["quality"]["duplicate_id_groups"] == 1
+    assert data["quality"]["municipality_match"] == {
+        "inside": 0, "outside": 0, "unknown": 3,
+    }
+    assert data["quality"]["outside_municipality"] == 0
+    assert data["quality"]["municipality_geometry_unavailable"] == 3
+    assert data["quality"]["coordinate_uncertainty"] == (
+        data["counts"]["coordinate_uncertainty"]
+    )
     assert result["layer"]["kind"] == "mosaico_points"
     assert len(result["layer"]["classes"]) == 5
     assert result["layer"]["quality"]["features"] == 3
+    assert "point-in-polygon" in result["layer"]["description"]
+    assert "1.262" in result["layer"]["caveat"]
+    assert "in parte incerte" in result["layer"]["caveat_short"]
+    assert any(
+        "1.262 record fuori dal comune indicato" in item
+        for item in result["layer"]["limitations"]
+    )
+
+
+def test_build_mosaico_municipality_match_uncertainty_and_no_coordinate_change(
+    tmp_path,
+):
+    pytest.importorskip("pyproj")
+    pytest.importorskip("shapely")
+    scratch = tmp_path / "scratch"
+    scratch.mkdir()
+    from pyproj import Transformer
+
+    to_utm = Transformer.from_crs("EPSG:4326", "EPSG:32632", always_xy=True)
+
+    def props(**overrides):
+        base = {
+            "Identificativo_Nazionale_del_procedimento": (
+                "IT10TR055032000001"
+            ),
+            "Codice_Regionale": "TR012",
+            "Regione_del_Comune_Principale": "Umbria",
+            "Provincia_del_Comune_Principale": "Terni",
+            "Nome_comune": "Terni",
+            "Codice_Comune_Principale": "055032",
+            "Codice_primo_Comune_secondario": None,
+            "Codice_secondo_Comune_secondario": None,
+            "Autorità_competente": "Regione",
+            "ARPA_APPA_competente": "ARPA Umbria",
+            "Data_di_attivazione": "31/12/2018 00:00:00 (UTC)",
+            "Stato_corrente_procedimento": "Caratterizzazione conclusa",
+            "Tipo_corrente_procedimento": "DLgs 152/06 ordinaria",
+            "Stato_corrente_contaminazione": "Contaminato",
+            "Sito_orfano": "Finanziato",
+            "Tipo_soggetto_corrente": "Pubblico",
+            "Identificativo_procedimento": "10_TR012",
+            "Ruolo_soggetto_corrente": "Proprietario",
+            "Motivo_inserimento": "DLgs 152/06 Art.242",
+            "Codice_SIN_attuale": "NO_SIN",
+            "Coordinate_convenzionali": "NO",
+            "OBJECTID": 1,
+        }
+        base.update(overrides)
+        return base
+
+    def feature(object_id, lon, lat, **overrides):
+        x, y = to_utm.transform(lon, lat)
+        coordinates = [x, y, 0]
+        properties = props(
+            OBJECTID=object_id,
+            Identificativo_procedimento=f"10_TR012_{object_id}",
+            **overrides,
+        )
+        raw_points[object_id] = (x, y)
+        return {
+            "type": "Feature",
+            "geometry": {"type": "Point", "coordinates": coordinates},
+            "properties": properties,
+        }
+
+    raw_points = {}
+    geojson = {
+        "type": "FeatureCollection",
+        "crs": {"type": "name", "properties": {"name": "EPSG:32632"}},
+        "features": [
+            # inside primary municipality, not conventional
+            feature(1, 12.5, 42.5),
+            # inside primary municipality, conventional
+            feature(2, 12.5, 42.5, Coordinate_convenzionali="SI"),
+            # inside polygon of code 055033 but primary code is 055032:
+            # secondary codes must not make it inside
+            feature(
+                3,
+                13.5,
+                42.5,
+                **{"Codice_primo_Comune_secondario": "055033"},
+            ),
+            # outside primary municipality, conventional
+            feature(4, 13.5, 42.5, Coordinate_convenzionali="SI"),
+            # primary code absent from municipality geometries
+            feature(5, 12.5, 42.5, Codice_Comune_Principale="999999"),
+            # absent code but conventional: uncertainty stays conventional
+            feature(
+                6,
+                12.5,
+                42.5,
+                Codice_Comune_Principale="999999",
+                Coordinate_convenzionali="SI",
+            ),
+        ],
+    }
+    path = tmp_path / "mosaico.geojson"
+    original_bytes = json.dumps(geojson).encode("utf-8")
+    path.write_bytes(original_bytes)
+    municipalities = {
+        "type": "FeatureCollection",
+        "features": [
+            {
+                "type": "Feature",
+                "properties": {"code": "055032"},
+                "geometry": {
+                    "type": "Polygon",
+                    "coordinates": [[
+                        [12.4, 42.4], [12.6, 42.4],
+                        [12.6, 42.6], [12.4, 42.6], [12.4, 42.4],
+                    ]],
+                },
+            },
+            {
+                "type": "Feature",
+                "properties": {"code": "055033"},
+                "geometry": {
+                    "type": "Polygon",
+                    "coordinates": [[
+                        [13.4, 42.4], [13.6, 42.4],
+                        [13.6, 42.6], [13.4, 42.6], [13.4, 42.4],
+                    ]],
+                },
+            },
+        ],
+    }
+    result = build_mosaico(
+        {"ispra-mosaico": {"path": path}},
+        scratch,
+        municipalities_geojson=municipalities,
+    )
+    assert path.read_bytes() == original_bytes
+    geo = result["files"]["mosaico.geojson"]
+    by_id = {
+        item["properties"]["objectid"]: item for item in geo["features"]
+    }
+    assert by_id[1]["properties"]["municipality_match"] == "inside"
+    assert by_id[1]["properties"]["outside_municipality"] is False
+    assert by_id[1]["properties"]["coordinate_uncertainty"] == "none"
+    assert by_id[2]["properties"]["municipality_match"] == "inside"
+    assert by_id[2]["properties"]["coordinate_uncertainty"] == "conventional"
+    assert by_id[3]["properties"]["municipality_match"] == "outside"
+    assert by_id[3]["properties"]["outside_municipality"] is True
+    assert by_id[3]["properties"]["coordinate_uncertainty"] == (
+        "outside_municipality"
+    )
+    assert by_id[3]["properties"]["secondary_municipality_codes"] == "055033"
+    assert by_id[4]["properties"]["municipality_match"] == "outside"
+    assert by_id[4]["properties"]["coordinate_uncertainty"] == (
+        "conventional_outside_municipality"
+    )
+    assert by_id[5]["properties"]["municipality_match"] == "unknown"
+    assert by_id[5]["properties"]["outside_municipality"] is False
+    assert by_id[5]["properties"]["coordinate_uncertainty"] == (
+        "unknown_municipality_geometry"
+    )
+    assert by_id[6]["properties"]["municipality_match"] == "unknown"
+    assert by_id[6]["properties"]["outside_municipality"] is False
+    assert by_id[6]["properties"]["coordinate_uncertainty"] == "conventional"
+
+    expected = transform_points(
+        [raw_points[object_id] for object_id in sorted(raw_points)],
+        "EPSG:32632",
+        decimals=6,
+    )
+    for object_id, (lon, lat) in zip(sorted(raw_points), expected, strict=True):
+        assert by_id[object_id]["geometry"]["coordinates"] == [lon, lat]
+
+    data = result["files"]["mosaico.json"]
+    expected_match = {"inside": 2, "outside": 2, "unknown": 2}
+    expected_uncertainty = {
+        "none": 1,
+        "conventional": 2,
+        "outside_municipality": 1,
+        "conventional_outside_municipality": 1,
+        "unknown_municipality_geometry": 1,
+    }
+    for section in (data["counts"], data["quality"]):
+        assert section["municipality_match"] == expected_match
+        assert section["outside_municipality"] == 2
+        assert section["municipality_geometry_unavailable"] == 2
+        assert section["coordinate_uncertainty"] == expected_uncertainty
+    assert "1.262 record fuori dal comune indicato" in (
+        result["layer"]["description"]
+    )
+    assert "posizioni sono in parte incerte" in result["layer"]["caveat"]
+    assert any(
+        "5 record con comune non presente nel set geometrie" in item
+        for item in result["layer"]["limitations"]
+    )
 
 
 def test_build_veneto_pfas_synthetic_ods_classification_and_matrices(tmp_path):

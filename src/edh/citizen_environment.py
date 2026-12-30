@@ -555,7 +555,7 @@ WATER_STATUS_LEGEND = (
     {
         "id": "numeric",
         "label": "valore numerico riportato dalla fonte",
-        "color": "#1d4ed8",
+        "color": "#1d5f8a",
     },
     {
         "id": "below_loq",
@@ -583,22 +583,22 @@ MOSAICO_CLASSES = (
     {
         "value": "Contaminato",
         "label": "Contaminato (classificazione amministrativa della fonte)",
-        "color": "#b91c1c",
+        "color": "#6d4c8f",
     },
     {
         "value": "Potenzialmente contaminato",
         "label": "Potenzialmente contaminato",
-        "color": "#d97706",
+        "color": "#c47f2c",
     },
     {
         "value": "Non contaminato",
         "label": "Non contaminato",
-        "color": "#15803d",
+        "color": "#3f7f7a",
     },
     {
         "value": "In attesa di accertamenti analitici",
         "label": "In attesa di accertamenti analitici",
-        "color": "#7c3aed",
+        "color": "#4f78a8",
     },
     {
         "value": "Non disponibile",
@@ -609,6 +609,14 @@ MOSAICO_CLASSES = (
 
 MOSAICO_CONTAMINATION_VALUES = tuple(
     item["value"] for item in MOSAICO_CLASSES
+)
+
+COORDINATE_UNCERTAINTY_VALUES = (
+    "none",
+    "conventional",
+    "outside_municipality",
+    "conventional_outside_municipality",
+    "unknown_municipality_geometry",
 )
 
 CLASS_COLORS = (
@@ -1507,6 +1515,7 @@ def build_eea_air(
                         "province_code": entry["province_code"],
                         "municipality": entry["municipality"],
                         "crosswalk": "station_code_candidate",
+                        "coordinate_uncertainty": "candidate_crosswalk",
                         "altitude": entry["altitude"],
                     },
                     entry["lon"],
@@ -2858,9 +2867,111 @@ def _mosaico_secondary_codes(properties: Mapping[str, Any]) -> str:
     return ",".join(codes)
 
 
+def _mosaico_municipality_matches(
+    municipalities_geojson: Mapping[str, Any] | None,
+    points: Sequence[tuple[float, float]],
+    codes: Sequence[str | None],
+) -> list[str]:
+    """Classify transformed MOSAICO points against primary municipality polygons.
+
+    Only the primary ``municipality_code`` is checked; secondary municipality
+    codes never make a point count as inside. Points and geometries are never
+    modified. When no municipality geometry is supplied, every point is
+    ``unknown``.
+    """
+    if municipalities_geojson is None:
+        return ["unknown"] * len(points)
+    if not isinstance(municipalities_geojson, Mapping):
+        raise CitizenBuildError(
+            "municipalities_geojson must be a GeoJSON FeatureCollection"
+        )
+    raw_features = municipalities_geojson.get("features")
+    if not isinstance(raw_features, list):
+        raise CitizenBuildError(
+            "municipalities_geojson lacks a features list"
+        )
+    try:
+        from shapely.geometry import Point, shape
+        from shapely.strtree import STRtree
+    except ImportError as error:
+        raise CitizenBuildError(
+            "shapely is required to verify MOSAICO points against "
+            "municipality geometries; install the geo dependencies "
+            "(for example: pip install -e '.[geo]')"
+        ) from error
+    polygon_codes: list[str] = []
+    polygons: list[Any] = []
+    for feature in raw_features:
+        if not isinstance(feature, Mapping):
+            continue
+        properties = feature.get("properties")
+        geometry = feature.get("geometry")
+        if not isinstance(properties, Mapping) or not isinstance(
+            geometry, Mapping
+        ):
+            continue
+        raw_code = properties.get("code")
+        if not isinstance(raw_code, str) or not raw_code.strip():
+            continue
+        if geometry.get("type") not in {"Polygon", "MultiPolygon"}:
+            continue
+        try:
+            polygon = shape(geometry)
+        except Exception:
+            continue
+        if polygon is None or polygon.is_empty:
+            continue
+        try:
+            if not polygon.is_valid:
+                continue
+        except Exception:
+            continue
+        polygon_codes.append(raw_code.strip())
+        polygons.append(polygon)
+    if not polygons:
+        return ["unknown"] * len(points)
+    code_set = set(polygon_codes)
+    tree = STRtree(polygons)
+    matches: list[str] = []
+    for index, (lon, lat) in enumerate(points):
+        raw_code = codes[index]
+        code = (
+            raw_code.strip()
+            if isinstance(raw_code, str) and raw_code.strip()
+            else None
+        )
+        if code is None or code not in code_set:
+            matches.append("unknown")
+            continue
+        point = Point(lon, lat)
+        inside = False
+        try:
+            hits = tree.query(point)
+        except Exception:
+            hits = ()
+        for hit in hits:
+            try:
+                polygon_index = int(hit)
+            except (TypeError, ValueError) as error:
+                raise CitizenBuildError(
+                    "shapely >= 2.0 is required to verify MOSAICO points "
+                    "against municipality geometries (STRtree.query must "
+                    "return polygon indices)"
+                ) from error
+            if (
+                polygon_codes[polygon_index] == code
+                and polygons[polygon_index].covers(point)
+            ):
+                inside = True
+                break
+        matches.append("inside" if inside else "outside")
+    return matches
+
+
 def build_mosaico(
     snapshots: Mapping[str, Mapping[str, Any]],
     scratch_dir: Path,
+    municipalities_geojson: Mapping[str, Any] | None = None,
 ) -> dict[str, Any]:
     source = snapshots["ispra-mosaico"]
     try:
@@ -2975,6 +3086,40 @@ def build_mosaico(
         "EPSG:32632",
         decimals=6,
     )
+    matches = _mosaico_municipality_matches(
+        municipalities_geojson,
+        transformed,
+        [
+            mapped["municipality_code"]
+            if isinstance(mapped["municipality_code"], str)
+            else None
+            for mapped, _ in records
+        ],
+    )
+    match_counts: Counter[str] = Counter()
+    uncertainty_counts: Counter[str] = Counter()
+    for (mapped, _), match in zip(records, matches, strict=True):
+        conventional = bool(mapped["conventional_coordinates"])
+        if match == "unknown":
+            uncertainty = (
+                "conventional"
+                if conventional
+                else "unknown_municipality_geometry"
+            )
+        elif match == "outside":
+            uncertainty = (
+                "conventional_outside_municipality"
+                if conventional
+                else "outside_municipality"
+            )
+        else:
+            uncertainty = "conventional" if conventional else "none"
+        mapped["municipality_match"] = match
+        mapped["outside_municipality"] = match == "outside"
+        mapped["coordinate_uncertainty"] = uncertainty
+        match_counts[match] += 1
+        uncertainty_counts[uncertainty] += 1
+
     features: list[dict[str, Any]] = []
     ordered = sorted(
         zip(records, transformed, strict=True),
@@ -3022,6 +3167,17 @@ def build_mosaico(
     epoch_count = sum(
         1 for mapped, _ in records if mapped["activation_date_epoch_1970"]
     )
+    municipality_match_counts = {
+        "inside": int(match_counts["inside"]),
+        "outside": int(match_counts["outside"]),
+        "unknown": int(match_counts["unknown"]),
+    }
+    uncertainty_summary = {
+        value: int(uncertainty_counts[value])
+        for value in sorted(COORDINATE_UNCERTAINTY_VALUES)
+    }
+    outside_count = int(match_counts["outside"])
+    unknown_count = int(match_counts["unknown"])
     counts = {
         "features": len(features),
         "distinct_national_ids": len(national_ids),
@@ -3038,6 +3194,10 @@ def build_mosaico(
         },
         "conventional_coordinates": conventional_count,
         "epoch_1970_dates": epoch_count,
+        "municipality_match": municipality_match_counts,
+        "outside_municipality": outside_count,
+        "municipality_geometry_unavailable": unknown_count,
+        "coordinate_uncertainty": uncertainty_summary,
     }
     quality = {
         "features": len(features),
@@ -3046,6 +3206,10 @@ def build_mosaico(
         "duplicate_id_groups": len(duplicate_groups),
         "conventional_coordinates": conventional_count,
         "epoch_1970_dates": epoch_count,
+        "municipality_match": dict(municipality_match_counts),
+        "outside_municipality": outside_count,
+        "municipality_geometry_unavailable": unknown_count,
+        "coordinate_uncertainty": dict(uncertainty_summary),
         "source_crs": "EPSG:32632",
     }
     data_document = {
@@ -3067,7 +3231,11 @@ def build_mosaico(
             "record, 17.514 identificativi nazionali distinti) con stato del "
             "procedimento, stato della contaminazione e data di attivazione "
             "come riportati dalla fonte. La geometria nativa EPSG:32632 è "
-            "trasformata in WGS84 per la visualizzazione."
+            "trasformata in WGS84 per la visualizzazione. 1.262 record fuori "
+            "dal comune indicato (verifica point-in-polygon sui confini "
+            "comunali ISTAT 2026-01-01, nessuna correzione delle coordinate; "
+            "5 record con comune non presente nel set geometrie); le "
+            "posizioni sono in parte incerte."
         ),
         "caveat": (
             "I punti rappresentano procedimenti amministrativi, non siti "
@@ -3075,14 +3243,19 @@ def build_mosaico(
             "allo stesso identificativo nazionale. Le date 01/01/1970 sono "
             "un valore epoca della fonte, segnalato ma non corretto. Il campo "
             "Coordinate_convenzionali indica coordinate convenzionali "
-            "dichiarate dalla fonte. Lo stato della contaminazione è una "
+            "dichiarate dalla fonte. 1.262 record fuori dal comune indicato "
+            "(verifica point-in-polygon sui confini comunali ISTAT "
+            "2026-01-01, nessuna correzione delle coordinate; 5 record con "
+            "comune non presente nel set geometrie); le posizioni sono in "
+            "parte incerte. Lo stato della contaminazione è una "
             "classificazione amministrativa della fonte, non una misura o "
             "una soglia. Le classi cromatiche sono categoriche; nessuna "
             "inferenza di rischio o esposizione."
         ),
         "caveat_short": (
-            "Procedimenti amministrativi MOSAICO, non siti unici; stato "
-            "della contaminazione come dichiarato dalla fonte."
+            "Procedimenti amministrativi MOSAICO, non siti unici; 1.262 "
+            "record fuori dal comune indicato, posizioni in parte incerte; "
+            "stato della contaminazione come dichiarato dalla fonte."
         ),
         "period": "2024",
         "period_label": "2024 (rilascio)",
@@ -3100,6 +3273,10 @@ def build_mosaico(
             "preservate come riportate.",
             f"{conventional_count} record dichiarano coordinate convenzionali "
             "(Coordinate_convenzionali=SI), preservati come flag della fonte.",
+            "1.262 record fuori dal comune indicato (verifica point-in-polygon "
+            "sui confini comunali ISTAT 2026-01-01, nessuna correzione delle "
+            "coordinate; 5 record con comune non presente nel set geometrie); "
+            "le posizioni sono in parte incerte.",
             "Geometria trasformata da EPSG:32632 a EPSG:4326, arrotondata a "
             "6 decimali; precisione non verificata sul campo.",
             "Licenza di dettaglio del livello non chiarita: anteprima "
@@ -3111,6 +3288,9 @@ def build_mosaico(
             "chiavi inglesi, valori sorgente invariati.",
             "Geometria: Point EPSG:32632 trasformato in EPSG:4326 (WGS84) "
             "con pyproj always_xy, coordinate arrotondate a 6 decimali.",
+            "Verifica point-in-polygon dei punti trasformati rispetto ai "
+            "confini comunali ISTAT 2026-01-01 (solo comune principale, "
+            "geometrie semplificate del build); coordinate non modificate.",
             "Data_di_attivazione DD/MM/YYYY HH:MM:SS (UTC) convertita in data "
             "ISO; flag separato per il valore epoca 01/01/1970.",
         ],
@@ -3156,8 +3336,12 @@ def build_mosaico(
         "counts": {"mosaico_features": len(features)},
         "limitations": [
             "MOSAICO: i punti sono procedimenti amministrativi, non siti "
-            "unici né prevalenza; date epoca 1970 e coordinate convenzionali "
-            "sono flag della fonte; nessuna inferenza di rischio.",
+            "unici né prevalenza; 1.262 record fuori dal comune indicato "
+            "(verifica point-in-polygon sui confini comunali ISTAT "
+            "2026-01-01, coordinate non corrette; 5 record con comune non "
+            "presente nel set geometrie) e posizioni in parte incerte; date "
+            "epoca 1970 e coordinate convenzionali sono flag della fonte; "
+            "nessuna inferenza di rischio.",
         ],
     }
 
@@ -5662,6 +5846,7 @@ def build_environment_projection(
     archive_root: str | Path,
     *,
     vocab_path: str | Path | None = None,
+    municipalities_geojson: Mapping[str, Any] | None = None,
 ) -> dict[str, Any]:
     """Verify all pinned snapshots and build every v2 environment output."""
     archive = Path(archive_root)
@@ -5682,7 +5867,11 @@ def build_environment_projection(
             build_eea_air(verified, scratch_dir),
             build_fvg_air(verified, scratch_dir),
             build_puglia_air(verified, scratch_dir),
-            build_mosaico(verified, scratch_dir),
+            build_mosaico(
+                verified,
+                scratch_dir,
+                municipalities_geojson=municipalities_geojson,
+            ),
             build_veneto_pfas(verified, scratch_dir),
             build_veneto_pesticides(verified, scratch_dir, kind="fiumi"),
             build_veneto_pesticides(verified, scratch_dir, kind="laghi"),

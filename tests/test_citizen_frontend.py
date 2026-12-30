@@ -1,10 +1,13 @@
-"""Static acceptance checks for the Terra Italia v2 citizen frontend.
+"""Static acceptance checks for the Terra Italia v3 citizen frontend.
 
 These tests inspect the shipped files only: no browser, no network and no
-server are required. They guard the local-only asset contract, basemap and
-label overlay contract, strict single-layer visibility, lazy loading and
-selectors, the new layer kinds, non-geographic dashboards, citizen wording,
-mobile bottom-sheet CSS and the safety of the client script.
+server are required. They guard the local-only asset contract, split CSS
+tokens/themes/responsive rules, local PMTiles/Natural Earth cartography,
+thematic clustering and uncertainty encoding, discovery/content integration,
+chart module integration, lazy loading, share-card download, hash state,
+accessibility rules, CSP safety and the absence of synthetic contamination
+values. Browser interaction checks are performed separately by the
+orchestrator.
 """
 
 from __future__ import annotations
@@ -20,11 +23,19 @@ import pytest
 REPO_ROOT = Path(__file__).resolve().parents[1]
 WEB_DIR = REPO_ROOT / "web" / "citizen"
 HTML_PATH = WEB_DIR / "index.html"
+TOKENS_PATH = WEB_DIR / "tokens.css"
 CSS_PATH = WEB_DIR / "citizen.css"
+RESPONSIVE_PATH = WEB_DIR / "responsive.css"
 JS_PATH = WEB_DIR / "citizen.js"
+CARTOGRAPHY_PATH = WEB_DIR / "cartography.js"
+SHARE_CARD_PATH = WEB_DIR / "share-card.js"
+CHARTS_PATH = WEB_DIR / "charts.js"
+CONTENT_PATH = WEB_DIR / "content.js"
 FAVICON_PATH = WEB_DIR / "favicon.svg"
 
 ALLOWED_TECHNICAL_URL = "http://127.0.0.1:8868/platform/index.html"
+APP_JS_PATHS = [JS_PATH, CARTOGRAPHY_PATH, SHARE_CARD_PATH, CHARTS_PATH, CONTENT_PATH]
+ALL_CSS_PATHS = [TOKENS_PATH, CSS_PATH, RESPONSIVE_PATH]
 
 
 class _ShellParser(HTMLParser):
@@ -75,13 +86,53 @@ def html_text() -> str:
 
 
 @pytest.fixture(scope="module")
+def tokens_text() -> str:
+    return _read(TOKENS_PATH)
+
+
+@pytest.fixture(scope="module")
 def css_text() -> str:
     return _read(CSS_PATH)
 
 
 @pytest.fixture(scope="module")
+def responsive_text() -> str:
+    return _read(RESPONSIVE_PATH)
+
+
+@pytest.fixture(scope="module")
+def all_css_text() -> str:
+    return "\n".join(_read(path) for path in ALL_CSS_PATHS)
+
+
+@pytest.fixture(scope="module")
 def js_text() -> str:
     return _read(JS_PATH)
+
+
+@pytest.fixture(scope="module")
+def cartography_text() -> str:
+    return _read(CARTOGRAPHY_PATH)
+
+
+@pytest.fixture(scope="module")
+def share_card_text() -> str:
+    return _read(SHARE_CARD_PATH)
+
+
+@pytest.fixture(scope="module")
+def charts_text() -> str:
+    return _read(CHARTS_PATH)
+
+
+@pytest.fixture(scope="module")
+def content_text() -> str:
+    return _read(CONTENT_PATH)
+
+
+@pytest.fixture(scope="module")
+def app_js_text() -> str:
+    return "\n".join(_read(path) for path in APP_JS_PATHS)
 
 
 @pytest.fixture(scope="module")
@@ -93,18 +144,27 @@ def shell() -> _ShellParser:
 
 
 # ---------------------------------------------------------------------------
-# Local assets, CSP and HTML safety
+# Local assets, script order, CSP and HTML safety
 # ---------------------------------------------------------------------------
 
 
 def test_required_files_exist_and_are_local_assets():
     for relative in (
         "index.html",
+        "tokens.css",
         "citizen.css",
+        "responsive.css",
         "citizen.js",
+        "cartography.js",
+        "share-card.js",
+        "charts.js",
+        "content.js",
         "favicon.svg",
         "vendor/maplibre-gl.js",
         "vendor/maplibre-gl.css",
+        "vendor/maplibre-gl.LICENSE.txt",
+        "vendor/pmtiles.js",
+        "vendor/pmtiles.LICENSE.txt",
         "fonts/manrope-latin-wght-normal.woff2",
         "fonts/newsreader-latin-wght-normal.woff2",
     ):
@@ -112,33 +172,37 @@ def test_required_files_exist_and_are_local_assets():
         assert path.is_file(), relative
         assert path.stat().st_size > 0, relative
     assert (WEB_DIR / "vendor/maplibre-gl.js").stat().st_size > 100_000
+    assert (WEB_DIR / "vendor/pmtiles.js").stat().st_size > 1_000
     assert (WEB_DIR / "fonts/manrope-latin-wght-normal.woff2").read_bytes()[:4] == b"wOF2"
     assert (WEB_DIR / "fonts/newsreader-latin-wght-normal.woff2").read_bytes()[:4] == b"wOF2"
 
 
-def test_html_references_only_local_assets(shell):
-    referenced = []
+def test_html_references_only_local_assets_and_script_order(shell):
+    referenced_links: list[str] = []
+    referenced_scripts: list[str] = []
     for tag, attrs in shell.tags:
         if tag == "link":
             href = attrs.get("href")
             assert href, f"link without href: {attrs}"
-            referenced.append(href)
+            referenced_links.append(href)
             assert not re.match(r"^(?:https?:)?//", href), href
-            target = (WEB_DIR / href).resolve()
-            assert target.is_file(), f"missing local asset: {href}"
+            assert (WEB_DIR / href).resolve().is_file(), f"missing local asset: {href}"
         if tag == "script":
             assert "src" in attrs and attrs["src"], "scripts must be external files, not inline"
             src = attrs["src"]
-            referenced.append(src)
+            referenced_scripts.append(src)
             assert not re.match(r"^(?:https?:)?//", src), src
             assert (WEB_DIR / src).resolve().is_file(), f"missing local script: {src}"
         if tag == "img":
             assert "src" not in attrs, "shell images are rendered by script from same-origin data"
-    assert "vendor/maplibre-gl.css" in referenced
-    assert "vendor/maplibre-gl.js" in referenced
-    assert "citizen.css" in referenced
-    assert "citizen.js" in referenced
-    assert "favicon.svg" in referenced
+    for expected in ("vendor/maplibre-gl.css", "tokens.css", "citizen.css", "responsive.css", "favicon.svg"):
+        assert expected in referenced_links, expected
+    for expected in ("vendor/maplibre-gl.js", "vendor/pmtiles.js", "content.js", "charts.js", "cartography.js", "share-card.js", "citizen.js"):
+        assert expected in referenced_scripts, expected
+    order = [referenced_scripts.index(name) for name in ("content.js", "charts.js", "cartography.js", "share-card.js", "citizen.js")]
+    assert order == sorted(order), referenced_scripts
+    assert referenced_scripts.index("vendor/maplibre-gl.js") < referenced_scripts.index("citizen.js")
+    assert referenced_scripts.index("vendor/pmtiles.js") < referenced_scripts.index("citizen.js")
     assert shell.script_inline == []
 
 
@@ -148,7 +212,7 @@ def test_html_has_no_inline_handlers_or_style_attributes(shell):
             assert not name.startswith("on"), f"inline handler on <{tag}>: {name}"
             assert name != "style", f"inline style on <{tag}>"
         if tag == "style":
-            pytest.fail("inline <style> block found; styles belong in citizen.css")
+            pytest.fail("inline <style> block found; styles belong in the CSS files")
 
 
 def test_html_external_urls_limited_to_local_technical_platform(shell, html_text):
@@ -163,42 +227,82 @@ def test_html_external_urls_limited_to_local_technical_platform(shell, html_text
     assert "noreferrer" in rel_tokens
 
 
-def test_html_shell_contains_required_structure(shell, html_text):
+def test_html_required_structure_roles_and_single_category_nav(shell, html_text):
     assert re.search(r'<html[^>]+lang="it"', html_text)
     assert re.search(r'<meta[^>]+name="viewport"', html_text)
     assert "Terra Italia" in html_text
-    assert "maplibre" not in html_text.lower() or "vendor/maplibre-gl.js" in html_text
-
     required_ids = {
+        "skip-link",
         "map",
         "map-labels",
+        "cluster-badges",
         "map-tooltip",
         "loading-overlay",
+        "loading-text",
         "error-overlay",
+        "error-message",
         "retry-button",
+        "topbar",
+        "brand-home",
+        "search-wrap",
+        "search-toggle",
+        "search-panel",
         "search-input",
+        "search-close",
         "search-results",
+        "theme-toggle",
+        "layers-fab",
         "open-info",
         "open-share",
         "category-strip",
         "category-strip-inner",
         "discovery-strip",
         "discovery-strip-inner",
-        "explorer-panel",
-        "category-tabs",
-        "layer-options",
-        "layer-selectors",
-        "layer-status",
-        "layer-notes",
-        "open-dashboard-btn",
+        "discovery-context",
+        "discovery-context-title",
+        "discovery-context-meta",
+        "discovery-context-text",
+        "discovery-context-close",
+        "app-status",
         "legend-card",
+        "legend-category",
+        "legend-period",
         "legend-title",
+        "legend-layers",
+        "legend-toggle",
         "legend-body",
         "legend-unit",
+        "legend-note",
+        "legend-uncertainty",
         "legend-items",
         "legend-status-items",
+        "filter-details",
+        "layer-selectors",
+        "layer-status",
+        "legend-source",
         "legend-caveat",
-        "layers-fab",
+        "legend-caveat-text",
+        "explorer-panel",
+        "panel-grab",
+        "panel-close",
+        "layers-view",
+        "layers-title",
+        "layers-subtitle",
+        "layer-options",
+        "substance-block",
+        "substance-chips",
+        "layer-callout",
+        "layer-notes",
+        "terms-view",
+        "terms-search",
+        "terms-search-clear",
+        "terms-chips",
+        "terms-chips-hint",
+        "terms-air-chips",
+        "terms-results",
+        "terms-more",
+        "unavailable-view",
+        "unavailable-info-btn",
         "dashboard-panel",
         "dashboard-grab",
         "dashboard-title",
@@ -209,31 +313,55 @@ def test_html_shell_contains_required_structure(shell, html_text):
         "dashboard-content",
         "dashboard-close",
         "detail-panel",
+        "detail-grab",
         "detail-title",
+        "detail-sub",
         "detail-body",
+        "detail-close",
+        "modal-backdrop",
         "info-modal",
+        "info-title",
+        "info-status-title",
+        "info-status-text",
+        "info-counts",
+        "info-boundary-note",
+        "info-geometry-note",
+        "info-basemap-attribution",
         "info-sources-dynamic",
         "info-basemap-dynamic",
-        "info-vocab-dynamic",
         "info-limitations-dynamic",
+        "info-vocab-dynamic",
         "info-technical-status",
-        "info-method-dynamic",
         "info-missing",
+        "info-method-dynamic",
+        "info-glossary-intro",
+        "info-substances",
+        "info-glossary-sources",
+        "style-select",
+        "info-atlas",
         "share-modal",
-        "share-url",
+        "share-card",
+        "share-image",
+        "share-card-title",
+        "share-card-subtitle",
         "share-card-selectors",
-        "share-copy",
         "share-card-metric",
-        "terms-view",
-        "terms-search",
-        "terms-results",
-        "terms-chips-hint",
-        "terms-air-chips",
-        "unavailable-view",
+        "share-card-layer",
+        "share-card-period",
+        "share-card-source",
+        "share-card-caveat",
+        "share-card-disclaimer",
+        "share-url",
+        "share-copy",
+        "share-local-note",
+        "share-download",
+        "share-native",
         "toast",
     }
     missing = required_ids - shell.ids
     assert not missing, f"missing required ids: {sorted(missing)}"
+    assert "category-tabs" not in shell.ids, "duplicate category tabs must be removed from the explorer"
+    assert "category-tabs" not in html_text
 
     roles = {(attrs.get("id"), attrs.get("role")) for tag, attrs in shell.tags if tag in ("div", "section", "aside")}
     assert ("map", "region") in roles
@@ -241,7 +369,6 @@ def test_html_shell_contains_required_structure(shell, html_text):
     assert ("info-modal", "dialog") in roles
     assert ("share-modal", "dialog") in roles
     assert ("dashboard-panel", "dialog") in roles
-
     for modal_id in ("info-modal", "share-modal"):
         modal_attrs = next(attrs for tag, attrs in shell.tags if tag == "section" and attrs.get("id") == modal_id)
         assert modal_attrs.get("aria-modal") == "true"
@@ -254,117 +381,108 @@ def test_html_shell_contains_required_structure(shell, html_text):
     assert dashboard_attrs.get("aria-labelledby")
     assert dashboard_attrs.get("aria-hidden") == "true"
     assert "inert" in dashboard_attrs
+    explorer_attrs = next(attrs for tag, attrs in shell.tags if tag == "aside" and attrs.get("id") == "explorer-panel")
+    assert explorer_attrs.get("aria-hidden") == "true"
+    assert "inert" in explorer_attrs
 
-
-def test_html_category_labels_discovery_and_initial_controls(shell, html_text):
-    labels = ["Suolo", "Aria", "Acqua", "Cibo", "Siti contaminati"]
-    categories = [attrs.get("data-category") for tag, attrs in shell.tags if tag == "button" and "data-category" in attrs]
-    assert categories.count("suolo") >= 2
-    for category in ("suolo", "aria", "acqua", "cibo", "siti"):
-        assert category in categories
-    assert "industrie" not in categories
+    # Exactly one environmental category navigation with five pills.
+    cat_buttons = [attrs for tag, attrs in shell.tags if tag == "button" and "data-category" in attrs]
+    assert [attrs.get("data-category") for attrs in cat_buttons] == ["suolo", "aria", "acqua", "cibo", "siti"]
+    cat_strip_index = next(i for i, (tag, attrs) in enumerate(shell.tags) if tag == "nav" and attrs.get("id") == "category-strip")
+    assert all(attrs.get("data-category") for attrs in cat_buttons)
     text = shell.text()
-    for label in labels:
+    for label in ("Suolo", "Aria", "Acqua", "Cibo", "Siti contaminati"):
         assert label in text, label
+    assert "industrie" not in [attrs.get("data-category") for attrs in cat_buttons]
 
     # Discovery strip: active citizen paths plus one muted disabled chip.
-    for phrase in (
-        "Dove vengono rilevati i PFAS?",
-        "Com'è cambiata la qualità dell'aria?",
-        "Dove si trovano i siti contaminati?",
-        "Quanto territorio abbiamo consumato?",
-        "Cosa sappiamo dell'acqua che beviamo?",
-        "Emissioni industriali — non disponibili",
-    ):
-        assert phrase in html_text, phrase
+    assert "Emissioni industriali — non disponibili" in html_text
     discovery_buttons = [attrs for tag, attrs in shell.tags if tag == "button" and "data-discovery" in attrs]
-    assert len(discovery_buttons) == 6
-    targets = {(attrs.get("data-target-category"), attrs.get("data-target-layer")) for attrs in discovery_buttons if attrs.get("data-target-layer")}
-    assert ("acqua", "acqua-pfas-veneto") in targets
-    assert ("aria", "aria-fvg") in targets
-    assert ("siti", "siti-mosaico") in targets
-    assert ("suolo", "suolo-consumo") in targets
-    assert ("acqua", "acqua-puglia-potabile") in targets
+    assert len(discovery_buttons) >= 6
     disabled = next(attrs for attrs in discovery_buttons if attrs.get("data-discovery") == "emissioni")
     assert disabled.get("aria-disabled") == "true"
     assert disabled.get("title")
     assert "In vista" in html_text
-    for attrs in discovery_buttons:
-        if attrs.get("data-discovery") != "emissioni":
-            assert attrs.get("aria-pressed") == "false"
 
     assert "Cerca un comune o una sostanza" in html_text
     assert "Dati e metodo" in html_text
     assert "Condividi" in html_text
     assert "Questo indice non contiene dati geografici" in html_text
     assert "Dati non disponibili" in html_text
-    assert "Rinvio ad aggregazione" in html_text or "Rinvio ad aggregazione" in _read(JS_PATH)
     assert "Come leggere i livelli di evidenza" in html_text
     assert "Nessun punteggio composito" in html_text
     assert "22 domande" in html_text
+    assert "Condividi la vista" in html_text
+    assert "Scarica immagine" in html_text
+    assert "Il link e l'immagine valgono solo su questa istanza locale" in html_text
 
-    # All buttons are explicit type="button" so none accidentally submit.
     for tag, attrs in shell.tags:
         if tag == "button":
             assert attrs.get("type") == "button", f"button without explicit type: {attrs}"
 
-    # Main navigation controls use aria-expanded/aria-controls hooks.
-    for control_id in ("search-toggle", "legend-toggle", "layers-fab"):
+    for control_id in ("search-toggle", "legend-toggle", "layers-fab", "legend-layers"):
         attrs = next(a for t, a in shell.tags if t == "button" and a.get("id") == control_id)
         assert "aria-expanded" in attrs, control_id
         assert "aria-controls" in attrs, control_id
+    assert cat_strip_index >= 0
 
 
-def test_html_contains_no_synthetic_contamination_values(shell, html_text, js_text):
-    combined = html_text + "\n" + js_text
-    for forbidden in ("µg/m³", "ug/m³", "mg/kg", "ng/L", "contaminazione elevata", "inquinamento elevato", "rischio sanitario elevato", "indice di rischio"):
-        assert forbidden not in combined, forbidden
-    assert not re.search(r"\d+(?:[.,]\d+)?\s*(?:µg|ug|mg|ng)\s*/\s*(?:m³|m3|kg|L)", combined)
-    assert "non concentrazioni né superamenti" in html_text
-    assert "non indica presenza, misura o superamento" in html_text
-
-
-def test_html_primary_copy_is_plain_italian(shell, html_text):
+def test_html_primary_copy_plain_italian_and_no_synthetic_contamination_values(shell, html_text, js_text, cartography_text, share_card_text):
     text = shell.text()
     for jargon in ("withheld", "internal_only", "candidato lessicale", "vintage", "eligible_values", "finite_parse_values", "SSD2", "FoodEx2", "EPSG", "valore nullo"):
         assert jargon not in text, jargon
     assert "Dati interni di prova — non pubblicabili" in text
     assert "Dati interni di prova — non pubblicabili" in html_text
+    assert "non concentrazioni né superamenti" in html_text
+    assert "non indica presenza, misura o superamento" in html_text
+    assert "l'assenza di un record diretto è distinta dallo zero" in html_text
+    assert "non valutato in questa versione" in html_text
+
+    combined = html_text + "\n" + js_text + "\n" + cartography_text + "\n" + share_card_text
+    for forbidden in ("µg/m³", "ug/m³", "mg/kg", "ng/L", "contaminazione elevata", "inquinamento elevato", "rischio sanitario elevato", "indice di rischio"):
+        assert forbidden not in combined, forbidden
+    assert not re.search(r"\d+(?:[.,]\d+)?\s*(?:µg|ug|mg|ng)\s*/\s*(?:m³|m3|kg|L)", combined)
+    assert "7.892" not in html_text and "7.896" not in html_text
+    assert "4 comuni" not in html_text
 
 
 # ---------------------------------------------------------------------------
-# CSS
+# CSS: tokens, themes, directions, components, responsive, accessibility
 # ---------------------------------------------------------------------------
 
 
-def test_css_is_local_fonts_mobile_and_accessible(css_text):
-    assert 'font-family: "Manrope"' in css_text
-    assert 'font-family: "Newsreader"' in css_text
-    assert 'url("/fonts/manrope-latin-wght-normal.woff2")' in css_text
-    assert 'url("/fonts/newsreader-latin-wght-normal.woff2")' in css_text
-    for font in ("/fonts/manrope-latin-wght-normal.woff2", "/fonts/newsreader-latin-wght-normal.woff2"):
-        local = WEB_DIR / font.lstrip("/")
-        assert local.is_file(), font
-
-    css_urls = re.findall(r"url\(([^)]+)\)", css_text)
-    assert css_urls, "expected the two local @font-face sources"
+def test_css_tokens_local_fonts_themes_and_directions(tokens_text, all_css_text, css_text):
+    assert 'font-family: "Manrope"' in tokens_text
+    assert 'font-family: "Newsreader"' in tokens_text
+    assert 'url("/fonts/manrope-latin-wght-normal.woff2")' in tokens_text
+    assert 'url("/fonts/newsreader-latin-wght-normal.woff2")' in tokens_text
+    css_urls = re.findall(r"url\(([^)]+)\)", all_css_text)
+    assert css_urls, "expected local @font-face sources"
     for raw in css_urls:
         cleaned = raw.strip().strip("\"'")
         assert not re.match(r"^(?:https?:)?//", cleaned), cleaned
         assert not cleaned.startswith("data:"), cleaned
-    assert "@import" not in css_text
-    lowered = css_text.lower()
+        assert cleaned.startswith("/fonts/"), cleaned
+    assert "@import" not in all_css_text
+    lowered = all_css_text.lower()
     for external in ("openstreetmap", "mapbox", "googleapis", "gstatic", "unpkg", "jsdelivr", "cloudflare", "arcgis", "cartocdn", "tile."):
         assert external not in lowered, external
 
-    assert "@media (max-width: 760px)" in css_text
-    assert "@media (prefers-reduced-motion: reduce)" in css_text
+    # Design directions + light/dark themes + system preference.
+    assert 'html[data-style="atlas"]' in tokens_text
+    assert 'html[data-style="contrast"]' in tokens_text
+    assert 'data-theme="dark"' in tokens_text
+    assert 'data-theme="light"' in tokens_text
+    assert "prefers-color-scheme: dark" in tokens_text
+    assert "--sea:" in tokens_text and "--land:" in tokens_text and "--ink:" in tokens_text
+    assert "#d7e7e8" in tokens_text
+    assert "data-style" in all_css_text
+
     assert ":focus-visible" in css_text
-    assert "100dvh" in css_text
-    assert "#d7e7e8" in css_text
+    assert "100dvh" in all_css_text
+    assert "env(safe-area-inset-bottom" in all_css_text
     assert "backdrop-filter" in css_text
-    assert "env(safe-area-inset-bottom" in css_text
-    assert "min-height: 44px" in css_text or "height: 44px" in css_text
+    assert "min-height: 44px" in all_css_text or "height: 44px" in all_css_text
     assert ".maplibregl-ctrl-group" in css_text
     assert ".loading-overlay" in css_text
     assert ".error-overlay" in css_text
@@ -372,24 +490,44 @@ def test_css_is_local_fonts_mobile_and_accessible(css_text):
     assert ".detail-panel" in css_text
     assert ".terms-banner" in css_text
     assert ".category-strip" in css_text
-    for selector in (".map-labels", ".map-label", ".discovery-strip", ".discovery-chip", ".dashboard-panel", ".layer-selectors", ".chart-svg", ".internal-badge"):
+    for selector in (
+        ".map-labels",
+        ".map-label",
+        ".cluster-badge",
+        ".discovery-strip",
+        ".discovery-chip",
+        ".discovery-context",
+        ".dashboard-panel",
+        ".layer-selectors",
+        ".filter-details",
+        ".legend-uncertainty",
+        ".chart-svg",
+        ".internal-badge",
+        ".info-substance-card",
+        ".share-local-note",
+        ".theme-icon-sun",
+    ):
         assert selector in css_text, selector
+    assert ".category-tabs" not in css_text, "dead v2 duplicate category tabs CSS should be removed"
 
 
-def test_css_v2_mobile_sheets_labels_and_no_truncated_caveats(css_text):
-    assert "pointer-events: none" in css_text
-    assert "text-shadow" in css_text
-    assert ".map-label--country" in css_text
-    assert ".discovery-strip-inner" in css_text and "overflow-x: auto" in css_text
-    assert "max-height: 62dvh" in css_text
-    assert "max-height: 68dvh" in css_text
-    assert "max-height: 72vh" in css_text
-    assert "820px" in css_text
-    assert "overscroll-behavior: contain" in css_text
+def test_css_responsive_mobile_sheets_touch_and_no_truncated_caveats(responsive_text, all_css_text, css_text):
+    assert "@media (max-width: 760px)" in responsive_text
+    assert "@media (max-width: 430px)" in responsive_text
+    assert "@media (max-width: 390px)" in responsive_text
+    assert "@media (max-width: 360px)" in responsive_text
+    assert "@media (prefers-reduced-motion: reduce)" in responsive_text
+    assert "orientation: landscape" in responsive_text
+    assert "max-height: 62dvh" in responsive_text
+    assert "max-height: 68dvh" in responsive_text
+    assert "overscroll-behavior: contain" in responsive_text
+    assert "sheet-grab" in responsive_text
     assert "is-collapsed" in css_text
-    assert "dashboard-open" in css_text
-    assert "sheet-grab" in css_text
-    assert ".chart-svg" in css_text
+    assert "body.sheet-open" in responsive_text or "body.sheet-open" in css_text
+    assert "body.detail-open" in responsive_text or "body.detail-open" in css_text
+    assert "body.dashboard-open" in responsive_text or "body.dashboard-open" in css_text
+    assert "env(safe-area-inset-bottom" in all_css_text
+    assert "min-height: 44px" in responsive_text
 
     caveat_span = re.search(r"\.caveat-chip span\s*\{([^}]*)\}", css_text)
     assert caveat_span, ".caveat-chip span rule missing"
@@ -408,8 +546,6 @@ def test_css_v2_mobile_sheets_labels_and_no_truncated_caveats(css_text):
     assert "text-overflow: ellipsis" not in legend_source.group(1)
     assert "overflow-wrap: anywhere" in legend_source.group(1)
 
-
-def test_css_info_modal_overflow_and_share_metric(css_text):
     modal_body = re.search(r"\.modal-body\s*\{([^}]*)\}", css_text)
     assert modal_body, ".modal-body rule missing"
     assert "overflow-x: hidden" in modal_body.group(1)
@@ -422,39 +558,59 @@ def test_css_info_modal_overflow_and_share_metric(css_text):
     meta_dd = re.search(r"\.meta-dl dd\s*\{([^}]*)\}", css_text)
     assert meta_dd and "overflow-wrap: anywhere" in meta_dd.group(1) and "min-width: 0" in meta_dd.group(1)
     share_metric = re.search(r"\.share-metric\s*\{([^}]*)\}", css_text)
-    assert share_metric, ".share-metric rule missing"
-    assert "overflow-wrap: anywhere" in share_metric.group(1)
-    assert ".chips-hint" in css_text
-    assert ".dashboard-body" in css_text
+    assert share_metric and "overflow-wrap: anywhere" in share_metric.group(1)
     dashboard_body = re.search(r"\.dashboard-body\s*\{([^}]*)\}", css_text)
     assert dashboard_body and "overscroll-behavior: contain" in dashboard_body.group(1)
+    assert ".chart-table-wrap" in css_text and ".data-table-wrap" in css_text
+    assert "pointer-events: none" in css_text
+    assert "text-shadow" in css_text
+    assert ".map-label--country" in css_text
 
 
 # ---------------------------------------------------------------------------
-# JS safety and API contract
+# JS safety, single fetch, lazy loading and module responsibilities
 # ---------------------------------------------------------------------------
 
 
-def test_js_is_csp_friendly_and_local_only(js_text):
-    assert "eval(" not in js_text
-    assert "new Function" not in js_text
-    assert "Function(" not in js_text
-    assert "document.write" not in js_text
-    assert "innerHTML" not in js_text
-    assert "outerHTML" not in js_text
-    assert "insertAdjacentHTML" not in js_text
-    assert not re.search(r"https?://", js_text), "JS must not contain external URLs"
-    assert "XMLHttpRequest" not in js_text
-    assert "WebSocket" not in js_text
-    assert "sendBeacon" not in js_text
-    for external in ("openstreetmap", "mapbox", "googleapis", "gstatic", "unpkg", "jsdelivr", "cloudflare", "arcgis", "cartocdn", "analytics", "gtag", "plausible", "matomo", "segment.io"):
-        assert external not in js_text.lower(), external
-    assert not re.search(r'setAttribute\(\s*["\']style["\']', js_text), "no inline style attributes in generated SVG/DOM"
+def test_js_is_csp_friendly_and_local_only(app_js_text, js_text):
+    for path in APP_JS_PATHS:
+        text = _read(path)
+        assert "eval(" not in text, path.name
+        assert "new Function" not in text, path.name
+        assert "Function(" not in text, path.name
+        assert "document.write" not in text, path.name
+        assert "innerHTML" not in text, path.name
+        assert "outerHTML" not in text, path.name
+        assert "insertAdjacentHTML" not in text, path.name
+        assert not re.search(r"https?://", text), f"{path.name}: JS must not contain external URLs"
+        assert "XMLHttpRequest" not in text, path.name
+        assert "WebSocket" not in text, path.name
+        assert "sendBeacon" not in text, path.name
+        assert not re.search(r'setAttribute\(\s*["\']style["\']', text), f"{path.name}: no inline style attributes"
+        assert 'style="' not in text, f"{path.name}: no style string attributes"
+    lowered = app_js_text.lower()
+    for external in ("mapbox", "googleapis", "gstatic", "unpkg", "jsdelivr", "cloudflare", "arcgis", "cartocdn", "analytics", "gtag", "plausible", "matomo", "segment.io"):
+        assert external not in lowered, external
     for lib in ("chart.js", "plotly", "echarts", "d3.min", "d3.select"):
-        assert lib not in js_text.lower(), lib
+        assert lib not in lowered, lib
+    assert js_text.count("fetch(") == 1
+    for path in (CARTOGRAPHY_PATH, SHARE_CARD_PATH, CHARTS_PATH, CONTENT_PATH):
+        assert "fetch(" not in _read(path), path.name
+    assert re.search(r'fetch\(\s*url\s*,\s*\{\s*credentials:\s*"same-origin"', js_text)
+    assert "DATA_PATHS" in js_text
+    assert "function loadCachedJson" in js_text
+    assert "jsonCache" in js_text
+    assert "function dataUrl" in js_text
+    assert 'if (raw.indexOf("/data/") === 0) return raw;' in js_text
+    assert 'return "/data/" + raw.replace' in js_text
 
 
-def test_js_loads_same_origin_data_contract(js_text):
+def test_js_home_layer_and_lazy_loading_contract(js_text):
+    assert 'const HOME_LAYER = "suolo-consumo";' in js_text
+    assert 'const HOME_CATEGORY = "suolo";' in js_text
+    assert "const HOME_SELECTORS = {};" in js_text
+    # EEA air remains a first-class discovery view.
+    assert '"no2"' in js_text and '"2024-01-15T12:00:00"' in js_text
     for path in (
         "/data/meta.json",
         "/data/municipalities.geojson",
@@ -470,46 +626,284 @@ def test_js_loads_same_origin_data_contract(js_text):
         "/data/basemap/sources.json",
     ):
         assert path in js_text, path
-    assert re.search(r'fetch\(\s*url\s*,\s*\{\s*credentials:\s*"same-origin"', js_text)
-    assert js_text.count("fetch(") == 1
-    assert "DATA_PATHS" in js_text
-    assert "function loadCachedJson" in js_text
-    assert "jsonCache" in js_text
-    assert "function dataUrl" in js_text
-    assert 'if (raw.indexOf("/data/") === 0) return raw;' in js_text
-    assert 'return "/data/" + raw.replace' in js_text
-    for field in ("geometry_file", "data_file", "defaultFileFor", "p.file", "aria_eea_", "aria_fvg_", "aria_puglia_"):
-        assert field in js_text, field
-    for filename in (
-        "aria_eea.geojson",
-        "aria_fvg.geojson",
-        "aria_puglia.geojson",
-        "mosaico.geojson",
-        "mosaico.json",
-        "acqua_veneto_pfas.geojson",
-        "acqua_veneto_pfas.json",
-        "acqua_fvg_superficiali.json",
-        "acqua_lombardia.json",
-        "acqua_puglia_potabile.json",
-        "cibo_efsa_chimici.json",
-        "cibo_efsa_pesticidi.json",
+    # Large resources must not be fetched eagerly in loadAll/with fetchJson.
+    for eager in (
+        "fetchJson(DATA_PATHS.municipalities)",
+        "fetchJson(DATA_PATHS.stations)",
+        "fetchJson(DATA_PATHS.terms)",
+        "fetchJson(DATA_PATHS.atlas)",
     ):
-        assert filename in js_text, filename
-    assert "async function ensureDynamicData" in js_text
-    assert "async function applyDynamicLayer" in js_text
-    assert "source.setData(computed.fc)" in js_text
-    assert "Caricamento dei dati del livello in corso" in js_text
-    assert "function handleLayerLoadError" in js_text
-    assert "Impossibile caricare i dati di" in js_text
+        assert eager not in js_text, eager
+    for fn in ("function ensureMunicipalities", "function ensureStations", "function ensureTerms", "function ensureAtlas"):
+        assert fn in js_text, fn
+    assert "fetchJson(DATA_PATHS.meta)" in js_text
+    assert "loadCachedJson(DATA_PATHS.basemapSources)" in js_text
+    assert "function loadAll" in js_text
+    assert "applySeq" in js_text
+    load_all = re.search(r"async function loadAll\(\) \{.*?\n  \}\n", js_text, re.S)
+    assert load_all, "loadAll not found"
+    body = load_all.group(0)
+    assert "fetchJson(DATA_PATHS.meta)" in body
+    assert "basemapSources" in body
+    assert "Promise.all" in body
+    assert "municipalities.geojson" not in body.replace("DATA_PATHS.basemapSources", "")
+    assert "municipalitiesGeo" not in body or "= null" in body
+    for token in (
+        "setSourceDataIfMap",
+        "slimFeatureCollection",
+        "Caricamento dei dati del livello in corso",
+        "function handleLayerLoadError",
+        "Impossibile caricare i dati di",
+        "function setAppStatus",
+        "ensureMunicipalities",
+        "ensureStations",
+        "ensureTerms",
+        "ensureAtlas",
+        "state.param",
+        "state.time",
+        "state.date",
+        "state.year",
+        "state.matrix",
+        "state.status",
+    ):
+        assert token in js_text, token
 
 
-def test_js_hash_state_and_share_contract(js_text):
+def test_js_cartography_pmtiles_fallback_attribution_and_palettes(cartography_text, js_text):
+    assert "window.TerraCartography" in cartography_text
+    assert "function preparePmtiles" in cartography_text
+    assert "function registerPmtilesProtocol" in cartography_text
+    assert "new window.pmtiles.Protocol()" in cartography_text
+    assert 'addProtocol("pmtiles"' in cartography_text
+    assert 'pmtiles://' in cartography_text
+    assert '"/data/basemap/italy.pmtiles"' in cartography_text
+    assert "window.location.origin" in cartography_text
+    assert "basemapSources.pmtiles" in cartography_text or "basemapSources && typeof basemapSources" in cartography_text
+    assert "maxzoom: 13" in cartography_text
+    assert "© OpenStreetMap contributors" in cartography_text
+    assert "Protomaps" in cartography_text
+    assert "Natural Earth (pubblico dominio)" in cartography_text
+    assert "function installNaturalEarth" in cartography_text
+    assert "const BASEMAP_TERRAIN_BOUNDS = [[-15, 66], [41, 66], [41, 27], [-15, 27]];" in cartography_text
+    assert "top-left, top-right, bottom-right, bottom-left" in cartography_text
+    assert "type: \"image\"" in cartography_text
+    assert '"/data/basemap/terrain.jpg"' in cartography_text
+    for layer_id in (
+        "basemap-pmtiles-earth",
+        "basemap-pmtiles-landuse",
+        "basemap-pmtiles-water",
+        "basemap-pmtiles-rivers",
+        "basemap-pmtiles-boundaries-country",
+        "basemap-pmtiles-boundaries-region",
+        "basemap-pmtiles-road-highway",
+        "basemap-pmtiles-road-major",
+        "basemap-pmtiles-road-minor",
+        "basemap-pmtiles-road-path",
+        "basemap-pmtiles-road-bridges",
+        "basemap-pmtiles-road-tunnels",
+        "basemap-pmtiles-buildings",
+    ):
+        assert layer_id in cartography_text, layer_id
+    for ne_layer in ("basemap-countries-line", "basemap-regions-line", "basemap-lakes-fill", "basemap-rivers-line", "basemap-terrain"):
+        assert ne_layer in cartography_text, ne_layer
+    for palette_token in ("light:", "dark:", "atlas:", "contrast:", "sea:", "land:", "water:", "roadFill:", "clusterFill:"):
+        assert palette_token in cartography_text, palette_token
+    assert "function applyBasemapTheme" in cartography_text
+    assert "function removePmtiles" in cartography_text
+    assert "glyphs:" not in js_text and "glyphs:" not in cartography_text
+    assert "sprite:" not in js_text and "sprite:" not in cartography_text
+    assert not re.search(r"\btiles\s*:\s*\[", js_text + cartography_text)
+    assert "maplibregl://" not in js_text
+
+    assert "new window.maplibregl.Map" in js_text
+    assert "maxBounds: [[-16, 26], [42, 67]]" in js_text
+    assert "attributionControl: false" in js_text
+    assert "preserveDrawingBuffer: true" in js_text
+    assert "6.5, 35.4" in js_text and "18.7, 47.1" in js_text
+    assert "TerraCartography.preparePmtiles" in js_text or "carto.preparePmtiles" in js_text
+    assert "handlePmtilesFailure" in js_text
+    assert "removePmtiles" in js_text
+    assert "refreshAttribution" in js_text
+    assert "function activeAttributionText" in js_text
+    assert "ATTRIBUTION_PMTILES" in cartography_text
+    assert "ATTRIBUTION_SHORT_NE" in cartography_text
+
+
+def test_js_labels_and_cluster_badges(cartography_text, js_text, css_text):
+    for token in (
+        "function setupMapLabels",
+        "function scheduleMapLabels",
+        "function updateMapLabels",
+        "MAJOR_CITY_NAMES",
+        "function isMajorCityLabel",
+        "function labelItemPriority",
+        "function labelTypeCap",
+        "labelOverlaps = true",
+        "mapInstance.project([item.lon, item.lat])",
+        "zoom < item.minzoom || zoom > item.maxzoom",
+        "function updateClusterBadges",
+        "queryRenderedFeatures({ layers: [layerId] })",
+        "cluster_id",
+        "point_count",
+        "cluster-badge",
+        "pointer-events: none",
+    ):
+        assert token in cartography_text or token in js_text, token
+    for city in ("Roma", "Milano", "Napoli", "Torino", "Venezia", "Firenze", "Palermo"):
+        assert f'"{city}"' in cartography_text, city
+    assert "if (item.type === \"country\") return 0;" in cartography_text
+    assert "return isMajorCityLabel(item) ? 1 : 3;" in cartography_text
+    assert "if (item.type === \"region\") return 2;" in cartography_text
+    assert "if (item.type === \"mountain\") return 4;" in cartography_text
+    assert "if (item.type === \"lake\") return 5;" in cartography_text
+    assert "if (item.type === \"river\") return 6;" in cartography_text
+    assert "TerraCartography.setupMapLabels" in js_text
+    assert "TerraCartography.updateClusterBadges" in js_text or "updateClusterBadges(map, dom.clusterBadges" in js_text
+    assert ".map-labels" in css_text and ".cluster-badge" in css_text
+    labels_css = re.search(r"\.map-labels,\s*\.cluster-badges\s*\{([^}]*)\}", css_text) or re.search(r"\.map-labels\s*\{([^}]*)\}", css_text)
+    assert labels_css and "pointer-events: none" in labels_css.group(1)
+    assert "body.dashboard-open .map-labels" in css_text
+
+
+def test_js_clustering_config_neutral_clusters_and_legends(js_text, css_text):
+    assert "cluster: true" in js_text
+    assert "clusterRadius: 40" in js_text
+    assert "clusterMaxZoom: 10" in js_text
+    assert 'filter: ["has", "point_count"]' in js_text
+    assert 'filter: ["!", ["has", "point_count"]]' in js_text
+    assert 'const CLUSTER_HIT_FILL = "rgba(0, 0, 0, 0)";' in js_text
+    assert '"circle-color": CLUSTER_HIT_FILL' in js_text
+    assert '"circle-opacity": 0' in js_text
+    assert "const CLUSTER_NOTE" in js_text
+    assert "non la gravità dell'inquinamento" in js_text
+    assert "I numeri nei cerchi raggruppati indicano il numero di stazioni o record raggruppati in questa vista" in js_text
+    assert "function buildClusterTooltip" in js_text
+    assert "function zoomIntoCluster" in js_text
+    assert "getClusterExpansionZoom" in js_text
+    assert ".cluster-badge" in css_text
+    assert "cluster-badge" in js_text or "cluster-badge" in _read(CARTOGRAPHY_PATH)
+    # cluster numbers must not use concentration colours
+    cluster_layer = re.search(r'id: clusterId,.*?\n      \}\);', js_text, re.S)
+    assert cluster_layer, "dynamic cluster layer not found"
+    assert "__color" not in cluster_layer.group(0)
+
+
+def test_js_environmental_encoding_uncertainty_and_filters(js_text):
+    for token in (
+        "below_loq",
+        "not_determined",
+        "other_text",
+        "no_sample",
+        "WATER_BELOW_LOQ_FALLBACK",
+        "WATER_NOT_DETERMINED_FALLBACK",
+        "WATER_OTHER_TEXT_FALLBACK",
+        "WATER_NO_SAMPLE_FALLBACK",
+        "NO_VALUE_FILL",
+        'flag === 1 ? "#ffffff" : ACCENT_CSS',
+        "__ring",
+        "__ringColor",
+        "__ring2",
+        "UNCERTAINTY_RING_COLOR",
+        "MOSAICO_CONVENTIONAL_RING",
+        "MOSAICO_OUTSIDE_RING",
+        "EEA_CROSSWALK_NOTE",
+        "EEA_CROSSWALK_NOTE + (eeaUnmatched !== null",
+        "Posizione provvisoria: coordinate dal registro GRINS tramite abbinamento per codice stazione candidato, non verificate da EEA",
+        "candidate_crosswalk",
+        "stations_unmatched",
+        "stazioni escluse",
+        "municipality_match",
+        "outside_municipality",
+        "coordinate_uncertainty",
+        "conventional_coordinates",
+        "mosaicoUncertaintyInfo",
+        "MOSAICO_UNCERTAINTY_NOTE",
+        "Posizione (incertezza geografica)",
+        "Tutte le posizioni",
+        "Solo coordinate convenzionali",
+        "Solo fuori dal comune indicato",
+        "Solo posizioni incerte",
+        "Coordinate convenzionali",
+        "Fuori dal comune indicato",
+        "Comuni senza geometria",
+        "Classi di visualizzazione (quantili), non soglie.",
+        "CLASS_FIXED_NOTE",
+        "Unità: ",
+        "state.uncertainty",
+        'dataset: { uncertaintyValue: opt.value }',
+        "uncertainty",
+        'params.set("uncertainty"',
+        "function buildMosaicoComputed",
+        "uncertaintyFilter",
+        "filteredCount",
+        "totalCount",
+        "procedimento amministrativo, non sito unico né misura di severità",
+        "non siti unici né prevalenza",
+        "by_contamination_status",
+        "distinct_national_ids",
+        "duplicate_id_rows",
+        "epoch_1970_dates",
+        "Non sono siti unici né misure di prevalenza",
+    ):
+        assert token in js_text, token
+    assert "radiusPaint: [\"interpolate\", [\"linear\"], [\"zoom\"], 4, 2.1, 7, 3.4, 10, 5.5, 12, 7.5]" in js_text
+    assert "function mosaicoUncertaintyInfo" in js_text
+    assert "function countFromRaw" in js_text
+    # No arbitrary coordinate correction is applied to uncertain positions.
+    assert "coordinate_correction" not in js_text.lower()
+    assert "shiftCoordinates" not in js_text
+
+
+def test_js_chart_module_and_content_integration(js_text, charts_text, content_text, css_text):
+    assert "root.TerraCharts = api" in charts_text
+    assert "buildLineChartFigure: buildLineChartFigure" in charts_text
+    assert "buildChartDataTable: buildChartDataTable" in charts_text
+    assert "function buildLineChartFigure(samples, opts) {\n    return window.TerraCharts.buildLineChartFigure(samples, opts);\n  }" in js_text
+    assert "function buildChartDataTable(samples, opts) {\n    return window.TerraCharts.buildChartDataTable(samples, opts);\n  }" in js_text
+    assert "window.TerraCharts.buildChartDataTable" in js_text
+    assert "appendChartTableDetails" in js_text
+    assert "connect: false" in js_text
+    assert "connect: false" in js_text.split("renderWaterDetail")[-1]
+    # Real timestamps for chart samples (not array indices).
+    assert "t: times[i]" in js_text
+    assert "t: key" in js_text
+    assert "t: dateStr" in js_text
+    assert "censorY:" in js_text
+    assert "variant: \"censor\"" in js_text
+    assert "showAllMarkers" in js_text or "connect: false" in js_text
+    assert ".chart-figure" in css_text and ".chart-table-wrap" in css_text and ".chart-dot--censor" in css_text
+    assert "data-table-wrap--tall" not in js_text or "chart-table-wrap" in css_text
+    # Old inline numeric-only water table must be gone; charts table and content API are used.
+    assert 'const headers = ["Data", "Risultato grezzo", "Stato"];' not in js_text
+    assert "buildChartDataTable(samples" in js_text
+    assert "window.TIContent" in js_text
+    for token in (
+        "getSubstanceInfo",
+        "SUBSTANCES",
+        "DISCOVERY",
+        "GLOSSARY_INTRO",
+        "GLOSSARY_SOURCES",
+        "LIMITS",
+        "function appendSubstanceExplanation",
+        "Che cos'è",
+        "Cosa possiamo e non possiamo concludere",
+        "Cosa misura l'osservazione",
+        "TIContent",
+    ):
+        assert token in js_text or token in content_text, token
+    assert "getSubstanceInfo: getSubstanceInfo" in content_text
+    assert "root.TIContent = api" in content_text
+    assert "root.TerraCharts = api" in charts_text
+
+
+def test_js_hash_state_selection_point_uncertainty_theme_and_share(js_text, html_text):
     keys_match = re.search(r"const HASH_KEYS = \[(.*?)\];", js_text, re.S)
     assert keys_match, "HASH_KEYS array not found"
     keys = re.findall(r'"([a-z_]+)"', keys_match.group(1))
     assert keys == [
-        "layer", "category", "lat", "lng", "zoom", "comune", "station", "substance",
+        "layer", "category", "lat", "lng", "zoom", "comune", "station", "point", "substance",
         "period", "terms_q", "terms_chip", "param", "time", "date", "year", "matrix", "status",
+        "uncertainty", "theme", "style", "discovery",
     ]
     assert "window.location.hash" in js_text
     assert "URLSearchParams" in js_text
@@ -517,294 +911,174 @@ def test_js_hash_state_and_share_contract(js_text):
     assert "serializeHash" in js_text
     assert "initStateFromHash" in js_text
     assert "buildShareUrl" in js_text
-    for param in ('params.set("layer"', 'params.set("category"', 'params.set("lat"', 'params.set("lng"', 'params.set("zoom"', 'params.set("period"', 'params.set("substance"', 'params.set("comune"', 'params.set("station"', 'params.set("terms_q"', 'params.set("terms_chip"', 'params.set("param"', 'params.set("time"', 'params.set("date"', 'params.set("year"', 'params.set("matrix"', 'params.set("status"'):
+    for param in (
+        'params.set("layer"', 'params.set("category"', 'params.set("lat"', 'params.set("lng"',
+        'params.set("zoom"', 'params.set("period"', 'params.set("substance"', 'params.set("comune"',
+        'params.set("station"', 'params.set("point"', 'params.set("terms_q"', 'params.set("terms_chip"',
+        'params.set("param"', 'params.set("time"', 'params.set("date"', 'params.set("year"',
+        'params.set("matrix"', 'params.set("status"', 'params.set("uncertainty"', 'params.set("theme"',
+        'params.set("style"', 'params.set("discovery"',
+    ):
         assert param in js_text, param
+    assert 'kind === "water_sampling_points" || kind === "mosaico_points"' in js_text
+    assert "state.selectedPointId" in js_text
+    assert "selectedPointLayer === state.layer" in js_text
+    assert "h.point" in js_text
+    assert "pendingPointRaw" in js_text
+    assert "ensureMunicipalities().then" in js_text
+    assert "ensureStations().then" in js_text
     assert "navigator.clipboard" in js_text
     assert "writeText" in js_text
-    assert "execCommand(\"copy\")" in js_text
+    assert 'execCommand("copy")' in js_text
     assert "navigator.share" in js_text
-    assert "toDataURL" in js_text
     assert "Copia link" in js_text
     assert 'aria-activedescendant' in js_text
     assert "role: \"option\"" in js_text or "role: \"combobox\"" in js_text
-
-
-def test_js_disclaimer_and_evidence_wording(js_text, html_text):
-    assert "Termine presente nell'indice della fonte: non indica presenza, misura o superamento" in js_text
-    assert "celle giornaliere con valore numerico, non concentrazioni né superamenti" in js_text
-    assert "Questo indice non contiene dati geografici" in js_text
-    assert "Rinvio ad aggregazione — valori non attribuiti" in js_text
-    assert "Nessun record diretto" in js_text
-    assert "Dati non disponibili" in js_text
-    assert "non concentrazioni né superamenti" in html_text
-
-    # Evidence levels must be stated explicitly and separately.
-    for token in (
-        "Termine in catalogo o indice",
-        "Colonna o variabile in programma o artefatto",
-        "Valore numerico documentato nel file",
-        "Rilevazione quantificata",
-        "Superamento di soglia",
-    ):
-        assert token in html_text, token
-    assert "non valutato in questa versione" in html_text
-    assert "Nessun punteggio composito" in html_text
-
-    # Counts are rendered from meta.counts, never hardcoded in static HTML.
-    assert "7.892" not in html_text and "7.896" not in html_text
-    assert "4 comuni" not in html_text
-    assert "info-boundary-note" in html_text and "info-geometry-note" in html_text
-    assert "l'assenza di un record diretto è distinta dallo zero" in html_text
-    assert "nessun record diretto è distinto da zero" not in html_text
-
-    # New methodological caveats must be explicit in the client strings.
-    for phrase in (
-        "nessuna media; sentinella -9999 esclusa; classe = visualizzazione, non soglia",
-        "duplicati esatti non conteggiati nella mappa",
-        "righe grezze ",
-        "righe distinte ",
-        "procedimento amministrativo, non sito unico né misura di severità",
-        "coordinate convenzionali",
-        "numero di analisi, non tasso di conformità",
-        "Nessuna aggregazione tra campioni, date, matrici o parametri",
-    ):
+    assert "function buildShareMetric" in js_text
+    assert "function buildSelectorSummary" in js_text
+    assert "share-card-metric" in html_text
+    assert "function renderShareModal" in js_text
+    assert "shareUncertaintyText" in js_text
+    assert "TerraShareCard" in js_text
+    assert "renderShareCard" in js_text
+    assert "shareDownload" in js_text
+    assert "share-download" in html_text
+    assert "share-local-note" in html_text
+    assert "LOCAL_LINK_NOTE" in js_text
+    assert "Dati interni di prova" in js_text
+    assert "Anteprima locale" in _read(SHARE_CARD_PATH)
+    assert "non pubblicabile" in _read(SHARE_CARD_PATH)
+    assert "toDataURL" in _read(SHARE_CARD_PATH)
+    for phrase in ("(record diretto)", "rinvio ad aggregazione (valori non attribuiti)", "nessun record diretto", "Stazione GRINS", "Inquinante:", "Parametro:", "Anno:", "Matrice:", "Stato di contaminazione:", "Posizione:", "Ora:", "Data:", "Record di procedura mostrati:", "posizioni incerte segnalate"):
         assert phrase in js_text, phrase
-    assert "valori sotto limite" in js_text.lower()
+    assert "localStorage" in js_text
+    assert "THEME_STORAGE_KEY" in js_text and "STYLE_STORAGE_KEY" in js_text
+    assert "function setTheme" in js_text and "function setStyleName" in js_text
+    assert "theme-toggle" in html_text and "style-select" in html_text
+    assert "prefers-color-scheme: dark" in _read(TOKENS_PATH)
+    assert "matchMedia" in js_text
 
 
-# ---------------------------------------------------------------------------
-# Basemap, labels, local-only MapLibre style
-# ---------------------------------------------------------------------------
-
-
-def test_js_basemap_style_terrain_vectors_attribution_maxbounds(js_text):
-    assert "new window.maplibregl.Map" in js_text
-    assert "maxBounds: [[-16, 26], [42, 67]]" in js_text
-    assert "AttributionControl" in js_text
-    assert 'BASEMAP_ATTRIBUTION = "Natural Earth (pubblico dominio) — naturalearthdata.com"' in js_text
-    assert 'ATTRIBUTION_SHORT = "Natural Earth (pubblico dominio) · Dati locali"' in js_text
-    assert "customAttribution: ATTRIBUTION_SHORT" in js_text
-    assert "const BASEMAP_TERRAIN_BOUNDS = [[-15, 66], [41, 66], [41, 27], [-15, 27]];" in js_text
-    assert "top-left, top-right, bottom-right, bottom-left" in js_text
-    assert 'type: "image"' in js_text
-    assert "coordinates: BASEMAP_TERRAIN_BOUNDS" in js_text
-    assert 'url: DATA_PATHS.basemapTerrain' in js_text
-    assert '"raster-opacity"' in js_text
-    assert "basemap-terrain" in js_text
-    assert "basemap-countries" in js_text
-    assert "basemap-regions" in js_text and "minzoom: 5.2" in js_text
-    assert "basemap-lakes" in js_text
-    assert "basemap-rivers" in js_text
-    assert "function loadBasemap" in js_text
-    assert "function addBasemapLayer" in js_text
-    assert 'map.getLayer("municipalities-fill") ? "municipalities-fill" : undefined' in js_text
-    # No external style assets (glyph PBF, sprite or remote tiles).
-    assert "glyphs:" not in js_text
-    assert "sprite:" not in js_text
-    assert "tiles:" not in js_text
-    assert "maplibregl://" not in js_text
-    assert "http://" not in js_text
-    assert "#d7e7e8" in js_text
-    assert "6.5, 35.4" in js_text and "18.7, 47.1" in js_text
-
-
-def test_js_labels_overlay_priority_collision_and_pointer_events(js_text, css_text):
-    assert "function setupMapLabels" in js_text
-    assert "function scheduleMapLabels" in js_text
-    assert "function updateMapLabels" in js_text
-    assert "mapLabelItems" in js_text
-    assert "map-label--" in js_text
-    assert "function isMajorCityLabel" in js_text
-    assert "MAJOR_CITY_NAMES" in js_text
-    for city in ("Roma", "Milano", "Napoli", "Torino", "Venezia", "Firenze", "Palermo"):
-        assert f'"{city}"' in js_text, city
-    assert "function labelItemPriority" in js_text
-    assert 'if (item.type === "country") return 0;' in js_text
-    assert "return isMajorCityLabel(item) ? 1 : 3;" in js_text
-    assert 'if (item.type === "region") return 2;' in js_text
-    assert "if (item.type === \"mountain\") return 4;" in js_text
-    assert "if (item.type === \"lake\") return 5;" in js_text
-    assert "if (item.type === \"river\") return 6;" in js_text
-    assert "function labelTypeCap" in js_text
-    assert "labelItemPriority(a) - labelItemPriority(b)" in js_text
-    assert 'accepted[j].item.type === "country"' in js_text
-    assert "labelOverlaps = true" in js_text
-    assert "map.project([item.lon, item.lat])" in js_text
-    assert "zoom < item.minzoom || zoom > item.maxzoom" in js_text
-    labels_css = re.search(r"\.map-labels\s*\{([^}]*)\}", css_text)
-    assert labels_css and "pointer-events: none" in labels_css.group(1)
-    assert "updateMapLabels" in js_text
-    assert "scheduleMapLabels" in js_text
-    assert "map.on(\"move\", scheduleMapLabels)" in js_text
-    assert "body.dashboard-open .map-labels" in css_text
-
-
-# ---------------------------------------------------------------------------
-# Strict thematic layer switching and lazy dynamic layers
-# ---------------------------------------------------------------------------
-
-
-def test_js_strict_thematic_layer_hiding_and_clear_on_non_geo(js_text):
-    assert "function allThematicLayerIds" in js_text
-    assert "function hideAllThematicLayers" in js_text
-    assert 'setLayerVisibility(allThematicLayerIds(), "none")' in js_text
-    assert "THEMATIC_BUILTIN_LAYER_IDS" in js_text
-    for layer_id in ("municipalities-fill", "municipalities-line", "municipalities-hover", "municipalities-selected", "stations-circle", "stations-hit"):
-        assert layer_id in js_text, layer_id
-    # Choropleth and stations functions only turn on their own layer family.
-    choro = re.search(r"function applyChoroplethToMap\(layer\) \{.*?\n  \}", js_text, re.S)
-    assert choro
-    assert "hideAllThematicLayers();" in choro.group(0)
-    assert 'setLayerVisibility(["municipalities-fill", "municipalities-line", "municipalities-hover", "municipalities-selected"], "visible")' in choro.group(0)
-    assert "stations" not in choro.group(0)
-    stations = re.search(r"function applyStationsToMap\(layer\) \{.*?\n  \}", js_text, re.S)
-    assert stations
-    assert "hideAllThematicLayers();" in stations.group(0)
-    assert 'setLayerVisibility(["stations-circle", "stations-selected-halo", "stations-selected", "stations-hit"], "visible")' in stations.group(0)
-    assert "municipalities-fill" not in stations.group(0)
-    # Dynamic layers are added lazily and only their own ids are shown.
-    assert "hideAllThematicLayers();\n        addOrUpdateDynamicMapLayer" in js_text
-    assert 'setLayerVisibility([runtime.layers.circle, runtime.layers.halo, runtime.layers.hit], "visible")' in js_text
-    assert "runtime.layers = { circle: circleId, halo: haloId, hit: hitId }" in js_text
-    assert "promoteId: \"__fid\"" in js_text
-    assert 'source.setData(computed.fc)' in js_text
-    # Non-geographic / terms / unavailable hide everything and clear selections.
-    assert 'if (isUnavailableLayer(layer) || layer.kind === "terms_index" || layer.kind === "non_geo_dashboard" || isDynamicPointLayer(layer))' in js_text
-    assert "clearSelectionOnly({ close: true })" in js_text
-    assert "hideAllThematicLayers();\n        updateSelectionFilters();" in js_text
-    assert "clearAllHover();" in js_text
-    assert "hideTooltip();" in js_text
-
-
-def test_js_layer_kinds_selectors_state_defaults(js_text):
-    for kind in (
-        "municipality_choropleth",
-        "station_points",
-        "station_variables",
-        "air_eea_observations",
-        "air_station_series",
-        "water_sampling_points",
-        "mosaico_points",
-        "non_geo_dashboard",
-        "terms_index",
-        "unavailable",
-    ):
-        assert kind in js_text, kind
-    for state_key in ("state.param", "state.time", "state.date", "state.year", "state.matrix", "state.status"):
-        assert state_key in js_text, state_key
-    for field in (
-        "default_pollutant", "default_time", "default_date", "default_parameter", "default_year", "default_matrix",
-        "default_layer", "default_substance", "selectorDef", "selectorDefault", "selectorOptionList",
-        "applySelectorsForLayer", "saveLayerState", "defaultSelectorsFor", "state.layerState",
-    ):
-        assert field in js_text, field
-    assert "function renderLayerSelectors" in js_text
-    assert "function renderTimeControl" in js_text
-    assert 'id: "selector-time"' in js_text
-    assert 'type: "range"' in js_text
-    assert 'type: "date"' in js_text
-    assert 'id: "selector-date"' in js_text
-    assert '"selector-year"' in js_text
-    assert '"selector-matrix"' in js_text
-    assert '"selector-param"' in js_text
-    assert 'selectorDef(layer, "pollutant")' in js_text
-    assert 'selectorDef(layer, "parameter")' in js_text
-    assert 'selectorDef(layer, "year")' in js_text
-    assert 'selectorDef(layer, "matrix")' in js_text
-    assert 'selectorDef(layer, "status")' in js_text
-    assert "handleSelectorChange" in js_text
-    assert "refreshCurrentLayerAfterSelector" in js_text
-    assert "waterDisplayYear" in js_text
-    assert "function formatItDateTime" in js_text
-    assert "Intl.DateTimeFormat" in js_text
-    assert 'new Intl.NumberFormat("it-IT"' in js_text
-    assert "formatItDateTimeShort" in js_text
-    assert "prettyUnit" in js_text
-
-
-def test_js_map_initial_choropleth_and_feature_state_paint_not_filters(js_text):
-    assert "municipalities-fill" in js_text
-    assert "municipalities-line" in js_text
-    assert "stations-circle" in js_text
-    assert "stations-hit" in js_text
-    assert "promoteId" in js_text
-    assert '"suolo-consumo"' in js_text
-    assert '"suolo-rifiuti"' in js_text
-    assert '"aria-stazioni"' in js_text
-    assert '"aria-variabili"' in js_text
-    assert "land_pct" in js_text
-    assert "waste_total" in js_text
-    assert "waste_scope" in js_text
-    assert "station_type" in js_text
-    assert "default_substance" in js_text
-    assert "available_geographic" in js_text
-    assert "terms_domain" in js_text
-    assert "missing_requirements" in js_text
-    assert "WebGL" in js_text
-    assert "fallback-canvas" in js_text
-    assert "Riprova" in js_text or "riprova" in js_text
-    assert "addEventListener(\"error\"" not in js_text
-
-    # MapLibre rejects feature-state inside layer filters.
-    assert 'filter: ["boolean", ["feature-state"' not in js_text
-    assert '["boolean", ["feature-state", "hover"], false]' in js_text
-    assert '"line-opacity": ["case", ["boolean", ["feature-state", "hover"], false], 1, 0]' in js_text
-    hover_block = re.search(r'id: "municipalities-hover".*?\n        \},', js_text, re.S)
-    assert hover_block, "municipalities-hover layer not found"
-    block = hover_block.group(0)
-    assert "filter:" not in block
-    assert '"line-opacity"' in block and '"line-width"' in block
-    assert block.count('["feature-state", "hover"]') == 1
-    assert '"line-width": ["interpolate", ["linear"], ["zoom"], 4, 1.1, 9, 2.4]' in block
-    for filter_match in re.finditer(r"filter:\s*(\[[^\n]+)", js_text):
-        assert "feature-state" not in filter_match.group(1), filter_match.group(1)
-
-
-# ---------------------------------------------------------------------------
-# Air layers
-# ---------------------------------------------------------------------------
-
-
-def test_js_air_eea_observations_sentinel_and_hourly_detail(js_text):
+def test_js_share_card_module_contract(share_card_text):
+    assert "window.TerraShareCard" in share_card_text
     for token in (
-        "air_eea_observations",
-        "function buildEeaComputed",
-        "function ensureDynamicData",
-        "times.indexOf(String(state.time))",
-        "entry.f",
-        "entry.v",
-        "validity_counts",
-        "sentinel_count",
-        "n_rows",
-        "Number(f) === -9999",
-        "numeric === -9999",
-        "status = \"sentinel\"",
-        "status === \"sentinel\"",
-        "SENTINEL_COLOR",
-        "MISSING_POINT_COLOR",
-        "flag === 1 ? \"#ffffff\" : ACCENT_CSS",
-        "function renderEeaDetail",
+        "function buildCardModel",
+        "function drawShareCard",
+        "function renderShareCard",
+        "function downloadDataUrl",
+        "function downloadShareCard",
+        "createElement(\"canvas\")",
+        "toDataURL",
+        "drawImage",
+        "Dati interni di prova — non pubblicabili",
+        "Anteprima locale — non pubblicabile",
+        "drawFallbackMap",
+        "ctx.fillText",
+    ):
+        assert token in share_card_text, token
+    assert "fetch(" not in share_card_text
+    assert not re.search(r"https?://", share_card_text)
+    assert "style=" not in share_card_text
+
+
+def test_js_discovery_content_questions_context_and_coverage(js_text, html_text, content_text):
+    assert "window.TIContent" in js_text
+    assert "TIContent.DISCOVERY" in js_text or "content.DISCOVERY" in js_text
+    for token in (
+        "function renderDiscovery",
+        "function renderDiscoveryContext",
+        "function handleDiscoveryClick",
+        "normalizeDiscoverySelectors",
+        "discovery-context-title",
+        "discovery-context-meta",
+        "discovery-context-text",
+        "discoveryEntries",
+        "Copertura: ",
+        "Periodo: ",
+        "Emissioni industriali — non disponibili",
+        "Emissioni industriali: non disponibili in questa versione",
+        "resetSelectors: true",
+        "selectorOverrides",
+        "discovery: entry.id",
+        "aria-disabled",
+        "data-discovery",
+        "data-target-layer",
+        "data-target-category",
+    ):
+        assert token in js_text, token
+    assert "DISCOVERY_FALLBACK" in js_text
+    for phrase in ("Solo Veneto", "Solo Puglia", "Friuli-Venezia Giulia"):
+        assert phrase in js_text, phrase
+    content_questions = re.findall(r'question:\s*"([^"]+)"', content_text)
+    assert content_questions, "TIContent.DISCOVERY questions not found"
+    assert any("PFAS" in q for q in content_questions)
+    assert any("PM10" in q for q in content_questions)
+    assert any("territorio" in q for q in content_questions)
+    assert any("acqua" in q for q in content_questions)
+    assert any("gennaio 2024" in q for q in content_questions)
+    assert "Emissioni industriali — non disponibili" in content_text
+    assert "Solo Veneto" in content_text and "Solo Puglia" in content_text
+    # Discovery independent of search: context banner not owned by search panel.
+    assert 'id="discovery-context"' in html_text
+    assert 'aria-label="Percorsi di scoperta"' in html_text
+
+
+def test_js_info_modal_glossary_preferences_and_method(js_text, html_text):
+    for token in (
+        "function renderInfoModal",
+        "function renderInfoSubstances",
+        "function renderInfoSourcesDynamic",
+        "function renderInfoLimitationsDynamic",
+        "function renderInfoBasemapDynamic",
+        "function renderInfoVocabDynamic",
+        "function renderInfoTechnicalStatus",
+        "function renderInfoMissing",
+        "function renderInfoMethodDynamic",
+        "Natural Earth (pubblico dominio)",
+        "meta.missing_requirements",
+        "meta.limitations",
+        "layer.limitations",
+        "basemapSources",
+        "withheld",
+        "internal_only",
+        "22 domande",
+        "Vocabolari, elaborazioni e diritti",
+        "info-basemap-dynamic",
+        "info-vocab-dynamic",
+        "info-technical-status",
+        "Dati interni di prova — non pubblicabili",
+        "INTERNAL_BADGE",
+        "ensureAtlas",
+        "style-select",
+        "GLOSSARY_INTRO",
+        "GLOSSARY_SOURCES",
+        "SUBSTANCES",
+        "info-substances",
+        "info-glossary-intro",
+        "info-glossary-sources",
+        "ATTRIBUTION_PMTILES",
+        "Natural Earth (pubblico dominio), fallback locale",
+    ):
+        assert token in js_text or token in html_text or token in _read(CARTOGRAPHY_PATH), token
+    info_html = html_text.split('id="info-modal"', 1)[1].split("</section>", 1)[0]
+    for phrase in ("Sostanze comuni e glossario", "Preferenze di lettura", "Sostanze comuni", "style-select", "info-substances", "info-glossary-intro", "info-glossary-sources"):
+        assert phrase in info_html, phrase
+    assert "22 domande" in html_text
+    assert "Anteprima interna — dati non pubblicati" not in js_text
+    assert "Dati interni di prova, non pubblicabili" in js_text
+
+
+def test_js_details_hierarchy_technical_disclosure_and_limitations(js_text):
+    for token in (
+        "Dati tecnici e identificativi",
+        "detail-metric",
+        "formatItDateTime",
+        "formatItDate",
+        "Etichetta",
         "Verifica fonte:",
         "Ore senza riga",
         "Conteggi per codice di validità della fonte",
-        "function buildLineChartFigure",
         "nessuna linea attraverso valori mancanti",
-    ):
-        assert token in js_text, token
-    # Sentinel must be handled before a value can be assigned to a concentration.
-    sentinel_pos = js_text.find("Number(f) === -9999")
-    numeric_pos = js_text.find('status = "numeric"', sentinel_pos)
-    assert sentinel_pos != -1 and numeric_pos > sentinel_pos
-    assert "-9999" in js_text
-    assert "formatUnitValue(value, unit, 3)" in js_text
-
-
-def test_js_air_fvg_puglia_daily_series_flags_duplicates_and_no_restricted_fields(js_text):
-    for token in (
-        "air_station_series",
-        "function buildStationSeriesComputed",
-        "function renderStationSeriesDetail",
-        "flag_fields",
         "dati_insuff",
         "pres_superam",
         "flag fonte",
@@ -817,70 +1091,21 @@ def test_js_air_fvg_puglia_daily_series_flags_duplicates_and_no_restricted_field
         "function duplicateDisclosure",
         "duplicati esatti non conteggiati nella mappa",
         "giorni con valore numerico",
-        "function formatItDateShort",
-    ):
-        assert token in js_text, token
-    # Puglia fields excluded from the UI are never read/displayed.
-    for forbidden_field in ("indice_qualita", "classe_qualita", "limite_qualita"):
-        assert forbidden_field not in js_text, forbidden_field
-
-
-# ---------------------------------------------------------------------------
-# Water map layers
-# ---------------------------------------------------------------------------
-
-
-def test_js_water_sampling_points_status_and_raw_history(js_text):
-    for token in (
-        "water_sampling_points",
-        "function buildWaterComputed",
-        "function renderWaterDetail",
-        "status_legend",
-        "latestByPoint",
-        "date >= latestDate",
-        "below_loq",
-        "not_determined",
-        "other_text",
-        "no_sample",
-        "limitValue",
-        "selectorDef(layer, \"matrix\")",
-        "state.matrix",
-        "state.year",
-        "state.param",
-        "data.parameters",
-        "parameter.points",
-        "matrixCode",
-        "Risultato grezzo",
-        "data-table-wrap--tall",
+        "Risultati grezzi come riportati dalla fonte",
         "valori sotto limite mostrati come categorie, non come zero",
         "WATER_NO_AGG_NOTE",
         "Nessuna aggregazione tra campioni, date, matrici o parametri",
-        "renderWaterDetail",
-        "param.note",
         "waterDisplayYear",
         '"2016"',
-    ):
-        assert token in js_text, token
-    # Censored values render as "< limit", never zero.
-    assert '"< " + (fmtNum(latestLimit, 3)' in js_text or '"< " + fmtNum(latestLimit, 3)' in js_text
-    assert 'color = NO_VALUE_FILL;' in js_text
-    assert 'stroke = waterStatusColor(layer, "below_loq");' in js_text
-    assert 'let status = "no_sample";' in js_text
-    assert 'cls = "no_sample";' in js_text
-    assert "status === \"missing\"" in js_text
-
-
-# ---------------------------------------------------------------------------
-# MOSAICO
-# ---------------------------------------------------------------------------
-
-
-def test_js_mosaico_fields_caveat_and_record_counts(js_text):
-    for token in (
-        "mosaico_points",
-        "function buildMosaicoComputed",
+        "param.note",
+        "latestByPoint",
+        "date >= latestDate",
+        "limitValue",
+        "selectorDef(layer, \"matrix\")",
+        "Risultato grezzo",
+        "Non determinato",
         "function renderMosaicoDetail",
-        "contamination_status",
+        "Procedimento amministrativo, non sito unico",
         "procedure_id",
         "procedure_unique_id",
         "regional_code",
@@ -893,62 +1118,32 @@ def test_js_mosaico_fields_caveat_and_record_counts(js_text):
         "procedure_status",
         "procedure_type",
         "orphan_site",
-        "conventional_coordinates",
         "subject_type",
         "role",
         "reason",
         "sin_code",
         "01/01/1970",
         "Coordinate convenzionali",
-        "MOSAICO_CAVEAT",
-        "procedimento amministrativo, non sito unico né misura di severità; copertura non omogenea; coordinate convenzionali = SI indicate nel dettaglio",
-        "record di procedura",
-        "by_contamination_status",
-        "distinct_national_ids",
-        "duplicate_id_rows",
-        "conventional_coordinates",
-        "epoch_1970_dates",
-        "statusValue",
-        "selector-chip",
-        "Non sono siti unici né misure di prevalenza",
-    ):
-        assert token in js_text, token
-    assert "function buildMosaicoComputed" in js_text
-    assert '"circle-opacity": ["get", "__opacity"]' in js_text
-    assert "radiusPaint: [\"interpolate\", [\"linear\"], [\"zoom\"], 4, 2.1, 7, 3.4, 10, 5.5, 12, 7.5]" in js_text
-
-
-# ---------------------------------------------------------------------------
-# Dashboards
-# ---------------------------------------------------------------------------
-
-
-def test_js_non_geo_dashboards_and_svg_charts(js_text):
-    for token in (
-        "non_geo_dashboard",
-        "function openDashboard",
-        "function hideDashboard",
-        "function loadDashboardForLayer",
-        "function renderDashboardSelectors",
-        "function renderDashboardContent",
-        "function updateDashboardForSelection",
-        "dashboardCache",
-        'defaultFileFor(layer, layerId, "data_file")',
-        "loadCachedJson(dataUrl(dashboardFile))",
-        '"dashboard-param"',
-        "dashboardContent",
+        "EPSG:32632",
+        "CRS fonte",
+        "function renderEeaDetail",
+        "function renderStationSeriesDetail",
+        "function renderWaterDetail",
+        "function renderMosaicoDetail",
+        "function appendDynamicCandidateChooser",
+        "record in questo punto",
+        "detail-candidates",
+        "function nearbyStationCodes",
+        "function nearbyDynamicFids",
+        "maxPx",
+        "12",
+        "function renderMunicipalityDetail",
+        "function renderStationDetail",
+        "function buildDataTable",
         "function buildHorizontalBarFigure",
         "function buildVerticalBarFigure",
-        "function buildLineChartFigure",
-        "function buildDataTable",
         "function appendChartDetails",
         "Mostra i dati in tabella",
-        "role: \"img\"",
-        '"aria-label": aria',
-        "function svgEl",
-        "createElementNS(SVG_NS, tag)",
-        'const SVG_NS = "http:" + "//www.w3.org/2000/svg";',
-        "function buildDataTable",
         "outcome_counts",
         "status_counts",
         "food_categories",
@@ -967,121 +1162,144 @@ def test_js_non_geo_dashboards_and_svg_charts(js_text):
         "numero di analisi, non tasso di conformità",
         "nessuna coordinata geografica",
         "2024/2025 solo registrazioni di prelievo escluse",
-        "Record di procedura per stato dichiarato dalla fonte",
         "EFSA_VOCAB_NOTE",
         "PUGLIA_NOTE",
         "EFSA_PERIOD_NOTE",
+        "function openDashboard",
+        "function hideDashboard",
+        "function loadDashboardForLayer",
+        "function renderDashboardSelectors",
+        "function renderDashboardContent",
+        "function updateDashboardForSelection",
+        "dashboardCache",
     ):
         assert token in js_text, token
-    # SVG charts use attributes/classes only; no generated inline style attrs.
-    assert not re.search(r'setAttribute\(\s*["\']style["\']', js_text)
-    assert 'style="' not in js_text
-    assert "svgEl(\"rect\", { class: \"chart-bar\"" in js_text
+    # Excluded Puglia fields must never be read/displayed.
+    for forbidden_field in ("indice_qualita", "classe_qualita", "limite_qualita"):
+        assert forbidden_field not in js_text, forbidden_field
+    # EEA sentinel is handled before numeric assignment.
+    sentinel_pos = js_text.find("Number(f) === -9999")
+    numeric_pos = js_text.find('status = "numeric"', sentinel_pos)
+    assert sentinel_pos != -1 and numeric_pos > sentinel_pos
+    assert "-9999" in js_text
+    assert "formatUnitValue(value, unit, 3)" in js_text
+    # EEA raw hourly values and verification remain explicit; no aggregation.
+    assert "EEA_TIME_NOTE" in js_text
+    assert "nessuna media; sentinella -9999 esclusa; classe = visualizzazione, non soglia" in js_text
+    assert "Verifica fonte:" in js_text
+    assert "SERIES_NO_AGG_NOTE" in js_text
 
 
-# ---------------------------------------------------------------------------
-# Citizen communication, info modal, share card, discovery
-# ---------------------------------------------------------------------------
+def test_js_measured_camera_padding_reduced_motion_and_map_events(js_text):
+    assert "function visibleRect" in js_text
+    assert "getBoundingClientRect" in js_text
+    assert "function computeItaliaPadding" in js_text
+    assert "function selectionPadding" in js_text
+    assert "function topOverlayBottom" in js_text
+    assert "function bottomSheetHeight" in js_text
+    for dom_panel in ("dom.topbar", "dom.categoryStrip", "dom.discoveryStrip", "dom.discoveryContext", "dom.legendCard", "dom.detailPanel", "dom.dashboardPanel", "dom.explorerPanel"):
+        assert dom_panel in js_text, dom_panel
+    assert "computeItaliaPadding()" in js_text
+    assert "selectionPadding()" in js_text
+    assert "fitItalia" in js_text
+    assert "map.fitBounds(ITALY_BOUNDS, { padding: computeItaliaPadding(), duration: duration });" in js_text
+    assert "if (reducedMotion()) map.jumpTo(target)" in js_text
+    assert "if (duration === 0) map.jumpTo(target)" in js_text
+    assert "prefers-reduced-motion: reduce" in _read(RESPONSIVE_PATH)
+    assert "motionDuration" in js_text
+    assert "function attachMapEvents" in js_text
+    assert 'map.on("move", scheduleMapLabels)' in js_text
+    assert "map.on(\"moveend\"" in js_text
 
 
-def test_js_info_modal_dynamic_from_meta(js_text):
+def test_js_strict_thematic_hiding_clustering_and_clear_on_non_geo(js_text):
+    assert "function allThematicLayerIds" in js_text
+    assert "function hideAllThematicLayers" in js_text
+    assert 'setLayerVisibility(allThematicLayerIds(), "none")' in js_text
+    assert "THEMATIC_BUILTIN_LAYER_IDS" in js_text
+    for layer_id in (
+        "municipalities-fill", "municipalities-line", "municipalities-hover", "municipalities-selected",
+        "stations-cluster", "stations-circle", "stations-selected-halo", "stations-selected", "stations-hit",
+    ):
+        assert layer_id in js_text, layer_id
+    choro = re.search(r"function applyChoroplethToMap\(layer\) \{.*?\n  \}", js_text, re.S)
+    assert choro and "hideAllThematicLayers();" in choro.group(0)
+    assert "stations" not in choro.group(0)
+    stations = re.search(r"function applyStationsToMap\(layer\) \{.*?\n  \}", js_text, re.S)
+    assert stations and "hideAllThematicLayers();" in stations.group(0)
+    assert '"stations-cluster"' in stations.group(0)
+    assert "municipalities-fill" not in stations.group(0)
+    assert "hideAllThematicLayers();\n        addOrUpdateDynamicMapLayer" in js_text
+    assert "runtime.layers = { cluster: clusterId, circle: circleId, ring: ringId, ring2: ring2Id, halo: haloId, hit: hitId }" in js_text
+    assert "source.setData(computed.fc)" in js_text
+    assert "clearSelectionOnly({ close: true })" in js_text
+    assert "function resetMapState" in js_text
+    assert "TerraCartography.resetOverlays" in js_text or "resetOverlays" in js_text
+    assert "fallback-canvas" in js_text
+    assert "WebGL" in js_text
+    assert "Riprova" in _read(HTML_PATH) or "riprova" in js_text
+    assert "function getSyntheticLayer" in js_text
+    assert "missing_from_release: true" in js_text
+    assert 'kind: "unavailable"' in js_text
+    assert "Questo livello non è presente nel rilascio dati locale" in js_text
+
+
+def test_js_accessibility_mobile_sheets_terminology_and_search(js_text, html_text):
     for token in (
-        "function renderInfoModal",
-        "function renderInfoSourcesDynamic",
-        "function renderInfoLimitationsDynamic",
-        "function renderInfoBasemapDynamic",
-        "function renderInfoVocabDynamic",
-        "function renderInfoTechnicalStatus",
-        "function renderInfoMissing",
-        "function renderInfoMethodDynamic",
-        "Natural Earth (pubblico dominio)",
-        "meta.missing_requirements",
-        "meta.limitations",
-        "layer.limitations",
-        "basemapSources",
-        "withheld",
-        "internal_only",
-        "22 domande",
-        "Vocabolari, elaborazioni e diritti",
+        "function trapFocus",
+        "function handleGlobalKeydown",
+        "function enableSheetDrag",
+        "function setLegendCollapsed",
+        "function openExplorerSheet",
+        "function hideExplorerSheet",
+        "function syncLayerSheetAria",
+        "function openDetailPanel",
+        "function closeDetail",
+        "inert",
+        "aria-hidden",
+        "aria-expanded",
+        "aria-controls",
+        "Escape",
+        "Intl.DateTimeFormat",
+        'new Intl.NumberFormat("it-IT"',
+        "prettyUnit",
+        "formatItDate",
+        "formatItDateTime",
+        "formatItDateTimeShort",
+        "function performSearch",
+        "function openSearchMobile",
+        "function closeSearch",
+        "aria-activedescendant",
+        "function renderTermsView",
+        "function openTerms",
+        "function chipMatchCountInDomain",
+        "const domainChips = chemicalChips.filter(function (c) { return chipMatchCountInDomain(c, domain) > 0; });",
+        "Nell'indice Cibo",
+        "Apri Acqua",
+        "function waterStatusShortLabel",
+        "function waterDisplayYear",
+        "function sanitizePrimaryCopy",
+        "function dashboardPlainCaveat",
+        "TERM_DISCLAIMER",
+        "Termine presente nell'indice della fonte: non indica presenza, misura o superamento",
+        "celle giornaliere con valore numerico, non concentrazioni né superamenti",
+        "Questo indice non contiene dati geografici",
+        "Rinvio ad aggregazione — valori non attribuiti",
+        "Nessun record diretto",
+        "function dedupeMetaTokens",
+        "function scrollActiveLayerIntoView",
+        "function syncDiscoveryOverflow",
     ):
         assert token in js_text, token
-    assert "info-basemap-dynamic" in js_text
-    assert "info-vocab-dynamic" in js_text
-    assert "info-technical-status" in js_text
-    assert "Dati interni di prova — non pubblicabili" in js_text
-    assert "Anteprima interna — dati non pubblicati" not in js_text
-    assert "INTERNAL_BADGE" in js_text
+    assert "categoryTabs" not in js_text
+    assert "syncDesktopPanelAria" not in js_text
+    assert "skip-link" in html_text and 'class="skip-link"' in html_text
+    assert "aria-label=\"Percorsi di scoperta\"" in html_text
+    assert "role=\"region\"" in html_text
+    assert "aria-modal=\"true\"" in html_text
 
 
-def test_js_share_card_metric_and_selector_summary(js_text, shell):
-    assert "share-card-metric" in shell.ids
-    assert "share-card-selectors" in shell.ids
-    assert "function buildShareMetric" in js_text
-    assert "function buildSelectorSummary" in js_text
-    assert "dom.shareCardMetric.textContent = metric" in js_text
-    assert "dom.shareCardMetric.hidden = !metric" in js_text
-    assert "dom.shareCardSelectors.textContent = selectorSummary" in js_text
-    assert "dom.shareCardSelectors.hidden = !selectorSummary" in js_text
-    for phrase in (
-        "(record diretto)",
-        "rinvio ad aggregazione (valori non attribuiti)",
-        "nessun record diretto",
-        "Stazione GRINS",
-        "celle con valore numerico",
-        "(non concentrazioni)",
-        "nessun valore numerico",
-        "Inquinante:",
-        "Parametro:",
-        "Anno:",
-        "Matrice:",
-        "Stato di contaminazione:",
-        "Ora:",
-        "Data:",
-        "Record di procedura mostrati:",
-        "non siti unici né prevalenza",
-    ):
-        assert phrase in js_text, phrase
-    metric_func = re.search(r"function buildShareMetric\(layer\) \{.*?\n  \}\n\n  function renderShareModal", js_text, re.S)
-    assert metric_func, "buildShareMetric not found"
-    body = metric_func.group(0)
-    assert "land_pct" in body and "waste_total" in body and "waste_scope" in body
-    assert "station_variables" in body and "station_points" in body
-    assert "currentSubstance" in body and "getStationVariable" in body
-    assert "air_eea_observations" in body and "water_sampling_points" in body
-    assert "mosaico_points" in body and "non_geo_dashboard" in body
-    assert "Dati interni non pubblicati" not in js_text
-    assert "Dati interni di prova, non pubblicabili" in js_text
-    assert "Dati interni di prova — non pubblicabili" in _read(HTML_PATH)
-
-
-def test_js_discovery_paths_and_plain_copy(js_text, html_text, shell):
-    assert "function handleDiscoveryClick" in js_text
-    assert "btn.dataset.targetLayer" in js_text
-    assert "btn.dataset.targetCategory" in js_text
-    assert "data-target-layer" in html_text
-    assert "aria-disabled" in js_text
-    assert "resetSelectors: true" in js_text
-    assert 'overrides.param = "no2"' in js_text
-    assert "selectorDef(layer, \"date\")" in js_text
-    assert "dateSel.max" in js_text
-    assert "Emissioni industriali: non disponibili in questa versione" in js_text
-    assert "gennaio 2024" in js_text and "Puglia (2023)" in js_text
-    assert "INTERNAL_BADGE = \"Dati interni di prova — non pubblicabili\"" in js_text
-    # Technical vocabulary is kept in progressive disclosure, not primary HTML copy.
-    for token in ("withheld", "internal_only", "candidato lessicale", "vintage", "eligible_values", "finite_parse_values", "SSD2", "FoodEx2", "EPSG", "valore nullo"):
-        assert token not in html_text.replace("http://127.0.0.1:8868/platform/index.html", ""), token
-    assert "FoodEx2 MTX 12.0 / SSD2" in js_text
-    assert "EPSG:32632" in js_text
-    assert "EPSG:3003" in js_text
-    assert "withheld" in js_text and "internal_only" in js_text
-
-
-# ---------------------------------------------------------------------------
-# Existing terms, search, station and DOM contracts
-# ---------------------------------------------------------------------------
-
-
-def test_js_curated_terms_exploration(js_text):
+def test_js_curated_terms_and_legacy_dom_ids(js_text, shell):
     for label in ("Arsenico", "Piombo", "Mercurio", "PFAS", "Pesticidi", "PM2.5", "PM10", "NO₂"):
         assert label in js_text, label
     for field in (
@@ -1098,88 +1316,24 @@ def test_js_curated_terms_exploration(js_text):
         assert field in js_text, field
     assert "air-callout" in js_text
     assert "aria-variabili" in js_text
-
-
-def test_js_dom_ids_and_icon_templates_exist_in_html(js_text, shell):
     match = re.search(r"function cacheDom\(\) \{.*?const ids = \[(.*?)\];", js_text, re.S)
     assert match, "cacheDom ids array not found"
     listed_ids = re.findall(r'"([a-z0-9-]+)"', match.group(1))
     assert len(listed_ids) > 100, "cacheDom ids array unexpectedly short"
     missing = [item for item in listed_ids if item not in shell.ids]
     assert not missing, f"JS references missing element ids: {missing}"
-
     for literal in re.findall(r'getElementById\("([^"]+)"\)', js_text):
         if literal.startswith("icon-"):
             assert literal in shell.ids, literal
-
-
-def test_js_template_icons_exist_in_html(js_text, shell):
     expected_templates = {
         "map", "trash", "pin", "bars", "arrow", "arrowUpRight", "copy", "check",
         "close", "info", "external", "warning", "reset", "layers", "search",
+        "download", "sun", "moon",
     }
     for name in expected_templates:
         assert ("icon-" + name) in shell.ids, f"missing icon template: icon-{name}"
     for name in set(re.findall(r'iconEl\("([a-zA-Z0-9]+)"\)', js_text)):
         assert ("icon-" + name) in shell.ids, f"missing icon template: icon-{name}"
-    for name in set(re.findall(r'iconEl\(r\.badge \|\| "([a-zA-Z0-9]+)"\)', js_text)):
-        assert ("icon-" + name) in shell.ids, f"missing icon template: icon-{name}"
-    for badge in ("pin", "bars", "layers", "search"):
-        assert f'"{badge}"' in js_text and "badge" in js_text, badge
-        assert ("icon-" + badge) in shell.ids, f"missing search badge icon: icon-{badge}"
-
-
-def test_js_layer_option_meta_dedupes_period_and_source(js_text, css_text):
-    assert "function dedupeMetaTokens" in js_text
-    assert "dedupeMetaTokens([layerPeriod(l), l.source_short || l.source || \"\"])" in js_text
-    assert 'textContent = metaBits.join(" · ")' not in js_text
-    assert 'text: metaBits.join(" · ")' in js_text
-    title_block = re.search(r"\.layer-option-title\s*\{([^}]*)\}", css_text)
-    meta_block = re.search(r"\.layer-option-meta\s*\{([^}]*)\}", css_text)
-    assert title_block and "display: block" in title_block.group(1)
-    assert meta_block and "display: block" in meta_block.group(1)
-    search_title_block = re.search(r"\.search-option-title\s*\{([^}]*)\}", css_text)
-    search_sub_block = re.search(r"\.search-option-sub\s*\{([^}]*)\}", css_text)
-    assert search_title_block and "display: block" in search_title_block.group(1)
-    assert search_sub_block and "display: block" in search_sub_block.group(1)
-
-
-def test_js_terms_chips_are_domain_aware(js_text, shell):
-    assert "terms-chips-hint" in shell.ids
-    assert "function chipMatchCountInDomain" in js_text
-    assert "const domainChips = chemicalChips.filter(function (c) { return chipMatchCountInDomain(c, domain) > 0; });" in js_text
-    assert "dom.termsChips.replaceChildren();\n    for (const chip of domainChips)" in js_text
-    assert "Nell'indice Cibo" in js_text
-    assert "Apri Acqua" in js_text
-    assert 'openTerms("acqua", {})' in js_text
-    assert "switchingDomain" in js_text
-
-
-def test_js_station_zero_vs_missing_and_missing_value_labels(js_text):
-    assert 'const hasValue = ["==", ["typeof", ["get", prop]], "number"];' in js_text
-    assert '[">", ["get", prop], 0]' not in js_text
-    assert "if (Number(c.min) === 0 && Number(c.max) === 0) continue;" not in js_text
-    assert "if (finite !== null) return classColorForValue(finite, classes) || MISSING_COLOR;" in js_text
-    assert "if (finite !== null) return tooltipNode" in js_text
-    assert "Geometria non disponibile" not in js_text
-    assert "Record diretto senza valore numerico pubblicato" in js_text
-
-
-def test_js_terms_filters_in_hash_state(js_text):
-    assert 'params.set("terms_q", String(state.termsQuery))' in js_text
-    assert 'params.set("terms_chip", String(state.termsChip))' in js_text
-    assert 'typeof h.terms_q === "string"' in js_text
-    assert 'typeof h.terms_chip === "string"' in js_text
-
-
-def test_js_lazy_absent_layer_degrades_to_unavailable(js_text):
-    assert "function getSyntheticLayer" in js_text
-    assert "missing_from_release: true" in js_text
-    assert 'kind: "unavailable"' in js_text
-    assert "function isUnavailableLayer" in js_text
-    assert "function getDisplayLayer" in js_text
-    assert "Questo livello non è presente nel rilascio dati locale" in js_text
-    assert "missing_from_release ?" in js_text
 
 
 # ---------------------------------------------------------------------------
@@ -1196,31 +1350,36 @@ def test_favicon_is_local_svg():
     assert not re.search(r"<script|<image|href=", svg, re.I)
 
 
-def test_css_has_balanced_braces(css_text):
-    stripped = re.sub(r"/\*.*?\*/", "", css_text, flags=re.S)
-    stripped = re.sub(r'"(?:\\.|[^"\\])*"', '""', stripped)
-    stripped = re.sub(r"'(?:\\.|[^'\\])*'", "''", stripped)
-    assert stripped.count("{") == stripped.count("}"), "citizen.css: unbalanced braces"
+def test_css_has_balanced_braces_each_file():
+    for path in ALL_CSS_PATHS:
+        text = _read(path)
+        stripped = re.sub(r"/\*.*?\*/", "", text, flags=re.S)
+        stripped = re.sub(r'"(?:\\.|[^"\\])*"', '""', stripped)
+        stripped = re.sub(r"'(?:\\.|[^'\\])*'", "''", stripped)
+        assert stripped.count("{") == stripped.count("}"), f"{path.name}: unbalanced braces"
 
 
 @pytest.mark.skipif(shutil.which("node") is None, reason="node not installed; JS syntax checked manually")
 def test_js_syntax_with_node_when_available():
-    result = subprocess.run(["node", "--check", str(JS_PATH)], capture_output=True, text=True, timeout=30)
-    assert result.returncode == 0, result.stderr
+    for path in APP_JS_PATHS:
+        result = subprocess.run(["node", "--check", str(path)], capture_output=True, text=True, timeout=30)
+        assert result.returncode == 0, f"{path.name}: {result.stderr}"
 
 
-def test_js_has_no_reassigned_const_bindings(js_text):
-    # Regression guard for the loadAll() `termsData` bug: a `const` binding
-    # reassigned at runtime throws "Assignment to constant variable".
-    # Remove comments and strings so identifier scanning is not confused by prose.
-    stripped = re.sub(r"/\*.*?\*/", "", js_text, flags=re.S)
+def _js_const_reassignments(text: str):
+    stripped = re.sub(r"/\*.*?\*/", "", text, flags=re.S)
     stripped = re.sub(r"(?m)//.*$", "", stripped)
     stripped = re.sub(r'"(?:\\.|[^"\\])*"', '""', stripped)
     stripped = re.sub(r"'(?:\\.|[^'\\])*'", "''", stripped)
-    decl_re = re.compile(r"\b(const|let|var)\s+(?:[^=;]*\b)?([A-Za-z_$][\w$]*)\b\s*=")
+    # Capture both initialised and uninitialised declarations (e.g. `let base;`).
+    decl_re = re.compile(r"\b(const|let|var)\s+([A-Za-z_$][\w$]*)\b\s*(?==|;|,|\n)")
     declaration_positions = {}
     for m in decl_re.finditer(stripped):
         declaration_positions.setdefault(m.group(2), []).append((m.start(), m.group(1)))
+    multi_re = re.compile(r"\b(const|let|var)\s+([A-Za-z_$][\w$]*)\s*=(?:[^;,\n]*),\s*([A-Za-z_$][\w$]*)\s*=")
+    for m in multi_re.finditer(stripped):
+        declaration_positions.setdefault(m.group(2), []).append((m.start(), m.group(1)))
+        declaration_positions.setdefault(m.group(3), []).append((m.start(), m.group(1)))
     for m in re.finditer(r"\b(const|let|var)\s+[\[{]([^\]}]+)[\]}]\s*=", stripped):
         for name in re.findall(r"[A-Za-z_$][\w$]*", m.group(2)):
             declaration_positions.setdefault(name, []).append((m.start(), m.group(1)))
@@ -1241,136 +1400,106 @@ def test_js_has_no_reassigned_const_bindings(js_text):
                 line_start = stripped.rfind("\n", 0, m.start()) + 1
                 line_end = stripped.find("\n", m.start())
                 offenders.append((line_no, name, stripped[line_start:line_end].strip()[:120]))
-    assert not offenders, f"possible const reassignments: {offenders}"
+    return offenders
+
+
+def test_js_has_no_reassigned_const_bindings():
+    for path in APP_JS_PATHS:
+        offenders = _js_const_reassignments(_read(path))
+        assert not offenders, f"{path.name}: possible const reassignments: {offenders}"
 
 
 # ---------------------------------------------------------------------------
-# Follow-up visual review guards
+# Contract details that are easy to regress
 # ---------------------------------------------------------------------------
 
 
-def test_css_followup_legend_panel_discovery_attribution_and_history(css_text):
-    assert "grid-template-columns: repeat(2, minmax(0, 1fr))" in css_text
-    assert ".legend-status-items" in css_text
-    assert "display: flex;\n  flex-wrap: wrap;" in css_text
-    assert "max-height: min(calc(100dvh - var(--top-offset) - 32px), 310px)" in css_text
-    assert "max-height: 55dvh" in css_text
-    assert "calc(100dvh - var(--top-offset) - 334px)" in css_text
-    assert "body.legend-expanded:not(.detail-open):not(.sheet-open):not(.dashboard-open) .maplibregl-ctrl-bottom-right" in css_text
-
-    legend_titles = re.findall(r"\.legend-title\s*\{([^}]*)\}", css_text)
-    assert any("white-space: normal" in block and "text-overflow: clip" in block for block in legend_titles)
-
-    discovery_chips = re.findall(r"\.discovery-chip\s*\{([^}]*)\}", css_text)
-    assert any("font-size: 10px" in block and "padding: 0 9px" in block for block in discovery_chips)
-    assert ".discovery-strip.is-scrollable:not(.at-end) .discovery-strip-inner" in css_text
-    assert "mask-image: linear-gradient" in css_text
-    assert ".category-tabs {\n    overflow-x: auto;" in css_text
-
-    assert "font-size: 10px !important" in css_text
-    assert ".maplibregl-ctrl-attrib.maplibregl-compact" in css_text
-    assert "text-overflow: ellipsis" in css_text
-
-    assert ".data-table-wrap--history" in css_text
-    assert "overflow-x: hidden" in css_text
-    assert ".data-table--history" in css_text
-    assert "table-layout: fixed" in css_text
-    assert ".data-table--history th,\n.data-table--history td" in css_text
-
-    metric_labels = re.findall(r"\.dash-metric-label\s*\{([^}]*)\}", css_text)
-    assert any("white-space: normal" in block and "overflow-wrap: anywhere" in block for block in metric_labels)
-
-    # Mobile sheets keep map visibility and >=44px touch targets.
-    assert "max-height: 62dvh" in css_text
-    assert "max-height: 68dvh" in css_text
-    assert "min-height: 44px" in css_text
+def test_js_share_card_uncertainty_and_no_misleading_public_link(js_text, share_card_text, html_text):
+    assert "shareUncertaintyText" in js_text
+    assert "EEA_CROSSWALK_NOTE" in js_text and "MOSAICO_UNCERTAINTY_NOTE" in js_text
+    assert "posizione provvisoria" in js_text
+    assert "posizioni incerte segnalate" in js_text
+    assert "non pubblicabile" in share_card_text
+    assert "Dati interni di prova — non pubblicabili" in share_card_text
+    assert "share-local-note" in html_text
+    assert "non sono un indirizzo pubblico" in html_text
+    assert "non vanno diffusi" in html_text
+    assert "localhost" not in js_text.lower()
+    assert "127.0.0.1" not in js_text
 
 
-def test_js_followup_legend_scroll_discovery_attribution_water_and_dashboard(js_text):
+def test_js_dom_safety_no_style_attributes_in_generated_dom(js_text, cartography_text, share_card_text):
+    for text in (js_text, cartography_text, share_card_text):
+        assert not re.search(r'setAttribute\(\s*["\']style["\']', text)
+        assert 'style="' not in text
+    assert "document.createElementNS" in js_text
+    assert 'const SVG_NS = "http:" + "//www.w3.org/2000/svg";' in js_text
+    assert 'svgEl("rect", { class: "chart-bar"' in js_text
+
+
+def test_js_metadata_and_status_legend_fallbacks(js_text):
     for token in (
-        "legendStatusItems",
-        "legend-status-items",
-        "const appendLegendRows = function",
-        'layer.short_label || layer.label || "Livello"',
-        "function scrollActiveLayerIntoView",
-        "views.scrollTop + offset - margin",
-        "card.dataset.layer === activeId",
-        "function syncDiscoveryOverflow",
-        "is-scrollable",
-        "at-end",
-        "function categoryShortLabelFallback",
-        "short_label: raw.short_label",
-        "fromPanel ? cat.label : (cat.short_label || cat.label)",
-        'ATTRIBUTION_SHORT = "Natural Earth (pubblico dominio) · Dati locali"',
-        "customAttribution: ATTRIBUTION_SHORT",
-        "function dashboardPlainCaveat",
-        "layer.caveat_short",
-        "dashboardPlainCaveat(layer, data)",
-        "dashboardPlainCaveat(layer, null)",
-        'class: "layer-notes-details dash-notes-details"',
-        'text: "Note e limiti"',
-        "function waterStatusShortLabel",
-        "data-table-wrap--history",
-        "data-table--history",
-        'const headers = ["Data", "Risultato grezzo", "Stato"];',
-        '("Punto " + (p.code ? String(p.code) : pointId))',
-        "window.requestAnimationFrame(syncDiscoveryOverflow)",
-        'addEventListener("scroll", syncDiscoveryOverflow',
+        "STATUS_LEGEND_FALLBACK",
+        "status_legend",
+        "below_loq",
+        "not_determined",
+        "other_text",
+        "no_sample",
+        "MISSING_POINT_COLOR",
+        "SENTINEL_COLOR",
+        "NO_VALUE_FILL",
+        "NO_VALUE_STROKE",
+        "REFERRAL_COLOR",
+        "NONE_COLOR",
+        "LAND_NEUTRAL",
+        "BORDER_COLOR",
+        "ACCENT_CSS",
     ):
         assert token in js_text, token
-
-    assert "scrollActiveLayerIntoView();" in js_text
-    assert js_text.count("scrollActiveLayerIntoView") >= 4
-    assert "headNotes" not in js_text
-    assert "notes.slice(0, 3)" not in js_text
-    assert 'matrixSel ? ["Matrice", "Unità"]' not in js_text
-    assert "body.classList.toggle(\"legend-expanded\", !legendCollapsed)" in js_text
-    chart_pos = js_text.find("body.append(chartWrap);")
-    history_pos = js_text.find("body.append(historyWrap);")
-    assert chart_pos != -1 and history_pos != -1 and chart_pos < history_pos
-
-
-def test_js_followup_active_layer_last_minimal_scroll_and_short_titles(js_text, css_text):
-    for token in (
-        "const activeIndex = options.findIndex(function (opt) { return opt.id === state.layer; });",
-        "const orderedOptions = activeIndex >= 0",
-        "options.filter(function (opt) { return opt.id !== state.layer; }).concat([options[activeIndex]])",
-        'const visibleTitle = l.short_label || l.label || opt.id;',
-        '"aria-label": fullLabel',
-        "title: fullLabel",
-        "text: visibleTitle",
-        'const margin = 6;',
-        "if (cardRect.top >= containerRect.top + margin && cardRect.bottom <= containerRect.bottom - margin) return;",
-        "views.scrollTop + offset - margin",
-        "window.requestAnimationFrame(function () { scrollActiveLayerIntoView(); });",
-    ):
-        assert token in js_text, token
-    layer_titles = re.findall(r"\.layer-option-title\s*\{([^}]*)\}", css_text)
-    assert any("white-space: nowrap" in block and "text-overflow: ellipsis" in block for block in layer_titles)
-    assert any("display: block" in block for block in layer_titles)
+    assert "function classIndexForValue" in js_text
+    assert "function classColorForValue" in js_text
+    assert "function sortedClasses" in js_text
+    assert "function rangeLabel" in js_text
+    assert "function classLegendLabel" in js_text
+    assert "function prettyUnit" in js_text
+    assert "function formatUnitValue" in js_text
+    assert "function humanizeToken" in js_text
+    assert "function prettyKey" in js_text
+    assert "function formatMetaValue" in js_text
+    assert "function summarize" not in js_text
+    # Station variable zero vs missing remains distinct (no >0 filter).
+    assert 'const hasValue = ["==", ["typeof", ["get", prop]], "number"];' in js_text
+    assert '[">", ["get", prop], 0]' not in js_text
+    assert "Record diretto senza valore numerico pubblicato" in js_text
+    assert "Geometria non disponibile" not in js_text
 
 
-def test_js_followup_primary_copy_sanitization(js_text):
-    for token in (
-        "function sanitizePrimaryCopy",
-        'replace(/non[_\\s-]+release[_\\s-]+matched/gi, "non verificato sulla release 2024")',
-        'replace(/\\brelease[_\\s-]+matched\\b/gi, "verificato sulla release 2024")',
-        'replace(/\\bresVal\\b/g, "valore quantificato")',
-        'replace(/\\bresLOQ\\b/g, "limite di quantificazione")',
-        'replace(/\\blabel_it\\b/g, "traduzione italiana")',
-        "const shortCaveat = sanitizePrimaryCopy(layer.caveat_short);",
-        "dashboardPlainCaveat(layer, data)",
-        "dashboardPlainCaveat(layer, null)",
-        "sanitizePrimaryCopy(buildShareMetric(layer))",
-        "sanitizePrimaryCopy(buildSelectorSummary(layer))",
-        "sanitizePrimaryCopy(layer.description)",
-        "sanitizePrimaryCopy(layer.caveat_short || layer.caveat || EFSA_NO_SCALE_NOTE)",
-        "sanitizePrimaryCopy(data.title || layer.label || \"Dati del livello\")",
-        "plainDashboardLabel((layer.dashboard && layer.dashboard.select_label)",
-        "plainDashboardLabel(def.label || prettyKey(id))",
-        'if (layer.caveat) limitedNotePush(allLines, String(layer.caveat));',
-    ):
-        assert token in js_text, token
-    assert "dom.dashboardCaveat.textContent = layer.caveat" not in js_text
-    assert "dom.dashboardCaveat.textContent = layer && layer.caveat" not in js_text
-    assert "non verificato sulla release 2024" in js_text
+def test_v3_review_followup_fixes(js_text, css_text, responsive_text):
+    # Deep links with a selected feature must still restore the camera from
+    # the hash; share links must be canonical (no transient query string).
+    assert "hasCameraInInitialHash()" in js_text
+    assert "const hasCameraHash = hasCameraInInitialHash();" in js_text
+    assert "String(window.location.origin) + String(window.location.pathname)" in js_text
+    # Mobile breakpoint aligns JS and CSS at 768px; short landscape collapses
+    # the legend so it does not overlap top controls.
+    assert 'const MOBILE_QUERY = "(max-width: 768px)";' in js_text
+    assert "function isCompactViewport()" in js_text
+    assert ".legend-card.is-collapsed .legend-body" in responsive_text
+    # Overlapping-record chooser and data tables remain readable.
+    btn_css = re.search(r"\.detail-candidate-btn\s*\{([^}]*)\}", css_text)
+    assert btn_css and "flex-direction: column" in btn_css.group(1)
+    list_css = re.search(r"\.detail-candidates-list\s*\{([^}]*)\}", css_text)
+    assert list_css and "max-height" in list_css.group(1)
+    table_css = re.search(r"\.chart-table-wrap \.data-table\s*\{([^}]*)\}", css_text)
+    assert table_css and "min-width" in table_css.group(1)
+    # Water charts never fabricate a numeric limit for censored values: only
+    # explicit limits are positioned on the scale; no-limit values stay in the
+    # table/count and are not plotted at a made-up y value.
+    assert "const allSamples = [];" in js_text
+    assert "const chartSamples = [];" in js_text
+    assert "censorPlottedCount" in js_text
+    assert "non posizionati sulla scala" in js_text
+    assert "fallbackCensor" not in js_text
+    # Touch targets at 360/390 stay 44px.
+    small_block = responsive_text[responsive_text.index("@media (max-width: 390px)"):]
+    assert "width: 44px" in small_block

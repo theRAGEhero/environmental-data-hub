@@ -2475,6 +2475,7 @@ def build_citizen_data(
         environment = build_environment_projection(
             Path(archive),
             vocab_path=Path(vocab) if vocab is not None else None,
+            municipalities_geojson=municipalities_geojson,
         )
         counts.update(environment["counts"])
         files.update(environment["files"])

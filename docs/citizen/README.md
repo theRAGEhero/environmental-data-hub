@@ -1,12 +1,14 @@
-# Terra Italia — citizen-facing environmental discovery (v2)
+# Terra Italia — citizen-facing environmental discovery (v3)
 
 Internal, read-only citizen frontend for the Environmental Data Hub. The map is
-the homepage: Italy is framed at national scale over a local Natural Earth
-basemap, with the municipal land-consumption layer already drawn. Five themes
-(Suolo, Aria, Acqua, Cibo, Siti contaminati) expose actual source-reported
-environmental measurements or administrative classifications, with selectors,
-legends, units, periods, historical charts, shareable state and progressive
-method notes.
+the homepage: Italy is framed at national scale over a local multiscale basemap
+(optional Protomaps OpenStreetMap-derived PMTiles with a Natural Earth
+public-domain fallback), with the municipal land-consumption layer already
+drawn. Five themes (Suolo, Aria, Acqua, Cibo, Siti contaminati) expose actual
+source-reported environmental measurements or administrative classifications,
+with compact legends, selectors, legends/units/periods, timestamped historical
+charts, shareable state, downloadable view cards, plain-language substance
+explanations and progressive method notes.
 
 **Visibility:** `internal_only`. **Publication:** `withheld`. No public release
 is authorised. The existing technical platform, explorers, APIs, sealed
@@ -18,8 +20,8 @@ preserved.
 The prototype lives in worktree `Inquinamento-citizen/` on branch
 `citizen/immersive-experience`. Derived files are built outside Git under
 `ws3-review/citizen/data/` from sealed bundles, read-only archive snapshots and
-an internal vocabulary file; the basemap is derived from pinned Natural Earth
-public-domain sources.
+an internal vocabulary file; the optional vector basemap is a pinned local
+PMTiles extract under `ws3-review/citizen/basemap-source/`.
 
 From the workspace root (the parent directory containing `Inquinamento-citizen/` and `ws3-review/`):
 
@@ -39,7 +41,10 @@ Open **http://127.0.0.1:8870/**. The technical platform remains at
 `http://127.0.0.1:8868/platform/index.html` (optional link in "Dati e metodo").
 The serving process (`edh.citizen_api`) is read-only, serves only exact
 allowlisted files under `web/citizen/` and `--data`, enforces CSP/security
-headers and never reads the archive at serving time.
+headers and never reads the archive at serving time. `/data/basemap/italy.pmtiles`
+is served by the same handler from the exact allowlist with streaming HTTP
+`Range` (`206`/`416`) support and no `Content-Encoding`; the archive is never
+loaded whole into memory.
 
 Build command (executed by `run_citizen.py` with the ws2 geo venv):
 
@@ -67,35 +72,91 @@ supplied in MapLibre's required top-left/top-right/bottom-right/bottom-left
 order. All vector layers and environmental points remain EPSG:4326 lon/lat
 converted to MapLibre Web Mercator at runtime.
 
+## Frontend structure (v3)
+
+The v2 monolith was split incrementally without a framework migration:
+
+| File | Responsibility |
+|---|---|
+| `web/citizen/index.html` | Map-first shell, one compact category rail, discovery rail/context banner, compact legend, on-demand layer sheet, detail/dashboard sheets, info/glossary and share modals |
+| `web/citizen/tokens.css` | Design tokens, `atlas` (default editorial) and `contrast` map directions, light/dark themes, local `@font-face` tokens |
+| `web/citizen/citizen.css` | Components, layout, legend, sheets, detail hierarchy, charts/tables, share card, modals |
+| `web/citizen/responsive.css` | 360/390/430/768 mobile + tablet, short landscape, reduced-motion rules |
+| `web/citizen/cartography.js` | Local PMTiles protocol/style, progressive vector layers, theme-aware paint, Natural Earth fallback, DOM labels and neutral cluster badges |
+| `web/citizen/charts.js` | Pure timestamp-based chart model + accessible SVG renderer + underlying data table; scatter for irregular series, gap-broken line for regular series, censored markers distinct |
+| `web/citizen/content.js` | Plain-Italian substance glossary, discovery views with coverage/period/context, limitations copy |
+| `web/citizen/share-card.js` | Local canvas share card (map snapshot/drawn fallback, main observation, location, date, source, caveat, internal/local-preview badges) and PNG download |
+| `web/citizen/citizen.js` | Application state, hash/deep links, lazy loading, layer computations, clustering/overlap chooser, uncertainty filters, details, search, terms, info, sharing |
+| `web/citizen/vendor/` | MapLibre GL JS 4.7.1, PMTiles 4.5.0 client + licences; local fonts |
+
+Design investigation and decisions are recorded in
+[design-comparison.md](design-comparison.md), [cartography.md](cartography.md)
+and [geographic-validation.md](geographic-validation.md).
+
 ## Implemented layers (19)
 
 | Category | Layer id | Kind | Source / verified scope |
 |---|---|---|---|
-| Suolo | `suolo-consumo` | Municipality choropleth | ISPRA/SNPA land consumption 2025 on ISTAT 2026-01-01 boundaries; 7,892 valid geometries, 4 omitted; lexical candidate join disclosed. Default homepage layer. |
+| Suolo | `suolo-consumo` | Municipality choropleth | ISPRA/SNPA land consumption 2025 on ISTAT 2026-01-01 boundaries; 7,892 valid geometries, 4 omitted; lexical candidate join disclosed. **Default homepage layer** after v3 evaluation (see design comparison). |
 | Suolo | `suolo-rifiuti` | Municipality choropleth | ISPRA municipal waste 2024 direct records only (7,384 of 7,762 matched); referrals/aggregates never attributed; absolute tonnes. |
-| Aria | `aria-eea` | `air_eea_observations` | EEA E1a verified hourly observations, Italy, Jan 2024: 1,352,057 rows, 744 hours, 648 stations, 7 pollutants (NO₂, PM10, PM2.5, O₃, SO₂, CO, C₆H₆). Raw hourly values at a selected hour; no averaging; `-9999` sentinel excluded (87,663 rows) and never plotted; negative non-sentinel values preserved; raw Validity/Verification codes; 2,232 identical station-hour collisions across sampling-point methods (PM10 1,488, PM2.5 744; 0 conflicts) collapsed and disclosed, conflicting rows fail the build; 632/648 stations mapped to GRINS registry coordinates via disclosed station-code candidate crosswalk (16 unmatched listed); official EEA pollutant vocabulary mapping; hourly SVG chart per station. |
-| Aria | `aria-fvg` | `air_station_series` | ARPA FVG NO₂ (hourly daily max) and PM10 (daily) 2005–2026, 93/104 source station names (91 NO₂ / 101 PM10 retained after row-level invalid-coordinate exclusion; 2/3 stations without any valid coordinate omitted and listed), raw daily values at selected date, source flags (`dati_insuff`, `pres_superam`), yearly chart; 113,458 exact NO₂ duplicates disclosed and not weighted twice. |
+| Aria | `aria-eea` | `air_eea_observations` | EEA E1a verified hourly observations, Italy, Jan 2024: 1,352,057 rows, 744 hours, 648 stations, 7 pollutants (NO₂, PM10, PM2.5, O₃, SO₂, CO, C₆H₆). Raw hourly values at a selected hour; no averaging; `-9999` sentinel excluded (87,663 rows) and never plotted; negative non-sentinel values preserved; raw Validity/Verification codes; 2,232 identical station-hour collisions across sampling-point methods collapsed and disclosed, conflicting rows fail the build; 632/648 stations mapped to GRINS registry coordinates via disclosed **candidate crosswalk** (16 unmatched listed), now flagged `coordinate_uncertainty:"candidate_crosswalk"` and shown with an uncertainty ring; official EEA pollutant vocabulary mapping; timestamped hourly SVG chart per station. Featured discovery view. |
+| Aria | `aria-fvg` | `air_station_series` | ARPA FVG NO₂ (hourly daily max) and PM10 (daily) 2005–2026, 93/104 source station names (91 NO₂ / 101 PM10 retained after row-level invalid-coordinate exclusion; 2/3 stations without any valid coordinate omitted and listed), raw daily values at selected date, source flags (`dati_insuff`, `pres_superam`), timestamped yearly chart; 113,458 exact NO₂ duplicates disclosed and not weighted twice. |
 | Aria | `aria-puglia` | `air_station_series` | ARPA Puglia 2023 monthly files: 74 stations, 365 days, 10 pollutants; raw daily values at selected date, daily chart; 258,055 raw rows vs 127,020 distinct (131,035 exact duplicates disclosed); source limit/exceedance/quality-class fields not used. |
-| Aria | `aria-stazioni` | `station_points` | GRINS registry 744 station points (WGS84), station type; not monitoring coverage or pollution. |
+| Aria | `aria-stazioni` | `station_points` | GRINS registry 744 station points (WGS84), station type; not monitoring coverage or pollution. Clustered at national/regional scale. |
 | Aria | `aria-variabili` | `station_variables` | GRINS AQCLIM variable availability counts only; numeric daily series remain withheld (`ws3-grins-variable-support`). |
-| Acqua | `acqua-pfas-veneto` | `water_sampling_points` | ARPA Veneto PFAS samples 2013–2026: 16,204 samples, 1,373 points, 12 curated PFAS columns/source-reported sums (4 and 30 PFAS), matrices SUPERFICIALI/SOTTERRANEE/SORGENTI O RISORGIVE, ng/L; numeric vs `< LOQ` vs `(-)` distinct and never zero; latest per point/year/matrix map + raw history and chart. |
+| Acqua | `acqua-pfas-veneto` | `water_sampling_points` | ARPA Veneto PFAS samples 2013–2026: 16,204 samples, 1,373 points, 12 curated PFAS columns/source-reported sums (4 and 30 PFAS), matrices SUPERFICIALI/SOTTERRANEE/SORGENTI O RISORGIVE, ng/L; numeric vs `< LOQ` vs `(-)` distinct and never zero; latest per point/year/matrix map + raw history and timestamped scatter table/chart. |
 | Acqua | `acqua-veneto-fiumi` | `water_sampling_points` | ARPA Veneto river pesticides 2010–2025: 16,902 populated samples (47,151 all-empty rows disclosed/excluded), 378 stations, 14 substances in µg/l; EPSG:3003→WGS84 latest station coordinates; censored values/limits distinct. |
 | Acqua | `acqua-veneto-laghi` | `water_sampling_points` | ARPA Veneto lake pesticides 2010–2025: 847 samples, 13 stations, 12 substances; separate lake matrix; EPSG:3003→WGS84. |
 | Acqua | `acqua-fvg-sotterranee` | `water_sampling_points` | ARPA FVG groundwater 2005–2025: 518,643 rows, 191 points, 17 curated parameter+unit options (Nitrati mg/l NO3 and mg/l N separate, metals, PFAS labels as published, pesticides), raw results numeric/`<...`; latest point coordinates (165 points with multiple coords disclosed). |
 | Acqua | `acqua-fvg-superficiali` | `water_sampling_points` | ARPA FVG inland surface water 2006–2025 (2021 absent): 959,573 rows, 469 points; matrix selector `fiumi`/`laghi` (raw RW/LW spellings preserved in quality); 17 curated parameter+unit options; no cross-matrix mixing. |
 | Acqua | `acqua-lombardia` | `water_sampling_points` | ARPA Lombardia groundwater 2016 only: 64,536 raw rows (89 exact duplicates disclosed), 356 georeferenced stations (70 without coordinates omitted), 10 curated parameters; `<`/`ne`/`nd`/`nv` distinct categories, no threshold comparison. |
-| Acqua | `acqua-puglia-potabile` | `non_geo_dashboard` | ARPA Puglia drinking-water analyses 2023: 115,843 records, 205 parameters, 229 comuni, 1,189 sampling points; non-geographic counts by result status/outcome/month/top comuni; counts not compliance rates; 2024/2025 intake-only resources excluded. |
+| Acqua | `acqua-puglia-potabile` | `non_geo_dashboard` | ARPA Puglia drinking-water analyses 2023: 115,843 records, 205 parameters, 229 comuni, 1,189 sampling points; non-geographic counts by result status/outcome/month/top comuni; counts not compliance rates; 2024/2025 intake-only resources excluded. Discovery covers Puglia only. |
 | Acqua | `acqua-indice` | `terms_index` | Existing source-term lexical index (FVG groundwater + ARPAV river pesticide headers); secondary layer, source labels only. |
 | Cibo | `cibo-contaminanti-efsa` | `non_geo_dashboard` | EFSA/Ministero della Salute chemical contaminants Italy 2024: 81,576 results, 297 contaminants, 945 FoodEx2 codes; top-60 contaminant dashboards of counts by status (VAL/LOQ/CCB/LOD/BIN), unit, month, top-12 foods; no concentrations, geography, exposure or risk; labels from SSD2 catalogue + FoodEx2 MTX 12.0 (internal, non-release-matched, FoodEx2 rights unresolved). |
 | Cibo | `cibo-pesticidi-efsa` | `non_geo_dashboard` | EFSA/Ministero della Salute pesticide residues Italy 2024: 937,309 results, 651 pesticides, 333 food codes; top-60 counts by VAL/LOQ, month, top-12 foods; 2024 only; no prevalence/compliance/exposure; same label caveats. |
 | Cibo | `cibo-indice` | `terms_index` | Existing EFSA pesticide term index; secondary source-lexical layer. |
-| Siti | `siti-mosaico` | `mosaico_points` | ISPRA MOSAICO 2024: 17,545 administrative procedure point records (17,514 distinct national IDs, 61 duplicate-ID rows disclosed), native EPSG:32632 transformed to WGS84; source contamination statuses (Contaminato 3,905; Potenzialmente contaminato 2,641; Non contaminato 10,186; In attesa di accertamenti analitici 142; Non disponibile 671), procedure statuses/types, activation dates (1,422 epoch 1970 flagged), 1,995 conventional-coordinate flags; procedure records, not unique sites, prevalence or severity; internal only. |
+| Siti | `siti-mosaico` | `mosaico_points` | ISPRA MOSAICO 2024: 17,545 administrative procedure point records (17,514 distinct national IDs, 61 duplicate-ID rows disclosed), native EPSG:32632 transformed to WGS84; source contamination statuses (Contaminato 3,905; Potenzialmente contaminato 2,641; Non contaminato 10,186; In attesa di accertamenti analitici 142; Non disponibile 671), procedure statuses/types, activation dates (1,422 epoch 1970 flagged), 1,995 conventional-coordinate flags; **1,262 procedures outside their indicated primary municipality** and 5 with no matching geometry in the valid set (point-in-polygon against ISTAT 2026-01-01 boundaries, coordinates not corrected); fields `municipality_match`, `outside_municipality`, `coordinate_uncertainty` and uncertainty filters/markers added; procedure records, not unique sites, prevalence or severity; internal only. |
 
-Basemap: local Natural Earth 1:50m/10m vectors and shaded relief (public
-domain), 68 countries, 20 dissolved Italian regions, 218 lakes, 203 rivers,
-580 labels (Italian city names, countries, regions, mountains, lakes, rivers)
-and a pale terrain image (~800 KB total). Labels are DOM overlays; no external
-glyphs, tiles or requests.
+## Cartography and visual encoding
+
+- **Local multiscale vector basemap (optional, preferred):** pinned Protomaps
+  Basemap v4 PMTiles extract of Italy (`[6.63,36.62,18.52,47.09]`, maxzoom 13,
+  1,193,071,580 bytes / SHA-256
+  `462e4446a53532d77d185e18d69255821429067061ff9e04d3aae3a60b0a6865`,
+  build `20261230`), derived from OpenStreetMap (ODbL) with attribution
+  `© OpenStreetMap contributors · Protomaps`. It is copied and hash-verified by
+  `edh.citizen_basemap` from the external source directory, recorded in
+  `basemap/sources.json`, and served locally with HTTP Range by the read-only
+  server. The 1.2 GB archive is external, not in Git and not publicly served.
+- **Natural Earth fallback:** the existing public-domain 1:50m/10m vectors and
+  pre-warped shaded-relief image remain and are used automatically if PMTiles
+  metadata/archive is absent or fails. Alignment corrections from
+  `geographic-validation.md` are preserved.
+- **Progressive detail:** vector layers render earth/landcover/landuse, water,
+  restrained boundaries, road hierarchy (casing/fill, bridges/tunnels) and
+  buildings from local zoom; labels remain a local DOM overlay (Natural Earth
+  `labels.json`), because no glyph PBFs or remote fonts are used. Streets and
+  neighbourhood **geometry** are present at local zoom; named street and
+  neighbourhood labels are a known limitation.
+- **Encoding:** one active thematic view; sequential blue concentration classes
+  with legend method statement ("classi di visualizzazione (quantili), non
+  soglie", fixed per pollutant/parameter for temporal comparability); distinct
+  encodings for numeric values, below-quantification amber rings, missing/
+  not-determined/other-text hollow markers, EEA source-validity borders,
+  candidate-crosswalk/uncertain-position rings, categorical administrative
+  statuses (non-semantic palette) and monitoring locations. Warning red is not
+  used for categorical admin status or numeric classes.
+- **Clustering:** dense point layers cluster at national/regional scale using
+  neutral light count badges (transparent hit circles); counts mean grouped
+  stations/records, never pollution severity (stated in legend/tooltip/context).
+  Individual observations appear at local zoom; overlapping records open a
+  compact chooser in the detail sheet.
+- **Themes/directions:** `atlas` editorial atlas (default) and `contrast`
+  high-contrast map, each with light and dark mode; `#theme-toggle` cycles
+  light/dark, `#style-select` in "Dati e metodo" switches direction; persisted
+  in hash when selected. `prefers-reduced-motion` disables transitions and
+  uses instant camera jumps. Key text contrast measured 6.09–17.04:1 across
+  atlas/contrast light/dark token pairs.
 
 ## Scientific integrity and gates
 
@@ -103,63 +164,134 @@ glyphs, tiles or requests.
   thresholds, composite scores, health-risk or exposure inference. Displayed
   classes are visualization classes (quantiles or source categories), not
   regulatory thresholds.
-- Missing, sentinel (`-9999`), below-limit/`<…`, not-determined `(-)` and textual
-  codes remain distinct from zero and from each other.
+- Missing, sentinel (`-9999`), below-limit/`<…`, not-determined `(-)` and text
+  codes remain distinct from zero and from each other. Water charts plot only
+  numeric values and censored values with an explicit numeric limit on the
+  scale; below-limit results without a numeric limit remain in the table/count
+  and are not positioned at a fabricated limit.
+- Charts use actual observation timestamps for horizontal spacing (not array
+  index), preserve multiple same-day observations and missing periods, do not
+  interpolate, use scatter mode where connecting samples would be misleading
+  (water histories), break regular hourly/daily lines at missing gaps, and
+  provide distinct censored markers, accessible tooltips and underlying data
+  tables. See `tests/test_citizen_charts.py` (15 Node-executed behavioral
+  tests).
 - EEA raw hourly values are displayed one pollutant at a time with source
   validity/verification flags and no averaging; the pending
-  `air-national-eea-units-and-sentinels` decision is not bypassed (no
-  aggregation/cross-pollutant comparison) and pollutant/unit mappings are from
-  the official EEA vocabulary. GRINS daily numeric series stay withheld.
+  `air-national-eea-units-and-sentinels` decision is not bypassed. GRINS daily
+  numeric series stay withheld.
 - Regional air/water values are source-reported raw observations; exact
   duplicates are disclosed and excluded only from display series with counts
   in quality notes. No source data are fabricated.
 - MOSAICO points are administrative procedure records, not unique contaminated
-  sites or severity measures; territorial coverage caveat shown; no prevalence
-  or risk map.
+  sites or severity measures; position quality (conventional coordinates,
+  outside indicated municipality, unknown geometry) is disclosed, filterable and
+  never corrected or presented as verified precise contamination location.
 - EFSA dashboards are counts only; no `resVal`/`resLOQ` concentration scale, no
   production geography, no exposure/risk/compliance claim, no multi-year trend.
 - Puglia 2023 drinking-water counts are analysis records, not compliance rates;
   no coordinates or municipal geometry join.
+- Plain-Italian substance explanations (`content.js`,
+  `docs/citizen/substance-glossary.md`) are environmental-literacy wording
+  with authoritative citations (OMS/EEA/EFSA/European Commission); they do not
+  infer individual exposure or health consequences and are not approved
+  methodology decisions.
 - `decisions/methodology.yaml` remains unchanged with 22 pending requests.
-  Concrete evidence for consultations is in `docs/citizen/methodology-evidence.md`; geographic alignment investigation and zoom-level validation: `docs/citizen/geographic-validation.md`.
 
-## Known blockers
+## Performance (measured 2026-12-30, local headless Chromium, cache disabled, 1440×900 / 390×844)
+
+| Metric | Before (v2) | After (v3) |
+|---|---|---|
+| First map canvas present (desktop / mobile) | 696 ms / 580 ms | 521 ms / 482 ms |
+| Loading overlay hidden (desktop / mobile) | 5,092 ms / 3,394 ms | 1,028 ms / 1,202 ms |
+| Initial transfer | 11,569,018 B (19 resources) | 8,330,166 B (26 resources) |
+| Initial large data | municipalities + stations + terms + atlas | meta + basemap + active layer only (municipalities for default choropleth); stations/terms/atlas loaded lazily on demand |
+
+Measured on the final build; repeated runs showed local variance (map canvas
+396–521 ms, overlay 858–1,432 ms). Raw measurement copies are recorded in
+acceptance evidence (`ws3-review/citizen/performance/`). The map is
+initialized after `meta.json`; secondary indexes (`municipalities`, `stations`,
+`terms`, `atlas`) are cached promises fetched only when the active layer,
+search, terms view or info modal needs them. A blocked secondary layer shows a
+non-blocking error while the basemap remains usable.
+
+## Verification
+
+- Primary Python suite (no optional geo deps): **511 passed, 22 skipped**
+  (`./.venv/bin/python -m pytest -q`).
+- Full geo environment suite (shapely/pyproj): **531 passed, 2 skipped**
+  (`PYTHONPATH=src ../Inquinamento-ws2/.venv/bin/python -m pytest -q`).
+- Frontend acceptance checks: **32 passed** (includes Node syntax and
+  const-reassignment guard across all app JS).
+- Chart/content behavioral tests: **15 passed** (Node-executed chart model and
+  DOM renderer/table scenarios: Jan/Feb/Dec elapsed-time spacing, same-day
+  observations, missing dates, censored/below-quantification, negative/all-equal
+  scales, long regular hourly/daily line mode, irregular scatter mode).
+- Real deterministic build: rebuilt from pinned bundles/archive/vocab/basemap;
+  PMTiles verified by SHA-256 and copied to runtime `basemap/italy.pmtiles`;
+  `mosaico.json` confirms 16,278 inside / 1,262 outside / 5 unknown; EEA
+  features carry `coordinate_uncertainty:"candidate_crosswalk"`; API range
+  request `bytes=0-6` returns `206` with `Content-Range:
+  bytes 0-6/1193071580`, `Accept-Ranges: bytes`, no `Content-Encoding`.
+- Browser CDP verification at 1440×900, 390×844, 360×800, 430×932, 768×1024
+  and 844×390 landscape: 0 runtime exceptions, 0 console errors, 0 external
+  requests, no horizontal overflow; layer switching, discovery context,
+  uncertainty filter, overlapping-record choosers, timestamped charts and
+  tables, share preview/PNG download, deep-link restoration, blocked-resource
+  error state, search, keyboard Escape, theme/style switching and reduced
+  motion exercised. Touch targets measured 44–46 px at mobile widths.
+- Desktop/mobile before/after screenshots and diagnostics are outside Git under
+  `ws3-review/citizen/screenshots-v3/before/` and
+  `ws3-review/citizen/screenshots-v3/after/` (including national homepage, air,
+  PFAS, MOSAICO, food, local zoom, chart details, share card, light/dark,
+  atlas/contrast, mobile, tablet and landscape).
+- Independent review by Xiaomi MiMo V2.6 Pro (fixed reviewer model) covered
+  temporal charts, geographic uncertainty, clustering/encoding, cartography and
+  API security, scientific communication, hash/mobile/share and tests. It
+  confirmed one minor accessibility defect (static "Grafico a linee"
+  `aria-label` could contradict data-driven scatter mode), now fixed with
+  mode-aware labels and a Node regression test; two low robustness concerns
+  (Shapely <2 silent MOSAICO match fallback; unreachable censor-limit fallback
+  and unused option) were fixed with a loud build error and a regression test;
+  one low RFC 9110 Range nuance (416 for malformed Range instead of 200) is
+  accepted for the internal local server. No substantive scientific
+  communication, uncertainty-disclosure or API-security defects were found.
+  Findings and resolutions are recorded in `docs/citizen/acceptance.json`.
+- Acceptance record: `docs/citizen/acceptance.json`.
+- Data contract: `docs/citizen/data-contract.md`; activation matrix:
+  `docs/citizen/implementation-matrix.md`; design comparison:
+  `docs/citizen/design-comparison.md`; cartography:
+  `docs/citizen/cartography.md`; substance glossary:
+  `docs/citizen/substance-glossary.md`; geographic alignment investigation:
+  `docs/citizen/geographic-validation.md`; methodology evidence:
+  `docs/citizen/methodology-evidence.md`.
+
+## Known blockers and limitations
 
 - **Acquisition/technical:** EEA monitoring-station metadata endpoints returned
-  403/503 on 2026-12-29; interim 632/648 station-code candidate crosswalk to the
-  GRINS registry is used internally (16 unmatched excluded). National
-  hydrography (MASE WFS) is not acquired, so water layers show sampling points,
-  not river lines.
+  403/503 on 2026-12-29; the interim 632/648 station-code candidate crosswalk to
+  the GRINS registry is used internally (16 unmatched excluded) and marked as
+  provisional in the UI. National hydrography (MASE WFS) is not acquired, so
+  water layers show sampling points, not river lines.
+- **Cartography:** The PMTiles archive is optional external runtime data
+  (~1.11 GiB); without it the app falls back to Natural Earth, losing local
+  street/building detail. Vector text labels for streets/neighbourhoods are not
+  rendered because no glyph PBFs are bundled; geometry-only local cartography
+  plus Natural Earth DOM labels is the current contract. 3D terrain/DEM is
+  deferred; 2D was prioritised. Redistribution/public deployment of the
+  OpenStreetMap-derived archive requires human licensing review (currently
+  internal-only/withheld).
 - **Documentary:** Puglia 2024/2025 drinking-water resources lack analytical
   results; ARPA Toscana sensor scope and Trentino encoding/scope unresolved;
   FVG NO₂/Puglia air/FVG-Lombardia duplicate mechanisms need publisher
   clarification; GRINS variable support/coordinates; MOSAICO release/epoch
   dates; SSD2/FoodEx2 release match.
-- **Scientific decisions:** pending methodology requests on EEA flags/sentinels,
-  air/water qualifiers, Lombardia fields, PFAS/pesticide censoring, MOSAICO
-  status/coverage, duplicates weighting, GRINS eligibility (see
-  `decisions/methodology.yaml` and `docs/citizen/methodology-evidence.md`).
+- **Scientific decisions:** pending methodology requests on EEA flags/sentinels
+  and candidate crosswalk, soil lexical candidate join, air/water qualifiers,
+  Lombardia fields, PFAS/pesticide censoring, MOSAICO status/coverage, duplicates
+  weighting, GRINS eligibility (see `decisions/methodology.yaml` and
+  `docs/citizen/methodology-evidence.md`).
 - **Licensing/publication:** whole prototype internal-only/withheld; MOSAICO
   relies on ISPRA site notice (layer-specific licence unresolved); FoodEx2
   MTX 12.0 vocabulary has no declared licence (internal lookup only, rights to
   clarify); no public redistribution or publication.
-
-## Verification
-
-- Primary Python suite (no optional geo deps): **504 passed, 17 skipped**
-  (`./.venv/bin/python -m pytest -q`).
-- Full geo environment suite (shapely/pyproj): **520 passed, 1 skipped**
-  (`PYTHONPATH=src ../Inquinamento-ws2/.venv/bin/python -m pytest -q`).
-- Real deterministic build: 51 files (44 top-level + 7 basemap), 19 layers,
-  36+ sources; snapshot hashes verified; `ws3-review/citizen/verify_citizen.py`
-  reports `ok: true`, no sentinel leakage, all API routes matched.
-- Browser CDP/MapLibre checks at 1440×900 and 390×844 across initial, PFAS,
-  EEA, FVG, MOSAICO, Cibo, Puglia water, share, info and detail views: 0 runtime
-  exceptions, 0 console errors, 0 external requests, no horizontal overflow.
-- Desktop/mobile screenshots and diagnostics are outside Git under
-  `ws3-review/citizen/screenshots-v2/`
-  (`final-*.png` / `final-*.json`).
-- Acceptance record: `docs/citizen/acceptance.json`.
-- Data contract: `docs/citizen/data-contract.md`; activation matrix:
-  `docs/citizen/implementation-matrix.md`; consultation evidence:
-  `docs/citizen/methodology-evidence.md`; geographic alignment investigation and zoom-level validation: `docs/citizen/geographic-validation.md`.

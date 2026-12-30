@@ -1,8 +1,11 @@
 "use strict";
 
-/* Terra Italia — citizen environmental discovery (v2)
+/* Terra Italia — citizen environmental discovery (v3)
    All data and assets are loaded same-origin. No eval, no external requests.
-   No aggregation, interpolation, thresholds or health-risk judgements. */
+   No aggregation, interpolation, thresholds or health-risk judgements.
+   Tokens live in tokens.css/responsive.css; cartography in cartography.js,
+   charts in charts.js, plain-language content in content.js and share-card
+   rendering in share-card.js. */
 
 (function () {
   /* ------------------------------------------------------------------ */
@@ -24,6 +27,13 @@
     basemapSources: "/data/basemap/sources.json",
   };
 
+  // Homepage default chosen after documented v3 evaluation: national
+  // municipal land-consumption choropleth (see docs/citizen/design-comparison.md).
+  // EEA air remains a featured discovery view.
+  const HOME_LAYER = "suolo-consumo";
+  const HOME_CATEGORY = "suolo";
+  const HOME_SELECTORS = {};
+
   const ITALY_BOUNDS = [[6.5, 35.4], [18.7, 47.1]];
   const EUROPE_BOUNDS = [[-16, 26], [42, 67]];
   // MapLibre image source corner order: top-left, top-right, bottom-right, bottom-left.
@@ -31,19 +41,40 @@
   const BASEMAP_TERRAIN_BOUNDS = [[-15, 66], [41, 66], [41, 27], [-15, 27]];
   const BASEMAP_ATTRIBUTION = "Natural Earth (pubblico dominio) — naturalearthdata.com";
   const ATTRIBUTION_SHORT = "Natural Earth (pubblico dominio) · Dati locali";
+  const ATTRIBUTION_PMTILES_FALLBACK = "© OpenStreetMap contributors · Protomaps · Etichette Natural Earth (pubblico dominio) · Dati locali";
 
-  const SEA_COLOR = "#d7e7e8";
-  const LAND_NEUTRAL = "#f3efe4";
-  const MISSING_COLOR = "#d8d4c8";
-  const REFERRAL_COLOR = "#aebcd6";
-  const NONE_COLOR = "#ebe7dc";
-  const NO_VALUE_FILL = "#faf7f0";
-  const NO_VALUE_STROKE = "#74847e";
-  const FALLBACK_STATION_COLOR = "#9aa8a2";
-  const BORDER_COLOR = "rgba(26, 62, 53, 0.34)";
-  const ACCENT_CSS = "#bf4d33";
-  const SENTINEL_COLOR = "#98a39f";
-  const MISSING_POINT_COLOR = "#c6cec9";
+  let SEA_COLOR = "#d7e7e8";
+  let LAND_NEUTRAL = "#f3efe4";
+  let MISSING_COLOR = "#d8d4c8";
+  let REFERRAL_COLOR = "#aebcd6";
+  let NONE_COLOR = "#ebe7dc";
+  let NO_VALUE_FILL = "#faf7f0";
+  let NO_VALUE_STROKE = "#74847e";
+  let FALLBACK_STATION_COLOR = "#9aa8a2";
+  let BORDER_COLOR = "rgba(26, 62, 53, 0.34)";
+  let ACCENT_CSS = "#bf4d33";
+  let SENTINEL_COLOR = "#98a39f";
+  let MISSING_POINT_COLOR = "#c6cec9";
+  let OUTLINE_COLOR = "#ffffff";
+  let UNCERTAINTY_RING_COLOR = "#c47a2b";
+  let MOSAICO_CONVENTIONAL_RING = "#c47a2b";
+  let MOSAICO_OUTSIDE_RING = "#6f4bb0";
+  let WATER_BELOW_LOQ_FALLBACK = "#d99a4e";
+  let WATER_NOT_DETERMINED_FALLBACK = "#8a9691";
+  let WATER_OTHER_TEXT_FALLBACK = "#8b6bb8";
+  let WATER_NO_SAMPLE_FALLBACK = "#d8d4c8";
+  let WATER_MISSING_FALLBACK = "#b7c0bc";
+  let CLUSTER_FILL = "#2c6a5a";
+  let CLUSTER_STROKE = "#fffdf8";
+  let HOVER_LINE_COLOR = "#15302a";
+
+  const CLUSTER_NOTE = "I numeri nei cerchi raggruppati indicano il numero di stazioni o record raggruppati in questa vista, non la gravità dell'inquinamento.";
+  const CLUSTER_HIT_FILL = "rgba(0, 0, 0, 0)";
+  const CLASS_VIZ_NOTE = "Classi di visualizzazione (quantili), non soglie.";
+  const CLASS_FIXED_NOTE = "Classi fisse per questo parametro o inquinante (confrontabili nel tempo solo a parità di parametro).";
+  const LOCAL_LINK_NOTE = "Il link e l'immagine valgono solo su questa istanza locale di prova: non sono un indirizzo pubblico e non vanno diffusi.";
+  const EEA_CROSSWALK_NOTE = "Posizione provvisoria: coordinate dal registro GRINS tramite abbinamento per codice stazione candidato, non verificate da EEA";
+  const MOSAICO_UNCERTAINTY_NOTE = "Posizioni convenzionali, fuori dal comune indicato o con comune non verificabile non sono ubicazioni precise verificate: nessuna correzione viene applicata.";
 
   const TERM_DISCLAIMER = "Termine presente nell'indice della fonte: non indica presenza, misura o superamento";
   const STATION_COUNT_NOTE = "celle giornaliere con valore numerico, non concentrazioni né superamenti";
@@ -82,13 +113,14 @@
   const DASHBOARD_KINDS = ["non_geo_dashboard"];
 
   const HASH_KEYS = [
-    "layer", "category", "lat", "lng", "zoom", "comune", "station", "substance",
+    "layer", "category", "lat", "lng", "zoom", "comune", "station", "point", "substance",
     "period", "terms_q", "terms_chip", "param", "time", "date", "year", "matrix", "status",
+    "uncertainty", "theme", "style", "discovery",
   ];
 
   const THEMATIC_BUILTIN_LAYER_IDS = [
     "municipalities-fill", "municipalities-line", "municipalities-hover", "municipalities-selected",
-    "stations-circle", "stations-selected-halo", "stations-selected", "stations-hit",
+    "stations-cluster", "stations-circle", "stations-selected-halo", "stations-selected", "stations-hit",
   ];
 
   const LAYER_DEFAULT_FILES = {
@@ -236,10 +268,73 @@
   const STATUS_LEGEND_FALLBACK = [
     { id: "numeric", label: "valore numerico riportato dalla fonte", color: "#1c5c49" },
     { id: "below_loq", label: "sotto limite di quantificazione (< ...), non zero", color: "#d99a4e" },
-    { id: "not_determined", label: "non determinato (-)", color: "#8a9691" },
-    { id: "other_text", label: "altro esito testuale della fonte", color: "#a8b6c4" },
+    { id: "not_determined", label: "non determinato (-), anello grigio", color: "#8a9691" },
+    { id: "other_text", label: "altro esito testuale della fonte, anello viola", color: "#8b6bb8" },
     { id: "no_sample", label: "nessun campione nell'anno selezionato", color: "#d8d4c8" },
     { id: "missing", label: "nessun valore nella riga", color: "#b7c0bc" },
+  ];
+
+  const DISCOVERY_FALLBACK = [
+    {
+      id: "pfas-veneto",
+      question: "Dove vengono rilevati i PFAS?",
+      coverage: "Solo Veneto",
+      period: "2013–2026",
+      context: "Campioni di acque superficiali, sotterranee e sorgenti in Veneto; nessuna copertura nazionale e nessuna aggregazione tra matrici.",
+      layer: "acqua-pfas-veneto",
+      category: "acqua",
+      selectors: { param: "somma4", matrix: "SOTTERRANEE", year: "2025" },
+    },
+    {
+      id: "pm10-fvg",
+      question: "Com'è cambiata la qualità dell'aria in Friuli-Venezia Giulia?",
+      coverage: "Friuli-Venezia Giulia",
+      period: "2005–2026",
+      context: "Serie giornaliere grezze delle stazioni ARPA FVG selezionate; nessuna media e nessuna copertura nazionale.",
+      layer: "aria-fvg",
+      category: "aria",
+      selectors: { param: "pm10" },
+    },
+    {
+      id: "mosaico",
+      question: "Dove si trovano i siti contaminati?",
+      coverage: "Italia (copertura dichiarata non omogenea)",
+      period: "procedimenti 2024",
+      context: "Procedimenti amministrativi MOSAICO, non siti unici né misure di severità; posizioni convenzionali o fuori dal comune indicato restano segnalate.",
+      layer: "siti-mosaico",
+      category: "siti",
+      selectors: { status: "all", uncertainty: "all" },
+    },
+    {
+      id: "consumo-suolo",
+      question: "Quanto territorio abbiamo consumato?",
+      coverage: "Italia, comune per comune",
+      period: "2025",
+      context: "Consumo di suolo comunale come riportato dalla fonte; il colore rappresenta classi di visualizzazione, non un giudizio.",
+      layer: "suolo-consumo",
+      category: "suolo",
+      selectors: {},
+    },
+    {
+      id: "puglia-potabile",
+      question: "Cosa sappiamo dell'acqua che beviamo?",
+      coverage: "Solo Puglia (2023)",
+      period: "2023",
+      context: "Conteggi di analisi delle acque potabili pugliesi, senza coordinate geografiche; non sono tassi di conformità e 2024/2025 sono esclusi.",
+      layer: "acqua-puglia-potabile",
+      category: "acqua",
+      selectors: {},
+    },
+    {
+      id: "eea-aria",
+      question: "Che aria c'era in Italia a gennaio 2024?",
+      coverage: "Italia, stazioni EEA abbinate",
+      period: "gennaio 2024, ora selezionata",
+      context: "Osservazioni orarie grezze EEA per una singola ora e un inquinante; posizione delle stazioni provvisoria tramite abbinamento candidato.",
+      layer: "aria-eea",
+      category: "aria",
+      selectors: { param: "no2", time: "2024-01-15T12:00:00" },
+    },
   ];
 
   const CURATED_CHIPS = [
@@ -322,9 +417,9 @@
   const state = {
     ready: false,
     mapAvailable: false,
-    mapLayer: "suolo-consumo",
-    layer: "suolo-consumo",
-    category: "suolo",
+    mapLayer: HOME_LAYER,
+    layer: HOME_LAYER,
+    category: HOME_CATEGORY,
     substance: "no2",
     param: null,
     time: null,
@@ -332,14 +427,20 @@
     year: null,
     matrix: null,
     status: "all",
+    uncertainty: "all",
+    discovery: null,
+    theme: "auto",
+    style: "atlas",
     selectedMunicipality: null,
     selectedStation: null,
     selectedPointId: null,
     selectedPointLayer: null,
+    pointCandidates: [],
+    pointCandidatesLayer: null,
     termsQuery: "",
     termsChip: null,
     termsLimit: 40,
-    previousGeoLayer: "suolo-consumo",
+    previousGeoLayer: HOME_LAYER,
     lastLayers: {},
     layerState: {},
     mapTouched: false,
@@ -352,7 +453,13 @@
   let meta = null;
   let municipalitiesGeo = null;
   let stationsGeo = null;
+  let termsDataLoaded = null;
   let atlas = null;
+
+  let municipalitiesPromise = null;
+  let stationsPromise = null;
+  let termsPromise = null;
+  let atlasPromise = null;
 
   let map = null;
   let mapReady = false;
@@ -363,6 +470,8 @@
   let muniSearchIndex = [];
   let termEntries = [];
   let searchSubstances = [];
+  let discoveryEntries = [];
+  let activeDiscoveryEntry = null;
 
   let lastFocusBeforeDetail = null;
   let lastFocusBeforeModal = null;
@@ -380,9 +489,11 @@
 
   const FINE_POINTER_QUERY = "(hover: hover) and (pointer: fine)";
   const REDUCED_MOTION_QUERY = "(prefers-reduced-motion: reduce)";
-  const MOBILE_QUERY = "(max-width: 760px)";
+  const DARK_QUERY = "(prefers-color-scheme: dark)";
+  const MOBILE_QUERY = "(max-width: 768px)";
   let mqMobile = null;
   let mqReduced = null;
+  let mqDark = null;
 
   const jsonCache = new Map();
   const layerRuntime = new Map();
@@ -392,8 +503,19 @@
   let selectorRefreshRaf = 0;
   let basemapSources = null;
   let basemapLoadStarted = false;
-  let mapLabelItems = [];
-  let mapLabelsRaf = 0;
+  let basemapMode = "natural-earth";
+  let pmtilesConfig = null;
+  let pmtilesFailed = false;
+  let attributionControl = null;
+  let clusterBadgesRaf = 0;
+  let neBasemapData = null;
+  let neInstalled = false;
+  let appStatusTimer = null;
+  let shareCardRendered = null;
+  let activeThemePreference = "auto";
+  let activeStylePreference = "atlas";
+  const THEME_STORAGE_KEY = "terra.theme";
+  const STYLE_STORAGE_KEY = "terra.style";
 
   const SVG_NS = "http:" + "//www.w3.org/2000/svg";
 
@@ -444,7 +566,13 @@
   }
 
   function isMobile() {
-    return mqMobile ? mqMobile.matches : window.innerWidth <= 760;
+    return mqMobile ? mqMobile.matches : window.innerWidth <= 768;
+  }
+
+  function isCompactViewport() {
+    if (isMobile()) return true;
+    return window.innerWidth <= 900 && window.innerHeight <= 520 &&
+      window.matchMedia("(orientation: landscape)").matches;
   }
 
   function reducedMotion() {
@@ -968,7 +1096,7 @@
 
   function defaultSelectorsFor(layer) {
     const kind = layer && layer.kind ? layer.kind : "";
-    const out = { param: null, time: null, date: null, year: null, matrix: null, status: "all" };
+    const out = { param: null, time: null, date: null, year: null, matrix: null, status: "all", uncertainty: "all" };
     if (kind === "air_eea_observations") {
       out.param = pollDefaultPollutant(layer);
       out.time = layer.default_time || selectorDefault(layer, "time") || null;
@@ -990,6 +1118,7 @@
       else out.matrix = null;
     } else if (kind === "mosaico_points") {
       out.status = selectorDefault(layer, "status") || (layer.default_status !== undefined && layer.default_status !== null ? String(layer.default_status) : "all");
+      out.uncertainty = selectorDefault(layer, "uncertainty") || "all";
     } else if (kind === "non_geo_dashboard") {
       out.param = selectorDefault(layer, "parameter") || selectorDefault(layer, "pollutant") || null;
       if (!out.param) {
@@ -1010,6 +1139,7 @@
       year: state.year,
       matrix: state.matrix,
       status: state.status,
+      uncertainty: state.uncertainty,
     };
   }
 
@@ -1027,10 +1157,19 @@
     state.date = pick("date");
     state.year = pick("year");
     state.matrix = pick("matrix");
-    if (layer && layer.kind === "mosaico_points") state.status = pick("status") || "all";
-    else if (fromHash && typeof h.status === "string" && h.status) state.status = h.status;
-    else if (saved && saved.status) state.status = saved.status;
-    else state.status = defs.status || "all";
+    if (layerId === HOME_LAYER && Object.keys(HOME_SELECTORS).length) {
+      if (!(saved && saved.param) && !(fromHash && h.param)) state.param = HOME_SELECTORS.param;
+      if (!(saved && saved.time) && !(fromHash && h.time)) state.time = HOME_SELECTORS.time;
+    }
+    if (layer && layer.kind === "mosaico_points") {
+      state.status = pick("status") || "all";
+      state.uncertainty = pick("uncertainty") || "all";
+    } else {
+      state.uncertainty = "all";
+      if (fromHash && typeof h.status === "string" && h.status) state.status = h.status;
+      else if (saved && saved.status) state.status = saved.status;
+      else state.status = defs.status || "all";
+    }
     saveLayerState(layerId);
   }
 
@@ -1175,9 +1314,11 @@
     cacheDom();
     mqMobile = window.matchMedia(MOBILE_QUERY);
     mqReduced = window.matchMedia(REDUCED_MOTION_QUERY);
+    mqDark = window.matchMedia(DARK_QUERY);
+    initThemeAndStylePreference();
     bindStaticEvents();
-    syncDesktopPanelAria();
-    setLegendCollapsed(isMobile());
+    syncLayerSheetAria();
+    setLegendCollapsed(isCompactViewport());
     window.requestAnimationFrame(syncDiscoveryOverflow);
     if (document.fonts && document.fonts.ready && typeof document.fonts.ready.then === "function") {
       document.fonts.ready.then(function () {
@@ -1190,12 +1331,18 @@
 
   function cacheDom() {
     const ids = [
-      "skip-link", "map", "map-labels", "map-tooltip", "loading-overlay", "loading-text",
+      "skip-link", "map", "map-labels", "cluster-badges", "map-tooltip", "loading-overlay", "loading-text",
       "error-overlay", "error-message", "retry-button",
       "topbar", "brand-home", "search-wrap", "search-toggle", "search-panel", "search-input", "search-close", "search-results",
-      "open-info", "open-share", "category-strip", "category-strip-inner", "discovery-strip", "discovery-strip-inner",
-      "explorer-panel", "panel-grab", "category-tabs", "panel-close",
-      "layers-view", "layers-title", "layers-subtitle", "layer-options", "layer-selectors", "layer-status",
+      "theme-toggle", "layers-fab", "layers-fab-label", "open-info", "open-share",
+      "category-strip", "category-strip-inner", "discovery-strip", "discovery-strip-inner",
+      "discovery-context", "discovery-context-title", "discovery-context-meta", "discovery-context-text", "discovery-context-close",
+      "app-status",
+      "legend-card", "legend-category", "legend-period", "legend-title", "legend-layers", "legend-toggle", "legend-body",
+      "legend-unit", "legend-note", "legend-uncertainty", "legend-items", "legend-status-items",
+      "filter-details", "layer-selectors", "layer-status", "legend-source", "legend-caveat", "legend-caveat-text",
+      "explorer-panel", "panel-grab", "panel-close",
+      "layers-view", "layers-title", "layers-subtitle", "layer-options",
       "substance-block", "substance-label", "substance-chips", "layer-callout", "layer-context-note", "layer-description",
       "layer-disclaimer", "open-dashboard-btn", "layer-notes",
       "terms-view", "terms-eyebrow", "terms-title", "terms-subtitle", "terms-missing-details", "terms-missing-list",
@@ -1203,18 +1350,16 @@
       "terms-count", "terms-reset", "terms-results", "terms-more",
       "unavailable-view", "unavailable-eyebrow", "unavailable-title", "unavailable-sub", "unavailable-requirements",
       "unavailable-extra", "unavailable-info-btn",
-      "legend-card", "legend-category", "legend-period", "legend-title", "legend-toggle", "legend-body",
-      "legend-unit", "legend-note", "legend-items", "legend-status-items", "legend-source", "legend-caveat", "legend-caveat-text",
-      "layers-fab", "layers-fab-label",
       "dashboard-panel", "dashboard-grab", "dashboard-eyebrow", "dashboard-title", "dashboard-meta", "dashboard-close",
       "dashboard-badge", "dashboard-caveat", "dashboard-selectors", "dashboard-content",
       "detail-panel", "detail-grab", "detail-eyebrow", "detail-title", "detail-sub", "detail-close", "detail-body",
       "modal-backdrop", "info-modal", "info-title", "info-status-title", "info-status-text", "info-counts",
       "info-boundary-note", "info-geometry-note", "info-basemap-attribution", "info-sources-dynamic", "info-basemap-dynamic",
-      "info-limitations-dynamic", "info-vocab-dynamic", "info-technical-status", "info-missing", "info-method-dynamic", "info-atlas",
+      "info-limitations-dynamic", "info-vocab-dynamic", "info-technical-status", "info-missing", "info-method-dynamic",
+      "info-glossary-intro", "info-substances", "info-glossary-sources", "style-select", "info-atlas",
       "share-modal", "share-card", "share-image", "share-card-title", "share-card-subtitle", "share-card-selectors",
       "share-card-metric", "share-card-layer", "share-card-period", "share-card-source", "share-card-caveat",
-      "share-card-disclaimer", "share-url", "share-copy", "share-native", "toast",
+      "share-card-disclaimer", "share-url", "share-copy", "share-local-note", "share-download", "share-native", "toast",
     ];
     for (const id of ids) {
       const key = id.replace(/-([a-z0-9])/g, function (_, ch) { return ch.toUpperCase(); });
@@ -1253,6 +1398,247 @@
     return "/data/" + raw.replace(/^\.?\//, "");
   }
 
+  /* ------------------------------------------------------------------ */
+  /* Theme, style, status helpers                                        */
+  /* ------------------------------------------------------------------ */
+
+  function safeStorageGet(key) {
+    try {
+      return window.localStorage.getItem(key);
+    } catch (err) {
+      return null;
+    }
+  }
+
+  function safeStorageSet(key, value) {
+    try {
+      if (value === null || value === undefined) window.localStorage.removeItem(key);
+      else window.localStorage.setItem(key, String(value));
+    } catch (err) {
+      /* storage unavailable: preference remains in memory */
+    }
+  }
+
+  function resolvedTheme() {
+    const attr = document.documentElement.getAttribute("data-theme");
+    if (attr === "dark" || attr === "light") return attr;
+    return mqDark ? (mqDark.matches ? "dark" : "light") : (window.matchMedia(DARK_QUERY).matches ? "dark" : "light");
+  }
+
+  function currentStyleName() {
+    return document.documentElement.getAttribute("data-style") === "contrast" ? "contrast" : "atlas";
+  }
+
+  function applyMapThemeColors() {
+    const carto = window.TerraCartography;
+    if (!carto || typeof carto.getMapPalette !== "function") return;
+    const p = carto.getMapPalette(resolvedTheme(), currentStyleName());
+    SEA_COLOR = p.sea;
+    LAND_NEUTRAL = p.land;
+    MISSING_COLOR = p.missing;
+    REFERRAL_COLOR = p.referral;
+    NONE_COLOR = p.none;
+    NO_VALUE_FILL = p.noValueFill;
+    NO_VALUE_STROKE = p.noValueStroke;
+    FALLBACK_STATION_COLOR = p.fallbackStation;
+    BORDER_COLOR = p.border;
+    ACCENT_CSS = p.selectedLine;
+    SENTINEL_COLOR = p.sentinel;
+    MISSING_POINT_COLOR = p.missingPoint;
+    OUTLINE_COLOR = p.outline;
+    UNCERTAINTY_RING_COLOR = p.uncertaintyRing;
+    MOSAICO_CONVENTIONAL_RING = p.mosaicoConventionalRing;
+    MOSAICO_OUTSIDE_RING = p.mosaicoOutsideRing;
+    WATER_BELOW_LOQ_FALLBACK = p.waterBelowLoq;
+    WATER_NOT_DETERMINED_FALLBACK = p.waterNotDetermined;
+    WATER_OTHER_TEXT_FALLBACK = p.waterOtherText;
+    WATER_NO_SAMPLE_FALLBACK = p.waterNoSample;
+    WATER_MISSING_FALLBACK = p.waterMissing;
+    CLUSTER_FILL = p.clusterFill;
+    CLUSTER_STROKE = p.clusterStroke;
+    HOVER_LINE_COLOR = p.hoverLine;
+  }
+
+  function initThemeAndStylePreference() {
+    const h = parseHash();
+    let theme = h.theme === "dark" || h.theme === "light" ? h.theme : safeStorageGet(THEME_STORAGE_KEY);
+    if (theme !== "dark" && theme !== "light") theme = "auto";
+    let styleName = h.style === "contrast" || h.style === "atlas" ? h.style : safeStorageGet(STYLE_STORAGE_KEY);
+    if (styleName !== "atlas" && styleName !== "contrast") styleName = "atlas";
+    state.theme = theme;
+    activeThemePreference = theme;
+    state.style = styleName;
+    activeStylePreference = styleName;
+    if (theme === "dark" || theme === "light") document.documentElement.setAttribute("data-theme", theme);
+    else document.documentElement.removeAttribute("data-theme");
+    document.documentElement.setAttribute("data-style", styleName);
+    applyMapThemeColors();
+    syncThemeControls();
+  }
+
+  function syncThemeControls() {
+    const dark = resolvedTheme() === "dark";
+    if (dom.themeToggle) {
+      dom.themeToggle.classList.toggle("is-dark", dark);
+      dom.themeToggle.setAttribute("aria-pressed", dark ? "true" : "false");
+      dom.themeToggle.setAttribute("aria-label", dark ? "Passa al tema chiaro" : "Passa al tema scuro");
+    }
+    if (dom.styleSelect) dom.styleSelect.value = currentStyleName();
+  }
+
+  function refreshThematicForTheme() {
+    if (!meta) return;
+    if (state.mapAvailable && map && mapReady) {
+      if (window.TerraCartography && typeof window.TerraCartography.applyBasemapTheme === "function") {
+        window.TerraCartography.applyBasemapTheme(map, resolvedTheme(), currentStyleName());
+      }
+      const layer = currentLayer();
+      if (layer && isChoroplethLayer(layer) && municipalitiesGeo) {
+        applyChoroplethToMap(layer);
+        updateSelectionFilters();
+      } else if (layer && isStationsLayer(layer) && stationsGeo) {
+        applyStationsToMap(layer);
+        updateSelectionFilters();
+      } else if (layer && isDynamicPointLayer(layer) && layerRuntime.get(state.layer)) {
+        refreshCurrentLayerAfterSelector({ fit: false, skipHash: true });
+      }
+      scheduleOverlays();
+    } else {
+      renderFallbackMap();
+    }
+    renderLegend();
+    if (document.body.classList.contains("detail-open")) renderDetail();
+    if (activeModal === "share") renderShareModal();
+  }
+
+  function setTheme(theme) {
+    const next = theme === "dark" || theme === "light" ? theme : "auto";
+    state.theme = next;
+    activeThemePreference = next;
+    if (next === "dark" || next === "light") document.documentElement.setAttribute("data-theme", next);
+    else document.documentElement.removeAttribute("data-theme");
+    safeStorageSet(THEME_STORAGE_KEY, next === "auto" ? null : next);
+    applyMapThemeColors();
+    syncThemeControls();
+    refreshThematicForTheme();
+    syncHash();
+  }
+
+  function setStyleName(styleName) {
+    const next = styleName === "contrast" ? "contrast" : "atlas";
+    state.style = next;
+    activeStylePreference = next;
+    document.documentElement.setAttribute("data-style", next);
+    safeStorageSet(STYLE_STORAGE_KEY, next);
+    applyMapThemeColors();
+    syncThemeControls();
+    refreshThematicForTheme();
+    syncHash();
+  }
+
+  function toggleTheme() {
+    setTheme(resolvedTheme() === "dark" ? "light" : "dark");
+  }
+
+  function setAppStatus(text, isError) {
+    if (!dom.appStatus) return;
+    window.clearTimeout(appStatusTimer);
+    if (!text) {
+      dom.appStatus.hidden = true;
+      dom.appStatus.textContent = "";
+      dom.appStatus.classList.remove("is-error");
+      return;
+    }
+    dom.appStatus.hidden = false;
+    dom.appStatus.textContent = String(text);
+    dom.appStatus.classList.toggle("is-error", !!isError);
+    appStatusTimer = window.setTimeout(function () {
+      if (dom.appStatus) {
+        dom.appStatus.hidden = true;
+        dom.appStatus.textContent = "";
+        dom.appStatus.classList.remove("is-error");
+      }
+    }, isError ? 9000 : 4200);
+  }
+
+  /* ------------------------------------------------------------------ */
+  /* Lazy secondary resources                                            */
+  /* ------------------------------------------------------------------ */
+
+  function ensureMunicipalities() {
+    if (municipalitiesGeo) return Promise.resolve(municipalitiesGeo);
+    if (!municipalitiesPromise) {
+      municipalitiesPromise = loadCachedJson(DATA_PATHS.municipalities).then(function (data) {
+        if (!data || !Array.isArray(data.features)) throw new Error("Formato di /data/municipalities.geojson non riconosciuto.");
+        municipalitiesGeo = data;
+        indexMunicipalities();
+        setSourceDataIfMap("municipalities", slimFeatureCollection(data, []));
+        return data;
+      }).catch(function (err) {
+        municipalitiesPromise = null;
+        throw err;
+      });
+    }
+    return municipalitiesPromise;
+  }
+
+  function ensureStations() {
+    if (stationsGeo) return Promise.resolve(stationsGeo);
+    if (!stationsPromise) {
+      stationsPromise = loadCachedJson(DATA_PATHS.stations).then(function (data) {
+        if (!data || !Array.isArray(data.features)) throw new Error("Formato di /data/stations.geojson non riconosciuto.");
+        stationsGeo = data;
+        indexStations();
+        setSourceDataIfMap("stations", slimFeatureCollection(data, ["variables"]));
+        return data;
+      }).catch(function (err) {
+        stationsPromise = null;
+        throw err;
+      });
+    }
+    return stationsPromise;
+  }
+
+  function ensureTerms() {
+    if (termsDataLoaded) return Promise.resolve(termsDataLoaded);
+    if (!termsPromise) {
+      termsPromise = loadCachedJson(DATA_PATHS.terms).then(function (data) {
+        const list = Array.isArray(data) ? data : (data && Array.isArray(data.terms) ? data.terms : []);
+        termsDataLoaded = list;
+        prepareTermEntries(list);
+        return list;
+      }).catch(function (err) {
+        termsPromise = null;
+        throw err;
+      });
+    }
+    return termsPromise;
+  }
+
+  function ensureAtlas() {
+    if (atlas) return Promise.resolve(atlas);
+    if (!atlasPromise) {
+      atlasPromise = loadCachedJson(DATA_PATHS.atlas).then(function (data) {
+        atlas = data && typeof data === "object" ? data : {};
+        return atlas;
+      }).catch(function (err) {
+        atlasPromise = null;
+        throw err;
+      });
+    }
+    return atlasPromise;
+  }
+
+  function setSourceDataIfMap(sourceId, data) {
+    if (!map || !mapReady) return;
+    try {
+      const source = map.getSource(sourceId);
+      if (source && typeof source.setData === "function") source.setData(data);
+    } catch (err) {
+      console.warn("Aggiornamento sorgente non riuscito", sourceId, err);
+    }
+  }
+
   async function loadAll() {
     showLoading();
     applySeq++;
@@ -1262,38 +1648,53 @@
     layerRuntime.clear();
     dashboardCache.clear();
     syntheticLayers.clear();
+    municipalitiesGeo = null;
+    stationsGeo = null;
+    termsDataLoaded = null;
+    atlas = null;
+    municipalitiesPromise = null;
+    stationsPromise = null;
+    termsPromise = null;
+    atlasPromise = null;
+    muniByCode = new Map();
+    stationByCode = new Map();
+    muniSearchIndex = [];
+    termEntries = [];
+    searchSubstances = [];
+    discoveryEntries = [];
+    activeDiscoveryEntry = null;
     dashboardData = null;
     dashboardLayerId = null;
     basemapSources = null;
+    basemapMode = "natural-earth";
+    pmtilesConfig = null;
+    pmtilesFailed = false;
+    basemapLoadStarted = false;
+    shareCardRendered = null;
+    if (dom.appStatus) {
+      dom.appStatus.hidden = true;
+      dom.appStatus.textContent = "";
+    }
+    if (window.TerraCartography && typeof window.TerraCartography.resetOverlays === "function") {
+      window.TerraCartography.resetOverlays();
+    }
     try {
+      // Only meta + small basemap metadata are needed before the map renders.
       const results = await Promise.all([
         fetchJson(DATA_PATHS.meta),
-        fetchJson(DATA_PATHS.municipalities),
-        fetchJson(DATA_PATHS.stations),
-        fetchJson(DATA_PATHS.terms),
-        fetchJson(DATA_PATHS.atlas),
+        loadCachedJson(DATA_PATHS.basemapSources).catch(function () { return null; }),
       ]);
       const metaData = results[0];
-      const muniData = results[1];
-      const stationData = results[2];
-      let termsData = results[3];
-      const atlasData = results[4];
+      const sourcesData = results[1];
       if (!metaData || typeof metaData !== "object" || !metaData.layers || typeof metaData.layers !== "object") {
         throw new Error("Formato di /data/meta.json non riconosciuto.");
       }
-      if (!muniData || !Array.isArray(muniData.features)) {
-        throw new Error("Formato di /data/municipalities.geojson non riconosciuto.");
-      }
-      if (!stationData || !Array.isArray(stationData.features)) {
-        throw new Error("Formato di /data/stations.geojson non riconosciuto.");
-      }
       meta = metaData;
-      municipalitiesGeo = muniData;
-      stationsGeo = stationData;
-      termsData = Array.isArray(termsData) ? termsData : (termsData && Array.isArray(termsData.terms) ? termsData.terms : []);
-      atlas = atlasData && typeof atlasData === "object" ? atlasData : null;
-      prepareIndexes(termsData);
+      if (sourcesData && typeof sourcesData === "object") basemapSources = sourcesData;
+      prepareMetaIndexes();
       renderCategories();
+      renderDiscovery();
+      applyMapThemeColors();
     } catch (err) {
       const detail = err && err.message ? " (" + err.message + ")" : "";
       showError("Non riusciamo a caricare i dati ambientali" + detail + ". Controlla che il servizio dati locale sia attivo, poi riprova.");
@@ -1301,6 +1702,7 @@
     }
     try {
       initStateFromHash();
+      syncThemeControls();
       initMapOrFallback();
     } catch (err) {
       console.warn("Inizializzazione non riuscita", err);
@@ -1308,62 +1710,13 @@
     }
   }
 
-  function prepareIndexes(termsData) {
+  function prepareMetaIndexes() {
     if (!Array.isArray(meta.categories) || !meta.categories.length) {
       meta.categories = getCategories();
     }
     for (const chip of CURATED_CHIPS) {
       chip.substance = findMetaSubstanceForChip(chip);
     }
-
-    muniByCode = new Map();
-    muniSearchIndex = [];
-    for (const feature of municipalitiesGeo.features) {
-      const props = feature && feature.properties ? feature.properties : {};
-      if (props.code === null || props.code === undefined) continue;
-      const code = String(props.code);
-      muniByCode.set(code, feature);
-      muniSearchIndex.push({ code: code, name: props.name ? String(props.name) : "Comune " + code, norm: normText(props.name || "") });
-    }
-    muniSearchIndex.sort(function (a, b) {
-      const d = a.norm.localeCompare(b.norm, "it");
-      return d !== 0 ? d : a.code.localeCompare(b.code);
-    });
-
-    stationByCode = new Map();
-    for (const feature of stationsGeo.features) {
-      const props = feature && feature.properties ? feature.properties : {};
-      if (props.code === null || props.code === undefined) continue;
-      stationByCode.set(String(props.code), feature);
-    }
-
-    termEntries = [];
-    const termSource = Array.isArray(termsData) ? termsData : [];
-    for (let i = 0; i < termSource.length; i++) {
-      const term = termSource[i];
-      if (!term || typeof term !== "object") continue;
-      const rawToken = term.raw_token !== null && term.raw_token !== undefined ? String(term.raw_token) : "";
-      const rawText = normText(
-        [rawToken, term.documented_vocabulary_label, term.documented_vocabulary_notation, term.raw_qualifier_label, term.raw_context_label]
-          .filter(Boolean).join(" ")
-      );
-      const rawNorm = normText(rawToken);
-      const rawCompact = compactText(rawToken);
-      const haystack = normText(
-        [rawToken, term.documented_vocabulary_label, term.documented_vocabulary_notation, term.raw_qualifier_label, term.raw_context_label, term.matrix, term.raw_matrix_label, term.source_contract, term.dataset_id, term.publisher, term.programme, term.role, term.term_id, term.release]
-          .filter(Boolean).join(" ")
-      );
-      termEntries.push({
-        term: term,
-        haystack: haystack,
-        compactHaystack: haystack.replace(/[^a-z0-9]/g, ""),
-        rawNorm: rawNorm,
-        rawCompact: rawCompact,
-        rawText: rawText,
-        chipContext: { rawText: rawText, rawCompact: rawCompact, full: haystack },
-      });
-    }
-
     searchSubstances = [];
     const seenSub = new Set();
     const metaSubs = Array.isArray(meta.substances) ? meta.substances : [];
@@ -1404,6 +1757,62 @@
     }
   }
 
+  function indexMunicipalities() {
+    muniByCode = new Map();
+    muniSearchIndex = [];
+    if (!municipalitiesGeo || !Array.isArray(municipalitiesGeo.features)) return;
+    for (const feature of municipalitiesGeo.features) {
+      const props = feature && feature.properties ? feature.properties : {};
+      if (props.code === null || props.code === undefined) continue;
+      const code = String(props.code);
+      muniByCode.set(code, feature);
+      muniSearchIndex.push({ code: code, name: props.name ? String(props.name) : "Comune " + code, norm: normText(props.name || "") });
+    }
+    muniSearchIndex.sort(function (a, b) {
+      const d = a.norm.localeCompare(b.norm, "it");
+      return d !== 0 ? d : a.code.localeCompare(b.code);
+    });
+  }
+
+  function indexStations() {
+    stationByCode = new Map();
+    if (!stationsGeo || !Array.isArray(stationsGeo.features)) return;
+    for (const feature of stationsGeo.features) {
+      const props = feature && feature.properties ? feature.properties : {};
+      if (props.code === null || props.code === undefined) continue;
+      stationByCode.set(String(props.code), feature);
+    }
+  }
+
+  function prepareTermEntries(termsData) {
+    termEntries = [];
+    const termSource = Array.isArray(termsData) ? termsData : [];
+    for (let i = 0; i < termSource.length; i++) {
+      const term = termSource[i];
+      if (!term || typeof term !== "object") continue;
+      const rawToken = term.raw_token !== null && term.raw_token !== undefined ? String(term.raw_token) : "";
+      const rawText = normText(
+        [rawToken, term.documented_vocabulary_label, term.documented_vocabulary_notation, term.raw_qualifier_label, term.raw_context_label]
+          .filter(Boolean).join(" ")
+      );
+      const rawNorm = normText(rawToken);
+      const rawCompact = compactText(rawToken);
+      const haystack = normText(
+        [rawToken, term.documented_vocabulary_label, term.documented_vocabulary_notation, term.raw_qualifier_label, term.raw_context_label, term.matrix, term.raw_matrix_label, term.source_contract, term.dataset_id, term.publisher, term.programme, term.role, term.term_id, term.release]
+          .filter(Boolean).join(" ")
+      );
+      termEntries.push({
+        term: term,
+        haystack: haystack,
+        compactHaystack: haystack.replace(/[^a-z0-9]/g, ""),
+        rawNorm: rawNorm,
+        rawCompact: rawCompact,
+        rawText: rawText,
+        chipContext: { rawText: rawText, rawCompact: rawCompact, full: haystack },
+      });
+    }
+  }
+
   /* ------------------------------------------------------------------ */
   /* Hash state                                                          */
   /* ------------------------------------------------------------------ */
@@ -1430,9 +1839,8 @@
     const cats = getCategories();
     let layerId = h.layer && String(h.layer) ? String(h.layer) : null;
     if (layerId && !getLayer(layerId)) {
-      // Missing layer in a legacy/partial release: keep the requested id so
-      // the UI can show an explicit unavailable message instead of silently
-      // switching to another dataset.
+      // Missing layer in a partial release: keep the requested id so the UI
+      // shows an explicit unavailable message instead of switching silently.
       state.layer = layerId;
       state.category = h.category && categoryById(h.category) ? String(h.category) : guessCategoryForLayer(layerId);
       if (h.category && categoryById(h.category)) getSyntheticLayer(layerId, String(h.category));
@@ -1441,11 +1849,12 @@
       if (!layerId && catFromHash && catFromHash.default_layer && getLayer(catFromHash.default_layer)) {
         layerId = catFromHash.default_layer;
       }
+      if (!layerId && getLayer(HOME_LAYER)) layerId = HOME_LAYER;
       if (!layerId) layerId = defaultGeoLayer();
       const layer = getLayer(layerId);
       if (layer) {
         const cat = layer.category ? categoryById(layer.category) : null;
-        const fallbackCat = cat || catFromHash || cats[0] || { id: layer.category || "suolo", label: categoryLabelFallback(layer.category || "suolo"), default_layer: layerId };
+        const fallbackCat = cat || catFromHash || cats[0] || { id: layer.category || HOME_CATEGORY, label: categoryLabelFallback(layer.category || HOME_CATEGORY), default_layer: layerId };
         state.category = fallbackCat.id;
         state.layer = layerId;
       } else {
@@ -1457,7 +1866,7 @@
     const catsNow = getCategories();
     let cat = layer && layer.category ? categoryById(layer.category) : null;
     if (!cat) cat = catsNow.find(function (c) { return c.id === state.category; }) || null;
-    if (!cat) cat = catsNow[0] || { id: layer ? layer.category || "suolo" : "suolo", label: categoryLabelFallback(layer ? layer.category || "suolo" : "suolo"), default_layer: state.layer };
+    if (!cat) cat = catsNow[0] || { id: layer ? layer.category || HOME_CATEGORY : HOME_CATEGORY, label: categoryLabelFallback(layer ? layer.category || HOME_CATEGORY : HOME_CATEGORY), default_layer: state.layer };
     state.category = cat.id;
 
     state.lastLayers = {};
@@ -1469,7 +1878,7 @@
       state.previousGeoLayer = state.layer;
       state.lastLayers[cat.id] = state.layer;
     } else {
-      state.mapLayer = defaultGeoLayer();
+      state.mapLayer = getLayer(HOME_LAYER) ? HOME_LAYER : defaultGeoLayer();
       state.previousGeoLayer = state.mapLayer;
     }
 
@@ -1489,10 +1898,27 @@
     state.selectedStation = null;
     state.selectedPointId = null;
     state.selectedPointLayer = null;
+    state.pointCandidates = [];
+    state.pointCandidatesLayer = null;
+    state.uncertainty = typeof h.uncertainty === "string" && h.uncertainty ? h.uncertainty : "all";
+    state.discovery = typeof h.discovery === "string" && h.discovery ? h.discovery : null;
+    activeDiscoveryEntry = state.discovery ? discoveryEntries.find(function (entry) { return entry.id === state.discovery && entry.layer === state.layer; }) || null : null;
+    if (!activeDiscoveryEntry) state.discovery = null;
     state.termsQuery = typeof h.terms_q === "string" ? h.terms_q.slice(0, 200) : "";
     state.termsChip = typeof h.terms_chip === "string" && h.terms_chip ? h.terms_chip : null;
     state.termsLimit = 40;
     state.mapTouched = false;
+    if (h.theme === "dark" || h.theme === "light") {
+      state.theme = h.theme;
+      activeThemePreference = h.theme;
+      document.documentElement.setAttribute("data-theme", h.theme);
+    }
+    if (h.style === "atlas" || h.style === "contrast") {
+      state.style = h.style;
+      activeStylePreference = h.style;
+      document.documentElement.setAttribute("data-style", h.style);
+    }
+    applyMapThemeColors();
   }
 
   function getCameraState() {
@@ -1531,6 +1957,15 @@
     return found;
   }
 
+  function waterStatusFallbackColor(statusId) {
+    if (statusId === "below_loq") return WATER_BELOW_LOQ_FALLBACK;
+    if (statusId === "not_determined") return WATER_NOT_DETERMINED_FALLBACK;
+    if (statusId === "other_text") return WATER_OTHER_TEXT_FALLBACK;
+    if (statusId === "no_sample") return WATER_NO_SAMPLE_FALLBACK;
+    if (statusId === "missing") return WATER_MISSING_FALLBACK;
+    return SENTINEL_COLOR;
+  }
+
   function waterStatusLegend(layer) {
     const list = layer && Array.isArray(layer.status_legend) && layer.status_legend.length ? layer.status_legend : STATUS_LEGEND_FALLBACK;
     return list.map(function (item) {
@@ -1541,7 +1976,7 @@
       return {
         id: id,
         label: item.label ? String(item.label) : (fb ? fb.label : id),
-        color: item.color ? String(item.color) : (fb && fb.color ? fb.color : SENTINEL_COLOR),
+        color: item.color ? String(item.color) : waterStatusFallbackColor(id),
       };
     }).filter(Boolean);
   }
@@ -1551,7 +1986,8 @@
     const found = legend.find(function (item) { return item.id === statusId; });
     if (found) return found.color;
     const fb = STATUS_LEGEND_FALLBACK.find(function (f) { return f.id === statusId; });
-    return fb ? fb.color : SENTINEL_COLOR;
+    if (fb && fb.color) return fb.color;
+    return waterStatusFallbackColor(statusId);
   }
 
   function waterStatusLabel(layer, statusId) {
@@ -1574,6 +2010,12 @@
     return shortLabels[statusId] || String(statusId || "—");
   }
 
+  function matrixCodeForEntry(entry, matrixSel) {
+    if (!matrixSel || !Array.isArray(entry)) return "";
+    const code = entry[5] === null || entry[5] === undefined ? "" : String(entry[5]);
+    return code ? "Matrice " + code : "";
+  }
+
   function serializeHash() {
     const params = new URLSearchParams();
     params.set("layer", state.layer);
@@ -1590,8 +2032,13 @@
       if (sub) params.set("substance", String(sub.id));
     }
     if (state.selectedMunicipality) params.set("comune", String(state.selectedMunicipality));
-    if (state.selectedStation) params.set("station", String(state.selectedStation));
-    else if (state.selectedPointId && state.selectedPointLayer === state.layer && isDynamicPointLayer(layer)) params.set("station", String(state.selectedPointId));
+    if (state.selectedStation) {
+      params.set("station", String(state.selectedStation));
+    } else if (state.selectedPointId && state.selectedPointLayer === state.layer && isDynamicPointLayer(layer)) {
+      const kind = layer ? layer.kind : "";
+      if (kind === "water_sampling_points" || kind === "mosaico_points") params.set("point", String(state.selectedPointId));
+      else params.set("station", String(state.selectedPointId));
+    }
     if (layer && layer.kind === "terms_index") {
       if (state.termsQuery) params.set("terms_q", String(state.termsQuery));
       if (state.termsChip) params.set("terms_chip", String(state.termsChip));
@@ -1609,15 +2056,21 @@
         if (state.matrix) params.set("matrix", String(state.matrix));
       } else if (layer.kind === "mosaico_points") {
         if (state.status) params.set("status", String(state.status));
+        params.set("uncertainty", String(state.uncertainty || "all"));
       } else if (layer.kind === "non_geo_dashboard") {
         if (state.param) params.set("param", String(state.param));
       }
+    }
+    if (activeThemePreference === "light" || activeThemePreference === "dark") params.set("theme", String(activeThemePreference));
+    params.set("style", currentStyleName());
+    if (activeDiscoveryEntry && state.discovery && activeDiscoveryEntry.layer === state.layer) {
+      params.set("discovery", String(state.discovery));
     }
     return params.toString();
   }
 
   function buildShareUrl() {
-    const base = String(window.location.href).split("#")[0];
+    const base = String(window.location.origin) + String(window.location.pathname);
     return base + "#" + serializeHash();
   }
 
@@ -1689,7 +2142,7 @@
     const classes = layer && Array.isArray(layer.classes) ? layer.classes : [];
     const hasValue = ["==", ["typeof", ["get", prop]], "number"];
     const color = ["case", hasValue, buildClassExpression(prop, classes, MISSING_COLOR), NO_VALUE_FILL];
-    const stroke = ["case", hasValue, "#ffffff", NO_VALUE_STROKE];
+    const stroke = ["case", hasValue, OUTLINE_COLOR, NO_VALUE_STROKE];
     const strokeWidth = ["case", hasValue, 1.1, 1.6];
     return { color: color, stroke: stroke, strokeWidth: strokeWidth };
   }
@@ -1714,110 +2167,152 @@
   function buildMapStyle() {
     const first = meta.layers["suolo-consumo"] || meta.layers[defaultGeoLayer()] || {};
     const fillColor = choroplethExpression(first, "suolo-consumo");
-    // MapLibre only needs flat, render-relevant properties; nested station
-    // variable records stay in the local index and never enter the worker.
-    const mapMuniData = slimFeatureCollection(municipalitiesGeo, []);
-    const mapStationData = slimFeatureCollection(stationsGeo, ["variables"]);
+    // Only tiny empty placeholders are embedded before the first paint:
+    // municipalities.geojson, stations.geojson and term/atlas files are loaded
+    // lazily on demand and pushed into these sources when needed.
+    const mapMuniData = slimFeatureCollection(municipalitiesGeo || { type: "FeatureCollection", features: [] }, []);
+    const mapStationData = slimFeatureCollection(stationsGeo || { type: "FeatureCollection", features: [] }, ["variables"]);
+    const carto = window.TerraCartography;
+    const palette = carto && typeof carto.getMapPalette === "function" ? carto.getMapPalette(resolvedTheme(), currentStyleName()) : null;
+    const sources = {
+      municipalities: { type: "geojson", data: mapMuniData, promoteId: "code" },
+      stations: {
+        type: "geojson",
+        data: mapStationData,
+        promoteId: "code",
+        cluster: true,
+        clusterRadius: 40,
+        clusterMaxZoom: 10,
+      },
+    };
+    const layers = [];
+    if (carto && typeof carto.buildInitialBasemapLayers === "function" && palette) {
+      const baseLayers = carto.buildInitialBasemapLayers(palette, pmtilesConfig);
+      for (const baseLayer of baseLayers) layers.push(baseLayer);
+    } else {
+      layers.push({ id: "background", type: "background", paint: { "background-color": SEA_COLOR } });
+    }
+    if (pmtilesConfig && carto && typeof carto.buildPmtilesSource === "function") {
+      sources[carto.PMTILES_SOURCE_ID || "basemap-pmtiles"] = carto.buildPmtilesSource(pmtilesConfig);
+    }
+    const thematicLayers = [
+      {
+        id: "municipalities-fill",
+        type: "fill",
+        source: "municipalities",
+        layout: { visibility: "none" },
+        paint: {
+          "fill-color": fillColor,
+          "fill-opacity": ["interpolate", ["linear"], ["zoom"], 4, 0.95, 7, 0.88, 9, 0.6, 10, 0.42, 11, 0.2, 12, 0.08, 13, 0.04, 15, 0.02],
+          "fill-antialias": true,
+        },
+      },
+      {
+        id: "municipalities-line",
+        type: "line",
+        source: "municipalities",
+        layout: { visibility: "none", "line-join": "round", "line-cap": "round" },
+        paint: {
+          "line-color": BORDER_COLOR,
+          "line-width": ["interpolate", ["linear"], ["zoom"], 4, 0.25, 6, 0.45, 8, 0.7, 10, 1.0, 12, 1.6, 14, 2.2],
+        },
+      },
+      {
+        id: "municipalities-hover",
+        type: "line",
+        source: "municipalities",
+        layout: { visibility: "none", "line-join": "round", "line-cap": "round" },
+        paint: {
+          "line-color": HOVER_LINE_COLOR,
+          "line-opacity": ["case", ["boolean", ["feature-state", "hover"], false], 1, 0],
+          "line-width": ["interpolate", ["linear"], ["zoom"], 4, 1.1, 9, 2.4],
+        },
+      },
+      {
+        id: "municipalities-selected",
+        type: "line",
+        source: "municipalities",
+        filter: ["==", ["get", "code"], "__none__"],
+        layout: { visibility: "none", "line-join": "round", "line-cap": "round" },
+        paint: {
+          "line-color": ACCENT_CSS,
+          "line-width": ["interpolate", ["linear"], ["zoom"], 4, 1.6, 9, 3.2],
+        },
+      },
+      {
+        id: "stations-cluster",
+        type: "circle",
+        source: "stations",
+        filter: ["has", "point_count"],
+        layout: { visibility: "none" },
+        paint: {
+          "circle-color": CLUSTER_HIT_FILL,
+          "circle-radius": ["step", ["get", "point_count"], 16, 100, 20, 1000, 24, 5000, 28],
+          "circle-stroke-opacity": 0,
+          "circle-opacity": 0,
+        },
+      },
+      {
+        id: "stations-circle",
+        type: "circle",
+        source: "stations",
+        filter: ["!", ["has", "point_count"]],
+        layout: { visibility: "none" },
+        paint: {
+          "circle-color": FALLBACK_STATION_COLOR,
+          "circle-radius": ["interpolate", ["linear"], ["zoom"], 4, 2.9, 6, 4.4, 9, 6.6, 12, 9.5],
+          "circle-stroke-color": OUTLINE_COLOR,
+          "circle-stroke-width": 1.1,
+          "circle-stroke-opacity": 0.95,
+          "circle-opacity": 0.96,
+        },
+      },
+      {
+        id: "stations-selected-halo",
+        type: "circle",
+        source: "stations",
+        filter: ["==", ["get", "code"], "__none__"],
+        layout: { visibility: "none" },
+        paint: {
+          "circle-color": "rgba(0, 0, 0, 0)",
+          "circle-radius": ["interpolate", ["linear"], ["zoom"], 4, 6.4, 6, 8.4, 9, 11.2, 12, 15],
+          "circle-stroke-color": OUTLINE_COLOR,
+          "circle-stroke-width": 4.6,
+          "circle-stroke-opacity": 0.95,
+        },
+      },
+      {
+        id: "stations-selected",
+        type: "circle",
+        source: "stations",
+        filter: ["==", ["get", "code"], "__none__"],
+        layout: { visibility: "none" },
+        paint: {
+          "circle-color": "rgba(0, 0, 0, 0)",
+          "circle-radius": ["interpolate", ["linear"], ["zoom"], 4, 5.6, 6, 7.4, 9, 10.2, 12, 14],
+          "circle-stroke-color": ACCENT_CSS,
+          "circle-stroke-width": 2.4,
+        },
+      },
+      {
+        id: "stations-hit",
+        type: "circle",
+        source: "stations",
+        filter: ["!", ["has", "point_count"]],
+        layout: { visibility: "none" },
+        paint: {
+          "circle-color": "#000000",
+          "circle-opacity": 0,
+          "circle-radius": ["interpolate", ["linear"], ["zoom"], 4, 12, 10, 16, 14, 20],
+        },
+      },
+    ];
+    for (const layer of thematicLayers) layers.push(layer);
     return {
       version: 8,
       name: "Terra Italia",
-      sources: {
-        municipalities: { type: "geojson", data: mapMuniData, promoteId: "code" },
-        stations: { type: "geojson", data: mapStationData, promoteId: "code" },
-      },
-      layers: [
-        { id: "background", type: "background", paint: { "background-color": SEA_COLOR } },
-        {
-          id: "municipalities-fill",
-          type: "fill",
-          source: "municipalities",
-          paint: { "fill-color": fillColor, "fill-opacity": 0.95, "fill-antialias": true },
-        },
-        {
-          id: "municipalities-line",
-          type: "line",
-          source: "municipalities",
-          layout: { "line-join": "round", "line-cap": "round" },
-          paint: {
-            "line-color": BORDER_COLOR,
-            "line-width": ["interpolate", ["linear"], ["zoom"], 4, 0.25, 6, 0.45, 8, 0.7, 11, 1.1],
-          },
-        },
-        {
-          id: "municipalities-hover",
-          type: "line",
-          source: "municipalities",
-          layout: { "line-join": "round", "line-cap": "round" },
-          paint: {
-            "line-color": "#15302a",
-            "line-opacity": ["case", ["boolean", ["feature-state", "hover"], false], 1, 0],
-            "line-width": ["interpolate", ["linear"], ["zoom"], 4, 1.1, 9, 2.4],
-          },
-        },
-        {
-          id: "municipalities-selected",
-          type: "line",
-          source: "municipalities",
-          filter: ["==", ["get", "code"], "__none__"],
-          layout: { "line-join": "round", "line-cap": "round" },
-          paint: {
-            "line-color": ACCENT_CSS,
-            "line-width": ["interpolate", ["linear"], ["zoom"], 4, 1.6, 9, 3.2],
-          },
-        },
-        {
-          id: "stations-circle",
-          type: "circle",
-          source: "stations",
-          layout: { visibility: "none" },
-          paint: {
-            "circle-color": FALLBACK_STATION_COLOR,
-            "circle-radius": ["interpolate", ["linear"], ["zoom"], 4, 2.9, 6, 4.4, 9, 6.6, 12, 9.5],
-            "circle-stroke-color": "#ffffff",
-            "circle-stroke-width": 1.1,
-            "circle-stroke-opacity": 0.95,
-            "circle-opacity": 0.96,
-          },
-        },
-        {
-          id: "stations-selected-halo",
-          type: "circle",
-          source: "stations",
-          filter: ["==", ["get", "code"], "__none__"],
-          layout: { visibility: "none" },
-          paint: {
-            "circle-color": "rgba(0, 0, 0, 0)",
-            "circle-radius": ["interpolate", ["linear"], ["zoom"], 4, 6.4, 6, 8.4, 9, 11.2, 12, 15],
-            "circle-stroke-color": "#ffffff",
-            "circle-stroke-width": 4.6,
-            "circle-stroke-opacity": 0.95,
-          },
-        },
-        {
-          id: "stations-selected",
-          type: "circle",
-          source: "stations",
-          filter: ["==", ["get", "code"], "__none__"],
-          layout: { visibility: "none" },
-          paint: {
-            "circle-color": "rgba(0, 0, 0, 0)",
-            "circle-radius": ["interpolate", ["linear"], ["zoom"], 4, 5.6, 6, 7.4, 9, 10.2, 12, 14],
-            "circle-stroke-color": ACCENT_CSS,
-            "circle-stroke-width": 2.4,
-          },
-        },
-        {
-          id: "stations-hit",
-          type: "circle",
-          source: "stations",
-          layout: { visibility: "none" },
-          paint: {
-            "circle-color": "#000000",
-            "circle-opacity": 0,
-            "circle-radius": ["interpolate", ["linear"], ["zoom"], 4, 12, 10, 18],
-          },
-        },
-      ],
+      sources: sources,
+      layers: layers,
     };
   }
 
@@ -1843,6 +2338,11 @@
     hoverMuniCode = null;
     hoverStationCode = null;
     basemapLoadStarted = false;
+    neInstalled = false;
+    attributionControl = null;
+    if (window.TerraCartography && typeof window.TerraCartography.resetOverlays === "function") {
+      window.TerraCartography.resetOverlays();
+    }
     if (dom.map) {
       dom.map.classList.remove("map--fallback");
       dom.map.replaceChildren();
@@ -1851,7 +2351,7 @@
       dom.mapLabels.replaceChildren();
       dom.mapLabels.hidden = true;
     }
-    mapLabelItems = [];
+    if (dom.clusterBadges) dom.clusterBadges.replaceChildren();
   }
 
   function initMapOrFallback() {
@@ -1863,6 +2363,10 @@
       requestAnimationFrame(function () { requestAnimationFrame(hideLoading); });
       return;
     }
+    const carto = window.TerraCartography;
+    pmtilesConfig = !pmtilesFailed && carto && typeof carto.preparePmtiles === "function" ? carto.preparePmtiles(basemapSources) : null;
+    basemapMode = pmtilesConfig ? "pmtiles" : "natural-earth";
+    document.body.dataset.basemap = basemapMode;
     try {
       map = new window.maplibregl.Map({
         container: dom.map,
@@ -1891,6 +2395,12 @@
     }
     state.mapAvailable = true;
     let loadGuard = null;
+    let firstRenderHandled = false;
+    map.on("render", function () {
+      if (firstRenderHandled) return;
+      firstRenderHandled = true;
+      hideLoading();
+    });
     map.on("load", function () {
       if (mapReady) return;
       mapReady = true;
@@ -1901,11 +2411,16 @@
       loadBasemap(map);
       startExperience();
       map.once("idle", hideLoading);
-      window.setTimeout(hideLoading, 2400);
+      window.setTimeout(hideLoading, 2200);
     });
     map.on("error", function (e) {
       const message = e && e.error && e.error.message ? String(e.error.message) : "";
+      const sourceId = e && e.sourceId ? String(e.sourceId) : "";
       if (message) console.warn("MapLibre:", message);
+      if (pmtilesConfig && !pmtilesFailed && map && (sourceId === "basemap-pmtiles" || /pmtiles|archive|range|byte|tile|404|not found|failed to fetch|bad response|networkerror/i.test(message))) {
+        handlePmtilesFailure(message);
+        return;
+      }
       if (map && !mapReady && /worker|content security|csp|script-src|webgl/i.test(message)) {
         window.clearTimeout(loadGuard);
         resetMapState();
@@ -1930,52 +2445,70 @@
     if (!map) return;
     map.addControl(new window.maplibregl.NavigationControl({ showCompass: false, showZoom: true }), "bottom-right");
     map.addControl(new window.maplibregl.ScaleControl({ maxWidth: 96, unit: "metric" }), "bottom-right");
-    map.addControl(new window.maplibregl.AttributionControl({
-      compact: true,
-      customAttribution: ATTRIBUTION_SHORT,
-    }), "bottom-right");
+    refreshAttribution();
     if (map.touchZoomRotate && map.touchZoomRotate.disableRotation) map.touchZoomRotate.disableRotation();
   }
 
-  /* ------------------------------------------------------------------ */
-  /* Basemap + DOM label overlay                                         */
-  /* ------------------------------------------------------------------ */
-
-  function addBasemapLayer(layerDef) {
-    if (!map || !mapReady) return;
-    if (map.getLayer(layerDef.id)) return;
-    const beforeId = map.getLayer("municipalities-fill") ? "municipalities-fill" : undefined;
-    if (beforeId) map.addLayer(layerDef, beforeId);
-    else map.addLayer(layerDef);
+  function activeAttributionText() {
+    const carto = window.TerraCartography;
+    if (basemapMode === "pmtiles" && !pmtilesFailed) {
+      return carto && carto.ATTRIBUTION_PMTILES ? carto.ATTRIBUTION_PMTILES : ATTRIBUTION_PMTILES_FALLBACK;
+    }
+    return carto && carto.ATTRIBUTION_SHORT_NE ? carto.ATTRIBUTION_SHORT_NE : ATTRIBUTION_SHORT;
   }
 
-  function addBasemapSource(sourceId, data) {
-    if (!map || map.getSource(sourceId)) return false;
-    map.addSource(sourceId, { type: "geojson", data: data });
-    return true;
+  function refreshAttribution() {
+    if (!map || !mapReady) return;
+    if (attributionControl) {
+      try { map.removeControl(attributionControl); } catch (err) { /* ignore */ }
+      attributionControl = null;
+    }
+    try {
+      attributionControl = new window.maplibregl.AttributionControl({
+        compact: true,
+        customAttribution: activeAttributionText(),
+      });
+      map.addControl(attributionControl, "bottom-right");
+    } catch (err) {
+      console.warn("Controllo attribuzione non aggiunto", err);
+    }
+    document.body.dataset.basemap = basemapMode;
+  }
+
+  function installNeOnMap(mapInstance) {
+    const carto = window.TerraCartography;
+    if (!mapInstance || !carto || typeof carto.installNaturalEarth !== "function" || !neBasemapData) return;
+    carto.installNaturalEarth(mapInstance, {
+      countries: neBasemapData.countries,
+      regions: neBasemapData.regions,
+      lakes: neBasemapData.lakes,
+      rivers: neBasemapData.rivers,
+    }, {
+      theme: resolvedTheme(),
+      styleName: currentStyleName(),
+      beforeId: mapInstance.getLayer("municipalities-fill") ? "municipalities-fill" : null,
+    });
+    neInstalled = true;
+  }
+
+  function handlePmtilesFailure(reasonDetail) {
+    if (pmtilesFailed) return;
+    pmtilesFailed = true;
+    basemapMode = "natural-earth";
+    const carto = window.TerraCartography;
+    if (map && carto && typeof carto.removePmtiles === "function") carto.removePmtiles(map);
+    if (map && mapReady) {
+      if (neBasemapData) installNeOnMap(map);
+      refreshAttribution();
+    }
+    const reason = reasonDetail ? " (" + reasonDetail + ")" : "";
+    setAppStatus("Mappa di base locale non disponibile" + reason + ": uso la mappa di base Natural Earth.", true);
+    if (activeModal === "info") renderInfoBasemapDynamic();
   }
 
   function loadBasemap(mapInstance) {
     if (!mapInstance || basemapLoadStarted) return;
     basemapLoadStarted = true;
-    try {
-      if (!mapInstance.getSource("basemap-terrain")) {
-        mapInstance.addSource("basemap-terrain", {
-          type: "image",
-          url: DATA_PATHS.basemapTerrain,
-          coordinates: BASEMAP_TERRAIN_BOUNDS,
-        });
-        addBasemapLayer({
-          id: "basemap-terrain",
-          type: "raster",
-          source: "basemap-terrain",
-          paint: { "raster-opacity": 0.96, "raster-fade-duration": 0 },
-        });
-      }
-    } catch (err) {
-      console.warn("Basemap terrain non disponibile", err);
-    }
-
     const tasks = [
       loadCachedJson(DATA_PATHS.basemapCountries).catch(function () { return null; }),
       loadCachedJson(DATA_PATHS.basemapRegions).catch(function () { return null; }),
@@ -1986,264 +2519,194 @@
     ];
     Promise.all(tasks).then(function (results) {
       if (!map || map !== mapInstance || !mapReady) return;
-      const countries = results[0];
-      const regions = results[1];
-      const lakes = results[2];
-      const rivers = results[3];
+      neBasemapData = {
+        countries: results[0],
+        regions: results[1],
+        lakes: results[2],
+        rivers: results[3],
+      };
       const labels = results[4];
       const sources = results[5];
       if (sources && typeof sources === "object") basemapSources = sources;
-
-      try {
-        if (countries && Array.isArray(countries.features) && addBasemapSource("basemap-countries", countries)) {
-          addBasemapLayer({
-            id: "basemap-countries-line",
-            type: "line",
-            source: "basemap-countries",
-            layout: { "line-join": "round", "line-cap": "round" },
-            paint: {
-              "line-color": "rgba(19, 51, 43, 0.24)",
-              "line-width": ["interpolate", ["linear"], ["zoom"], 3, 0.35, 6, 0.7, 9, 1.1],
-            },
-          });
-        }
-        if (rivers && Array.isArray(rivers.features) && addBasemapSource("basemap-rivers", rivers)) {
-          addBasemapLayer({
-            id: "basemap-rivers-line",
-            type: "line",
-            source: "basemap-rivers",
-            layout: { "line-join": "round", "line-cap": "round" },
-            paint: {
-              "line-color": "rgba(74, 132, 150, 0.42)",
-              "line-width": ["interpolate", ["linear"], ["zoom"], 4, 0.3, 7, 0.7, 10, 1.5],
-            },
-          });
-        }
-        if (lakes && Array.isArray(lakes.features) && addBasemapSource("basemap-lakes", lakes)) {
-          addBasemapLayer({
-            id: "basemap-lakes-fill",
-            type: "fill",
-            source: "basemap-lakes",
-            paint: { "fill-color": "rgba(151, 190, 201, 0.55)" },
-          });
-          addBasemapLayer({
-            id: "basemap-lakes-line",
-            type: "line",
-            source: "basemap-lakes",
-            layout: { "line-join": "round" },
-            paint: { "line-color": "rgba(74, 132, 150, 0.46)", "line-width": 0.5 },
-          });
-        }
-        if (regions && Array.isArray(regions.features) && addBasemapSource("basemap-regions", regions)) {
-          addBasemapLayer({
-            id: "basemap-regions-line",
-            type: "line",
-            source: "basemap-regions",
-            minzoom: 5.2,
-            layout: { "line-join": "round", "line-cap": "round" },
-            paint: {
-              "line-color": "rgba(19, 51, 43, 0.18)",
-              "line-width": ["interpolate", ["linear"], ["zoom"], 5.2, 0.45, 8, 0.8, 11, 1.15],
-            },
-          });
-        }
-      } catch (err) {
-        console.warn("Livelli basemap non aggiunti", err);
+      if ((basemapMode === "natural-earth" || pmtilesFailed) && !neBasemapData.countries && !neBasemapData.regions && !neBasemapData.lakes && !neBasemapData.rivers) {
+        setAppStatus("Dati della mappa di base Natural Earth non disponibili: restano visibili i livelli locali.", true);
       }
-      if (Array.isArray(labels)) setupMapLabels(labels);
+      if (basemapMode === "natural-earth" || pmtilesFailed) installNeOnMap(mapInstance);
+      else if (typeof mapInstance.once === "function") {
+        // If the local archive fails after load, fall back as soon as the
+        // basemap data above is available.
+        mapInstance.once("error", function (e) {
+          const msg = e && e.error && e.error.message ? String(e.error.message) : "";
+          if (!pmtilesFailed && /pmtiles|archive|range|byte|tile|404|not found|failed to fetch|bad response|networkerror/i.test(msg)) handlePmtilesFailure(msg);
+        });
+      }
+      if (Array.isArray(labels) && dom.mapLabels && window.TerraCartography && typeof window.TerraCartography.setupMapLabels === "function") {
+        window.TerraCartography.setupMapLabels(dom.mapLabels, labels);
+      }
+      refreshAttribution();
+      scheduleOverlays();
+      if (activeModal === "info") renderInfoBasemapDynamic();
     }).catch(function (err) {
       console.warn("Basemap non disponibile", err);
+      setAppStatus("Dati della mappa di base non disponibili: la mappa resta utilizzabile con i livelli locali.", true);
     });
   }
 
-  const MAJOR_CITY_NAMES = new Set([
-    "Roma", "Milano", "Napoli", "Torino", "Venezia", "Firenze", "Palermo",
-    "Genova", "Bologna", "Bari", "Catania", "Verona",
-  ]);
+  /* ------------------------------------------------------------------ */
+  /* Basemap + DOM label overlay                                         */
+  /* ------------------------------------------------------------------ */
 
-  function isMajorCityLabel(item) {
-    if (!item || item.type !== "city") return false;
-    if (MAJOR_CITY_NAMES.has(item.name)) return true;
-    return item.size >= 3 || item.rank <= 2 || (item.size >= 2 && item.rank <= 3);
-  }
-
-  function labelItemPriority(item) {
-    if (!item) return 9;
-    if (item.type === "country") return 0;
-    if (item.type === "city") return isMajorCityLabel(item) ? 1 : 3;
-    if (item.type === "region") return 2;
-    if (item.type === "mountain") return 4;
-    if (item.type === "lake") return 5;
-    if (item.type === "river") return 6;
-    return 9;
-  }
-
-  function labelTypeCap(item, zoom) {
-    if (!item) return 0;
-    if (item.type === "country") return zoom < 4.4 ? 9 : (zoom < 6 ? 14 : 22);
-    if (isMajorCityLabel(item)) return zoom < 4.2 ? 6 : (zoom < 6 ? 20 : 24);
-    if (item.type === "region") return zoom < 5.5 ? 16 : 20;
-    if (item.type === "city") return zoom < 4.4 ? 0 : (zoom < 5.8 ? 10 : (zoom < 7 ? 22 : 34));
-    if (item.type === "mountain" || item.type === "lake" || item.type === "river") return zoom < 5.8 ? 4 : 8;
-    return 8;
-  }
-
-  function setupMapLabels(labels) {
-    if (!dom.mapLabels) return;
-    dom.mapLabels.replaceChildren();
-    mapLabelItems = [];
-    const seen = new Set();
-    for (let i = 0; i < labels.length; i++) {
-      const raw = labels[i];
-      if (!raw || typeof raw !== "object") continue;
-      const name = raw.name !== null && raw.name !== undefined ? String(raw.name).trim() : "";
-      const lon = Number(raw.lon);
-      const lat = Number(raw.lat);
-      if (!name || !Number.isFinite(lon) || !Number.isFinite(lat)) continue;
-      const type = String(raw.type || "");
-      if (["country", "region", "city", "mountain", "lake", "river"].indexOf(type) === -1) continue;
-      const key = type + "|" + name + "|" + lon.toFixed(2) + "|" + lat.toFixed(2);
-      if (seen.has(key)) continue;
-      seen.add(key);
-      const minzoom = Number.isFinite(Number(raw.minzoom)) ? Number(raw.minzoom) : 3.4;
-      const maxzoom = Number.isFinite(Number(raw.maxzoom)) ? Number(raw.maxzoom) : 12;
-      const rank = Number.isFinite(Number(raw.rank)) ? Number(raw.rank) : 100;
-      const size = Number.isFinite(Number(raw.size)) ? Math.max(1, Math.min(3, Math.round(Number(raw.size)))) : 2;
-      const node = el("div", {
-        class: "map-label map-label--" + type + " map-label--size" + size,
-        text: name,
-        "aria-hidden": "true",
-      });
-      dom.mapLabels.appendChild(node);
-      mapLabelItems.push({
-        type: type, name: name, lon: lon, lat: lat, minzoom: minzoom, maxzoom: maxzoom, rank: rank, size: size, el: node,
-      });
+  function activeClusterLayerIds() {
+    const layer = currentLayer();
+    if (!layer) return [];
+    if (isStationsLayer(layer)) return ["stations-cluster"];
+    if (isDynamicPointLayer(layer)) {
+      const runtime = layerRuntime.get(state.layer);
+      if (runtime && runtime.layers && runtime.layers.cluster) return [runtime.layers.cluster];
     }
-    mapLabelItems.sort(function (a, b) {
-      const d = labelItemPriority(a) - labelItemPriority(b);
-      if (d !== 0) return d;
-      if (isMajorCityLabel(a) && isMajorCityLabel(b)) {
-        const am = MAJOR_CITY_NAMES.has(a.name) ? 0 : 1;
-        const bm = MAJOR_CITY_NAMES.has(b.name) ? 0 : 1;
-        if (am !== bm) return am - bm;
-      }
-      if (a.rank !== b.rank) return a.rank - b.rank;
-      return a.name.localeCompare(b.name, "it");
+    return [];
+  }
+
+  function updateClusterBadgesNow() {
+    if (!map || !mapReady || !dom.clusterBadges) return;
+    const carto = window.TerraCartography;
+    if (!carto || typeof carto.updateClusterBadges !== "function") return;
+    carto.updateClusterBadges(map, dom.clusterBadges, activeClusterLayerIds());
+  }
+
+  function scheduleClusterBadges() {
+    if (!map || !mapReady || !dom.clusterBadges) return;
+    if (clusterBadgesRaf) return;
+    clusterBadgesRaf = window.requestAnimationFrame(function () {
+      clusterBadgesRaf = 0;
+      updateClusterBadgesNow();
     });
-    dom.mapLabels.hidden = false;
-    scheduleMapLabels();
+  }
+
+  function scheduleOverlays() {
+    if (!map || !mapReady) return;
+    const carto = window.TerraCartography;
+    if (carto && typeof carto.scheduleMapLabels === "function") carto.scheduleMapLabels(map);
+    scheduleClusterBadges();
   }
 
   function scheduleMapLabels() {
-    if (!map || !mapReady || !mapLabelItems.length) return;
-    if (mapLabelsRaf) return;
-    mapLabelsRaf = window.requestAnimationFrame(function () {
-      mapLabelsRaf = 0;
-      updateMapLabels();
-    });
+    scheduleOverlays();
   }
 
-  function hideAllMapLabels() {
-    for (const item of mapLabelItems) {
-      if (item.el) item.el.classList.remove("is-visible");
-    }
-  }
 
-  function updateMapLabels() {
-    if (!map || !mapReady || !dom.mapLabels || !mapLabelItems.length) return;
-    if (isMobile() && document.body.classList.contains("dashboard-open")) {
-      hideAllMapLabels();
-      return;
-    }
-    const zoom = map.getZoom();
-    const w = dom.map.clientWidth || window.innerWidth;
-    const h = dom.map.clientHeight || window.innerHeight;
-    let cap = 24;
-    if (zoom >= 4.2) cap = 40;
-    if (zoom >= 4.8) cap = 54;
-    if (zoom >= 5.8) cap = 76;
-    if (zoom >= 7) cap = 100;
-    if (zoom >= 8.5) cap = 126;
-    if (zoom >= 10) cap = 148;
-    const accepted = [];
-    const typeCounts = {};
-    const shown = new Set();
-    let count = 0;
-    for (const item of mapLabelItems) {
-      if (count >= cap) break;
-      if (zoom < item.minzoom || zoom > item.maxzoom) continue;
-      const majorCity = isMajorCityLabel(item);
-      const typeKey = majorCity ? "majorCity" : item.type;
-      const typeCap = labelTypeCap(item, zoom);
-      if ((typeCounts[typeKey] || 0) >= typeCap) continue;
-      let pt;
-      try {
-        pt = map.project([item.lon, item.lat]);
-      } catch (err) {
-        continue;
-      }
-      if (!Number.isFinite(pt.x) || !Number.isFinite(pt.y)) continue;
-      if (pt.x < -40 || pt.x > w + 40 || pt.y < -20 || pt.y > h + 20) continue;
-      const fontSize = item.type === "country" ? (item.size === 3 ? 18 : 16) :
-        item.type === "region" ? 13 :
-          item.type === "city" ? (item.size === 3 ? 12.5 : item.size === 1 ? 9.5 : 10.5) :
-            item.type === "mountain" ? 10 : 9.5;
-      const boxW = item.name.length * fontSize * 0.55 + 10;
-      const boxH = fontSize * 1.3 + 5;
-      const rect = [pt.x - boxW / 2, pt.y - boxH / 2, pt.x + boxW / 2, pt.y + boxH / 2];
-      let labelOverlaps = false;
-      for (let j = 0; j < accepted.length; j++) {
-        const other = accepted[j].rect;
-        if (rect[0] < other[2] + 4 && rect[2] > other[0] - 4 && rect[1] < other[3] + 4 && rect[3] > other[1] - 4) {
-          if (majorCity && accepted[j].item.type === "country") {
-            const removed = accepted.splice(j, 1)[0];
-            typeCounts[removed.typeKey] = Math.max(0, (typeCounts[removed.typeKey] || 1) - 1);
-            count--;
-            j--;
-            continue;
-          }
-          labelOverlaps = true;
-          break;
-        }
-      }
-      if (labelOverlaps) continue;
-      accepted.push({ rect: rect, item: item, typeKey: typeKey });
-      typeCounts[typeKey] = (typeCounts[typeKey] || 0) + 1;
-      item.el.style.left = pt.x.toFixed(1) + "px";
-      item.el.style.top = pt.y.toFixed(1) + "px";
-      item.el.classList.add("is-visible");
-      shown.add(item);
-      count++;
-    }
-    for (const item of mapLabelItems) {
-      if (!shown.has(item) && item.el) item.el.classList.remove("is-visible");
-    }
-  }
+
+
 
   /* ------------------------------------------------------------------ */
   /* Map: camera + controls + events                                     */
   /* ------------------------------------------------------------------ */
 
+  function visibleRect(node) {
+    if (!node) return null;
+    if (node.hidden || node.getAttribute("aria-hidden") === "true") return null;
+    let style = null;
+    try {
+      style = window.getComputedStyle(node);
+    } catch (err) {
+      style = null;
+    }
+    if (style && (style.display === "none" || style.visibility === "hidden" || Number(style.opacity) === 0)) return null;
+    const rect = node.getBoundingClientRect();
+    if (!rect || rect.width <= 0 || rect.height <= 0) return null;
+    return rect;
+  }
+
+  function isOpenPanel(node) {
+    return !!node && node.classList && node.classList.contains("is-open");
+  }
+
+  function topOverlayBottom() {
+    const h = window.innerHeight;
+    let maxBottom = 0;
+    const nodes = [dom.topbar, dom.categoryStrip, dom.discoveryStrip, dom.discoveryContext, dom.appStatus];
+    for (const node of nodes) {
+      const rect = visibleRect(node);
+      if (!rect) continue;
+      if (rect.top < h * 0.58) maxBottom = Math.max(maxBottom, rect.bottom);
+    }
+    return Math.round(Math.max(0, maxBottom + 14));
+  }
+
+  function bottomSheetHeight(node) {
+    if (!node || !isOpenPanel(node)) return 0;
+    const rect = visibleRect(node);
+    if (!rect) return 0;
+    return Math.round(window.innerHeight - rect.top + 16);
+  }
+
   function computeItaliaPadding() {
-    if (isMobile()) return { top: 184, bottom: 96, left: 14, right: 14 };
-    let left = 368;
-    const rect = dom.explorerPanel ? dom.explorerPanel.getBoundingClientRect() : null;
-    if (rect && rect.width > 0) left = Math.round(rect.right + 24);
-    return { top: 122, bottom: 64, left: left, right: 36 };
+    const w = window.innerWidth;
+    const h = window.innerHeight;
+    const top = topOverlayBottom();
+    if (isMobile()) {
+      let bottom = 18;
+      const legendRect = visibleRect(dom.legendCard);
+      if (legendRect && legendRect.top > h * 0.35) bottom = Math.max(bottom, Math.round(h - legendRect.top + 16));
+      bottom = Math.max(bottom, bottomSheetHeight(dom.detailPanel), bottomSheetHeight(dom.dashboardPanel), bottomSheetHeight(dom.explorerPanel));
+      return { top: top, bottom: Math.min(bottom, Math.round(h * 0.74)), left: 14, right: 14 };
+    }
+    let left = 24;
+    let right = 36;
+    let bottom = 30;
+    const legendRect = visibleRect(dom.legendCard);
+    if (legendRect) left = Math.max(left, Math.round(legendRect.right + 20));
+    if (isOpenPanel(dom.explorerPanel)) {
+      const explorerRect = visibleRect(dom.explorerPanel);
+      if (explorerRect) left = Math.max(left, Math.round(explorerRect.right + 20));
+    }
+    if (isOpenPanel(dom.detailPanel)) {
+      const detailRect = visibleRect(dom.detailPanel);
+      if (detailRect) right = Math.max(right, Math.round(w - detailRect.left + 20));
+    }
+    if (isOpenPanel(dom.dashboardPanel)) {
+      const dashRect = visibleRect(dom.dashboardPanel);
+      if (dashRect) right = Math.max(right, Math.round(w - dashRect.left + 20));
+    }
+    if (left + right > w - 180) {
+      left = Math.max(48, Math.round(w * 0.12));
+      right = Math.max(48, Math.round(w * 0.12));
+    }
+    return { top: top, bottom: bottom, left: left, right: right };
   }
 
   function selectionPadding() {
     const w = window.innerWidth;
     const h = window.innerHeight;
-    if (isMobile()) return { top: 190, bottom: Math.round(h * 0.66), left: 26, right: 26 };
-    let left = 368;
-    const rect = dom.explorerPanel ? dom.explorerPanel.getBoundingClientRect() : null;
-    if (rect && rect.width > 0) left = Math.round(rect.right + 22);
-    const right = 16 + 392 + 26;
-    if (left + right > w - 120) {
-      return { top: 122, bottom: 70, left: Math.max(56, Math.round(w * 0.15)), right: Math.max(56, Math.round(w * 0.15)) };
+    const top = topOverlayBottom();
+    if (isMobile()) {
+      let bottom = 22;
+      const legendRect = visibleRect(dom.legendCard);
+      if (legendRect && legendRect.top > h * 0.35) bottom = Math.max(bottom, Math.round(h - legendRect.top + 16));
+      bottom = Math.max(bottom, bottomSheetHeight(dom.detailPanel), bottomSheetHeight(dom.dashboardPanel), bottomSheetHeight(dom.explorerPanel));
+      return { top: top, bottom: Math.min(bottom, Math.round(h * 0.74)), left: 24, right: 24 };
     }
-    return { top: 122, bottom: 70, left: left, right: right };
+    let left = 24;
+    let right = 24;
+    const legendRect = visibleRect(dom.legendCard);
+    if (legendRect) left = Math.max(left, Math.round(legendRect.right + 16));
+    if (isOpenPanel(dom.explorerPanel)) {
+      const explorerRect = visibleRect(dom.explorerPanel);
+      if (explorerRect) left = Math.max(left, Math.round(explorerRect.right + 16));
+    }
+    if (isOpenPanel(dom.detailPanel)) {
+      const detailRect = visibleRect(dom.detailPanel);
+      if (detailRect) right = Math.max(right, Math.round(w - detailRect.left + 20));
+    }
+    if (isOpenPanel(dom.dashboardPanel)) {
+      const dashRect = visibleRect(dom.dashboardPanel);
+      if (dashRect) right = Math.max(right, Math.round(w - dashRect.left + 20));
+    }
+    if (left + right > w - 160) {
+      left = Math.max(44, Math.round(w * 0.1));
+      right = Math.max(44, Math.round(w * 0.1));
+    }
+    return { top: top, bottom: 32, left: left, right: right };
   }
 
   function fitItalia(opts) {
@@ -2305,7 +2768,9 @@
     const duration = options.duration === undefined ? motionDuration(500) : motionDuration(options.duration);
     const padding = options.padding || computeItaliaPadding();
     if (clampedLng0 === clampedLng1 && clampedLat0 === clampedLat1) {
-      map.easeTo({ center: [clampedLng0, clampedLat0], zoom: Math.max(map.getZoom(), 8.5), padding: padding, duration: duration });
+      const target = { center: [clampedLng0, clampedLat0], zoom: Math.max(map.getZoom(), 8.5), padding: padding };
+      if (reducedMotion()) map.jumpTo(target);
+      else map.easeTo(Object.assign({ duration: duration }, target));
       return;
     }
     map.fitBounds([[clampedLng0, clampedLat0], [clampedLng1, clampedLat1]], {
@@ -2341,7 +2806,9 @@
     const duration = options.instant ? 0 : motionDuration(750);
     const padding = selectionPadding();
     if (bounds[0] === bounds[2] && bounds[1] === bounds[3]) {
-      map.easeTo({ center: [bounds[0], bounds[1]], zoom: Math.max(map.getZoom(), 10.5), padding: padding, duration: duration });
+      const target = { center: [bounds[0], bounds[1]], zoom: Math.max(map.getZoom(), 10.5), padding: padding };
+      if (duration === 0) map.jumpTo(target);
+      else map.easeTo(Object.assign({ duration: duration }, target));
       return;
     }
     map.fitBounds([[bounds[0], bounds[1]], [bounds[2], bounds[3]]], { padding: padding, maxZoom: 11.5, duration: duration });
@@ -2355,12 +2822,14 @@
     const lng = Number(geom.coordinates[0]);
     const lat = Number(geom.coordinates[1]);
     if (!Number.isFinite(lng) || !Number.isFinite(lat)) return;
-    map.easeTo({
+    const target = {
       center: [lng, lat],
       zoom: Math.max(map.getZoom(), 9.6),
       padding: selectionPadding(),
-      duration: options.instant ? 0 : motionDuration(650),
-    });
+    };
+    const duration = options.instant ? 0 : motionDuration(650);
+    if (duration === 0) map.jumpTo(target);
+    else map.easeTo(Object.assign({ duration: duration }, target));
   }
 
   function setLayerVisibility(ids, visibility) {
@@ -2496,20 +2965,20 @@
         const idx = classIndexForValue(value, classes);
         cls = idx >= 0 ? "c" + idx : "num";
         color = idx >= 0 && classes[idx].color ? classes[idx].color : FALLBACK_STATION_COLOR;
-        radius = 3.0 + Math.max(0, idx) * 0.55;
+        radius = 3.5 + Math.max(0, idx) * 0.55;
         stroke = flag === 1 ? "#ffffff" : ACCENT_CSS;
-        strokeWidth = flag === 1 ? 1.1 : 1.8;
-        opacity = 0.95;
+        strokeWidth = flag === 1 ? 1.1 : 1.9;
+        opacity = 0.96;
       } else if (status === "sentinel") {
         cls = "sentinel";
         color = SENTINEL_COLOR;
-        radius = 1.9;
+        radius = 2.1;
         opacity = 0.82;
       } else {
         cls = "missing";
         color = MISSING_POINT_COLOR;
-        radius = 1.7;
-        opacity = 0.72;
+        radius = 1.9;
+        opacity = 0.74;
       }
       const valueLabel = status === "numeric" ? (formatUnitValue(value, unit, 3) || fmtNum(value, 3)) :
         status === "sentinel" ? "Valore sentinella -9999 (non tracciato)" : "Nessuna riga per l'ora selezionata";
@@ -2526,6 +2995,11 @@
         __radius: radius,
         __opacity: opacity,
         __valueLabel: valueLabel,
+        __ring: true,
+        __ringColor: UNCERTAINTY_RING_COLOR,
+        __ring2: false,
+        __ring2Color: "",
+        __uncertainty: raw.coordinate_uncertainty ? String(raw.coordinate_uncertainty) : (raw.crosswalk ? String(raw.crosswalk) : "candidate_crosswalk"),
       });
       features.push({ type: "Feature", id: fid, geometry: feature.geometry, properties: props });
     }
@@ -2586,10 +3060,10 @@
         const idx = classIndexForValue(value, classes);
         cls = idx >= 0 ? "c" + idx : "num";
         color = idx >= 0 && classes[idx].color ? classes[idx].color : FALLBACK_STATION_COLOR;
-        radius = 2.9 + Math.max(0, idx) * 0.5;
-        stroke = "#ffffff";
+        radius = 3.4 + Math.max(0, idx) * 0.5;
+        stroke = OUTLINE_COLOR;
         strokeWidth = 1.1;
-        opacity = 0.95;
+        opacity = 0.96;
       }
       const valueLabel = status === "numeric" ? (formatUnitValue(value, unit, 3) || fmtNum(value, 3)) : "Nessun dato per questa data";
       Object.assign(props, {
@@ -2684,55 +3158,55 @@
           status = "other_text";
         }
       }
-      let color = waterStatusColor(layer, "no_sample");
-      let stroke = "#ffffff";
-      let strokeWidth = 0.8;
-      let radius = 2.4;
-      let opacity = 0.7;
+      let color = NO_VALUE_FILL;
+      let stroke = waterStatusColor(layer, "no_sample");
+      let strokeWidth = 1;
+      let radius = 2.2;
+      let opacity = 0.76;
       let cls = "no_sample";
       if (status === "numeric") {
         const idx = classIndexForValue(value, classes);
         cls = idx >= 0 ? "c" + idx : "num";
         color = idx >= 0 && classes[idx].color ? classes[idx].color : FALLBACK_STATION_COLOR;
-        stroke = "#ffffff";
+        stroke = OUTLINE_COLOR;
         strokeWidth = 1.1;
-        radius = 3.8 + Math.max(0, idx) * 0.28;
-        opacity = 0.95;
+        radius = 4.0 + Math.max(0, idx) * 0.3;
+        opacity = 0.96;
       } else if (status === "below_loq") {
         cls = "below_loq";
         color = NO_VALUE_FILL;
         stroke = waterStatusColor(layer, "below_loq");
-        strokeWidth = 1.9;
-        radius = 3.5;
-        opacity = 0.96;
+        strokeWidth = 2.0;
+        radius = 3.8;
+        opacity = 0.98;
       } else if (status === "not_determined") {
         cls = "not_determined";
-        color = waterStatusColor(layer, "not_determined");
-        stroke = "#ffffff";
-        strokeWidth = 1;
-        radius = 3.1;
-        opacity = 0.86;
+        color = NO_VALUE_FILL;
+        stroke = waterStatusColor(layer, "not_determined");
+        strokeWidth = 1.6;
+        radius = 3.4;
+        opacity = 0.9;
       } else if (status === "other_text") {
         cls = "other_text";
-        color = waterStatusColor(layer, "other_text");
-        stroke = "#ffffff";
-        strokeWidth = 1;
-        radius = 3.1;
-        opacity = 0.86;
+        color = NO_VALUE_FILL;
+        stroke = waterStatusColor(layer, "other_text");
+        strokeWidth = 1.6;
+        radius = 3.2;
+        opacity = 0.9;
       } else if (status === "missing") {
         cls = "missing";
-        color = waterStatusColor(layer, "missing");
-        stroke = "#ffffff";
-        strokeWidth = 0.9;
-        radius = 2.6;
-        opacity = 0.78;
+        color = NO_VALUE_FILL;
+        stroke = waterStatusColor(layer, "missing");
+        strokeWidth = 1;
+        radius = 2.4;
+        opacity = 0.82;
       } else {
         cls = "no_sample";
-        color = waterStatusColor(layer, "no_sample");
-        stroke = "#ffffff";
-        strokeWidth = 0.8;
-        radius = 2.4;
-        opacity = 0.7;
+        color = NO_VALUE_FILL;
+        stroke = waterStatusColor(layer, "no_sample");
+        strokeWidth = 1;
+        radius = 2.2;
+        opacity = 0.76;
       }
       let valueLabel = "";
       if (status === "numeric") valueLabel = formatUnitValue(value, unit, 3) || fmtNum(value, 3) || "";
@@ -2776,27 +3250,50 @@
     const data = runtime.data;
     const classes = layer.classes && layer.classes.length ? layer.classes : (data.classes && data.classes.length ? data.classes : []);
     const statusFilter = state.status && state.status !== "all" ? String(state.status) : "all";
+    const uncertaintyFilter = state.uncertainty && state.uncertainty !== "all" ? String(state.uncertainty) : "all";
     const colorByStatus = new Map();
     for (const c of classes) {
       if (c && c.value !== null && c.value !== undefined) colorByStatus.set(String(c.value), c.color || MISSING_COLOR);
     }
     const features = [];
+    const usedFids = new Set();
     for (let i = 0; i < geo.features.length; i++) {
       const feature = geo.features[i];
       if (!feature || !feature.geometry) continue;
       const raw = feature.properties || {};
       const contamination = raw.contamination_status !== null && raw.contamination_status !== undefined ? String(raw.contamination_status) : "";
       if (statusFilter !== "all" && contamination !== statusFilter) continue;
+      const conventional = raw.conventional_coordinates === true;
+      const match = raw.municipality_match !== null && raw.municipality_match !== undefined ? String(raw.municipality_match) : "";
+      const outside = raw.outside_municipality === true || match === "outside";
+      const unknown = match === "unknown";
+      const coordinateUncertainty = raw.coordinate_uncertainty !== null && raw.coordinate_uncertainty !== undefined ? String(raw.coordinate_uncertainty) : "";
+      const uncertain = conventional || outside || unknown || (coordinateUncertainty !== "" && coordinateUncertainty !== "none");
+      if (uncertaintyFilter === "conventional" && !conventional) continue;
+      if (uncertaintyFilter === "outside" && !outside) continue;
+      if (uncertaintyFilter === "uncertain" && !uncertain) continue;
       const props = copyPrimitiveProps(raw);
-      const fid = "m-" + i + "-" + String(raw.objectid !== undefined && raw.objectid !== null ? raw.objectid : (feature.id !== undefined ? feature.id : i));
+      let baseId = raw.objectid !== undefined && raw.objectid !== null ? String(raw.objectid) : (raw.procedure_unique_id ? String(raw.procedure_unique_id) : (raw.procedure_id ? String(raw.procedure_id) : String(i)));
+      let fid = "m-" + baseId;
+      if (usedFids.has(fid)) fid = "m-" + baseId + "-" + String(i);
+      usedFids.add(fid);
       props.__fid = fid;
       props.__rawId = raw.objectid !== undefined && raw.objectid !== null ? String(raw.objectid) : fid;
       props.__status = contamination;
       props.__color = colorByStatus.get(contamination) || MISSING_COLOR;
-      props.__stroke = "#fffdf8";
-      props.__strokeWidth = 0.9;
-      props.__opacity = 0.72;
+      props.__stroke = OUTLINE_COLOR;
+      props.__strokeWidth = 1.0;
+      props.__opacity = 0.8;
       props.__cls = "mosaico";
+      props.__ring = conventional;
+      props.__ringColor = MOSAICO_CONVENTIONAL_RING;
+      props.__ring2 = outside || unknown;
+      props.__ring2Color = MOSAICO_OUTSIDE_RING;
+      props.__conventional = conventional;
+      props.__outside = outside;
+      props.__unknownMunicipality = unknown;
+      props.__coordinateUncertainty = coordinateUncertainty;
+      props.__municipalityMatch = match;
       features.push({ type: "Feature", id: fid, geometry: feature.geometry, properties: props });
     }
     return {
@@ -2805,6 +3302,7 @@
       classes: classes,
       filteredCount: features.length,
       totalCount: geo.features.length,
+      uncertaintyFilter: uncertaintyFilter,
     };
   }
 
@@ -2976,6 +3474,10 @@
         state.status = "all";
         saveLayerState(layerId);
       }
+      if (["all", "conventional", "outside", "uncertain"].indexOf(String(state.uncertainty || "all")) === -1) {
+        state.uncertainty = "all";
+        saveLayerState(layerId);
+      }
       return runtime;
     }
 
@@ -2986,17 +3488,66 @@
     if (!map || !mapReady) return;
     const safeId = String(layerId).replace(/[^a-zA-Z0-9_-]/g, "-");
     const sourceId = "theme-src-" + safeId;
+    const clusterId = "theme-" + safeId + "-cluster";
     const circleId = "theme-" + safeId + "-circle";
+    const ringId = "theme-" + safeId + "-ring";
+    const ring2Id = "theme-" + safeId + "-ring2";
     const haloId = "theme-" + safeId + "-halo";
     const hitId = "theme-" + safeId + "-hit";
     runtime.sourceId = sourceId;
-    runtime.layers = { circle: circleId, halo: haloId, hit: hitId };
+    runtime.layers = { cluster: clusterId, circle: circleId, ring: ringId, ring2: ring2Id, halo: haloId, hit: hitId };
     if (!map.getSource(sourceId)) {
-      map.addSource(sourceId, { type: "geojson", data: computed.fc, promoteId: "__fid" });
+      map.addSource(sourceId, {
+        type: "geojson",
+        data: computed.fc,
+        promoteId: "__fid",
+        cluster: true,
+        clusterRadius: 40,
+        clusterMaxZoom: 10,
+      });
+      map.addLayer({
+        id: clusterId,
+        type: "circle",
+        source: sourceId,
+        filter: ["has", "point_count"],
+        paint: {
+          "circle-color": CLUSTER_HIT_FILL,
+          "circle-radius": ["step", ["get", "point_count"], 16, 100, 20, 1000, 24, 5000, 28],
+          "circle-stroke-opacity": 0,
+          "circle-opacity": 0,
+        },
+      });
+      map.addLayer({
+        id: ring2Id,
+        type: "circle",
+        source: sourceId,
+        filter: ["all", ["!", ["has", "point_count"]], ["==", ["get", "__ring2"], true]],
+        paint: {
+          "circle-color": "rgba(0, 0, 0, 0)",
+          "circle-radius": ["+", ["get", "__radius"], 8],
+          "circle-stroke-color": ["get", "__ring2Color"],
+          "circle-stroke-width": 1.8,
+          "circle-stroke-opacity": 0.95,
+        },
+      });
+      map.addLayer({
+        id: ringId,
+        type: "circle",
+        source: sourceId,
+        filter: ["all", ["!", ["has", "point_count"]], ["==", ["get", "__ring"], true]],
+        paint: {
+          "circle-color": "rgba(0, 0, 0, 0)",
+          "circle-radius": ["+", ["get", "__radius"], 4],
+          "circle-stroke-color": ["get", "__ringColor"],
+          "circle-stroke-width": 1.8,
+          "circle-stroke-opacity": 0.95,
+        },
+      });
       map.addLayer({
         id: circleId,
         type: "circle",
         source: sourceId,
+        filter: ["!", ["has", "point_count"]],
         paint: {
           "circle-color": ["get", "__color"],
           "circle-radius": computed.radiusPaint,
@@ -3010,10 +3561,10 @@
         id: haloId,
         type: "circle",
         source: sourceId,
-        filter: ["==", ["get", "__fid"], "__none__"],
+        filter: ["all", ["!", ["has", "point_count"]], ["==", ["get", "__fid"], "__none__"]],
         paint: {
           "circle-color": "rgba(0, 0, 0, 0)",
-          "circle-radius": ["interpolate", ["linear"], ["zoom"], 4, 7, 8, 10, 11, 14],
+          "circle-radius": ["interpolate", ["linear"], ["zoom"], 4, 8, 8, 11, 11, 15],
           "circle-stroke-color": ACCENT_CSS,
           "circle-stroke-width": 2.4,
           "circle-stroke-opacity": 0.95,
@@ -3023,10 +3574,11 @@
         id: hitId,
         type: "circle",
         source: sourceId,
+        filter: ["!", ["has", "point_count"]],
         paint: {
           "circle-color": "#000000",
           "circle-opacity": 0,
-          "circle-radius": ["interpolate", ["linear"], ["zoom"], 4, 16, 10, 22],
+          "circle-radius": ["interpolate", ["linear"], ["zoom"], 4, 12, 10, 16, 14, 20],
         },
       });
     } else {
@@ -3035,6 +3587,12 @@
       if (map.getLayer(circleId)) {
         map.setPaintProperty(circleId, "circle-radius", computed.radiusPaint);
       }
+      if (map.getLayer(clusterId)) {
+        map.setPaintProperty(clusterId, "circle-color", CLUSTER_HIT_FILL);
+        map.setPaintProperty(clusterId, "circle-stroke-opacity", 0);
+        map.setPaintProperty(clusterId, "circle-opacity", 0);
+      }
+      if (map.getLayer(haloId)) map.setPaintProperty(haloId, "circle-stroke-color", ACCENT_CSS);
     }
   }
 
@@ -3045,6 +3603,7 @@
     const detail = err && err.message ? " (" + err.message + ")" : "";
     const msg = "Impossibile caricare i dati di «" + label + "»" + detail + ". La mappa mostra solo la mappa di base.";
     setLayerStatus(msg, true);
+    setAppStatus(msg, true);
     if (state.mapAvailable && map && mapReady) hideAllThematicLayers();
     if (!state.mapAvailable) renderFallbackMap();
     renderLegend();
@@ -3092,13 +3651,15 @@
       if (state.mapAvailable && map && mapReady) {
         hideAllThematicLayers();
         addOrUpdateDynamicMapLayer(layer, layerId, runtime, computed);
-        setLayerVisibility([runtime.layers.circle, runtime.layers.halo, runtime.layers.hit], "visible");
+        setLayerVisibility([runtime.layers.cluster, runtime.layers.circle, runtime.layers.ring, runtime.layers.ring2, runtime.layers.halo, runtime.layers.hit], "visible");
         updateSelectionFilters();
+        scheduleOverlays();
       } else {
         renderFallbackMap();
       }
       renderLegend();
       renderLayerNotes(layer);
+      if (!opts.selectorRefresh) renderLayerSelectors(layer);
       syncSelectorValues(layer);
       if (state.selectedPointId && state.selectedPointLayer === layerId) {
         if (!runtime.computedByFid.has(String(state.selectedPointId))) {
@@ -3106,14 +3667,28 @@
         } else if (document.body.classList.contains("detail-open")) {
           renderDetail();
         } else if (opts.fromHash) {
+          if (!hasCameraInInitialHash()) {
+            const selected = runtime.computedByFid.get(String(state.selectedPointId));
+            const coords = selected && selected.geometry && Array.isArray(selected.geometry.coordinates) ? selected.geometry.coordinates : null;
+            const lng = coords ? Number(coords[0]) : NaN;
+            const lat = coords ? Number(coords[1]) : NaN;
+            if (Number.isFinite(lng) && Number.isFinite(lat)) {
+              map.jumpTo({ center: [lng, lat], zoom: Math.max(map.getZoom(), 11) });
+              state.mapTouched = true;
+            }
+          }
           openDetailPanel();
           renderDetail();
         }
       }
       if (opts.fit && shouldAutoFit({ fromHash: !!opts.fromHash })) {
-        const bounds = collectionBounds(runtime.geo);
-        if (bounds) fitBoundsSafe(bounds, { duration: 420 });
-        else fitItalia({ duration: 320 });
+        if (layerId === HOME_LAYER) {
+          fitItalia({ duration: 420 });
+        } else {
+          const bounds = collectionBounds(runtime.geo);
+          if (bounds) fitBoundsSafe(bounds, { duration: 420 });
+          else fitItalia({ duration: 320 });
+        }
       }
       syncHash();
     } catch (err) {
@@ -3130,14 +3705,19 @@
     if (!map || !mapReady) return;
     hideAllThematicLayers();
     map.setPaintProperty("municipalities-fill", "fill-color", choroplethExpression(layer, state.layer));
-    map.setPaintProperty("municipalities-fill", "fill-opacity", 0.95);
+    map.setPaintProperty("municipalities-fill", "fill-opacity", ["interpolate", ["linear"], ["zoom"], 4, 0.95, 7, 0.88, 9, 0.6, 10, 0.42, 11, 0.2, 12, 0.08, 13, 0.04, 15, 0.02]);
     setLayerVisibility(["municipalities-fill", "municipalities-line", "municipalities-hover", "municipalities-selected"], "visible");
   }
 
   function applyStationsToMap(layer) {
     if (!map || !mapReady) return;
     hideAllThematicLayers();
-    setLayerVisibility(["stations-circle", "stations-selected-halo", "stations-selected", "stations-hit"], "visible");
+    setLayerVisibility(["stations-cluster", "stations-circle", "stations-selected-halo", "stations-selected", "stations-hit"], "visible");
+    if (map.getLayer("stations-cluster")) {
+      map.setPaintProperty("stations-cluster", "circle-color", CLUSTER_HIT_FILL);
+      map.setPaintProperty("stations-cluster", "circle-stroke-opacity", 0);
+      map.setPaintProperty("stations-cluster", "circle-opacity", 0);
+    }
     if (isStationVariablesLayer(layer)) {
       const sub = currentSubstance();
       const paint = variablePaint(layer, sub);
@@ -3146,63 +3726,188 @@
       map.setPaintProperty("stations-circle", "circle-stroke-width", paint.strokeWidth);
     } else {
       map.setPaintProperty("stations-circle", "circle-color", stationTypeColorExpression(layer));
-      map.setPaintProperty("stations-circle", "circle-stroke-color", "#ffffff");
+      map.setPaintProperty("stations-circle", "circle-stroke-color", OUTLINE_COLOR);
       map.setPaintProperty("stations-circle", "circle-stroke-width", 1.1);
     }
   }
 
-  function nearestStationCode(point, features) {
-    let bestCode = null;
-    let bestDist = Infinity;
-    for (const f of features || []) {
+  function screenDistanceToGeometry(point, geometry) {
+    if (!map || !geometry || !Array.isArray(geometry.coordinates)) return Infinity;
+    const lng = Number(geometry.coordinates[0]);
+    const lat = Number(geometry.coordinates[1]);
+    if (!Number.isFinite(lng) || !Number.isFinite(lat)) return Infinity;
+    let proj;
+    try {
+      proj = map.project([lng, lat]);
+    } catch (err) {
+      return Infinity;
+    }
+    const dx = proj.x - point.x;
+    const dy = proj.y - point.y;
+    return Math.sqrt(dx * dx + dy * dy);
+  }
+
+  function nearbyStationCodes(point, maxPx) {
+    if (!map || !mapReady) return [];
+    const limit = typeof maxPx === "number" ? maxPx : 12;
+    const box = [[point.x - limit, point.y - limit], [point.x + limit, point.y + limit]];
+    let feats = [];
+    try {
+      feats = map.queryRenderedFeatures(box, { layers: ["stations-hit"] });
+    } catch (err) {
+      feats = [];
+    }
+    const seen = new Set();
+    const scored = [];
+    for (const f of feats) {
       const props = f && f.properties ? f.properties : {};
       if (props.code === null || props.code === undefined) continue;
       const code = String(props.code);
+      if (seen.has(code)) continue;
+      seen.add(code);
       const station = stationByCode.get(code);
       const geom = (station && station.geometry) || (f && f.geometry);
-      if (!geom || !Array.isArray(geom.coordinates)) continue;
-      let proj;
-      try {
-        proj = map.project([Number(geom.coordinates[0]), Number(geom.coordinates[1])]);
-      } catch (err) {
-        continue;
-      }
-      const dx = proj.x - point.x;
-      const dy = proj.y - point.y;
-      const dist = dx * dx + dy * dy;
-      if (dist < bestDist) {
-        bestDist = dist;
-        bestCode = code;
-      }
+      const dist = screenDistanceToGeometry(point, geom);
+      if (dist <= limit + 1) scored.push({ code: code, dist: dist });
     }
-    return bestCode;
+    scored.sort(function (a, b) { return a.dist - b.dist; });
+    return scored.map(function (item) { return item.code; });
   }
 
-  function nearestDynamicFeature(point, features, runtime) {
-    let best = null;
-    let bestDist = Infinity;
-    for (const f of features || []) {
+  function nearbyDynamicFids(point, runtime, maxPx) {
+    if (!map || !mapReady || !runtime || !runtime.layers || !runtime.layers.hit) return [];
+    const limit = typeof maxPx === "number" ? maxPx : 12;
+    const box = [[point.x - limit, point.y - limit], [point.x + limit, point.y + limit]];
+    let feats = [];
+    try {
+      feats = map.queryRenderedFeatures(box, { layers: [runtime.layers.hit] });
+    } catch (err) {
+      feats = [];
+    }
+    const seen = new Set();
+    const scored = [];
+    for (const f of feats) {
       const props = f && f.properties ? f.properties : {};
       const fid = props.__fid !== undefined && props.__fid !== null ? String(props.__fid) : "";
-      if (!fid) continue;
-      const computed = runtime && runtime.computedByFid ? runtime.computedByFid.get(fid) : null;
+      if (!fid || seen.has(fid)) continue;
+      seen.add(fid);
+      const computed = runtime.computedByFid ? runtime.computedByFid.get(fid) : null;
       const geom = (computed && computed.geometry) || (f && f.geometry);
-      if (!geom || !Array.isArray(geom.coordinates)) continue;
-      let proj;
-      try {
-        proj = map.project([Number(geom.coordinates[0]), Number(geom.coordinates[1])]);
-      } catch (err) {
-        continue;
-      }
-      const dx = proj.x - point.x;
-      const dy = proj.y - point.y;
-      const dist = dx * dx + dy * dy;
-      if (dist < bestDist) {
-        bestDist = dist;
-        best = f;
+      const dist = screenDistanceToGeometry(point, geom);
+      if (dist <= limit + 1) scored.push({ fid: fid, dist: dist });
+    }
+    scored.sort(function (a, b) { return a.dist - b.dist; });
+    return scored.map(function (item) { return item.fid; });
+  }
+
+  function activeClusterEntries() {
+    const layer = currentLayer();
+    const out = [];
+    if (!layer) return out;
+    if (isStationsLayer(layer)) {
+      out.push({ layerId: "stations-cluster", sourceId: "stations" });
+    } else if (isDynamicPointLayer(layer)) {
+      const runtime = layerRuntime.get(state.layer);
+      if (runtime && runtime.layers && runtime.layers.cluster) {
+        out.push({ layerId: runtime.layers.cluster, sourceId: runtime.sourceId });
       }
     }
-    return best;
+    return out;
+  }
+
+  function clusterAtPoint(point) {
+    if (!map || !mapReady) return null;
+    const entries = activeClusterEntries();
+    const box = [[point.x - 12, point.y - 12], [point.x + 12, point.y + 12]];
+    for (const entry of entries) {
+      if (!entry.layerId || !map.getLayer(entry.layerId)) continue;
+      let feats = [];
+      try {
+        feats = map.queryRenderedFeatures(box, { layers: [entry.layerId] });
+      } catch (err) {
+        feats = [];
+      }
+      if (feats && feats.length) {
+        let best = null;
+        let bestDist = Infinity;
+        for (const f of feats) {
+          const geom = f && f.geometry;
+          const coords = geom && Array.isArray(geom.coordinates) ? geom.coordinates : null;
+          if (!coords || coords.length < 2) continue;
+          let dist = Infinity;
+          try {
+            const p = map.project([Number(coords[0]), Number(coords[1])]);
+            const dx = p.x - point.x;
+            const dy = p.y - point.y;
+            dist = dx * dx + dy * dy;
+          } catch (err) {
+            dist = Infinity;
+          }
+          if (dist < bestDist) {
+            bestDist = dist;
+            best = f;
+          }
+        }
+        if (best) return { entry: entry, feature: best };
+        return { entry: entry, feature: feats[0] };
+      }
+    }
+    return null;
+  }
+
+  function clusterNoun() {
+    const layer = currentLayer();
+    if (!layer) return "elementi";
+    if (layer.kind === "mosaico_points") return "record di procedura";
+    if (layer.kind === "water_sampling_points") return "punti di campionamento";
+    if (layer.kind === "station_points" || layer.kind === "station_variables") return "stazioni";
+    if (layer.kind === "air_eea_observations" || layer.kind === "air_station_series") return "stazioni";
+    return "elementi";
+  }
+
+  function buildClusterTooltip(feature) {
+    const props = feature && feature.properties ? feature.properties : {};
+    const count = Number(props.point_count);
+    const countText = Number.isFinite(count) ? fmtNum(count, 0) : "—";
+    return tooltipNode(countText + " " + clusterNoun() + " in questo raggruppamento", [
+      "Il numero indica quanti elementi sono raggruppati in questa vista, non la gravità dell'inquinamento.",
+      "Clicca per ingrandire il raggruppamento.",
+    ]);
+  }
+
+  function zoomIntoCluster(hit, fallbackLngLat) {
+    if (!map || !mapReady || !hit || !hit.feature) return;
+    const props = hit.feature.properties || {};
+    const clusterId = props.cluster_id;
+    const coords = hit.feature.geometry && Array.isArray(hit.feature.geometry.coordinates) ? hit.feature.geometry.coordinates : null;
+    let center = coords && coords.length >= 2 ? [Number(coords[0]), Number(coords[1])] : null;
+    if (fallbackLngLat && fallbackLngLat.lng !== undefined && fallbackLngLat.lat !== undefined) {
+      center = [Number(fallbackLngLat.lng), Number(fallbackLngLat.lat)];
+    }
+    const source = hit.entry && hit.entry.sourceId ? map.getSource(hit.entry.sourceId) : null;
+    const finish = function (zoom) {
+      if (!map || !mapReady) return;
+      const targetZoom = Math.min(14, Math.max(map.getZoom() + 1.5, Number(zoom) || map.getZoom() + 2));
+      const target = { zoom: targetZoom };
+      if (center && Number.isFinite(center[0]) && Number.isFinite(center[1])) target.center = center;
+      if (reducedMotion()) map.jumpTo(target);
+      else map.easeTo(Object.assign({ duration: motionDuration(480) }, target));
+    };
+    if (source && typeof source.getClusterExpansionZoom === "function" && clusterId !== undefined && clusterId !== null) {
+      try {
+        const result = source.getClusterExpansionZoom(clusterId);
+        if (result && typeof result.then === "function") {
+          result.then(finish).catch(function () { finish(map.getZoom() + 2); });
+        } else {
+          finish(result);
+        }
+        return;
+      } catch (err) {
+        finish(map.getZoom() + 2);
+        return;
+      }
+    }
+    finish(map.getZoom() + 2);
   }
 
   /* ------------------------------------------------------------------ */
@@ -3321,6 +4026,9 @@
       else if (p.activation_date) dateText = formatItDate(p.activation_date);
       else if (p.activation_date_raw) dateText = String(p.activation_date_raw);
       lines.push("Data procedura: " + dateText);
+      if (p.__conventional === true) lines.push("Coordinate convenzionali (posizione incerta)");
+      if (p.__outside === true) lines.push("Fuori dal comune indicato (posizione incerta)");
+      if (p.__unknownMunicipality === true) lines.push("Comune non verificabile (posizione incerta)");
       if (p.procedure_id) lines.push("Procedura " + String(p.procedure_id));
       return tooltipNode(title, lines);
     }
@@ -3355,16 +4063,23 @@
       if (finePointer) showTooltip(e.point, buildMunicipalityTooltip(code));
       return;
     }
+    if (isStationsLayer(layer) || isDynamicPointLayer(layer)) {
+      const cluster = clusterAtPoint(e.point);
+      if (cluster) {
+        canvas.style.cursor = "pointer";
+        if (finePointer) showTooltip(e.point, buildClusterTooltip(cluster.feature));
+        return;
+      }
+    }
     if (isStationsLayer(layer)) {
-      const features = map.queryRenderedFeatures(e.point, { layers: ["stations-hit"] });
-      if (!features || !features.length) {
+      const codes = nearbyStationCodes(e.point, 12);
+      if (!codes.length) {
         hoverStationCode = null;
         canvas.style.cursor = "";
         hideTooltip();
         return;
       }
-      const code = nearestStationCode(e.point, features);
-      if (!code) return;
+      const code = codes[0];
       canvas.style.cursor = "pointer";
       hoverStationCode = code;
       if (finePointer) showTooltip(e.point, buildStationTooltip(code));
@@ -3377,22 +4092,14 @@
         hideTooltip();
         return;
       }
-      const features = map.queryRenderedFeatures(e.point, { layers: [runtime.layers.hit] });
-      if (!features || !features.length) {
+      const fids = nearbyDynamicFids(e.point, runtime, 12);
+      if (!fids.length) {
         canvas.style.cursor = "";
         hideTooltip();
         return;
       }
-      const best = nearestDynamicFeature(e.point, features, runtime);
-      if (!best) {
-        canvas.style.cursor = "";
-        hideTooltip();
-        return;
-      }
-      const fid = best.properties && best.properties.__fid !== undefined ? String(best.properties.__fid) : "";
-      if (!fid) return;
       canvas.style.cursor = "pointer";
-      if (finePointer) showTooltip(e.point, buildDynamicTooltip(layer, fid, runtime));
+      if (finePointer) showTooltip(e.point, buildDynamicTooltip(layer, fids[0], runtime));
       return;
     }
     canvas.style.cursor = "";
@@ -3415,13 +4122,18 @@
       if (state.selectedMunicipality) closeDetail({ restoreFocus: false });
       return;
     }
+    if (isStationsLayer(layer) || isDynamicPointLayer(layer)) {
+      const cluster = clusterAtPoint(e.point);
+      if (cluster) {
+        hideTooltip();
+        zoomIntoCluster(cluster, e.lngLat);
+        return;
+      }
+    }
     if (isStationsLayer(layer)) {
-      const pad = 16;
-      const box = [[e.point.x - pad, e.point.y - pad], [e.point.x + pad, e.point.y + pad]];
-      const feats = map.queryRenderedFeatures(box, { layers: ["stations-hit"] });
-      const code = nearestStationCode(e.point, feats);
-      if (code) {
-        selectStation(code, { center: false });
+      const codes = nearbyStationCodes(e.point, 12);
+      if (codes.length) {
+        selectStation(codes[0], { center: false, candidates: codes });
         return;
       }
       if (state.selectedStation) closeDetail({ restoreFocus: false });
@@ -3430,12 +4142,9 @@
     if (isDynamicPointLayer(layer)) {
       const runtime = layerRuntime.get(state.layer);
       if (!runtime || !runtime.layers || !runtime.layers.hit || !map.getLayer(runtime.layers.hit)) return;
-      const pad = 16;
-      const box = [[e.point.x - pad, e.point.y - pad], [e.point.x + pad, e.point.y + pad]];
-      const feats = map.queryRenderedFeatures(box, { layers: [runtime.layers.hit] });
-      const best = nearestDynamicFeature(e.point, feats, runtime);
-      if (best && best.properties && best.properties.__fid !== undefined) {
-        selectDynamicPoint(String(best.properties.__fid), { center: false });
+      const fids = nearbyDynamicFids(e.point, runtime, 12);
+      if (fids.length) {
+        selectDynamicPoint(fids[0], { candidates: fids });
         return;
       }
       if (state.selectedPointId) closeDetail({ restoreFocus: false });
@@ -3470,9 +4179,10 @@
     map.on("move", scheduleMapLabels);
     map.on("zoom", scheduleMapLabels);
     map.on("resize", scheduleMapLabels);
+    map.on("idle", scheduleOverlays);
 
     map.on("moveend", function () {
-      scheduleMapLabels();
+      scheduleOverlays();
       if (state.ready) syncHash();
     });
   }
@@ -3490,7 +4200,6 @@
       dom.mapLabels.replaceChildren();
       dom.mapLabels.hidden = true;
     }
-    mapLabelItems = [];
     fallbackCanvas = document.createElement("canvas");
     fallbackCanvas.className = "fallback-canvas";
     fallbackCanvas.setAttribute("role", "img");
@@ -3501,20 +4210,17 @@
     dom.map.appendChild(note);
     fallbackCtx = fallbackCanvas.getContext("2d");
     renderFallbackMap();
+    if (!municipalitiesGeo && !municipalitiesPromise) {
+      ensureMunicipalities().then(function () {
+        if (!state.mapAvailable) renderFallbackMap();
+      }).catch(function () { /* fallback remains without silhouette */ });
+    }
   }
 
   function fallbackLayout() {
     const w = dom.map.clientWidth || window.innerWidth;
     const h = dom.map.clientHeight || window.innerHeight;
-    let pad = null;
-    if (isMobile()) {
-      pad = { top: 186, bottom: 110, left: 14, right: 14 };
-    } else {
-      let left = 368;
-      const rect = dom.explorerPanel ? dom.explorerPanel.getBoundingClientRect() : null;
-      if (rect && rect.width > 0) left = Math.round(rect.right + 22);
-      pad = { top: 130, bottom: 70, left: left, right: 40 };
-    }
+    const pad = computeItaliaPadding();
     const minLng = ITALY_BOUNDS[0][0];
     const minLat = ITALY_BOUNDS[0][1];
     const maxLng = ITALY_BOUNDS[1][0];
@@ -3593,8 +4299,9 @@
     const isDynamic = isDynamicPointLayer(layer);
 
     ctx.lineJoin = "round";
+    const fallbackMuniFeatures = municipalitiesGeo && Array.isArray(municipalitiesGeo.features) ? municipalitiesGeo.features : [];
     if (isMuni) {
-      for (const feature of municipalitiesGeo.features) {
+      for (const feature of fallbackMuniFeatures) {
         const geom = feature && feature.geometry;
         if (!geom) continue;
         const coords = geom.type === "Polygon" || geom.type === "MultiPolygon" ? geom.coordinates : null;
@@ -3610,7 +4317,7 @@
     } else {
       // Neutral land silhouette as a basemap-less orientation backdrop; the
       // previous choropleth fill is never left visible on other layers.
-      for (const feature of municipalitiesGeo.features) {
+      for (const feature of fallbackMuniFeatures) {
         const geom = feature && feature.geometry;
         if (!geom) continue;
         const coords = geom.type === "Polygon" || geom.type === "MultiPolygon" ? geom.coordinates : null;
@@ -3620,7 +4327,7 @@
         ctx.fillStyle = LAND_NEUTRAL;
         ctx.fill("evenodd");
         ctx.lineWidth = 0.25;
-        ctx.strokeStyle = "rgba(26, 62, 53, 0.18)";
+        ctx.strokeStyle = BORDER_COLOR;
         ctx.stroke();
       }
     }
@@ -3643,7 +4350,8 @@
         };
       }
       const radius = isMobile() ? 2.4 : 3;
-      for (const feature of stationsGeo.features) {
+      const fallbackStationFeatures = stationsGeo && Array.isArray(stationsGeo.features) ? stationsGeo.features : [];
+      for (const feature of fallbackStationFeatures) {
         const geom = feature && feature.geometry;
         if (!geom || !Array.isArray(geom.coordinates)) continue;
         const xy = project(Number(geom.coordinates[0]), Number(geom.coordinates[1]));
@@ -3710,27 +4418,24 @@
   }
 
   function renderCategories() {
+    const host = dom.categoryStripInner;
+    if (!host) return;
+    host.replaceChildren();
     const cats = getCategories();
-    const hosts = [dom.categoryStripInner, dom.categoryTabs];
-    for (const host of hosts) {
-      if (!host) continue;
-      host.replaceChildren();
-      const fromPanel = host === dom.categoryTabs;
-      for (const cat of cats) {
-        const active = cat.id === state.category;
-        const btnText = fromPanel ? cat.label : (cat.short_label || cat.label);
-        const btn = el("button", {
-          type: "button",
-          class: "cat-pill" + (active ? " is-active" : ""),
-          "data-category": cat.id,
-          "aria-pressed": active ? "true" : "false",
-          text: btnText,
-        });
-        btn.addEventListener("click", (function (catId, panelHost) {
-          return function () { onCategoryClick(catId, panelHost); };
-        })(cat.id, fromPanel));
-        host.appendChild(btn);
-      }
+    for (const cat of cats) {
+      if (!cat || !cat.id) continue;
+      const active = cat.id === state.category;
+      const btn = el("button", {
+        type: "button",
+        class: "cat-pill" + (active ? " is-active" : ""),
+        "data-category": cat.id,
+        "aria-pressed": active ? "true" : "false",
+        text: cat.short_label || cat.label,
+      });
+      btn.addEventListener("click", (function (catId) {
+        return function () { onCategoryClick(catId); };
+      })(cat.id));
+      host.appendChild(btn);
     }
     syncCategoryButtons();
   }
@@ -3744,12 +4449,117 @@
     }
   }
 
+  function normalizeDiscoverySelectors(rawSelectors) {
+    const out = {};
+    if (!rawSelectors) return out;
+    if (Array.isArray(rawSelectors)) {
+      for (const item of rawSelectors) {
+        if (!item || typeof item !== "object") continue;
+        const key = item.id || item.key || item.name;
+        if (key && item.value !== undefined) out[String(key)] = item.value;
+      }
+    } else if (typeof rawSelectors === "object") {
+      for (const key of Object.keys(rawSelectors)) {
+        const value = rawSelectors[key];
+        if (value !== undefined && value !== null && value !== "") out[String(key)] = value;
+      }
+    }
+    const aliases = { pollutant: "param", parameter: "param", year: "year", matrix: "matrix", time: "time", date: "date", status: "status", uncertainty: "uncertainty" };
+    for (const alias of Object.keys(aliases)) {
+      if (out[alias] !== undefined && out[aliases[alias]] === undefined) out[aliases[alias]] = out[alias];
+    }
+    return out;
+  }
+
+  function renderDiscoveryContext(entry) {
+    activeDiscoveryEntry = entry || null;
+    state.discovery = entry ? entry.id : null;
+    if (!dom.discoveryContext) return;
+    if (!entry) {
+      dom.discoveryContext.hidden = true;
+      document.body.classList.remove("discovery-context-open");
+      if (dom.discoveryContextTitle) dom.discoveryContextTitle.textContent = "";
+      if (dom.discoveryContextMeta) dom.discoveryContextMeta.textContent = "";
+      if (dom.discoveryContextText) dom.discoveryContextText.textContent = "";
+      return;
+    }
+    dom.discoveryContextTitle.textContent = entry.question;
+    const metaParts = [];
+    if (entry.coverage) metaParts.push("Copertura: " + entry.coverage);
+    if (entry.period) metaParts.push("Periodo: " + entry.period);
+    dom.discoveryContextMeta.textContent = metaParts.join(" · ");
+    dom.discoveryContextText.textContent = entry.context || "";
+    dom.discoveryContextText.hidden = !entry.context;
+    dom.discoveryContext.hidden = false;
+    document.body.classList.add("discovery-context-open");
+  }
+
+  function renderDiscovery() {
+    const host = dom.discoveryStripInner;
+    if (!host) return;
+    const content = window.TIContent && window.TIContent.DISCOVERY ? window.TIContent.DISCOVERY : null;
+    let rawList = [];
+    if (Array.isArray(content)) rawList = content.slice();
+    else if (content && typeof content === "object") rawList = Object.keys(content).map(function (key) {
+      const value = content[key];
+      return value && typeof value === "object" ? Object.assign({ id: key }, value) : null;
+    }).filter(Boolean);
+    if (!rawList.length) rawList = DISCOVERY_FALLBACK.slice();
+    const normalized = [];
+    for (let i = 0; i < rawList.length; i++) {
+      const raw = rawList[i];
+      if (!raw || typeof raw !== "object") continue;
+      const question = String(raw.question || raw.label || raw.title || "").trim();
+      const layer = String(raw.layer || raw.target_layer || "");
+      if (!question || !layer) continue;
+      normalized.push({
+        id: String(raw.id || raw.key || raw.slug || ("discovery-" + i)),
+        question: question,
+        coverage: raw.coverage ? String(raw.coverage) : "",
+        period: raw.period ? String(raw.period) : "",
+        context: raw.context ? String(raw.context) : "",
+        layer: layer,
+        category: String(raw.category || raw.target_category || ""),
+        selectors: normalizeDiscoverySelectors(raw.selectors),
+      });
+    }
+    discoveryEntries = normalized.length ? normalized : DISCOVERY_FALLBACK.slice();
+    host.replaceChildren();
+    for (const entry of discoveryEntries) {
+      const btn = el("button", {
+        type: "button",
+        class: "discovery-chip",
+        "data-discovery": entry.id,
+        "data-target-category": entry.category,
+        "data-target-layer": entry.layer,
+        "aria-pressed": "false",
+      });
+      btn.append(el("span", { text: entry.question }), el("span", { class: "discovery-chip-state", text: "In vista", hidden: true }));
+      host.appendChild(btn);
+    }
+    let disabledLabel = "Emissioni industriali — non disponibili";
+    let disabledTitle = "Dati non disponibili in questa versione";
+    if (content && content.emissioni && typeof content.emissioni === "object") {
+      if (content.emissioni.label) disabledLabel = String(content.emissioni.label);
+      if (content.emissioni.context) disabledTitle = String(content.emissioni.context);
+    }
+    const disabled = el("button", {
+      type: "button",
+      class: "discovery-chip discovery-chip--disabled",
+      "aria-disabled": "true",
+      title: disabledTitle,
+      "data-discovery": "emissioni",
+    });
+    disabled.append(el("span", { text: disabledLabel }));
+    host.appendChild(disabled);
+    syncDiscoveryStrip();
+  }
+
   function syncDiscoveryStrip() {
     const buttons = document.querySelectorAll("[data-discovery]");
     for (const btn of buttons) {
       if (btn.getAttribute("aria-disabled") === "true") continue;
-      const targetLayer = btn.dataset.targetLayer || "";
-      const active = targetLayer === state.layer;
+      const active = !!state.discovery && btn.dataset.discovery === state.discovery;
       btn.classList.toggle("is-active", active);
       btn.setAttribute("aria-pressed", active ? "true" : "false");
       const stateSpan = btn.querySelector(".discovery-chip-state");
@@ -3794,35 +4604,38 @@
     views.scrollTop = target;
   }
 
-  function syncDesktopPanelAria() {
+  function syncLayerSheetAria() {
     if (!dom.explorerPanel) return;
-    if (isMobile()) {
-      const open = document.body.classList.contains("sheet-open");
-      dom.explorerPanel.setAttribute("aria-hidden", open ? "false" : "true");
-      dom.explorerPanel.inert = !open;
-      if (dom.layersFab) dom.layersFab.setAttribute("aria-expanded", open ? "true" : "false");
-    } else {
-      dom.explorerPanel.removeAttribute("aria-hidden");
-      dom.explorerPanel.inert = false;
+    const open = isOpenPanel(dom.explorerPanel);
+    dom.explorerPanel.setAttribute("aria-hidden", open ? "false" : "true");
+    dom.explorerPanel.inert = !open;
+    if (dom.layersFab) {
+      dom.layersFab.setAttribute("aria-expanded", open ? "true" : "false");
+      dom.layersFab.setAttribute("aria-controls", "explorer-panel");
+    }
+    if (dom.legendLayers) {
+      dom.legendLayers.setAttribute("aria-expanded", open ? "true" : "false");
+      dom.legendLayers.setAttribute("aria-controls", "explorer-panel");
     }
   }
 
   function openExplorerSheet(opts) {
-    if (!isMobile()) return;
+    if (!dom.explorerPanel) return;
     const options = opts || {};
-    if (document.body.classList.contains("detail-open")) closeDetail({ restoreFocus: false, skipHash: true });
-    if (document.body.classList.contains("dashboard-open")) hideDashboard({ silent: true });
+    if (isMobile() && document.body.classList.contains("detail-open")) closeDetail({ restoreFocus: false, skipHash: true });
+    if (isMobile() && document.body.classList.contains("dashboard-open")) hideDashboard({ silent: true });
     document.body.classList.add("sheet-open");
     dom.explorerPanel.classList.remove("is-collapsed");
     dom.explorerPanel.classList.add("is-open");
     dom.explorerPanel.removeAttribute("aria-hidden");
     dom.explorerPanel.inert = false;
+    syncLayerSheetAria();
     if (dom.panelGrab) dom.panelGrab.setAttribute("aria-expanded", "true");
-    if (dom.layersFab) dom.layersFab.setAttribute("aria-expanded", "true");
     if (options.focus !== false) {
-      const activeTab = dom.categoryTabs.querySelector(".cat-pill.is-active");
-      if (activeTab) {
-        try { activeTab.focus({ preventScroll: true }); } catch (err) { activeTab.focus(); }
+      const activeTab = dom.categoryStripInner ? dom.categoryStripInner.querySelector(".cat-pill.is-active") : null;
+      const target = dom.panelClose || activeTab;
+      if (target) {
+        try { target.focus({ preventScroll: true }); } catch (err) { target.focus(); }
       }
     }
     scrollActiveLayerIntoView();
@@ -3830,25 +4643,33 @@
   }
 
   function hideExplorerSheet(opts) {
-    if (!isMobile()) return;
+    if (!dom.explorerPanel) return;
     const options = opts || {};
-    const wasOpen = document.body.classList.contains("sheet-open");
+    const wasOpen = isOpenPanel(dom.explorerPanel);
     document.body.classList.remove("sheet-open");
     dom.explorerPanel.classList.remove("is-open");
     dom.explorerPanel.classList.remove("is-collapsed");
     dom.explorerPanel.setAttribute("aria-hidden", "true");
     dom.explorerPanel.inert = true;
+    syncLayerSheetAria();
     if (dom.panelGrab) dom.panelGrab.setAttribute("aria-expanded", "false");
-    if (dom.layersFab) dom.layersFab.setAttribute("aria-expanded", "false");
     if (options.restoreFocus && wasOpen) {
-      try { dom.layersFab.focus({ preventScroll: true }); } catch (err) { dom.layersFab.focus(); }
+      const target = dom.layersFab || dom.legendLayers;
+      if (target) {
+        try { target.focus({ preventScroll: true }); } catch (err) { target.focus(); }
+      }
     }
   }
 
   function closeExplorerSheetFromUi(opts) {
-    if (!isMobile() || !document.body.classList.contains("sheet-open")) return;
+    if (!isOpenPanel(dom.explorerPanel)) return;
     const options = opts || {};
     hideExplorerSheet({ restoreFocus: options.restoreFocus !== false });
+  }
+
+  function toggleLayerSheet() {
+    if (isOpenPanel(dom.explorerPanel)) hideExplorerSheet({ restoreFocus: true });
+    else openExplorerSheet({ focus: true });
   }
 
   function chooseLayerForCategory(cat) {
@@ -3862,13 +4683,13 @@
     return null;
   }
 
-  function onCategoryClick(categoryId, fromPanel) {
+  function onCategoryClick(categoryId) {
     const cat = categoryById(categoryId);
     if (!cat) return;
     const target = chooseLayerForCategory(cat);
     if (!target) {
       const fallbackId = "missing-" + categoryId;
-      activateLayer(fallbackId, { category: categoryId, sheet: fromPanel ? "keep" : "auto" });
+      activateLayer(fallbackId, { category: categoryId, sheet: "open" });
       return;
     }
     const targetLayer = getLayer(target);
@@ -3883,16 +4704,9 @@
         if (dom.termsSearchClear) dom.termsSearchClear.hidden = true;
       }
     }
-    if (isMobile()) {
-      if (fromPanel) activateLayer(target, { sheet: "keep" });
-      else {
-        const isNonGeo = targetLayer && !isGeographicLayer(targetLayer) && !isUnavailableLayer(targetLayer);
-        const isTerms = targetLayer && targetLayer.kind === "terms_index";
-        activateLayer(target, { sheet: isNonGeo || isTerms ? "keep" : "close" });
-      }
-    } else {
-      activateLayer(target, { sheet: "auto" });
-    }
+    const targetKind = targetLayer ? targetLayer.kind : "";
+    const sheetMode = targetKind === "terms_index" || (targetLayer && isUnavailableLayer(targetLayer)) ? "open" : "close";
+    activateLayer(target, { sheet: sheetMode });
   }
 
   function activateLayer(layerId, opts) {
@@ -3906,11 +4720,10 @@
     if (!layer) layer = getDisplayLayer(id);
     if (!layer) return;
     const previousId = state.layer;
-    const previousLayer = currentLayer();
     const layerChanged = previousId !== id;
     const cat = (layer.category && categoryById(layer.category)) || categoryById(options.category) || categoryById(state.category) || {
-      id: layer.category || options.category || "suolo",
-      label: categoryLabelFallback(layer.category || options.category || "suolo"),
+      id: layer.category || options.category || HOME_CATEGORY,
+      label: categoryLabelFallback(layer.category || options.category || HOME_CATEGORY),
     };
     state.category = cat.id;
     state.layer = id;
@@ -3922,19 +4735,21 @@
       state.lastLayers[cat.id] = id;
       if (isStationVariablesLayer(layer)) ensureSubstance();
     } else if (!state.previousGeoLayer || !getLayer(state.previousGeoLayer) || !isGeographicLayer(getLayer(state.previousGeoLayer))) {
-      state.previousGeoLayer = defaultGeoLayer();
+      state.previousGeoLayer = getLayer(HOME_LAYER) && isGeographicLayer(getLayer(HOME_LAYER)) ? HOME_LAYER : defaultGeoLayer();
     }
 
     if (options.resetSelectors) delete state.layerState[id];
     if (!options.preserveSelectors) applySelectorsForLayer(layer, id, !!options.fromHash);
     if (options.selectorOverrides && typeof options.selectorOverrides === "object") {
       for (const key of Object.keys(options.selectorOverrides)) {
-        if (["param", "time", "date", "year", "matrix", "status"].indexOf(key) !== -1) state[key] = options.selectorOverrides[key];
+        if (["param", "time", "date", "year", "matrix", "status", "uncertainty"].indexOf(key) !== -1) state[key] = options.selectorOverrides[key];
       }
       saveLayerState(id);
     }
 
     if (layerChanged && !options.keepSelection) {
+      state.pointCandidates = [];
+      state.pointCandidatesLayer = null;
       if (isUnavailableLayer(layer) || layer.kind === "terms_index" || layer.kind === "non_geo_dashboard" || isDynamicPointLayer(layer)) {
         if (isDynamicPointLayer(layer) && state.selectedPointLayer === id) {
           // same point layer after selector refresh: keep selection
@@ -3951,28 +4766,34 @@
       hideDashboard({ silent: true });
     }
 
+    if (options.discovery) {
+      const entry = discoveryEntries.find(function (item) { return item.id === options.discovery; }) || null;
+      if (entry) renderDiscoveryContext(entry);
+    } else if (layerChanged && activeDiscoveryEntry) {
+      renderDiscoveryContext(null);
+    }
+
     syncCategoryButtons();
     syncDiscoveryStrip();
     renderPanel();
     renderLegend();
+    renderLayerSelectors(layer);
     hideTooltip();
     clearAllHover();
-    if (state.mapAvailable && map && mapReady) hideAllThematicLayers();
+    if (state.mapAvailable && map && mapReady) {
+      hideAllThematicLayers();
+      scheduleClusterBadges();
+    }
 
-    if (isMobile()) {
-      const sheetMode = options.sheet || "auto";
-      if (layer.kind === "terms_index" || isUnavailableLayer(layer)) {
-        if (sheetMode !== "close" || options.fromHash) openExplorerSheet({ focus: !options.fromHash });
-        else openExplorerSheet({ focus: false });
-      } else if (isDashboardLayer(layer)) {
-        hideExplorerSheet();
-      } else if (sheetMode === "open") {
-        openExplorerSheet({ focus: !options.fromHash });
-      } else if (sheetMode === "close" || sheetMode === "auto") {
-        hideExplorerSheet();
-      }
-    } else {
-      syncDesktopPanelAria();
+    const sheetMode = options.sheet || "auto";
+    if (layer.kind === "terms_index" || isUnavailableLayer(layer)) {
+      openExplorerSheet({ focus: !options.fromHash });
+    } else if (isDashboardLayer(layer)) {
+      hideExplorerSheet({ restoreFocus: false });
+    } else if (sheetMode === "open") {
+      openExplorerSheet({ focus: !options.fromHash });
+    } else if (sheetMode === "close" || sheetMode === "auto") {
+      hideExplorerSheet({ restoreFocus: false });
     }
 
     applySeq++;
@@ -3986,34 +4807,71 @@
           selectorRefresh: false,
         });
       } else if (isChoroplethLayer(layer)) {
-        setLayerStatus("", false);
-        if (state.mapAvailable && map && mapReady) {
-          applyChoroplethToMap(layer);
-          updateSelectionFilters();
-          if (options.fit !== false && shouldAutoFit({ fromHash: !!options.fromHash })) fitItalia({ duration: 320 });
-        } else {
-          renderFallbackMap();
-        }
-        if (!options.skipHash) syncHash();
+        setLayerStatus(municipalitiesGeo ? "" : "Caricamento dei dati del livello in corso…", false);
+        ensureMunicipalities().then(function () {
+          if (seq !== applySeq || state.layer !== id) return;
+          setLayerStatus("", false);
+          if (state.mapAvailable && map && mapReady) {
+            applyChoroplethToMap(layer);
+            updateSelectionFilters();
+            if (options.fit !== false && shouldAutoFit({ fromHash: !!options.fromHash })) fitItalia({ duration: 320 });
+            scheduleOverlays();
+          } else {
+            renderFallbackMap();
+          }
+          renderLegend();
+          renderLayerNotes(layer);
+          renderLayerSelectors(layer);
+          syncSelectorValues(layer);
+          if (!options.skipHash) syncHash();
+        }).catch(function (err) {
+          if (seq !== applySeq || state.layer !== id) return;
+          handleLayerLoadError(layer, id, err);
+        });
       } else if (isStationsLayer(layer)) {
-        setLayerStatus("", false);
-        if (state.mapAvailable && map && mapReady) {
-          applyStationsToMap(layer);
-          updateSelectionFilters();
-          if (options.fit !== false && shouldAutoFit({ fromHash: !!options.fromHash })) fitItalia({ duration: 320 });
-        } else {
-          renderFallbackMap();
-        }
-        if (!options.skipHash) syncHash();
+        setLayerStatus(stationsGeo ? "" : "Caricamento dei dati del livello in corso…", false);
+        ensureStations().then(function () {
+          if (seq !== applySeq || state.layer !== id) return;
+          setLayerStatus("", false);
+          if (state.mapAvailable && map && mapReady) {
+            applyStationsToMap(layer);
+            updateSelectionFilters();
+            if (options.fit !== false && shouldAutoFit({ fromHash: !!options.fromHash })) fitItalia({ duration: 320 });
+            scheduleOverlays();
+          } else {
+            renderFallbackMap();
+          }
+          renderLegend();
+          renderLayerNotes(layer);
+          renderLayerSelectors(layer);
+          syncSelectorValues(layer);
+          if (!options.skipHash) syncHash();
+        }).catch(function (err) {
+          if (seq !== applySeq || state.layer !== id) return;
+          handleLayerLoadError(layer, id, err);
+        });
       }
     } else {
       setLayerStatus("", false);
       if (state.mapAvailable && map && mapReady) {
         hideAllThematicLayers();
         updateSelectionFilters();
+      } else {
+        renderFallbackMap();
       }
-      if (!state.mapAvailable) renderFallbackMap();
-      if (isDashboardLayer(layer)) {
+      if (layer.kind === "terms_index") {
+        setLayerStatus(termsDataLoaded ? "" : "Caricamento dei dati del livello in corso…", false);
+        ensureTerms().then(function () {
+          if (seq !== applySeq || state.layer !== id) return;
+          setLayerStatus("", false);
+          renderPanel();
+          renderTermsView(layer);
+          if (!options.skipHash) syncHash();
+        }).catch(function (err) {
+          if (seq !== applySeq || state.layer !== id) return;
+          handleLayerLoadError(layer, id, err);
+        });
+      } else if (isDashboardLayer(layer)) {
         openDashboard(layer);
         renderDashboardLoading(layer);
         if (layerChanged && shouldAutoFit({ fromHash: !!options.fromHash })) fitItalia({ duration: 320 });
@@ -4366,9 +5224,52 @@
       field.append(row);
       dom.layerSelectors.append(field);
       count++;
+
+      const uncField = el("div", { class: "selector-field" });
+      uncField.append(el("span", { class: "selector-label", text: "Posizione (incertezza geografica)" }));
+      const uncRow = el("div", { class: "selector-chip-row", role: "group", "aria-label": "Filtra per posizione" });
+      const uncOptions = [
+        { value: "all", label: "Tutte le posizioni" },
+        { value: "conventional", label: "Solo coordinate convenzionali" },
+        { value: "outside", label: "Solo fuori dal comune indicato" },
+        { value: "uncertain", label: "Solo posizioni incerte" },
+      ];
+      const uncButtons = [];
+      for (const opt of uncOptions) {
+        const active = String(state.uncertainty || "all") === opt.value;
+        const ubtn = el("button", {
+          type: "button",
+          class: "selector-chip" + (active ? " is-active" : ""),
+          "aria-pressed": active ? "true" : "false",
+          dataset: { uncertaintyValue: opt.value },
+        });
+        ubtn.append(el("span", { text: opt.label }));
+        ubtn.addEventListener("click", (function (value, groupButtons) {
+          return function () {
+            state.uncertainty = value;
+            saveLayerState(state.layer);
+            for (const b of groupButtons) {
+              const on = b.dataset.uncertaintyValue === value;
+              b.classList.toggle("is-active", on);
+              b.setAttribute("aria-pressed", on ? "true" : "false");
+            }
+            syncHash();
+            refreshCurrentLayerAfterSelector({ fit: false, skipHash: true });
+          };
+        })(opt.value, uncButtons));
+        uncButtons.push(ubtn);
+        uncRow.append(ubtn);
+      }
+      uncField.append(uncRow);
+      dom.layerSelectors.append(uncField);
+      count++;
     }
 
     dom.layerSelectors.hidden = count === 0;
+    if (dom.filterDetails) dom.filterDetails.hidden = count === 0;
+    if (dom.filterDetails && count > 0 && !dom.filterDetails.dataset.userToggled) {
+      dom.filterDetails.open = !isMobile();
+    }
   }
 
   function renderTimeControl(layer) {
@@ -4590,6 +5491,13 @@
         if (epoch !== null) s += (s ? " · " : "") + "Date convenzionali 01/01/1970: " + fmtNum(epoch, 0) + " record";
         lines.push(s + ".");
       }
+      const uinfo = mosaicoUncertaintyInfo(layer, runtime);
+      const uncBits = [];
+      if (uinfo.conventional !== null) uncBits.push("coordinate convenzionali: " + fmtNum(uinfo.conventional, 0));
+      if (uinfo.outside !== null) uncBits.push("fuori dal comune indicato: " + fmtNum(uinfo.outside, 0));
+      if (uinfo.geometryUnavailable !== null) uncBits.push("comuni senza geometria: " + fmtNum(uinfo.geometryUnavailable, 0));
+      if (uncBits.length) lines.push("Incertezza geografica delle posizioni — " + uncBits.join("; ") + ".");
+      lines.push(MOSAICO_UNCERTAINTY_NOTE);
       return lines;
     }
     if (layer && layer.kind === "air_eea_observations") {
@@ -4688,6 +5596,44 @@
   /* Legend                                                              */
   /* ------------------------------------------------------------------ */
 
+  function layerCoverageNote(layer) {
+    if (!layer) return "";
+    if (layer.id === "aria-fvg") return "Copertura regionale: Friuli-Venezia Giulia (non un quadro nazionale).";
+    if (layer.id === "aria-puglia") return "Copertura regionale: Puglia (non un quadro nazionale).";
+    if (layer.id === "acqua-pfas-veneto" || layer.id === "acqua-veneto-fiumi" || layer.id === "acqua-veneto-laghi") return "Copertura regionale: Veneto (non un quadro nazionale).";
+    if (layer.id === "acqua-fvg-sotterranee" || layer.id === "acqua-fvg-superficiali") return "Copertura regionale: Friuli-Venezia Giulia (non un quadro nazionale).";
+    if (layer.id === "acqua-lombardia") return "Copertura regionale: Lombardia, 2016 (non un quadro nazionale).";
+    return "";
+  }
+
+  function countFromRaw(raw) {
+    if (typeof raw === "number" && Number.isFinite(raw)) return raw;
+    if (raw && typeof raw === "object") {
+      if (typeof raw.count === "number" && Number.isFinite(raw.count)) return raw.count;
+      if (typeof raw.total === "number" && Number.isFinite(raw.total)) return raw.total;
+    }
+    return null;
+  }
+
+  function mosaicoUncertaintyInfo(layer, runtime) {
+    const data = runtime && runtime.data ? runtime.data : null;
+    const dataCounts = data && data.counts && typeof data.counts === "object" ? data.counts : {};
+    const layerQuality = layer && layer.quality && typeof layer.quality === "object" ? layer.quality : {};
+    const matchCounts = dataCounts.municipality_match && typeof dataCounts.municipality_match === "object" ? dataCounts.municipality_match : {};
+    const cuCounts = dataCounts.coordinate_uncertainty && typeof dataCounts.coordinate_uncertainty === "object" ? dataCounts.coordinate_uncertainty : {};
+    let conventional = countFromRaw(dataCounts.conventional_coordinates);
+    if (conventional === null) conventional = countFromRaw(layerQuality.conventional_coordinates);
+    if (conventional === null) conventional = countFromRaw(cuCounts.conventional);
+    if (conventional === null) conventional = countFromRaw(cuCounts.conventional_coordinates);
+    let outside = countFromRaw(dataCounts.outside_municipality);
+    if (outside === null) outside = countFromRaw(matchCounts.outside);
+    if (outside === null) outside = countFromRaw(matchCounts.outside_municipality);
+    let geomUnavailable = countFromRaw(dataCounts.municipality_geometry_unavailable);
+    if (geomUnavailable === null) geomUnavailable = countFromRaw(matchCounts.unknown);
+    if (geomUnavailable === null) geomUnavailable = countFromRaw(matchCounts.unavailable);
+    return { conventional: conventional, outside: outside, geometryUnavailable: geomUnavailable };
+  }
+
   function renderLegend() {
     const layer = getDisplayLayer(state.layer);
     if (!layer || !isGeographicLayer(layer) || isUnavailableLayer(layer)) {
@@ -4710,9 +5656,15 @@
     const statusItems = [];
     const runtime = layerRuntime.get(state.layer);
     const classes = Array.isArray(layer.classes) ? layer.classes : [];
+    const noteParts = [];
+    const addNote = function (text) {
+      if (text && noteParts.indexOf(text) === -1) noteParts.push(text);
+    };
     let unitText = "";
     let legendMetaText = "";
-    let noteText = "";
+    let uncertaintyTitle = "";
+    const uncertaintyLines = [];
+    const uncertaintyCounts = [];
 
     if (layer.kind === "municipality_choropleth") {
       for (const c of classes) {
@@ -4726,21 +5678,25 @@
       } else {
         items.push({ color: MISSING_COLOR, label: layer.missing_label || "Dato non disponibile", kind: "box" });
       }
-      unitText = layer.value_format === "percent" || layer.value_format === "tonnes" ? "" : layerUnit(layer);
+      unitText = layerUnit(layer);
+      addNote(CLASS_VIZ_NOTE);
     } else if (layer.kind === "station_points") {
       for (const c of classes) {
         if (!c) continue;
         items.push({ color: c.color || FALLBACK_STATION_COLOR, label: c.label || humanizeToken(c.value), kind: "dot" });
       }
       items.push({ color: FALLBACK_STATION_COLOR, label: "Tipo non indicato", kind: "dot" });
-      noteText = "Stazioni del registro GRINS: i punti non indicano copertura del monitoraggio.";
+      addNote("Stazioni del registro GRINS: i punti indicano localizzazioni di monitoraggio, non copertura del monitoraggio né qualità dell'aria.");
+      addNote(CLUSTER_NOTE);
     } else if (layer.kind === "station_variables") {
       for (const c of sortedClasses(classes)) {
         if (!c) continue;
         items.push({ color: c.color || MISSING_COLOR, label: c.label || rangeLabel(c), kind: "dot" });
       }
       items.push({ color: NO_VALUE_FILL, label: layer.no_value_label || "Nessun valore numerico", kind: "dot hollow" });
-      noteText = "Colore: " + STATION_COUNT_NOTE + ".";
+      addNote("Colore: " + STATION_COUNT_NOTE + ".");
+      addNote(CLASS_VIZ_NOTE);
+      addNote(CLUSTER_NOTE);
     } else if (layer.kind === "air_eea_observations") {
       const pollutant = activePollutant(layer, runtime) || {};
       const pClasses = sortedClasses(pollutant.classes && pollutant.classes.length ? pollutant.classes : (layer.classes || []));
@@ -4759,14 +5715,28 @@
         sentinel: statusMap.sentinel ? String(statusMap.sentinel.label) : "punto grigio: sentinella -9999 (non tracciata)",
         missing: statusMap.missing ? String(statusMap.missing.label) : "punto piccolo grigio: nessuna riga per l'ora",
       };
-      statusItems.push({ color: "#fffdf8", label: "bordo bianco: validità 1", title: eeaStatusFull.validity_one, kind: "dot ring", ringColor: "#6d7c76" });
-      statusItems.push({ color: "#fffdf8", label: "bordo arancione: altra validità", title: eeaStatusFull.other_flag, kind: "dot ring", ringColor: ACCENT_CSS });
+      statusItems.push({ color: "#ffffff", label: "bordo bianco: validità 1", title: eeaStatusFull.validity_one, kind: "dot ring", ringColor: "#6d7c76" });
+      statusItems.push({ color: "#ffffff", label: "bordo arancione: altra validità", title: eeaStatusFull.other_flag, kind: "dot ring", ringColor: ACCENT_CSS });
       statusItems.push({ color: SENTINEL_COLOR, label: "grigio: sentinella -9999", title: eeaStatusFull.sentinel, kind: "dot" });
       statusItems.push({ color: MISSING_POINT_COLOR, label: "piccolo grigio: nessun dato", title: eeaStatusFull.missing, kind: "dot small" });
+      statusItems.push({ color: "transparent", label: "anello ambra: posizione provvisoria", title: EEA_CROSSWALK_NOTE, kind: "dot ring", ringColor: UNCERTAINTY_RING_COLOR });
       unitText = pollutant.unit || layer.unit || "";
       legendMetaText = "Inquinante: " + String(pollutant.label || pollutant.name || state.param || "—");
-      noteText = capitalise(EEA_TIME_NOTE);
-      if (runtime && runtime.error) noteText = "Dati non caricati: " + runtime.error;
+      addNote(capitalise(EEA_TIME_NOTE));
+      addNote(CLASS_VIZ_NOTE);
+      addNote(CLASS_FIXED_NOTE);
+      addNote(CLUSTER_NOTE);
+      uncertaintyTitle = "Posizione provvisoria delle stazioni";
+      uncertaintyLines.push(EEA_CROSSWALK_NOTE + ".");
+      const q = qualityFromLayer(layer, runtime);
+      const matched = numOrNull(q.stations_matched);
+      const unmatched = numOrNull(q.stations_unmatched);
+      if (matched !== null || unmatched !== null) {
+        if (matched !== null) uncertaintyCounts.push("Stazioni sulla mappa: " + fmtNum(matched, 0));
+        if (unmatched !== null) uncertaintyCounts.push("Stazioni escluse: " + fmtNum(unmatched, 0) + " stazioni escluse");
+      }
+      uncertaintyLines.push("Le coordinate sono usate come fornite dal registro abbinato e non vengono corrette: non sono presentate come posizioni EEA verificate.");
+      if (runtime && runtime.error) addNote("Dati non caricati: " + runtime.error);
     } else if (layer.kind === "air_station_series") {
       const pollutant = activePollutant(layer, runtime) || {};
       const pClasses = sortedClasses(pollutant.classes && pollutant.classes.length ? pollutant.classes : (layer.classes || []));
@@ -4775,13 +5745,21 @@
         items.push({ color: c.color || MISSING_COLOR, label: classLegendLabel(c), kind: "dot" });
       }
       statusItems.push({ color: MISSING_POINT_COLOR, label: "nessun dato per la data", title: "Nessun dato per la data selezionata", kind: "dot small" });
+      const flagFields = Array.isArray(pollutant.flag_fields) && pollutant.flag_fields.length > 0;
+      if (flagFields) {
+        statusItems.push({ color: ACCENT_CSS, label: "punto arancione: flag fonte", title: "Flag booleani della fonte (dati_insuff, pres_superam), non una valutazione", kind: "dot" });
+      }
       unitText = pollutant.unit || layer.unit || "";
       legendMetaText = "Inquinante: " + String(pollutant.label || pollutant.name || state.param || "—");
       const dup = duplicateDisclosure(layer, runtime);
-      noteText = SERIES_NO_AGG_NOTE + (dup ? " " + capitalise(dup) + "." : "");
-      const flagFields = Array.isArray(pollutant.flag_fields) && pollutant.flag_fields.length > 0;
-      if (flagFields) noteText += " I flag della fonte sono mostrati come badge nel dettaglio.";
-      if (runtime && runtime.error) noteText = "Dati non caricati: " + runtime.error;
+      addNote(SERIES_NO_AGG_NOTE + (dup ? " " + capitalise(dup) + "." : ""));
+      if (flagFields) addNote("I flag della fonte sono mostrati come badge nel dettaglio.");
+      addNote(CLASS_VIZ_NOTE);
+      addNote(CLASS_FIXED_NOTE);
+      addNote(CLUSTER_NOTE);
+      const cov = layerCoverageNote(layer);
+      if (cov) addNote(cov);
+      if (runtime && runtime.error) addNote("Dati non caricati: " + runtime.error);
     } else if (layer.kind === "water_sampling_points") {
       const param = activeWaterParameter(layer, runtime);
       const pClasses = sortedClasses(param && param.classes ? param.classes : []);
@@ -4800,25 +5778,52 @@
       for (const s of legend) {
         if (!s || s.id === "numeric") continue;
         const shortLabel = waterStatusShort[s.id] || s.label;
-        if (s.id === "below_loq") statusItems.push({ color: NO_VALUE_FILL, label: shortLabel, title: s.label, kind: "dot hollow", ringColor: s.color });
-        else if (s.id === "no_sample") statusItems.push({ color: s.color, label: shortLabel, title: s.label, kind: "dot small" });
-        else statusItems.push({ color: s.color, label: shortLabel, title: s.label, kind: "dot" });
+        if (s.id === "below_loq") statusItems.push({ color: "transparent", label: shortLabel, title: s.label, kind: "dot hollow ring", ringColor: s.color });
+        else if (s.id === "not_determined") statusItems.push({ color: "transparent", label: shortLabel, title: s.label, kind: "dot hollow ring", ringColor: s.color });
+        else if (s.id === "other_text") statusItems.push({ color: "transparent", label: shortLabel, title: s.label, kind: "dot hollow ring", ringColor: s.color });
+        else if (s.id === "no_sample") statusItems.push({ color: "transparent", label: shortLabel, title: s.label, kind: "dot hollow ring", ringColor: s.color });
+        else statusItems.push({ color: "transparent", label: shortLabel, title: s.label, kind: "dot hollow ring", ringColor: s.color });
       }
       unitText = param && param.unit ? param.unit : (layer.unit || "");
       legendMetaText = "Parametro: " + String(param && param.label ? param.label : (state.param || "—"));
-      noteText = "Nessuna aggregazione tra campioni, date, matrici o parametri.";
-      if (param && param.note) noteText += " " + String(param.note) + ".";
-      if (runtime && runtime.error) noteText = "Dati non caricati: " + runtime.error;
+      addNote(WATER_NO_AGG_NOTE);
+      if (param && param.note) addNote(String(param.note) + ".");
+      addNote(CLASS_VIZ_NOTE);
+      addNote(CLASS_FIXED_NOTE);
+      addNote(CLUSTER_NOTE);
+      const cov = layerCoverageNote(layer);
+      if (cov) addNote(cov);
+      if (runtime && runtime.error) addNote("Dati non caricati: " + runtime.error);
     } else if (layer.kind === "mosaico_points") {
       const mosaicClasses = Array.isArray(layer.classes) ? layer.classes : [];
       for (const c of mosaicClasses) {
         if (!c) continue;
         items.push({ color: c.color || MISSING_COLOR, label: c.label || String(c.value || ""), kind: "dot" });
       }
-      noteText = capitalise(MOSAICO_CAVEAT);
-      if (runtime && runtime.error) noteText = "Dati non caricati: " + runtime.error;
+      statusItems.push({ color: "transparent", label: "anello ambra: coordinate convenzionali", title: "Coordinate convenzionali indicate dalla fonte", kind: "dot ring", ringColor: MOSAICO_CONVENTIONAL_RING });
+      statusItems.push({ color: "transparent", label: "anello viola: fuori comune o comune non verificato", title: "Fuori dal comune indicato o comune non verificabile", kind: "dot ring", ringColor: MOSAICO_OUTSIDE_RING });
+      addNote(capitalise(MOSAICO_CAVEAT));
+      addNote("Classificazioni amministrative della fonte, non misure di severità.");
+      addNote(CLUSTER_NOTE);
+      uncertaintyTitle = "Incertezza geografica delle posizioni";
+      uncertaintyLines.push(MOSAICO_UNCERTAINTY_NOTE);
+      const info = mosaicoUncertaintyInfo(layer, runtime);
+      if (info.conventional !== null) uncertaintyCounts.push("Coordinate convenzionali: " + fmtNum(info.conventional, 0));
+      if (info.outside !== null) uncertaintyCounts.push("Fuori dal comune indicato: " + fmtNum(info.outside, 0));
+      if (info.geometryUnavailable !== null) uncertaintyCounts.push("Comuni senza geometria: " + fmtNum(info.geometryUnavailable, 0));
+      const filterMap = {
+        all: "Tutte le posizioni",
+        conventional: "Solo coordinate convenzionali",
+        outside: "Solo fuori dal comune indicato",
+        uncertain: "Solo posizioni incerte",
+      };
+      if (state.uncertainty && state.uncertainty !== "all") {
+        uncertaintyCounts.push("Filtro attivo: " + (filterMap[state.uncertainty] || String(state.uncertainty)));
+      }
+      if (runtime && runtime.error) addNote("Dati non caricati: " + runtime.error);
     }
 
+    const noteText = noteParts.join(" ");
     const legendUnitParts = [];
     if (legendMetaText) legendUnitParts.push(legendMetaText);
     if (unitText) legendUnitParts.push("Unità: " + prettyUnit(unitText));
@@ -4837,10 +5842,11 @@
         if (item.kind.indexOf("ring") !== -1) cls += " legend-swatch--ring";
         if (item.kind.indexOf("small") !== -1) cls += " legend-swatch--small";
         const swatch = el("span", { class: cls, "aria-hidden": "true" });
-        swatch.style.background = item.color;
+        if (item.kind.indexOf("hollow") !== -1) swatch.style.background = "transparent";
+        else swatch.style.background = item.color;
         if (item.ringColor) {
           swatch.style.borderColor = item.ringColor;
-          if (item.kind.indexOf("hollow") !== -1) swatch.style.background = "#fffdf8";
+          if (item.kind.indexOf("hollow") !== -1) swatch.style.background = "transparent";
         }
         row.append(swatch, el("span", { class: "legend-label", text: item.label }));
         container.append(row);
@@ -4849,6 +5855,21 @@
     appendLegendRows(dom.legendItems, items);
     appendLegendRows(dom.legendStatusItems, statusItems);
     dom.legendStatusItems.hidden = statusItems.length === 0;
+    if (dom.legendUncertainty) {
+      dom.legendUncertainty.replaceChildren();
+      if (uncertaintyTitle || uncertaintyLines.length || uncertaintyCounts.length) {
+        dom.legendUncertainty.hidden = false;
+        if (uncertaintyTitle) dom.legendUncertainty.append(el("strong", { text: uncertaintyTitle }));
+        for (const line of uncertaintyLines) dom.legendUncertainty.append(el("p", { text: line }));
+        if (uncertaintyCounts.length) {
+          const countsBox = el("div", { class: "legend-uncertainty-counts" });
+          for (const line of uncertaintyCounts) countsBox.append(el("span", { text: line }));
+          dom.legendUncertainty.append(countsBox);
+        }
+      } else {
+        dom.legendUncertainty.hidden = true;
+      }
+    }
   }
 
   function setLegendCollapsed(collapsed) {
@@ -4870,6 +5891,8 @@
     state.selectedStation = null;
     state.selectedPointId = null;
     state.selectedPointLayer = null;
+    state.pointCandidates = [];
+    state.pointCandidatesLayer = null;
     if (dom.detailPanel && dom.detailPanel.classList.contains("is-open")) {
       dom.detailPanel.classList.remove("is-open");
       dom.detailPanel.setAttribute("aria-hidden", "true");
@@ -4883,19 +5906,30 @@
 
   function selectMunicipality(code, opts) {
     const options = opts || {};
-    const feature = muniByCode.get(String(code));
-    if (!feature) return;
+    const codeStr = String(code);
+    const feature = muniByCode.get(codeStr);
+    if (!feature) {
+      ensureMunicipalities().then(function () {
+        if (muniByCode.has(codeStr)) selectMunicipality(codeStr, options);
+      }).catch(function (err) {
+        setAppStatus("Impossibile caricare i comuni: " + (err && err.message ? err.message : "errore") + ".", true);
+      });
+      return;
+    }
     if (!isChoroplethLayer(currentLayer())) {
-      const target = getLayer(state.previousGeoLayer) && isChoroplethLayer(getLayer(state.previousGeoLayer)) ? state.previousGeoLayer : defaultGeoLayer();
-      activateLayer(target, { sheet: "close", skipHash: true, skipFit: true });
+      const previous = getLayer(state.previousGeoLayer);
+      const target = previous && isChoroplethLayer(previous) ? state.previousGeoLayer : (getLayer("suolo-consumo") ? "suolo-consumo" : defaultGeoLayer());
+      activateLayer(target, { sheet: "close", skipHash: true, skipFit: true, keepSelection: true });
     }
     if (!lastFocusBeforeDetail || !document.contains(lastFocusBeforeDetail)) {
       lastFocusBeforeDetail = document.activeElement && document.activeElement !== document.body ? document.activeElement : null;
     }
-    state.selectedMunicipality = String(code);
+    state.selectedMunicipality = codeStr;
     state.selectedStation = null;
     state.selectedPointId = null;
     state.selectedPointLayer = null;
+    state.pointCandidates = [];
+    state.pointCandidatesLayer = null;
     renderDetail();
     openDetailPanel();
     updateSelectionFilters();
@@ -4905,19 +5939,33 @@
 
   function selectStation(code, opts) {
     const options = opts || {};
-    const feature = stationByCode.get(String(code));
-    if (!feature) return;
+    const codeStr = String(code);
+    const feature = stationByCode.get(codeStr);
+    if (!feature) {
+      ensureStations().then(function () {
+        if (stationByCode.has(codeStr)) selectStation(codeStr, options);
+        else if (options.fromHash) closeDetail({ restoreFocus: false, skipHash: true });
+      }).catch(function (err) {
+        setAppStatus("Impossibile caricare le stazioni: " + (err && err.message ? err.message : "errore") + ".", true);
+      });
+      return;
+    }
     if (!isStationsLayer(currentLayer())) {
-      const target = getLayer(state.previousGeoLayer) && isStationsLayer(getLayer(state.previousGeoLayer)) ? state.previousGeoLayer : "aria-stazioni";
-      activateLayer(getLayer(target) ? target : defaultGeoLayer(), { sheet: "close", skipHash: true, skipFit: true });
+      const previous = getLayer(state.previousGeoLayer);
+      let target = previous && isStationsLayer(previous) ? state.previousGeoLayer : "aria-stazioni";
+      if (!getLayer(target)) target = getLayer("aria-variabili") ? "aria-variabili" : defaultGeoLayer();
+      activateLayer(getLayer(target) ? target : defaultGeoLayer(), { sheet: "close", skipHash: true, skipFit: true, keepSelection: true });
     }
     if (!lastFocusBeforeDetail || !document.contains(lastFocusBeforeDetail)) {
       lastFocusBeforeDetail = document.activeElement && document.activeElement !== document.body ? document.activeElement : null;
     }
+    const candidates = Array.isArray(options.candidates) ? options.candidates.map(String) : [];
     state.selectedMunicipality = null;
-    state.selectedStation = String(code);
+    state.selectedStation = codeStr;
     state.selectedPointId = null;
     state.selectedPointLayer = null;
+    state.pointCandidates = candidates;
+    state.pointCandidatesLayer = candidates.length ? state.layer : null;
     renderDetail();
     openDetailPanel();
     updateSelectionFilters();
@@ -4934,10 +5982,13 @@
     if (!lastFocusBeforeDetail || !document.contains(lastFocusBeforeDetail)) {
       lastFocusBeforeDetail = document.activeElement && document.activeElement !== document.body ? document.activeElement : null;
     }
+    const candidates = Array.isArray(options.candidates) ? options.candidates.map(String) : [];
     state.selectedMunicipality = null;
     state.selectedStation = null;
     state.selectedPointId = String(fid);
     state.selectedPointLayer = state.layer;
+    state.pointCandidates = candidates;
+    state.pointCandidatesLayer = candidates.length ? state.layer : null;
     renderDetail();
     openDetailPanel();
     updateSelectionFilters();
@@ -4963,6 +6014,8 @@
     state.selectedStation = null;
     state.selectedPointId = null;
     state.selectedPointLayer = null;
+    state.pointCandidates = [];
+    state.pointCandidatesLayer = null;
     if (dom.detailPanel) {
       dom.detailPanel.classList.remove("is-open");
       dom.detailPanel.setAttribute("aria-hidden", "true");
@@ -5036,126 +6089,19 @@
   }
 
   function buildLineChartFigure(samples, opts) {
-    const options = opts || {};
-    const width = options.width || (isMobile() ? 336 : 540);
-    const height = options.height || (isMobile() ? 204 : 222);
-    const unit = options.unit ? prettyUnit(options.unit) : "";
-    const list = Array.isArray(samples) ? samples : [];
-    const values = [];
-    for (const s of list) {
-      if (!s) continue;
-      const v = numOrNull(s.value);
-      if (v !== null) values.push(v);
-      const c = numOrNull(s.censorY);
-      if (c !== null) values.push(c);
-    }
-    if (!list.length || !values.length) {
-      const wrap = el("div", { class: "chart-figure" });
-      wrap.append(el("div", { class: "dash-empty", text: options.emptyText || "Nessun valore numerico disponibile per il grafico." }));
-      return wrap;
-    }
-    const minValue = Math.min.apply(null, values);
-    const maxValue = Math.max.apply(null, values);
-    const yMin = minValue < 0 ? -niceCeil(-minValue) : 0;
-    let yMax = niceCeil(maxValue > yMin ? maxValue : (minValue < 0 ? minValue * -1 + 1 : 1));
-    if (!(yMax > yMin)) yMax = yMin + 1;
-    const left = isMobile() ? 38 : 46;
-    const right = width - 12;
-    const top = 18;
-    const bottom = height - 30;
-    const plotW = Math.max(10, right - left);
-    const plotH = Math.max(10, bottom - top);
-    const xFor = function (i) {
-      if (list.length <= 1) return left + plotW / 2;
-      return left + (i / (list.length - 1)) * plotW;
-    };
-    const yFor = function (v) {
-      return top + plotH * (1 - (v - yMin) / (yMax - yMin));
-    };
-    const aria = options.ariaLabel || options.title || "Grafico della serie";
-    const svg = svgEl("svg", {
-      class: "chart-svg",
-      viewBox: "0 0 " + width + " " + height,
-      role: "img",
-      "aria-label": aria,
-      preserveAspectRatio: "xMidYMid meet",
-    });
-    svg.append(svgEl("title", null, options.title || aria));
-    svg.append(svgEl("desc", null, options.caption || aria));
-    if (unit) svg.append(svgEl("text", { class: "chart-tick", x: left, y: 11 }, "Unità: " + unit));
+    return window.TerraCharts.buildLineChartFigure(samples, opts);
+  }
 
-    const range = yMax - yMin;
-    const digits = axisDigits(range);
-    for (let g = 0; g <= 4; g++) {
-      const v = yMin + (range * g) / 4;
-      const y = yFor(v);
-      svg.append(svgEl("line", { class: "chart-grid", x1: left, x2: right, y1: y, y2: y }));
-      svg.append(svgEl("text", { class: "chart-tick", x: left - 4, y: y + 3, "text-anchor": "end" }, fmtNum(v, digits) || String(v)));
-    }
-    svg.append(svgEl("line", { class: "chart-axis", x1: left, x2: left, y1: top, y2: bottom }));
-    svg.append(svgEl("line", { class: "chart-axis", x1: left, x2: right, y1: bottom, y2: bottom }));
+  function buildChartDataTable(samples, opts) {
+    return window.TerraCharts.buildChartDataTable(samples, opts);
+  }
 
-    const tickCount = Math.min(isMobile() ? 3 : 5, list.length);
-    const tickIndexes = [];
-    for (let t = 0; t < tickCount; t++) {
-      const idx = tickCount === 1 ? 0 : Math.round((t * (list.length - 1)) / (tickCount - 1));
-      if (tickIndexes.indexOf(idx) === -1) tickIndexes.push(idx);
-    }
-    for (const idx of tickIndexes) {
-      const sample = list[idx];
-      let label = "";
-      if (options.xTickLabel) label = options.xTickLabel(sample, idx);
-      if (!label) label = sample && sample.label ? String(sample.label) : String(idx);
-      const x = xFor(idx);
-      svg.append(svgEl("text", { class: "chart-tick", x: x, y: height - 9, "text-anchor": "middle" }, label));
-    }
-
-    let pathD = "";
-    let prevLineValue = null;
-    for (let i = 0; i < list.length; i++) {
-      const sample = list[i];
-      const v = sample ? numOrNull(sample.value) : null;
-      if (v === null) {
-        prevLineValue = null;
-        continue;
-      }
-      const x = xFor(i).toFixed(1);
-      const y = yFor(v).toFixed(1);
-      if (prevLineValue !== null && !(sample && sample.breakBefore)) pathD += " L " + x + " " + y;
-      else pathD += (pathD ? " " : "") + "M " + x + " " + y;
-      prevLineValue = v;
-    }
-    if (pathD) svg.append(svgEl("path", { class: "chart-line", d: pathD }));
-
-    for (let i = 0; i < list.length; i++) {
-      const sample = list[i];
-      if (!sample) continue;
-      const x = xFor(i);
-      const v = numOrNull(sample.value);
-      const censor = numOrNull(sample.censorY);
-      if (sample.variant === "censor" && censor !== null) {
-        const y = yFor(censor);
-        const dot = svgEl("circle", { class: "chart-dot chart-dot--censor", cx: x.toFixed(1), cy: y.toFixed(1), r: 3.4 });
-        dot.append(svgEl("title", null, (sample.label || "Valore") + ": < " + (fmtNum(censor, 3) || String(censor)) + (unit ? " " + unit : "")));
-        svg.append(dot);
-        continue;
-      }
-      if (v === null) continue;
-      if (sample.variant === "warn") {
-        const dot = svgEl("circle", { class: "chart-dot chart-dot--warn", cx: x.toFixed(1), cy: yFor(v).toFixed(1), r: 3.2 });
-        dot.append(svgEl("title", null, (sample.label || "Valore") + ": " + (fmtNum(v, 3) || String(v)) + (unit ? " " + unit : "") + " (flag fonte)"));
-        svg.append(dot);
-      } else if (options.showAllMarkers || list.length <= 45) {
-        const dot = svgEl("circle", { class: "chart-dot", cx: x.toFixed(1), cy: yFor(v).toFixed(1), r: 2.4 });
-        dot.append(svgEl("title", null, (sample.label || "Valore") + ": " + (fmtNum(v, 3) || String(v)) + (unit ? " " + unit : "")));
-        svg.append(dot);
-      }
-    }
-
-    const figure = el("figure", { class: "chart-figure" });
-    figure.append(svg);
-    if (options.caption) figure.append(el("figcaption", { class: "chart-caption", text: options.caption }));
-    return figure;
+  function appendChartTableDetails(container, samples, opts) {
+    if (!samples || !samples.length) return;
+    const details = el("details", { class: "chart-data-details" });
+    details.append(el("summary", { text: "Mostra i dati in tabella" }));
+    details.append(buildChartDataTable(samples, opts || {}));
+    container.append(details);
   }
 
   function wrapSvgLabel(text, maxChars) {
@@ -5342,6 +6288,86 @@
     figure.append(details);
   }
 
+  function infoToTextList(value) {
+    if (value === null || value === undefined) return [];
+    if (typeof value === "string") return value.trim() ? [value.trim()] : [];
+    if (Array.isArray(value)) {
+      const out = [];
+      for (const item of value) {
+        if (typeof item === "string" && item.trim()) out.push(item.trim());
+        else if (item && typeof item === "object") {
+          const t = item.text || item.label || item.sentence || item.description || item.note || "";
+          if (typeof t === "string" && t.trim()) out.push(t.trim());
+        }
+      }
+      return out;
+    }
+    if (typeof value === "object") {
+      const t = value.text || value.label || value.sentence || value.description || value.note || "";
+      if (typeof t === "string" && t.trim()) return [t.trim()];
+    }
+    return [];
+  }
+
+  function appendInfoSection(box, heading, items) {
+    if (!items || !items.length) return;
+    box.append(el("h4", { text: heading }));
+    if (items.length === 1) {
+      box.append(el("p", { text: items[0] }));
+    } else {
+      const ul = el("ul");
+      for (const item of items) ul.append(el("li", { text: item }));
+      box.append(ul);
+    }
+  }
+
+  function appendSubstanceExplanation(body, query) {
+    const content = window.TIContent;
+    if (!content || typeof content.getSubstanceInfo !== "function") return;
+    const key = query === null || query === undefined ? "" : String(query).trim();
+    if (!key) return;
+    let info = null;
+    try {
+      info = content.getSubstanceInfo(key);
+    } catch (err) {
+      info = null;
+    }
+    if (!info) return;
+    let what = [];
+    let measurement = [];
+    let can = [];
+    let cannot = [];
+    if (typeof info === "string") {
+      what = info.trim() ? [info.trim()] : [];
+    } else if (info && typeof info === "object") {
+      what = infoToTextList(info.what || info.what_it || info.whatIs || info.what_is || info.description || info.description_it || info.plain || info.plain_it || info.summary || info.definition || info.about || info.text);
+      measurement = infoToTextList(info.measurement || info.measurement_it || info.measure);
+      can = infoToTextList(info.canConclude || info.can_conclude || info.can || info.possiamo || info.possiamo_concludere || info.conclusion || info.conclusions || info.whatWeCanSay);
+      cannot = infoToTextList(info.cannotConclude || info.cannot_conclude || info.cannot || info.nonPossiamo || info.non_possiamo || info.nonPossiamoConcludere || info.caution || info.caveats || info.limits || info.note || info.whatWeCannotSay);
+      if (!what.length && !can.length && !cannot.length) {
+        const fallbackKeys = ["explanation", "explanation_it", "meaning", "note_it", "riskNote", "limitsNote"];
+        for (const fk of fallbackKeys) {
+          if (info[fk]) what = infoToTextList(info[fk]);
+          if (what.length) break;
+        }
+      }
+      if (!cannot.length && info.health) cannot = infoToTextList(info.health);
+    }
+    if (!what.length && !measurement.length && !can.length && !cannot.length) return;
+    const box = el("section", { class: "detail-card detail-substance" });
+    box.append(el("p", { class: "detail-card-label", text: "La sostanza o il parametro" }));
+    appendInfoSection(box, "Che cos'è", what);
+    appendInfoSection(box, "Cosa misura l'osservazione", measurement);
+    if (can.length || cannot.length) {
+      box.append(el("h4", { text: "Cosa possiamo e non possiamo concludere" }));
+      const ul = el("ul");
+      for (const item of can) ul.append(el("li", { text: "Possiamo: " + item }));
+      for (const item of cannot) ul.append(el("li", { text: "Non possiamo: " + item }));
+      box.append(ul);
+    }
+    if (box.childNodes.length > 1) body.append(box);
+  }
+
   /* ------------------------------------------------------------------ */
   /* Detail: legacy municipality + GRINS station views                   */
   /* ------------------------------------------------------------------ */
@@ -5363,9 +6389,10 @@
 
   function getGeometryCounts() {
     const counts = meta && meta.counts && typeof meta.counts === "object" ? meta.counts : {};
-    const muniCount = municipalitiesGeo && Array.isArray(municipalitiesGeo.features) ? municipalitiesGeo.features.length : 0;
-    const validCount = typeof counts.valid_geometries === "number" ? counts.valid_geometries : muniCount;
+    const loaded = municipalitiesGeo && Array.isArray(municipalitiesGeo.features) ? municipalitiesGeo.features.length : null;
+    const validCount = typeof counts.valid_geometries === "number" ? counts.valid_geometries : (loaded !== null ? loaded : Number(counts.municipalities || 0));
     const totalMuni = typeof counts.municipalities === "number" ? counts.municipalities : validCount;
+    const muniCount = loaded !== null ? loaded : validCount;
     const invalidCount = typeof counts.invalid_geometries === "number" ? counts.invalid_geometries : Math.max(0, totalMuni - validCount);
     return { muniCount: muniCount, validCount: validCount, invalidCount: invalidCount, totalMuni: totalMuni };
   }
@@ -5381,7 +6408,7 @@
     const wasteLayer = meta.layers["suolo-rifiuti"] || {};
     dom.detailEyebrow.textContent = "Comune · " + categoryLabelOf("suolo");
     dom.detailTitle.textContent = p.name ? String(p.name) : "Comune";
-    dom.detailSub.textContent = "Codice ISTAT " + (p.code !== null && p.code !== undefined ? String(p.code) : "non disponibile");
+    dom.detailSub.textContent = "Suolo e rifiuti urbani come riportati dalle fonti";
 
     const land = el("section", { class: "detail-card" });
     land.append(el("p", { class: "detail-card-label", text: landLayer.label || "Consumo di suolo 2025" }));
@@ -5440,7 +6467,7 @@
     body.append(actions);
 
     const det = el("details", { class: "detail-acc" });
-    det.append(el("summary", { text: "Dettagli tecnici del comune" }));
+    det.append(el("summary", { text: "Dati tecnici e identificativi" }));
     const detBody = el("div", { class: "detail-acc-body" });
     const dl = el("dl", { class: "detail-dl" });
     addDlRow(dl, "Codice ISTAT", p.code);
@@ -5510,6 +6537,7 @@
   }
 
   function renderStationDetail(feature, body) {
+    appendStationCandidateChooser(body);
     const p = feature.properties || {};
     const coords = feature.geometry && Array.isArray(feature.geometry.coordinates) ? feature.geometry.coordinates : null;
     const layer = currentLayer();
@@ -5519,7 +6547,7 @@
 
     dom.detailEyebrow.textContent = layerKind === "station_variables" ? "Stazione · variabili AQ" : "Stazione di monitoraggio";
     dom.detailTitle.textContent = p.municipality ? String(p.municipality) : "Stazione " + (p.code !== null && p.code !== undefined ? String(p.code) : "");
-    dom.detailSub.textContent = "Codice stazione " + (p.code !== null && p.code !== undefined ? String(p.code) : "non disponibile");
+    dom.detailSub.textContent = "Stazione del registro GRINS" + (p.station_type ? " · " + humanizeToken(p.station_type) : "");
 
     const tags = el("div", { class: "detail-tags" });
     const typeLabel = stationTypeLabel(p.station_type);
@@ -5527,6 +6555,7 @@
     if (p.station_area) tags.append(el("span", { class: "tag", text: "Zona: " + humanizeToken(p.station_area) }));
     if (p.coordinate_status) tags.append(el("span", { class: "tag", text: "Coordinate: " + humanizeToken(p.coordinate_status) }));
     body.append(tags);
+    body.append(sourceLine(layer));
 
     if (layerKind === "station_variables" && sub) {
       const info = getStationVariable(feature, sub);
@@ -5566,10 +6595,13 @@
       if (unitBits.length) card.append(el("p", { class: "detail-source", text: unitBits.join(" · ") }));
       card.append(el("p", { class: "detail-note", text: "Livello di evidenza: valore numerico documentato nel file (conteggio di celle). Non è una rilevazione quantificata, una concentrazione o un superamento; i valori ammissibili non sono pubblicati." }));
       body.append(card);
+      if (sub) appendSubstanceExplanation(body, sub.name || subLabel || sub.id);
     }
 
-    const reg = el("section", { class: "detail-card" });
-    reg.append(el("p", { class: "detail-card-label", text: "Registro della stazione" }));
+    const reg = el("details", { class: "detail-acc" });
+    reg.append(el("summary", { text: "Dati tecnici e identificativi" }));
+    const regBody = el("div", { class: "detail-acc-body" });
+    const regLabel = el("p", { class: "detail-card-label", text: "Registro della stazione" });
     const dl = el("dl", { class: "detail-dl" });
     addDlRow(dl, "Codice stazione", p.code);
     addDlRow(dl, "Comune (registro)", p.municipality);
@@ -5586,7 +6618,8 @@
       coordText = fmtNum(Number(coords[1]), 4) + "° N, " + fmtNum(Number(coords[0]), 4) + "° E";
     }
     addDlRow(dl, "Coordinate", coordText + (p.coordinate_status ? " · " + humanizeToken(p.coordinate_status) : ""));
-    reg.append(dl);
+    regBody.append(regLabel, dl);
+    reg.append(regBody);
     body.append(reg);
 
     const substances = getMapSubstances();
@@ -5726,7 +6759,94 @@
     body.append(det);
   }
 
+  function dynamicCandidateText(layer, feature, fid) {
+    const p = feature && feature.properties ? feature.properties : {};
+    let title = "";
+    if (layer.kind === "mosaico_points") {
+      title = p.municipality ? String(p.municipality) : ("Procedura " + String(p.procedure_id || p.__rawId || fid));
+    } else if (layer.kind === "water_sampling_points") {
+      title = p.name ? String(p.name) : ("Punto " + String(p.code || p.id || fid));
+    } else {
+      title = p.name ? String(p.name) : ("Stazione " + String(p.code || p.id || fid));
+    }
+    const metaBits = [];
+    if (layer.kind === "mosaico_points") {
+      if (p.contamination_status) metaBits.push(String(p.contamination_status));
+      if (p.__conventional) metaBits.push("coord. convenzionali");
+      if (p.__outside) metaBits.push("fuori comune");
+      if (p.procedure_id) metaBits.push("proc. " + String(p.procedure_id));
+    } else {
+      if (p.__valueLabel) metaBits.push(String(p.__valueLabel));
+      if (p.__date) metaBits.push(formatItDate(p.__date));
+      if (p.__status && !p.__valueLabel) metaBits.push(String(p.__status));
+    }
+    return { title: title, meta: metaBits.join(" · ") };
+  }
+
+  function appendDynamicCandidateChooser(body, layer, runtime) {
+    const list = Array.isArray(state.pointCandidates) ? state.pointCandidates : [];
+    if (state.pointCandidatesLayer !== state.layer || list.length < 2 || !runtime || !runtime.computedByFid) return;
+    const box = el("div", { class: "detail-candidates", role: "group", "aria-label": "Record in questo punto" });
+    box.append(el("p", { class: "detail-candidates-title", text: fmtNum(list.length, 0) + " record in questo punto" }));
+    const listBox = el("div", { class: "detail-candidates-list" });
+    for (const rawFid of list) {
+      const fid = String(rawFid);
+      const feature = runtime.computedByFid.get(fid);
+      if (!feature) continue;
+      const active = state.selectedPointId && String(state.selectedPointId) === fid;
+      const label = dynamicCandidateText(layer, feature, fid);
+      const btn = el("button", {
+        type: "button",
+        class: "detail-candidate-btn" + (active ? " is-active" : ""),
+        "aria-pressed": active ? "true" : "false",
+      });
+      btn.append(el("span", { class: "detail-candidate-name", text: label.title }));
+      if (label.meta) btn.append(el("span", { class: "detail-candidate-meta", text: label.meta }));
+      btn.addEventListener("click", (function (targetFid) {
+        return function () { selectDynamicPoint(targetFid, { candidates: list }); };
+      })(fid));
+      listBox.append(btn);
+    }
+    box.append(listBox);
+    body.append(box);
+  }
+
+  function appendStationCandidateChooser(body) {
+    const list = Array.isArray(state.pointCandidates) ? state.pointCandidates : [];
+    if (state.pointCandidatesLayer !== state.layer || list.length < 2) return;
+    const layer = currentLayer();
+    const box = el("div", { class: "detail-candidates", role: "group", "aria-label": "Stazioni in questo punto" });
+    box.append(el("p", { class: "detail-candidates-title", text: fmtNum(list.length, 0) + " record in questo punto" }));
+    const listBox = el("div", { class: "detail-candidates-list" });
+    for (const rawCode of list) {
+      const code = String(rawCode);
+      const feature = stationByCode.get(code);
+      if (!feature) continue;
+      const p = feature.properties || {};
+      const active = state.selectedStation && String(state.selectedStation) === code;
+      const title = p.municipality ? String(p.municipality) : ("Stazione " + (p.code !== undefined && p.code !== null ? String(p.code) : code));
+      const metaBits = [];
+      if (p.code !== undefined && p.code !== null) metaBits.push("Codice " + String(p.code));
+      const typeLabel = layer ? stationTypeLabel(p.station_type) : "";
+      if (typeLabel && typeLabel !== "—") metaBits.push(typeLabel);
+      const btn = el("button", {
+        type: "button",
+        class: "detail-candidate-btn" + (active ? " is-active" : ""),
+        "aria-pressed": active ? "true" : "false",
+      });
+      btn.append(el("span", { class: "detail-candidate-name", text: title }));
+      btn.append(el("span", { class: "detail-candidate-meta", text: metaBits.join(" · ") }));
+      btn.addEventListener("click", (function (targetCode) {
+        return function () { selectStation(targetCode, { center: false, candidates: list }); };
+      })(code));
+      listBox.append(btn);
+    }
+    box.append(listBox);
+    body.append(box);
+  }
+
   function renderDynamicPointDetail(layer, feature, runtime, body) {
+    appendDynamicCandidateChooser(body, layer, runtime);
     if (layer.kind === "air_eea_observations") renderEeaDetail(layer, feature, runtime, body);
     else if (layer.kind === "air_station_series") renderStationSeriesDetail(layer, feature, runtime, body);
     else if (layer.kind === "water_sampling_points") renderWaterDetail(layer, feature, runtime, body);
@@ -5761,7 +6881,7 @@
     const pollutantLabel = pollutant.name || pollutant.label || String(state.param || "");
     dom.detailEyebrow.textContent = "Stazione · Aria (EEA)";
     dom.detailTitle.textContent = p.name ? String(p.name) : "Stazione " + code;
-    dom.detailSub.textContent = [code, p.municipality, p.province_code, p.region_code].filter(Boolean).join(" · ");
+    dom.detailSub.textContent = [p.municipality, p.station_type ? humanizeToken(p.station_type) : ""].filter(Boolean).join(" · ") || "Stazione di monitoraggio EEA";
 
     const tags = el("div", { class: "detail-tags" });
     if (p.station_type) tags.append(el("span", { class: "tag", text: "Tipo: " + humanizeToken(p.station_type) }));
@@ -5790,7 +6910,16 @@
       const collisionText = collided > 0 ? " · righe identiche collassate: " + fmtNum(collided, 0) + " su " + fmtNum(sourceRows, 0) + " righe fonte" : "";
       card.append(el("p", { class: "detail-source", text: "Verifica fonte: " + verification + " · ore distinte nella serie: " + fmtNum(Number(entry.n_rows), 0) + collisionText + (state.param ? " · parametro " + pollutantLabel : "") + "." }));
     }
+    card.append(sourceLine(layer));
     body.append(card);
+    body.append(el("p", { class: "detail-note", text: capitalise(EEA_TIME_NOTE) }));
+    const eeaQuality = layer.quality && typeof layer.quality === "object" ? layer.quality : {};
+    const eeaUnmatched = numOrNull(eeaQuality.stations_unmatched);
+    const uncCallout = el("div", { class: "detail-callout detail-callout--uncertainty" });
+    uncCallout.append(el("strong", { text: "Posizione provvisoria della stazione" }));
+    uncCallout.append(el("p", { text: EEA_CROSSWALK_NOTE + (eeaUnmatched !== null ? " (" + fmtNum(eeaUnmatched, 0) + " stazioni escluse)." : ".") + " Le coordinate non vengono corrette: non sono presentate come posizioni EEA verificate." }));
+    body.append(uncCallout);
+    appendSubstanceExplanation(body, pollutant.name || pollutant.label || state.param);
 
     const validityCounts = entry && entry.validity_counts && typeof entry.validity_counts === "object" ? entry.validity_counts : {};
     let missingHours = 0;
@@ -5799,19 +6928,38 @@
     for (let i = 0; i < times.length; i++) {
       const f = entry && Array.isArray(entry.f) ? entry.f[i] : null;
       let sampleValue = null;
+      let sampleStatus = "missing";
+      let sampleRaw = null;
+      let sampleNote = "";
       if (f === null || f === undefined) {
         missingHours++;
+        sampleNote = "Nessuna riga per l'ora";
       } else if (Number(f) === -9999) {
         // sentinel: never plotted as a concentration
+        sampleStatus = "sentinel";
+        sampleRaw = "sentinella -9999";
+        sampleNote = "Valore sentinella -9999 (non tracciato)";
       } else {
-        const n = entry && Array.isArray(entry.v) ? parseFiniteNumber(entry.v[i]) : null;
-        if (n !== null && n !== -9999) sampleValue = n;
+        const rawHourValue = entry && Array.isArray(entry.v) ? entry.v[i] : null;
+        const n = parseFiniteNumber(rawHourValue);
+        if (n !== null && n !== -9999) {
+          sampleValue = n;
+          sampleStatus = "numeric";
+        } else {
+          sampleStatus = "missing";
+        }
+        sampleRaw = rawHourValue === null || rawHourValue === undefined ? null : String(rawHourValue);
+        sampleNote = "Codice validità fonte: " + fmtNum(Number(f), 0);
         if (Number(f) !== 1) invalidHours++;
       }
       samples.push({
+        t: times[i],
         label: times[i],
         value: sampleValue,
         variant: sampleValue !== null && Number(f) !== 1 ? "warn" : "normal",
+        raw: sampleRaw,
+        status: sampleStatus,
+        note: sampleNote,
       });
     }
     const numericHours = samples.filter(function (s) { return s.value !== null; }).length;
@@ -5836,12 +6984,17 @@
     const chart = buildLineChartFigure(samples, {
       unit: unit,
       title: "Valori orari grezzi · " + pollutantLabel,
-      ariaLabel: "Grafico a linee dei valori orari grezzi di " + pollutantLabel + (unit ? " in " + prettyUnit(unit) : "") + " per la stazione " + (p.name || code),
+      ariaLabel: "Grafico dei valori orari grezzi di " + pollutantLabel + (unit ? " in " + prettyUnit(unit) : "") + " per la stazione " + (p.name || code),
       caption: "Valori orari come riportati dalla fonte; nessuna media; sentinella -9999 esclusa; nessuna linea attraverso valori mancanti.",
       xTickLabel: function (sample) { return formatItDateTimeShort(sample.label); },
       emptyText: "Nessun valore orario disponibile per questa stazione.",
     });
     chartWrap.append(chart);
+    appendChartTableDetails(chartWrap, samples, {
+      unit: unit,
+      title: "Valori orari grezzi · " + pollutantLabel,
+      caption: "Tutte le ore del periodo con valore grezzo, stato e nota; nessuna aggregazione.",
+    });
     chartWrap.append(el("p", { class: "detail-note", text: fmtNum(numericHours, 0) + " valori numerici su " + fmtNum(times.length, 0) + " orari; " + fmtNum(invalidHours, 0) + " valori con codice di validità diverso da 1 (punti arancioni); sentinelle e righe assenti non sono tracciate." }));
     body.append(chartWrap);
 
@@ -5859,7 +7012,7 @@
     body.append(countsDetails);
 
     const meta = el("details", { class: "detail-acc" });
-    meta.append(el("summary", { text: "Scheda della stazione e limiti" }));
+    meta.append(el("summary", { text: "Dati tecnici e identificativi" }));
     const metaBody = el("div", { class: "detail-acc-body" });
     const dl = el("dl", { class: "detail-dl" });
     addDlRow(dl, "Codice stazione", p.code);
@@ -5871,6 +7024,7 @@
     addDlRow(dl, "Codice provincia", p.province_code);
     addDlRow(dl, "Comune", p.municipality);
     addDlRow(dl, "Abbinamento al registro", p.crosswalk ? "candidato codice stazione" : "—");
+    addDlRow(dl, "Incertezza coordinate", p.coordinate_uncertainty || (p.crosswalk ? "candidate_crosswalk" : "—"));
     addDlRow(dl, "Altitudine (m)", p.altitude);
     const lims = uniqueList(textItems(layer.limitations));
     if (lims.length) {
@@ -5940,7 +7094,11 @@
       card.append(flagWrap);
       card.append(el("p", { class: "detail-note", text: "I flag sono valori booleani riportati dalla fonte (dati_insuff, pres_superam) e non una valutazione." }));
     }
+    card.append(sourceLine(layer));
     body.append(card);
+    const seriesDup = duplicateDisclosure(layer, runtime);
+    body.append(el("p", { class: "detail-note", text: SERIES_NO_AGG_NOTE + (seriesDup ? " " + capitalise(seriesDup) + "." : "") }));
+    appendSubstanceExplanation(body, pollutant.name || pollutant.label || state.param);
 
     const year = state.date ? String(state.date).slice(0, 4) : "";
     const chartWrap = el("section", { class: "detail-card" });
@@ -5964,10 +7122,17 @@
         let dayValue = dayEntry ? parseFiniteNumber(dayEntry[1]) : null;
         const dayWarn = dayEntry ? (dayEntry[2] === true || dayEntry[3] === true) : false;
         if (dayValue === null) dayValue = null;
+        const flagBits = [];
+        if (dayEntry && dayEntry[2] === true) flagBits.push("dati insufficienti");
+        if (dayEntry && dayEntry[3] === true) flagBits.push("superamento segnalato");
         samples.push({
+          t: key,
           label: key,
           value: dayValue,
+          raw: dayEntry && dayEntry[1] !== null && dayEntry[1] !== undefined ? String(dayEntry[1]) : null,
+          status: dayValue !== null ? "numeric" : (dayEntry ? "missing" : "missing"),
           variant: dayValue !== null && dayWarn ? "warn" : "normal",
+          note: flagBits.length ? "Flag fonte: " + flagBits.join(", ") : (dayEntry ? "" : "Nessun dato nella fonte"),
         });
         cursor.setDate(cursor.getDate() + 1);
       }
@@ -5976,20 +7141,17 @@
       const chart = buildLineChartFigure(samples, {
         unit: unit,
         title: "Serie giornaliera grezza " + year + " · " + pollutantLabel,
-        ariaLabel: "Grafico a linee dei valori giornalieri grezzi di " + pollutantLabel + " per la stazione " + (p.name || stationId) + " nel " + year,
+        ariaLabel: "Grafico dei valori giornalieri grezzi di " + pollutantLabel + " per la stazione " + (p.name || stationId) + " nel " + year,
         caption: "Valori giornalieri grezzi come riportati dalla fonte; giorni senza dato non collegati (nessuna interpolazione). Punti arancioni: flag fonte.",
         xTickLabel: function (sample) { return formatItDateShort(sample.label); },
         emptyText: "Nessun giorno con valore numerico per l'anno selezionato.",
       });
-      const dayRows = Array.from(byDate.keys()).sort().map(function (dateKey) {
-        const e = byDate.get(dateKey);
-        const flags = [];
-        if (e[2] === true) flags.push("dati insufficienti");
-        if (e[3] === true) flags.push("superamento segnalato");
-        return [formatItDate(dateKey), e[1] === null || e[1] === undefined ? "—" : String(e[1]), flags.length ? flags.join(", ") : "—"];
-      });
-      appendChartDetails(chart, ["Data", "Risultato grezzo", "Flag fonte"], dayRows, "Righe presenti nell'anno; i giorni assenti non sono elencati.");
       chartWrap.append(chart);
+      appendChartTableDetails(chartWrap, samples, {
+        unit: unit,
+        title: "Serie giornaliera grezza " + year + " · " + pollutantLabel,
+        caption: "Tutti i giorni dell'anno con valore grezzo, stato e flag fonte.",
+      });
       chartWrap.append(el("p", { class: "detail-note", text: fmtNum(numericDays, 0) + " giorni con valore numerico su " + fmtNum(samples.length, 0) + " giorni del " + year + "; " + fmtNum(samples.length - numericDays, 0) + " giorni senza dato (nessuna interpolazione); " + fmtNum(flagDays, 0) + " giorni con flag fonte (punti arancioni)." }));
     } else {
       chartWrap.append(el("div", { class: "dash-empty", text: "Data non valida: seleziona una data per vedere la serie." }));
@@ -6003,7 +7165,7 @@
     }
 
     const meta = el("details", { class: "detail-acc" });
-    meta.append(el("summary", { text: "Scheda della stazione, flag e limiti" }));
+    meta.append(el("summary", { text: "Dati tecnici e identificativi" }));
     const metaBody = el("div", { class: "detail-acc-body" });
     const dl = el("dl", { class: "detail-dl" });
     addDlRow(dl, "Identificativo stazione", p.id);
@@ -6107,7 +7269,10 @@
       card.append(el("p", { class: "detail-metric-sub", text: "Nessun campione per il parametro, l'anno" + (state.matrix && matrixSel ? " e la matrice" : "") + " selezionati." }));
     }
     if (param.note) card.append(el("p", { class: "detail-note", text: String(param.note) }));
+    card.append(sourceLine(layer));
     body.append(card);
+    body.append(el("p", { class: "detail-note", text: WATER_NO_AGG_NOTE }));
+    appendSubstanceExplanation(body, param.name || param.label || param.id);
 
     const allEntries = param.points && Array.isArray(param.points[pointId]) ? param.points[pointId] : [];
     const filtered = [];
@@ -6128,9 +7293,11 @@
       if (da !== db) return da.localeCompare(db);
       return a.index - b.index;
     });
-    const samples = [];
+    const allSamples = [];
+    const chartSamples = [];
     let numericCount = 0;
     let censorCount = 0;
+    let censorPlottedCount = 0;
     let censorNoLimit = 0;
     let otherCount = 0;
     for (const rec of sortedAsc) {
@@ -6139,29 +7306,71 @@
       const dateStr = String(e[0] || "");
       const num = parseFiniteNumber(e[3]);
       const limit = parseFiniteNumber(e[4]);
+      const rawText = e[1] === null || e[1] === undefined ? null : String(e[1]);
       if (status === "numeric" && num !== null) {
         numericCount++;
-        samples.push({ label: dateStr, value: num, variant: "normal", raw: e[1] });
+        const numericSample = {
+          t: dateStr,
+          label: dateStr,
+          value: num,
+          variant: "normal",
+          raw: rawText,
+          status: status,
+          note: matrixCodeForEntry(e, matrixSel) + (state.matrix && matrixSel ? " · " + matrixLabel : ""),
+        };
+        allSamples.push(numericSample);
+        chartSamples.push(numericSample);
       } else if (status === "below_loq") {
         censorCount++;
         if (limit === null) censorNoLimit++;
-        samples.push({ label: dateStr, value: null, censorY: limit, variant: "censor", raw: e[1] });
+        else censorPlottedCount++;
+        const censorSample = {
+          t: dateStr,
+          label: dateStr,
+          value: null,
+          censorY: limit,
+          variant: "censor",
+          raw: rawText,
+          status: status,
+          note: "Sotto limite di quantificazione (non zero)" + (limit === null && rawText ? ": " + rawText : ""),
+        };
+        allSamples.push(censorSample);
+        if (limit !== null) chartSamples.push(censorSample);
+        else chartSamples.push({
+          t: dateStr,
+          label: dateStr,
+          value: null,
+          variant: "other",
+          raw: rawText,
+          status: status,
+          note: "Sotto limite senza limite numerico: non posizionato sulla scala (non zero)",
+        });
       } else {
         otherCount++;
-        samples.push({ label: dateStr, value: null, variant: "other" });
+        const otherSample = {
+          t: dateStr,
+          label: dateStr,
+          value: null,
+          variant: status === "missing" ? "missing" : "other",
+          raw: rawText,
+          status: status,
+          note: waterStatusLabel(layer, status),
+        };
+        allSamples.push(otherSample);
+        chartSamples.push(otherSample);
       }
     }
-    const chart = buildLineChartFigure(samples, {
+    const chart = buildLineChartFigure(chartSamples, {
       unit: unit,
-      title: "Valori numerici nel tempo · " + String(param.label || param.id),
-      ariaLabel: "Grafico dei valori numerici nel tempo per " + String(param.label || param.id) + (unit ? " in " + prettyUnit(unit) : ""),
-      caption: "Valori numerici grezzi nel tempo; i valori sotto limite sono mostrati come categorie (cerchi vuoti al limite), non come zero; nessuna aggregazione.",
+      title: "Valori numerici e limiti nel tempo · " + String(param.label || param.id),
+      ariaLabel: "Grafico dei valori numerici e dei limiti nel tempo per " + String(param.label || param.id) + (unit ? " in " + prettyUnit(unit) : ""),
+      caption: "Valori numerici grezzi nel tempo; i valori sotto limite con limite numerico sono cerchi vuoti al limite, non zero; quelli senza limite numerico restano nella tabella e non sono posizionati sulla scala; nessuna aggregazione; punti non collegati tra campioni.",
       xTickLabel: function (sample) { return formatItDate(sample.label); },
-      showAllMarkers: true,
-      emptyText: "Nessun valore numerico disponibile per il parametro e la matrice selezionati.",
+      connect: false,
+      emptyText: "Nessun valore numerico o limite numerico posizionabile per il parametro e la matrice selezionati.",
     });
     chartWrap.append(chart);
-    chartWrap.append(el("p", { class: "detail-note", text: fmtNum(numericCount, 0) + " valori numerici; " + fmtNum(censorCount, 0) + " valori sotto limite (cerchi vuoti al limite, mai zero)" + (censorNoLimit ? " di cui " + fmtNum(censorNoLimit, 0) + " senza limite numerico e quindi non tracciati" : "") + "; " + fmtNum(otherCount, 0) + " altri esiti o dati mancanti. Nota: valori sotto limite mostrati come categorie, non come zero." }));
+    chartWrap.append(el("p", { class: "detail-note", text: fmtNum(numericCount, 0) + " valori numerici; " + fmtNum(censorCount, 0) + " valori sotto limite (" + fmtNum(censorPlottedCount, 0) + " con limite numerico mostrati come cerchi vuoti al limite, mai zero" + (censorNoLimit ? "; " + fmtNum(censorNoLimit, 0) + " senza limite numerico non posizionati sulla scala ma presenti in tabella" : "") + "); " + fmtNum(otherCount, 0) + " altri esiti o dati mancanti. Nota: valori sotto limite mostrati come categorie, non come zero." }));
     body.append(chartWrap);
 
     const historyWrap = el("section", { class: "detail-card" });
@@ -6169,51 +7378,21 @@
     if (!filtered.length) {
       historyWrap.append(el("div", { class: "dash-empty", text: "Nessun risultato storico per questo parametro e questa matrice." }));
     } else {
-      const tableWrap = el("div", { class: "data-table-wrap data-table-wrap--tall data-table-wrap--history" });
-      const table = el("table", { class: "data-table data-table--history" });
       const captionBits = ["Risultati grezzi come riportati dalla fonte"];
       if (unit) captionBits.push("unità " + prettyUnit(unit));
       if (state.matrix && matrixSel) captionBits.push("matrice " + matrixLabel);
       captionBits.push("nessuna aggregazione");
-      table.append(el("caption", { text: captionBits.join(" · ") + "." }));
-      const thead = el("thead");
-      const hr = el("tr");
-      const headers = ["Data", "Risultato grezzo", "Stato"];
-      for (const h of headers) hr.append(el("th", { scope: "col", text: h }));
-      thead.append(hr);
-      table.append(thead);
-      const tbody = el("tbody");
-      const sortedDesc = filtered.slice().sort(function (a, b) {
-        const da = String(a.entry[0] || "");
-        const db = String(b.entry[0] || "");
-        if (da !== db) return db.localeCompare(da);
-        return b.index - a.index;
+      const tableWrap = buildChartDataTable(allSamples, {
+        unit: unit,
+        title: "Storico grezzo · " + String(param.label || param.id),
+        caption: captionBits.join(" · ") + ".",
       });
-      for (const rec of sortedDesc) {
-        const e = rec.entry;
-        const status = e[2] ? String(e[2]) : "missing";
-        const statusText = waterStatusShortLabel(status);
-        const fullStatus = waterStatusLabel(layer, status);
-        const tr = el("tr");
-        const dateCell = el("td", { text: formatItDate(e[0]) });
-        dateCell.setAttribute("title", String(e[0] || ""));
-        tr.append(dateCell);
-        const rawCell = el("td", { class: "raw-cell", text: e[1] === null || e[1] === undefined ? "—" : String(e[1]) });
-        rawCell.setAttribute("title", e[1] === null || e[1] === undefined ? "—" : String(e[1]));
-        tr.append(rawCell);
-        const statusCell = el("td", { class: "status-cell", text: statusText });
-        statusCell.setAttribute("title", fullStatus);
-        tr.append(statusCell);
-        tbody.append(tr);
-      }
-      table.append(tbody);
-      tableWrap.append(table);
       historyWrap.append(tableWrap);
     }
     body.append(historyWrap);
 
     const meta = el("details", { class: "detail-acc" });
-    meta.append(el("summary", { text: "Scheda del punto e limiti" }));
+    meta.append(el("summary", { text: "Dati tecnici e identificativi" }));
     const metaBody = el("div", { class: "detail-acc-body" });
     const dl = el("dl", { class: "detail-dl" });
     addDlRow(dl, "Identificativo punto", pointId);
@@ -6242,16 +7421,29 @@
     appendDetailNotes(body, layer, runtime, [WATER_NO_AGG_NOTE, param.note ? String(param.note) + "." : ""]);
   }
 
+  function mosaicoDateText(p) {
+    if (p.activation_date_epoch_1970 === true) return "01/01/1970 (data convenzionale)";
+    if (p.activation_date) return formatItDate(p.activation_date) + (p.activation_date_raw ? " · fonte: " + String(p.activation_date_raw) : "");
+    if (p.activation_date_raw) return String(p.activation_date_raw);
+    return "—";
+  }
+
   function renderMosaicoDetail(layer, feature, runtime, body) {
     const p = feature.properties || {};
     const statusText = p.contamination_status ? String(p.contamination_status) : "non disponibile";
+    const conventional = p.conventional_coordinates === true;
+    const match = p.municipality_match !== null && p.municipality_match !== undefined ? String(p.municipality_match) : "";
+    const outside = p.outside_municipality === true || match === "outside";
+    const unknown = match === "unknown";
     dom.detailEyebrow.textContent = "Siti contaminati · Procedura MOSAICO";
     dom.detailTitle.textContent = p.municipality ? String(p.municipality) : "Procedura " + (p.procedure_id !== null && p.procedure_id !== undefined ? String(p.procedure_id) : "");
     dom.detailSub.textContent = [p.province, p.region].filter(Boolean).join(" · ");
 
     const tags = el("div", { class: "detail-tags" });
     tags.append(el("span", { class: "status-pill status-pill--green", text: statusText }));
-    tags.append(el("span", { class: "status-pill" + (p.conventional_coordinates === true ? " status-pill--accent" : ""), text: "Coordinate convenzionali: " + boolLabel(p.conventional_coordinates) }));
+    tags.append(el("span", { class: "status-pill" + (conventional ? " status-pill--accent" : ""), text: "Coordinate convenzionali: " + boolLabel(p.conventional_coordinates) }));
+    if (outside) tags.append(el("span", { class: "status-pill status-pill--accent", text: "Fuori dal comune indicato" }));
+    if (unknown) tags.append(el("span", { class: "status-pill status-pill--accent", text: "Comune non verificabile" }));
     if (p.activation_date_epoch_1970 === true) tags.append(el("span", { class: "status-pill status-pill--accent", text: "Data convenzionale 01/01/1970" }));
     body.append(tags);
 
@@ -6261,7 +7453,44 @@
     body.append(callout);
 
     const card = el("section", { class: "detail-card" });
-    card.append(el("p", { class: "detail-card-label", text: "Campi della fonte" }));
+    card.append(el("p", { class: "detail-card-label", text: "Stato dichiarato dalla fonte" }));
+    card.append(el("p", { class: "detail-metric", text: statusText }));
+    card.append(el("p", { class: "detail-metric-sub", text: "Classificazione amministrativa della fonte, non misura di severità né prevalenza." }));
+    const dlMain = el("dl", { class: "detail-dl" });
+    addDlRow(dlMain, "Data di attivazione", mosaicoDateText(p));
+    addDlRow(dlMain, "Stato della procedura", p.procedure_status);
+    addDlRow(dlMain, "Tipo di procedura", p.procedure_type);
+    addDlRow(dlMain, "Autorità competente", p.authority);
+    addDlRow(dlMain, "ARPA/APPA", p.arpae);
+    addDlRow(dlMain, "Comune", [p.municipality, p.province, p.region].filter(Boolean).join(" · "));
+    addDlRow(dlMain, "Sito orfano", boolLabel(p.orphan_site));
+    card.append(dlMain);
+    const uinfo = mosaicoUncertaintyInfo(layer, runtime);
+    const uncCountBits = [];
+    if (uinfo.conventional !== null) uncCountBits.push("Coordinate convenzionali: " + fmtNum(uinfo.conventional, 0));
+    if (uinfo.outside !== null) uncCountBits.push("Fuori dal comune indicato: " + fmtNum(uinfo.outside, 0));
+    if (uinfo.geometryUnavailable !== null) uncCountBits.push("Comuni senza geometria: " + fmtNum(uinfo.geometryUnavailable, 0));
+    if (uncCountBits.length) card.append(el("p", { class: "detail-note", text: "Incertezza geografica nel livello — " + uncCountBits.join(" · ") + "." }));
+    card.append(sourceLine(layer));
+    body.append(card);
+
+    const positionBits = [];
+    if (conventional) positionBits.push("Coordinate convenzionali indicate dalla fonte.");
+    if (outside) positionBits.push("La posizione ricade fuori dal comune indicato dalla fonte: non è un'ubicazione precisa verificata.");
+    if (unknown) positionBits.push("Il comune non è verificabile con la geometria disponibile: posizione incerta.");
+    if (p.coordinate_uncertainty && String(p.coordinate_uncertainty) !== "none" && !conventional && !outside && !unknown) {
+      positionBits.push("Incertezza coordinate dichiarata: " + String(p.coordinate_uncertainty) + ".");
+    }
+    if (positionBits.length) {
+      const posCard = el("div", { class: "detail-callout detail-callout--uncertainty" });
+      posCard.append(el("strong", { text: "Posizione dichiarata" }));
+      posCard.append(el("p", { text: positionBits.join(" ") + " " + MOSAICO_UNCERTAINTY_NOTE }));
+      body.append(posCard);
+    }
+
+    const det = el("details", { class: "detail-acc" });
+    det.append(el("summary", { text: "Dati tecnici e identificativi" }));
+    const detBody = el("div", { class: "detail-acc-body" });
     const dl = el("dl", { class: "detail-dl" });
     const rows = [
       ["Identificativo procedura (fonte)", "procedure_id"],
@@ -6282,6 +7511,9 @@
       ["Stato di contaminazione", "contamination_status"],
       ["Sito orfano", "orphan_site"],
       ["Coordinate convenzionali", "conventional_coordinates"],
+      ["Corrispondenza comune", "municipality_match"],
+      ["Fuori dal comune indicato", "outside_municipality"],
+      ["Incertezza coordinate", "coordinate_uncertainty"],
       ["Tipo soggetto", "subject_type"],
       ["Ruolo", "role"],
       ["Causale", "reason"],
@@ -6298,16 +7530,13 @@
       if (key === "activation_date" && value) fieldText = String(value) + " (" + formatItDate(value) + ")";
       addDlRow(dl, row[0], fieldText);
     }
-    card.append(dl);
-    body.append(card);
-
-    const sourceCard = el("section", { class: "detail-card" });
-    sourceCard.append(el("p", { class: "detail-card-label", text: "Come leggere questo record" }));
-    sourceCard.append(el("p", { class: "detail-metric-sub", text: "I record MOSAICO sono procedimenti amministrativi: non rappresentano un sito unico né una misura di severità o di prevalenza. La copertura non è omogenea. Le coordinate convenzionali sono segnalate con SÌ; le date convenzionali 01/01/1970 sono flag della fonte." }));
-    body.append(sourceCard);
+    addDlRow(dl, "CRS fonte", "EPSG:32632 (riconvertito in WGS84 per la mappa)");
+    detBody.append(dl);
+    det.append(detBody);
+    body.append(det);
 
     appendDetailActions(body);
-    appendDetailNotes(body, layer, runtime, [capitalise(MOSAICO_CAVEAT), MOSAICO_CRS_NOTE]);
+    appendDetailNotes(body, layer, runtime, [capitalise(MOSAICO_CAVEAT), MOSAICO_CRS_NOTE, MOSAICO_UNCERTAINTY_NOTE]);
   }
 
   /* ------------------------------------------------------------------ */
@@ -6916,9 +8145,10 @@
     const cards = [];
     const addCard = function (value, label, sub) { cards.push({ value: value, label: label, sub: sub }); };
     const counts = meta.counts && typeof meta.counts === "object" ? meta.counts : {};
-    const muniCount = municipalitiesGeo && Array.isArray(municipalitiesGeo.features) ? municipalitiesGeo.features.length : 0;
-    const stationCount = stationsGeo && Array.isArray(stationsGeo.features) ? stationsGeo.features.length : 0;
     const g = getGeometryCounts();
+    const muniCount = g.muniCount;
+    const loadedStations = stationsGeo && Array.isArray(stationsGeo.features) ? stationsGeo.features.length : null;
+    const stationCount = loadedStations !== null ? loadedStations : Number(counts.stations || counts.stations_with_any_aq || counts.station_count || 0);
     addCard(fmtNum(muniCount, 0), "Comuni in mappa", fmtNum(g.validCount, 0) + " geometrie valide · " + fmtNum(g.invalidCount, 0) + " geometrie non valide omesse su " + fmtNum(g.totalMuni, 0));
 
     const stationBits = ["Registro GRINS · " + layerPeriod(meta.layers["aria-stazioni"] || { period: "2013-2023" })];
@@ -6933,7 +8163,8 @@
       });
       if (domBits.length) termsSub = domBits.join(" · ");
     }
-    addCard(fmtNum(termEntries.length, 0), "Termini nell'indice", termsSub);
+    const termCount = termEntries.length || Number(counts.total_terms || counts.terms || counts.term_count || 0);
+    addCard(fmtNum(termCount, 0), "Termini nell'indice", termsSub);
 
     let geoCount = 0;
     let dashCount = 0;
@@ -7013,13 +8244,19 @@
     if (!container) return;
     container.replaceChildren();
     const metaBasemap = meta.basemap && typeof meta.basemap === "object" ? meta.basemap : null;
+    const carto = window.TerraCartography;
+    const pmtilesActive = basemapMode === "pmtiles" && !pmtilesFailed;
     const block = el("div", { class: "dyn-block" });
     block.append(el("h4", { text: "Mappa di base e attribuzione" }));
     const dl = el("dl", { class: "meta-dl" });
-    addDlRow(dl, "Attribuzione", BASEMAP_ATTRIBUTION);
+    const activeAttr = pmtilesActive && carto && carto.ATTRIBUTION_PMTILES ? carto.ATTRIBUTION_PMTILES : BASEMAP_ATTRIBUTION;
+    addDlRow(dl, "Attribuzione", activeAttr);
+    addDlRow(dl, "Mappa di base attiva", pmtilesActive ? "PMTiles locale derivato da OpenStreetMap (Protomaps) + etichette Natural Earth" : "Natural Earth (pubblico dominio), fallback locale");
+    if (pmtilesFailed) addDlRow(dl, "Nota", "L'archivio PMTiles locale non è disponibile: è attiva la mappa di base Natural Earth.");
     addDlRow(dl, "Dati locali", "Mappa di base e livelli sono caricati dallo stesso servizio locale; nessuna richiesta esterna a runtime.");
     const bounds = (metaBasemap && metaBasemap.bounds) || (basemapSources && basemapSources.bounds);
     if (bounds) addDlRow(dl, "Ambito", formatMetaValue(bounds));
+    if (basemapSources && basemapSources.pmtiles) addDlRow(dl, "Archivio locale", "italy.pmtiles · Protomaps (© OpenStreetMap contributors)");
     if (metaBasemap && metaBasemap.attribution) addDlRow(dl, "Nota attribuzione", String(metaBasemap.attribution));
     const sourcesList = (basemapSources && Array.isArray(basemapSources.sources)) ? basemapSources.sources : (metaBasemap && Array.isArray(metaBasemap.sources) ? metaBasemap.sources : null);
     if (sourcesList && sourcesList.length) {
@@ -7106,6 +8343,9 @@
     limitedNotePush(lines, capitalise(MOSAICO_CAVEAT));
     limitedNotePush(lines, WATER_CRS_NOTE);
     limitedNotePush(lines, WATER_NO_AGG_NOTE);
+    limitedNotePush(lines, "Le classi mostrate in mappa e legenda sono classi di visualizzazione (quantili o categorie della fonte), non soglie normative o sanitarie; per i parametri numerici restano fisse al variare di data o ora.");
+    limitedNotePush(lines, EEA_CROSSWALK_NOTE + ".");
+    limitedNotePush(lines, MOSAICO_UNCERTAINTY_NOTE);
     const extraKeys = ["vocabulary", "vocabularies", "processing_notes", "processing", "mapping", "methodology_notes"];
     for (const key of extraKeys) {
       if (meta[key] === undefined || meta[key] === null) continue;
@@ -7217,6 +8457,118 @@
     container.append(dl);
   }
 
+  function renderInfoSubstances() {
+    const content = window.TIContent;
+    if (dom.infoGlossaryIntro) {
+      let intro = "";
+      if (content && content.GLOSSARY_INTRO) intro = infoToTextList(content.GLOSSARY_INTRO).join(" ");
+      dom.infoGlossaryIntro.textContent = intro || "Spiegazioni in linguaggio comune per le sostanze e i parametri più frequenti: descrivono cosa misurano le fonti senza valutazioni di rischio individuale.";
+    }
+    const host = dom.infoSubstances;
+    if (host) {
+      host.replaceChildren();
+      let list = [];
+      if (content && content.SUBSTANCES) {
+        const raw = content.SUBSTANCES;
+        if (Array.isArray(raw)) {
+          list = raw.map(function (item, index) {
+            if (!item || typeof item !== "object") return { id: String(index), label: String(item || ""), info: content.getSubstanceInfo ? content.getSubstanceInfo(item) : null };
+            const id = item.id || item.key || item.slug || String(index);
+            const info = item.what || item.description || item.explanation ? item : (content.getSubstanceInfo ? content.getSubstanceInfo(id) || content.getSubstanceInfo(item.label || item.name || "") : null);
+            return { id: String(id), label: String(item.label || item.name || item.id || id), info: info };
+          });
+        } else if (typeof raw === "object") {
+          list = Object.keys(raw).map(function (key) {
+            const value = raw[key];
+            if (value && typeof value === "object") {
+              const info = value.what || value.description || value.explanation ? value : (content.getSubstanceInfo ? content.getSubstanceInfo(key) : null);
+              return { id: String(value.id || key), label: String(value.label || value.name || key), info: info };
+            }
+            const info = content.getSubstanceInfo ? content.getSubstanceInfo(key) || content.getSubstanceInfo(String(value || "")) : null;
+            return { id: key, label: String(value || key), info: info };
+          });
+        }
+      }
+      for (const item of list.slice(0, 14)) {
+        if (!item || !item.label) continue;
+        const info = item.info;
+        let what = [];
+        let cannot = [];
+        let can = [];
+        if (typeof info === "string") {
+          what = info.trim() ? [info.trim()] : [];
+        } else if (info && typeof info === "object") {
+          what = infoToTextList(info.what || info.what_it || info.whatIs || info.description || info.plain || info.summary || info.definition);
+          can = infoToTextList(info.canConclude || info.can_conclude || info.can);
+          cannot = infoToTextList(info.cannotConclude || info.cannot_conclude || info.cannot || info.nonPossiamo || info.caution || info.caveats || info.limits || info.note);
+        }
+        const card = el("article", { class: "info-substance-card" });
+        card.append(el("h5", { text: item.label }));
+        if (what.length) card.append(el("p", { text: what.join(" ") }));
+        if (can.length) card.append(el("p", { text: "Possiamo: " + can.slice(0, 3).join("; ") + "." }));
+        if (cannot.length) card.append(el("p", { text: "Non possiamo: " + cannot.slice(0, 3).join("; ") + "." }));
+        if (!what.length && !can.length && !cannot.length) card.append(el("p", { text: "Voce del glossario della fonte; spiegazione sintetica non disponibile in questa vista." }));
+        host.append(card);
+      }
+    }
+    const sourcesHost = dom.infoGlossarySources;
+    if (sourcesHost) {
+      sourcesHost.replaceChildren();
+      const sourceLines = [];
+      if (content && content.GLOSSARY_SOURCES) {
+        if (Array.isArray(content.GLOSSARY_SOURCES)) {
+          for (const item of content.GLOSSARY_SOURCES) {
+            if (typeof item === "string" && item.trim()) sourceLines.push(item.trim());
+            else if (item && typeof item === "object") {
+              const text = item.label || item.name || item.title || item.text || item.citation || formatMetaValue(item);
+              if (text) sourceLines.push(String(text));
+            }
+          }
+        } else if (typeof content.GLOSSARY_SOURCES === "string") {
+          sourceLines.push(content.GLOSSARY_SOURCES);
+        } else if (typeof content.GLOSSARY_SOURCES === "object") {
+          for (const key of Object.keys(content.GLOSSARY_SOURCES)) {
+            const v = content.GLOSSARY_SOURCES[key];
+            sourceLines.push(prettyKey(key) + ": " + (typeof v === "string" ? v : formatMetaValue(v)));
+          }
+        }
+      }
+      if (sourceLines.length) {
+        const block = el("div", { class: "dyn-block" });
+        block.append(el("h4", { text: "Fonti del glossario" }));
+        const ul = el("ul", { class: "info-glossary-sources" });
+        for (const line of sourceLines) ul.append(el("li", { text: line }));
+        block.append(ul);
+        sourcesHost.append(block);
+      }
+      if (content && content.LIMITS) {
+        const limitLines = [];
+        if (typeof content.LIMITS === "string") {
+          limitLines.push(content.LIMITS);
+        } else if (Array.isArray(content.LIMITS)) {
+          for (const line of infoToTextList(content.LIMITS)) limitLines.push(line);
+        } else if (typeof content.LIMITS === "object") {
+          const themeLabels = { eea: "Aria EEA", fvg: "Aria FVG", water: "Acqua", mosaico: "MOSAICO", soil: "Suolo", food: "Cibo", potabile: "Acqua potabile Puglia" };
+          for (const key of Object.keys(content.LIMITS)) {
+            const item = content.LIMITS[key];
+            const cannot = infoToTextList(item && item.cannotConclude);
+            if (cannot.length) {
+              limitLines.push((themeLabels[key] || prettyKey(key)) + ": non possiamo " + cannot.slice(0, 2).join("; ") + ".");
+            }
+          }
+        }
+        if (limitLines.length) {
+          const block = el("div", { class: "dyn-block" });
+          block.append(el("h4", { text: "Limiti delle spiegazioni" }));
+          const ul = el("ul", { class: "info-glossary-sources" });
+          for (const line of limitLines) ul.append(el("li", { text: line }));
+          block.append(ul);
+          sourcesHost.append(block);
+        }
+      }
+    }
+  }
+
   function renderInfoModal() {
     if (!meta) return;
     dom.infoStatusTitle.textContent = INTERNAL_BADGE;
@@ -7224,7 +8576,10 @@
     const g = getGeometryCounts();
     if (dom.infoBoundaryNote) dom.infoBoundaryNote.textContent = fmtNum(g.validCount, 0) + " comuni con geometria valida; " + fmtNum(g.invalidCount, 0) + " geometrie non valide omesse";
     if (dom.infoGeometryNote) dom.infoGeometryNote.textContent = geometryCountsSentence();
-    if (dom.infoBasemapAttribution) dom.infoBasemapAttribution.textContent = BASEMAP_ATTRIBUTION;
+    if (dom.infoBasemapAttribution) {
+      const carto = window.TerraCartography;
+      dom.infoBasemapAttribution.textContent = basemapMode === "pmtiles" && !pmtilesFailed && carto && carto.ATTRIBUTION_PMTILES ? carto.ATTRIBUTION_PMTILES : BASEMAP_ATTRIBUTION;
+    }
     renderInfoCounts();
     renderInfoSourcesDynamic();
     renderInfoBasemapDynamic();
@@ -7233,7 +8588,18 @@
     renderInfoTechnicalStatus();
     renderInfoMissing();
     renderInfoMethodDynamic();
+    renderInfoSubstances();
     renderInfoAtlas();
+    if (!atlas) {
+      ensureAtlas().then(function () {
+        if (activeModal !== "info") return;
+        renderInfoAtlas();
+        renderInfoCounts();
+      }).catch(function () {
+        if (activeModal !== "info") return;
+        renderInfoAtlas();
+      });
+    }
   }
 
   /* ------------------------------------------------------------------ */
@@ -7289,6 +8655,13 @@
         const found = (Array.isArray(layer.classes) ? layer.classes : []).find(function (c) { return c && String(c.value) === String(state.status); });
         parts.push("Stato di contaminazione: " + (found && found.label ? String(found.label) : String(state.status)));
       }
+      const uncLabels = {
+        all: "Tutte le posizioni",
+        conventional: "Solo coordinate convenzionali",
+        outside: "Solo fuori dal comune indicato",
+        uncertain: "Solo posizioni incerte",
+      };
+      parts.push("Posizione: " + (uncLabels[state.uncertainty] || "Tutte le posizioni"));
     } else if (layer.kind === "non_geo_dashboard") {
       const data = dashboardLayerId === state.layer ? dashboardData : null;
       const param = data ? dashboardFindParameter(data, state.param) : null;
@@ -7368,10 +8741,11 @@
           let line = name + ": " + String(p.__valueLabel || "");
           if (p.__status === "numeric" && p.__flag !== null && p.__flag !== undefined) line += " · validità fonte " + fmtNum(Number(p.__flag), 0);
           line += " · " + formatItDateTime(state.time);
+          line += " · posizione provvisoria (abbinamento candidato)";
           return line;
         }
       }
-      return pollutantLabel + " · " + formatItDateTime(state.time) + (runtime && runtime.computedByFid ? " · " + fmtNum(runtime.computedByFid.size, 0) + " stazioni" : "");
+      return pollutantLabel + " · " + formatItDateTime(state.time) + (runtime && runtime.computedByFid ? " · " + fmtNum(runtime.computedByFid.size, 0) + " stazioni" : "") + " · posizione stazioni provvisoria (abbinamento candidato)";
     }
     if (layer.kind === "air_station_series") {
       const pollutant = activePollutant(layer, runtime) || {};
@@ -7416,13 +8790,15 @@
           bits.push(String(p.contamination_status || "stato non disponibile"));
           if (p.municipality) bits.push(String(p.municipality));
           if (p.conventional_coordinates === true) bits.push("coordinate convenzionali");
+          if (p.__outside === true) bits.push("fuori dal comune indicato");
+          if (p.__unknownMunicipality === true) bits.push("comune non verificabile");
           return bits.join(" · ");
         }
       }
       if (runtime && runtime.metadata) {
         const count = runtime.metadata.filteredCount;
         const total = runtime.metadata.totalCount;
-        return "Record di procedura mostrati: " + fmtNum(count, 0) + (total !== undefined && total !== null && state.status !== "all" ? " su " + fmtNum(total, 0) : "") + " · non siti unici né prevalenza";
+        return "Record di procedura mostrati: " + fmtNum(count, 0) + (total !== undefined && total !== null && (state.status !== "all" || state.uncertainty !== "all") ? " su " + fmtNum(total, 0) : "") + " · non siti unici né prevalenza · posizioni incerte segnalate";
       }
       return "Record di procedura: non siti unici né prevalenza";
     }
@@ -7453,8 +8829,27 @@
     return "";
   }
 
+  function shareUncertaintyText(layer, runtime) {
+    if (!layer) return "";
+    if (layer.kind === "air_eea_observations") {
+      const q = qualityFromLayer(layer, runtime);
+      const unmatched = numOrNull(q.stations_unmatched);
+      return EEA_CROSSWALK_NOTE + (unmatched !== null ? " (" + fmtNum(unmatched, 0) + " stazioni escluse)." : ".");
+    }
+    if (layer.kind === "mosaico_points") {
+      const info = mosaicoUncertaintyInfo(layer, runtime);
+      const bits = [];
+      if (info.conventional !== null) bits.push("coordinate convenzionali: " + fmtNum(info.conventional, 0));
+      if (info.outside !== null) bits.push("fuori dal comune indicato: " + fmtNum(info.outside, 0));
+      if (info.geometryUnavailable !== null) bits.push("comuni senza geometria: " + fmtNum(info.geometryUnavailable, 0));
+      return MOSAICO_UNCERTAINTY_NOTE + (bits.length ? " (" + bits.join("; ") + ")." : "");
+    }
+    return "";
+  }
+
   function renderShareModal() {
     const layer = getDisplayLayer(state.layer);
+    const runtime = layerRuntime.get(state.layer);
     const url = buildShareUrl();
     dom.shareUrl.value = url;
     let title = layer ? (layer.label || "Terra Italia") : "Terra Italia";
@@ -7463,8 +8858,7 @@
     const station = state.selectedStation ? stationByCode.get(String(state.selectedStation)) : null;
     let pointFeature = null;
     if (state.selectedPointId && state.selectedPointLayer === state.layer) {
-      const rt = layerRuntime.get(state.layer);
-      if (rt && rt.computedByFid) pointFeature = rt.computedByFid.get(String(state.selectedPointId)) || null;
+      if (runtime && runtime.computedByFid) pointFeature = runtime.computedByFid.get(String(state.selectedPointId)) || null;
     }
     if (muni) {
       const mp = muni.properties || {};
@@ -7503,24 +8897,48 @@
     if (layer && layer.kind === "terms_index") caveat = NO_GEO_BANNER + ". " + caveat;
     if (layer && isUnavailableLayer(layer)) caveat = "Dati non disponibili in questa versione. La mappa mostra la mappa di base.";
     if (layer && layer.kind === "mosaico_points") caveat = capitalise(MOSAICO_CAVEAT) + (layer.caveat ? " " + String(layer.caveat) : "");
-    dom.shareCardCaveat.textContent = sanitizePrimaryCopy(caveat) || "Dati dichiarati dalle fonti; nessuna valutazione di rischio.";
+    const uncertainty = shareUncertaintyText(layer, runtime);
+    const caveatClean = sanitizePrimaryCopy(caveat) || "Dati dichiarati dalle fonti; nessuna valutazione di rischio.";
+    const uncertaintyClean = sanitizePrimaryCopy(uncertainty);
+    dom.shareCardCaveat.textContent = caveatClean + (uncertaintyClean ? " " + uncertaintyClean : "");
     dom.shareCardDisclaimer.textContent = "Dati interni di prova, non pubblicabili. Nessun punteggio composito né valutazione di rischio.";
-    dom.shareImage.hidden = true;
-    dom.shareImage.removeAttribute("src");
-    dom.shareImage.alt = "";
-    if (state.mapAvailable && map && mapReady) {
+    shareCardRendered = null;
+    if (dom.shareImage) {
+      dom.shareImage.hidden = true;
+      dom.shareImage.removeAttribute("src");
+      dom.shareImage.alt = "";
+    }
+    const shareLib = window.TerraShareCard;
+    if (shareLib && typeof shareLib.renderShareCard === "function") {
       try {
-        const dataUrlPng = map.getCanvas().toDataURL("image/png");
-        if (dataUrlPng && dataUrlPng.length > 64) {
-          dom.shareImage.src = dataUrlPng;
-          dom.shareImage.alt = "Anteprima della mappa: " + title;
+        const rendered = shareLib.renderShareCard({
+          mapCanvas: state.mapAvailable && map && mapReady ? map.getCanvas() : null,
+          fallbackCanvas: fallbackCanvas,
+          title: title,
+          subtitle: subtitle,
+          metric: metric,
+          selectors: selectorSummary,
+          layerLabel: layer ? (layer.short_label || layer.label || "—") : "—",
+          period: layer ? (layerPeriod(layer) || "—") : "—",
+          source: layer ? (layer.source_short || layer.source || "—") : "—",
+          caveat: caveatClean,
+          uncertainty: uncertaintyClean,
+          internalBadge: INTERNAL_BADGE,
+          localNote: "Anteprima locale — non pubblicabile",
+          palette: window.TerraCartography && typeof window.TerraCartography.getMapPalette === "function" ? window.TerraCartography.getMapPalette(resolvedTheme(), currentStyleName()) : null,
+        });
+        shareCardRendered = rendered;
+        if (rendered && rendered.dataUrl && dom.shareImage) {
+          dom.shareImage.src = rendered.dataUrl;
+          dom.shareImage.alt = "Anteprima locale della scheda: " + title;
           dom.shareImage.hidden = false;
         }
       } catch (err) {
-        /* snapshot is optional */
+        shareCardRendered = null;
       }
     }
-    dom.shareCard.classList.toggle("share-card--no-image", dom.shareImage.hidden);
+    dom.shareCard.classList.toggle("share-card--no-image", !dom.shareImage || dom.shareImage.hidden);
+    if (dom.shareDownload) dom.shareDownload.disabled = !(shareLib && typeof shareLib.downloadDataUrl === "function");
     dom.shareCopy.classList.remove("is-copied");
     const copyLabel = dom.shareCopy.querySelector("span");
     if (copyLabel) copyLabel.textContent = "Copia link";
@@ -7557,7 +8975,7 @@
       dom.shareCopy.classList.add("is-copied");
       const copyLabel = dom.shareCopy.querySelector("span");
       if (copyLabel) copyLabel.textContent = "Link copiato";
-      showToast("Link copiato negli appunti");
+      showToast("Link locale copiato negli appunti (valido solo su questa istanza)");
       window.setTimeout(function () {
         if (!dom.shareCopy) return;
         dom.shareCopy.classList.remove("is-copied");
@@ -8370,7 +9788,7 @@
       hideDashboard({ restoreFocus: true });
       return;
     }
-    if (isMobile() && document.body.classList.contains("sheet-open")) {
+    if (isOpenPanel(dom.explorerPanel)) {
       e.preventDefault();
       closeExplorerSheetFromUi({ restoreFocus: true });
       return;
@@ -8488,24 +9906,27 @@
     const isTerms = layer && layer.kind === "terms_index";
     const isUnavailable = isUnavailableLayer(layer);
     const isDashboard = isDashboardLayer(layer);
-    const pendingPoint = geo && isDynamicPointLayer(layer) && h.station !== undefined && h.station !== null && String(h.station) !== "" ? String(h.station) : null;
-    if (pendingPoint) {
-      state.selectedPointId = pendingPoint;
+    const pendingPointRaw = geo && isDynamicPointLayer(layer) ? (h.point !== undefined && h.point !== null && h.point !== "" ? String(h.point) : (h.station !== undefined && h.station !== null && h.station !== "" ? String(h.station) : null)) : null;
+    if (pendingPointRaw) {
+      state.selectedPointId = pendingPointRaw;
       state.selectedPointLayer = state.layer;
     }
     let sheetMode = "close";
     if (isTerms || isUnavailable) sheetMode = "open";
     else if (isDashboard) sheetMode = "close";
-    else if (isMobile()) sheetMode = "close";
     activateLayer(state.layer, {
       sheet: sheetMode,
       fromHash: true,
       skipHash: true,
+      discovery: state.discovery || null,
     });
+    if (activeDiscoveryEntry) renderDiscoveryContext(activeDiscoveryEntry);
+    else renderDiscoveryContext(null);
     if (state.mapAvailable && map && mapReady) {
-      const hasSelectionHash = (h.comune !== undefined && muniByCode.has(String(h.comune))) || (h.station !== undefined && !isDynamicPointLayer(layer) && stationByCode.has(String(h.station)));
+      const hasSelectionHash = (h.comune !== undefined && h.comune !== null) || (h.station !== undefined && h.station !== null) || (h.point !== undefined && h.point !== null);
+      const hasCameraHash = hasCameraInInitialHash();
       let jumped = false;
-      if (!hasSelectionHash && h.lat !== undefined && h.lng !== undefined && h.zoom !== undefined) {
+      if (hasCameraHash) {
         const lat = Number(h.lat);
         const lng = Number(h.lng);
         const zoom = Number(h.zoom);
@@ -8515,40 +9936,48 @@
           jumped = true;
         }
       }
-      if (!jumped && !isGeographicLayer(layer)) fitItalia({ duration: 0 });
-      else if (!jumped && isChoroplethLayer(layer)) fitItalia({ duration: 0 });
+      if (!jumped && !hasSelectionHash && !isGeographicLayer(layer)) fitItalia({ duration: 0 });
+      else if (!jumped && !hasSelectionHash && isChoroplethLayer(layer)) fitItalia({ duration: 0 });
     }
-    const muniCode = h.comune !== undefined && muniByCode.has(String(h.comune)) && isChoroplethLayer(layer) ? String(h.comune) : null;
-    const stationCode = !muniCode && h.station !== undefined && stationByCode.has(String(h.station)) && isStationsLayer(layer) ? String(h.station) : null;
-    if (muniCode) selectMunicipality(muniCode, { fit: true, instant: true, skipHash: true });
-    else if (stationCode) selectStation(stationCode, { center: true, instant: true, skipHash: true });
+    const muniCode = h.comune !== undefined && h.comune !== null && h.comune !== "" && getLayer("suolo-consumo") ? String(h.comune) : null;
+    if (muniCode) {
+      ensureMunicipalities().then(function () {
+        if (muniByCode.has(muniCode) && isChoroplethLayer(currentLayer())) {
+          selectMunicipality(muniCode, { fit: !hasCameraInInitialHash(), instant: true, skipHash: true });
+        }
+      }).catch(function (err) {
+        setAppStatus("Comune del link non caricato: " + (err && err.message ? err.message : "errore") + ".", true);
+      });
+    }
+    const stationCode = !muniCode && h.station !== undefined && h.station !== null && h.station !== "" && isStationsLayer(layer) ? String(h.station) : null;
+    if (stationCode) {
+      ensureStations().then(function () {
+        if (stationByCode.has(stationCode) && isStationsLayer(currentLayer())) {
+          selectStation(stationCode, { center: !hasCameraInInitialHash(), instant: true, skipHash: true });
+        }
+      }).catch(function (err) {
+        setAppStatus("Stazione del link non caricata: " + (err && err.message ? err.message : "errore") + ".", true);
+      });
+    }
     syncHash();
   }
 
   function handleViewportChange() {
     if (!meta) return;
     if (!isMobile()) {
-      hideExplorerSheet();
-      document.body.classList.remove("sheet-open");
       dom.searchWrap.classList.remove("is-expanded");
       document.body.classList.remove("search-open");
       dom.searchToggle.setAttribute("aria-expanded", "false");
-      if (dom.explorerPanel) {
-        dom.explorerPanel.classList.remove("is-open");
-        dom.explorerPanel.removeAttribute("aria-hidden");
-        dom.explorerPanel.inert = false;
-      }
-      if (dom.layersFab) dom.layersFab.setAttribute("aria-expanded", "false");
-    } else {
-      syncDesktopPanelAria();
     }
-    if (!legendUserToggled) setLegendCollapsed(isMobile());
+    syncLayerSheetAria();
+    if (!legendUserToggled) setLegendCollapsed(isCompactViewport());
     if (!state.mapAvailable) {
       renderFallbackMap();
     } else if (map && mapReady && !state.mapTouched) {
-      if (isGeographicLayer(currentLayer()) && isChoroplethLayer(currentLayer())) fitItalia({ duration: 0 });
+      const layer = currentLayer();
+      if (layer && (isChoroplethLayer(layer) || layer.id === HOME_LAYER || !isGeographicLayer(layer))) fitItalia({ duration: 0 });
     }
-    scheduleMapLabels();
+    scheduleOverlays();
     window.requestAnimationFrame(syncDiscoveryOverflow);
     if (isMobile()) {
       const layer = currentLayer();
@@ -8565,16 +9994,17 @@
     if (!state.mapAvailable) {
       renderFallbackMap();
     } else if (map && mapReady && !state.mapTouched) {
-      if (isChoroplethLayer(currentLayer())) fitItalia({ duration: 0 });
+      const layer = currentLayer();
+      if (layer && (isChoroplethLayer(layer) || layer.id === HOME_LAYER)) fitItalia({ duration: 0 });
     }
-    scheduleMapLabels();
+    scheduleOverlays();
     syncDiscoveryOverflow();
   }
 
   function handleBrandHome() {
     closeDetail({ restoreFocus: false });
     hideDashboard({ silent: true });
-    if (isMobile() && document.body.classList.contains("sheet-open")) closeExplorerSheetFromUi({ restoreFocus: false });
+    if (isOpenPanel(dom.explorerPanel)) closeExplorerSheetFromUi({ restoreFocus: false });
     if (state.mapAvailable && map && mapReady) {
       state.mapTouched = false;
       fitItalia({ duration: 500 });
@@ -8590,23 +10020,44 @@
       showToast("Emissioni industriali: non disponibili in questa versione");
       return;
     }
-    const targetLayer = btn.dataset.targetLayer || "";
-    const targetCategory = btn.dataset.targetCategory || "";
+    const id = btn.dataset.discovery || "";
+    const entry = discoveryEntries.find(function (item) { return item.id === id; }) || null;
+    if (!entry) return;
+    const targetLayer = entry.layer || btn.dataset.targetLayer || "";
+    const targetCategory = entry.category || btn.dataset.targetCategory || "";
     if (!targetLayer) return;
-    const overrides = {};
     const layer = getLayer(targetLayer);
-    if (layer && targetLayer === "aria-fvg") {
-      overrides.param = "no2";
-      const dateSel = selectorDef(layer, "date");
-      const latestDate = dateSel && dateSel.max ? String(dateSel.max) : (layer.default_date || selectorDefault(layer, "date"));
-      if (latestDate) overrides.date = latestDate;
+    const rawOverrides = normalizeDiscoverySelectors(entry.selectors);
+    const overrides = {};
+    for (const key of Object.keys(rawOverrides)) {
+      if (["param", "time", "date", "year", "matrix", "status", "uncertainty"].indexOf(key) !== -1) overrides[key] = String(rawOverrides[key]);
+    }
+    if (layer) {
+      if (targetLayer === "aria-eea") {
+        if (!overrides.param) overrides.param = "no2";
+        if (!overrides.time) overrides.time = layer.default_time || "2024-01-15T12:00:00";
+      }
+      if (layer.kind === "air_station_series" && !overrides.date) {
+        const dateSel = selectorDef(layer, "date");
+        const latestDate = dateSel && dateSel.max ? String(dateSel.max) : (layer.default_date || selectorDefault(layer, "date"));
+        if (latestDate) overrides.date = latestDate;
+      }
     }
     activateLayer(targetLayer, {
       category: targetCategory,
       resetSelectors: true,
       selectorOverrides: Object.keys(overrides).length ? overrides : null,
       sheet: "auto",
+      fit: true,
+      discovery: entry.id,
     });
+    renderDiscoveryContext(entry);
+    if (isCompactViewport()) {
+      legendUserToggled = false;
+      setLegendCollapsed(true);
+    }
+    syncDiscoveryStrip();
+    syncHash();
   }
 
   /* ------------------------------------------------------------------ */
@@ -8620,21 +10071,32 @@
     if (skipLink) {
       skipLink.addEventListener("click", function (e) {
         e.preventDefault();
-        if (isMobile() && dom.explorerPanel.classList.contains("is-open")) {
-          const activeTab = dom.categoryTabs.querySelector(".cat-pill.is-active");
-          if (activeTab) activeTab.focus();
-          return;
-        }
-        dom.explorerPanel.focus({ preventScroll: true });
+        const firstCat = dom.categoryStripInner ? dom.categoryStripInner.querySelector(".cat-pill.is-active") || dom.categoryStripInner.querySelector(".cat-pill") : null;
+        if (firstCat) firstCat.focus();
       });
     }
 
-    const discoveryButtons = document.querySelectorAll("[data-discovery]");
-    for (const btn of discoveryButtons) {
-      btn.addEventListener("click", function () { handleDiscoveryClick(btn); });
-    }
     if (dom.discoveryStripInner) {
+      dom.discoveryStripInner.addEventListener("click", function (e) {
+        const btn = e.target && e.target.closest ? e.target.closest("[data-discovery]") : null;
+        if (!btn) return;
+        handleDiscoveryClick(btn);
+      });
       dom.discoveryStripInner.addEventListener("scroll", syncDiscoveryOverflow, { passive: true });
+    }
+    if (dom.discoveryContextClose) {
+      dom.discoveryContextClose.addEventListener("click", function () {
+        renderDiscoveryContext(null);
+        syncDiscoveryStrip();
+        syncHash();
+      });
+    }
+    if (dom.themeToggle) dom.themeToggle.addEventListener("click", toggleTheme);
+    if (dom.styleSelect) dom.styleSelect.addEventListener("change", function () { setStyleName(dom.styleSelect.value); });
+    if (dom.filterDetails) {
+      dom.filterDetails.addEventListener("toggle", function () {
+        dom.filterDetails.dataset.userToggled = "true";
+      });
     }
 
     dom.searchToggle.addEventListener("click", function () {
@@ -8648,7 +10110,15 @@
     });
 
     dom.searchInput.addEventListener("input", function () {
-      performSearch(dom.searchInput.value);
+      const query = dom.searchInput.value;
+      performSearch(query);
+      if (query.trim() && !municipalitiesGeo) {
+        ensureMunicipalities().then(function () {
+          if (dom.searchInput && dom.searchInput.value === query) performSearch(query);
+        }).catch(function (err) {
+          setAppStatus("Impossibile caricare l'elenco dei comuni: " + (err && err.message ? err.message : "errore") + ". La ricerca delle sostanze resta disponibile.", true);
+        });
+      }
     });
     dom.searchInput.addEventListener("keydown", handleSearchKey);
     dom.searchInput.addEventListener("focus", function () {
@@ -8679,8 +10149,13 @@
       closeExplorerSheetFromUi({ restoreFocus: true });
     });
     dom.layersFab.addEventListener("click", function () {
-      openExplorerSheet();
+      toggleLayerSheet();
     });
+    if (dom.legendLayers) {
+      dom.legendLayers.addEventListener("click", function () {
+        toggleLayerSheet();
+      });
+    }
     if (dom.openDashboardBtn) {
       dom.openDashboardBtn.addEventListener("click", function () {
         const layer = currentLayer();
@@ -8732,6 +10207,22 @@
 
     dom.shareCopy.addEventListener("click", function () { copyShareUrl(); });
     dom.shareNative.addEventListener("click", function () { nativeShare(); });
+    if (dom.shareDownload) {
+      dom.shareDownload.addEventListener("click", function () {
+        const shareLib = window.TerraShareCard;
+        if (!shareLib || typeof shareLib.downloadDataUrl !== "function") {
+          showToast("Immagine non disponibile in questa vista");
+          return;
+        }
+        if (!shareCardRendered || !shareCardRendered.dataUrl) renderShareModal();
+        if (shareCardRendered && shareCardRendered.dataUrl) {
+          const ok = shareLib.downloadDataUrl(shareCardRendered.dataUrl, "terra-italia-anteprima.png");
+          showToast(ok ? "Immagine della vista scaricata" : "Download non riuscito: riprova");
+        } else {
+          showToast("Immagine non disponibile in questa vista");
+        }
+      });
+    }
     dom.shareUrl.addEventListener("focus", function () { dom.shareUrl.select(); });
 
     document.addEventListener("keydown", handleGlobalKeydown);
@@ -8739,6 +10230,17 @@
     if (mqMobile) {
       if (typeof mqMobile.addEventListener === "function") mqMobile.addEventListener("change", handleViewportChange);
       else if (typeof mqMobile.addListener === "function") mqMobile.addListener(handleViewportChange);
+    }
+    if (mqDark) {
+      const onDarkChange = function () {
+        if (activeThemePreference !== "auto") return;
+        applyMapThemeColors();
+        syncThemeControls();
+        refreshThematicForTheme();
+        syncHash();
+      };
+      if (typeof mqDark.addEventListener === "function") mqDark.addEventListener("change", onDarkChange);
+      else if (typeof mqDark.addListener === "function") mqDark.addListener(onDarkChange);
     }
 
     let resizeTimer = null;
