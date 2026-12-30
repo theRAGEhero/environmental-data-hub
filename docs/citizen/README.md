@@ -1,4 +1,8 @@
-# Terra Italia — citizen-facing environmental discovery (v3.1)
+# Cosa ci circonda? — citizen-facing environmental discovery (v3.1)
+
+**Cosa ci circonda?** (cosacicirconda.it) — *Cosa respiriamo. Cosa beviamo.
+Cosa mangiamo.* Esplora l'ambiente italiano attraverso i dati. **Powered by
+Environmental Data Hub.**
 
 Internal, read-only citizen frontend for the Environmental Data Hub. The map is
 the homepage: Italy is framed at national scale over a seamless local
@@ -11,9 +15,17 @@ charts, shareable state, downloadable view cards, plain-language substance
 explanations and progressive method notes.
 
 **Visibility:** `internal_only`. **Publication:** `withheld`. No public release
-is authorised. The existing technical platform, explorers, APIs, sealed
-bundles, archive, 22-question methodology queue and scientific gates are
-preserved.
+is authorised and the domain `cosacicirconda.it` is not live. The v3.1
+functionality, map-first homepage, internal-only/withheld safeguards, existing
+technical platform, explorers, APIs, sealed bundles, archive, 22-question
+methodology queue and scientific/licensing gates are preserved. Historical
+records (including `docs/citizen/acceptance.json` and milestone documents)
+retain the previous name "Terra Italia" and are not rewritten.
+
+The public identity, brand architecture (Environmental Data Hub technical
+infrastructure; CosaCiCirconda.it / Cosa ci circonda? public multidisciplinary
+platform; AcquePulite.it separate unchanged specialist water project) and
+configurable future base URL are documented in [brand.md](brand.md).
 
 ## Run locally
 
@@ -40,11 +52,27 @@ From the workspace root (the parent directory containing `Inquinamento-citizen/`
 Open **http://127.0.0.1:8870/**. The technical platform remains at
 `http://127.0.0.1:8868/platform/index.html` (optional link in "Dati e metodo").
 The serving process (`edh.citizen_api`) is read-only, serves only exact
-allowlisted files under `web/citizen/` and `--data`, enforces CSP/security
-headers and never reads the archive at serving time. `/data/basemap/italy.pmtiles`
-is served by the same handler from the exact allowlist with streaming HTTP
-`Range` (`206`/`416`) support and no `Content-Encoding`; the archive is never
-loaded whole into memory.
+allowlisted files under `web/citizen/` and `--data` plus the deterministic
+same-origin `/app-config.json` identity/configuration document, enforces
+CSP/security headers and never reads the archive at serving time.
+`/data/basemap/italy.pmtiles` is served by the same handler from the exact
+allowlist with streaming HTTP `Range` (`206`/`416`) support and no
+`Content-Encoding`; the archive is never loaded whole into memory.
+
+The optional future public base URL for share links is configured with
+`EDH_CITIZEN_PUBLIC_BASE_URL` (or `--public-base-url` on `edh.citizen_api` /
+`public_base_url=` on `create_server`). It is **unset by default**: share links
+continue to use the local page origin and the domain is not made live. Explicit
+values are validated (http/https only, https required outside
+localhost/127.0.0.1/::1, no credentials/query/fragment/backslash/dot path
+segments, trailing slash normalized). `/app-config.json` returns
+`schema_version` 1, the brand object (`display_name`, `domain`, `tagline`,
+`description`, `attribution`), `public_base_url` (null or normalized),
+`visibility: "internal_only"` and `publication_state: "withheld"` with
+`no-store` and security headers. The frontend fetches it through the single
+`fetchJson` helper with a graceful null fallback; when unset, the exact local
+fallback `String(window.location.origin) + String(window.location.pathname)` is
+preserved and the local-preview warning remains.
 
 Build command (executed by `run_citizen.py` with the ws2 geo venv):
 
@@ -78,15 +106,17 @@ The v2 monolith was split incrementally without a framework migration:
 
 | File | Responsibility |
 |---|---|
-| `web/citizen/index.html` | Map-first shell, one compact category rail, discovery rail/context banner, compact legend, on-demand layer sheet, detail/dashboard sheets, info/glossary and share modals |
+| `web/citizen/index.html` | Map-first shell with the Cosa ci circonda? typographic wordmark and metadata, one compact category rail, discovery rail/context banner, compact legend, on-demand layer sheet, detail/dashboard sheets, info/identity/glossary and share modals |
 | `web/citizen/tokens.css` | Design tokens, `atlas` (default editorial) and `contrast` map directions, light/dark themes, local `@font-face` tokens |
+| `web/citizen/favicon.svg` | Preliminary local typographic question-mark favicon in brand colours (deterministic SVG, no external references) |
+| `web/citizen/manifest.webmanifest` | Local Italian PWA manifest (`Cosa ci circonda?`, standalone, theme/background tokens, local favicon icon) |
 | `web/citizen/citizen.css` | Components, layout, legend, sheets, detail hierarchy, charts/tables, share card, modals |
 | `web/citizen/responsive.css` | 360/390/430/768 mobile + tablet, short landscape, reduced-motion rules |
 | `web/citizen/cartography.js` | Local PMTiles protocol/style, continuous Natural Earth base plus polygon-safe PMTiles detail, theme-aware paint, fallback relief, PMTiles/NE DOM labels (local fonts) and neutral/composition cluster badges |
 | `web/citizen/charts.js` | Pure timestamp-based chart model + accessible SVG renderer + underlying data table; scatter for irregular series, gap-broken line for regular series, censored markers distinct |
 | `web/citizen/content.js` | Plain-Italian substance glossary, discovery views with coverage/period/context, limitations copy |
-| `web/citizen/share-card.js` | Observation-first local canvas share card (map snapshot/drawn fallback with attribution + location plate, measured value, location, date, parameter, source, concise qualification, secondary technical metadata, internal/local-preview badges) and PNG download |
-| `web/citizen/citizen.js` | Application state, hash/deep links, lazy loading, layer computations, clustering/overlap chooser, uncertainty filters, details, search, terms, info, sharing |
+| `web/citizen/share-card.js` | Observation-first local canvas share card (Cosa ci circonda? wordmark with accent `?`, "Powered by Environmental Data Hub" attribution, map snapshot/drawn fallback with attribution + location plate, measured value, location, date, parameter, source, concise qualification, secondary technical metadata, internal/local-preview badges in the footer) and PNG download (`cosacicirconda-anteprima.png`) |
+| `web/citizen/citizen.js` | Application state, hash/deep links, lazy loading, layer computations, clustering/overlap chooser, uncertainty filters, details, search, terms, info, sharing, `/app-config.json` loading and optional configured public share base URL with local fallback |
 | `web/citizen/vendor/` | MapLibre GL JS 4.7.1, PMTiles 4.5.0 client + licences; local fonts |
 
 Design investigation and decisions are recorded in
@@ -316,7 +346,30 @@ non-blocking error while the basemap remains usable.
   bucket, and the documented base stack order was corrected. Regression checks
   cover the class-note provenance, NE fill guards and cluster composition
   expression. Findings/resolutions are recorded in `docs/citizen/acceptance.json`.
-- Acceptance record: `docs/citizen/acceptance.json`.
+- Cosa ci circonda? rebrand/configurable base URL pass (2026-12-31):
+  `PYTHONPATH=src .venv/bin/python -m pytest -q tests/test_citizen_frontend.py
+  tests/test_citizen_api.py` -> **93 passed, 1 skipped** (symlink-availability
+  skip); `PYTHONPATH=src .venv/bin/python -m pytest -q` -> **562 passed,
+  22 skipped** (optional geo libraries and symlink availability). The
+  frontend test suite ran `node --check` on all app JS successfully.
+  Orchestrator browser verification on the restarted local server covered
+  1440/1024/768/560/430/390/360px widths, light/dark atlas themes, the
+  info/identity modal, the share modal and exported PNG, favicon and manifest;
+  no horizontal overflow was found and the wordmark stays visible and within
+  the topbar at 360px and 390px with 44px controls. Default sharing keeps
+  `http://127.0.0.1:8870/#...` and the local-preview warning; a temporary local
+  server with `EDH_CITIZEN_PUBLIC_BASE_URL=https://cosacicirconda.it/`
+  verified `/app-config.json`, `https://cosacicirconda.it/#...` and the
+  internal-preview note, while publication remains `withheld`. Screenshots are
+  stored outside Git in `ws3-review/citizen/screenshots-rebranding/`. The
+  independent Xiaomi MiMo V2.6 Pro review found no confirmed defects; its low
+  concern that the configured-base share-card footer/alt still said "Anteprima
+  locale" was fixed with regression assertions, and whether to add
+  attribution/domain to every metadata surface remains an owner decision.
+  Machine-readable receipt:
+  [rebranding-receipt.json](rebranding-receipt.json). Historical
+  acceptance/milestone records keep the previous "Terra Italia" name.
+- Acceptance record: `docs/citizen/acceptance.json` (historical, unchanged).
 - Data contract: `docs/citizen/data-contract.md`; activation matrix:
   `docs/citizen/implementation-matrix.md`; design comparison:
   `docs/citizen/design-comparison.md`; cartography:

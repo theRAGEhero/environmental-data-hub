@@ -1,0 +1,20 @@
+{
+  "name": "Cosa ci circonda?",
+  "short_name": "Cosa ci circonda?",
+  "description": "Esplora l'ambiente italiano attraverso i dati. Cosa respiriamo. Cosa beviamo. Cosa mangiamo.",
+  "lang": "it",
+  "dir": "ltr",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#fbf8f2",
+  "theme_color": "#cfe2e4",
+  "icons": [
+    {
+      "src": "favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}

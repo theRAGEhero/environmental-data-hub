@@ -1,11 +1,15 @@
 """Internal read-only HTTP server for the citizen prototype frontend.
 
 ``python -m edh.citizen_api --data DIR --host 127.0.0.1 --port 8870
-[--static-root DIR]`` serves only the exact allowlisted static files under
-``web/citizen`` and the exact allowlisted data files under ``--data``. It never
-writes, never lists directories, never reads the acquisition archive or
-external worktree paths at serving time, and never logs request targets.
-Publication remains withheld.
+[--static-root DIR] [--public-base-url URL]`` serves only the exact allowlisted
+static files under ``web/citizen`` and the exact allowlisted data files under
+``--data``, plus the deterministic same-origin ``/app-config.json`` identity
+document. It never writes, never lists directories, never reads the acquisition
+archive or external worktree paths at serving time, and never logs request
+targets. ``EDH_CITIZEN_PUBLIC_BASE_URL`` (or ``--public-base-url``) optionally
+configures a future public base URL for share links; when unset, sharing keeps
+using the local page origin and the domain is not made live. Publication
+remains withheld.
 """
 
 from __future__ import annotations
@@ -19,11 +23,20 @@ import stat
 import sys
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
-from urllib.parse import urlsplit
+from urllib.parse import unquote, urlsplit
 
 SCHEMA_VERSION = 1
 INTERNAL_VISIBILITY = "internal_only"
 PUBLICATION_STATE = "withheld"
+PUBLIC_BASE_URL_ENV = "EDH_CITIZEN_PUBLIC_BASE_URL"
+APP_CONFIG_ROUTE = "/app-config.json"
+BRAND = {
+    "display_name": "Cosa ci circonda?",
+    "domain": "cosacicirconda.it",
+    "tagline": "Cosa respiriamo. Cosa beviamo. Cosa mangiamo.",
+    "description": "Esplora l'ambiente italiano attraverso i dati.",
+    "attribution": "Powered by Environmental Data Hub",
+}
 MAX_STATIC_BYTES = 32 * 1024 * 1024
 MAX_DATA_BYTES = 128 * 1024 * 1024
 MAX_PMTILES_BYTES = 8 * 1024 * 1024 * 1024
@@ -46,6 +59,7 @@ STATIC_ROUTES = {
     "/share-card.js": "share-card.js",
     "/citizen.js": "citizen.js",
     "/favicon.svg": "favicon.svg",
+    "/manifest.webmanifest": "manifest.webmanifest",
     "/vendor/maplibre-gl.js": "vendor/maplibre-gl.js",
     "/vendor/maplibre-gl.css": "vendor/maplibre-gl.css",
     "/vendor/pmtiles.js": "vendor/pmtiles.js",
@@ -122,6 +136,7 @@ CONTENT_TYPES = {
     ".json": "application/json; charset=utf-8",
     ".geojson": "application/geo+json",
     ".txt": "text/plain; charset=utf-8",
+    ".webmanifest": "application/manifest+json; charset=utf-8",
     ".pmtiles": "application/vnd.pmtiles",
 }
 
@@ -185,6 +200,66 @@ def _resolve_static_root(static_root: str | Path | None) -> Path:
             "archive"
         )
     return resolved
+
+
+def _normalize_public_base_url(value: str | None) -> str | None:
+    if value is None:
+        return None
+    if not isinstance(value, str):
+        raise ValueError("public base URL must be a string")
+    if not value or value != value.strip():
+        raise ValueError(
+            "public base URL must be non-empty without surrounding whitespace"
+        )
+    if any(ord(char) < 0x20 or ord(char) == 0x7F for char in value):
+        raise ValueError("public base URL must not contain control characters")
+    if "\\" in value or any(char.isspace() for char in value):
+        raise ValueError(
+            "public base URL must not contain whitespace or backslashes"
+        )
+    try:
+        parts = urlsplit(value)
+    except ValueError as error:
+        raise ValueError("public base URL is invalid") from error
+    scheme = parts.scheme.lower()
+    if scheme not in ("http", "https"):
+        raise ValueError("public base URL must use http or https")
+    if (
+        parts.username is not None
+        or parts.password is not None
+        or "@" in parts.netloc
+    ):
+        raise ValueError("public base URL must not contain credentials")
+    if parts.query or parts.fragment or "?" in value or "#" in value:
+        raise ValueError("public base URL must not contain a query or fragment")
+    host = parts.hostname
+    if not host:
+        raise ValueError("public base URL must include a host")
+    try:
+        port = parts.port
+    except ValueError as error:
+        raise ValueError("public base URL has an invalid port") from error
+    normalized_host = host.lower()
+    local_hosts = ("localhost", "127.0.0.1", "::1")
+    if scheme == "http" and normalized_host not in local_hosts:
+        raise ValueError("public base URL must use https outside localhost")
+    path = parts.path
+    decoded_path = unquote(path)
+    if "\\" in decoded_path or any(
+        segment in (".", "..") for segment in decoded_path.split("/")
+    ):
+        raise ValueError(
+            "public base URL path must not contain backslashes or dot segments"
+        )
+    if not path.startswith("/"):
+        path = "/" + path
+    if not path.endswith("/"):
+        path += "/"
+    host_part = (
+        f"[{normalized_host}]" if ":" in normalized_host else normalized_host
+    )
+    netloc = host_part + (f":{port}" if port is not None else "")
+    return f"{scheme}://{netloc}{path}"
 
 
 def _read_asset(
@@ -432,6 +507,9 @@ class _CitizenHandler(BaseHTTPRequestHandler):
             or any(ord(char) < 0x20 or ord(char) == 0x7F for char in raw_path)
         ):
             raise _ApiError(404, "not_found", "Risorsa non disponibile.")
+        if raw_path == APP_CONFIG_ROUTE:
+            self._serve_app_config()
+            return
         if raw_path == PMTILES_ROUTE:
             self._serve_pmtiles()
             return
@@ -493,6 +571,18 @@ class _CitizenHandler(BaseHTTPRequestHandler):
         })
         self._send_bytes(
             status, body, "application/json; charset=utf-8", headers=headers
+        )
+
+    def _serve_app_config(self) -> None:
+        body = _json_bytes({
+            "schema_version": SCHEMA_VERSION,
+            "brand": dict(BRAND),
+            "public_base_url": self.server.public_base_url,
+            "visibility": self.server.visibility,
+            "publication_state": self.server.publication_state,
+        })
+        self._send_bytes(
+            200, body, "application/json; charset=utf-8"
         )
 
     def _serve_asset(
@@ -609,15 +699,25 @@ def create_server(
     port: int = 0,
     *,
     static_root: str | Path | None = None,
+    public_base_url: str | None = None,
 ) -> ThreadingHTTPServer:
     """Create a deterministic read-only server bound to ``host:port``."""
     resolved_data = _resolve_data_root(data_root)
     resolved_static = _resolve_static_root(static_root)
+    raw_public_base_url = (
+        public_base_url
+        if public_base_url is not None
+        else os.environ.get(PUBLIC_BASE_URL_ENV)
+    )
+    normalized_public_base_url = _normalize_public_base_url(
+        raw_public_base_url
+    )
     server = _CitizenHTTPServer((host, port), _CitizenHandler)
     server.data_root = resolved_data
     server.static_root = resolved_static
     server.visibility = INTERNAL_VISIBILITY
     server.publication_state = PUBLICATION_STATE
+    server.public_base_url = normalized_public_base_url
     return server
 
 
@@ -632,6 +732,13 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--host", default="127.0.0.1")
     parser.add_argument("--port", type=int, default=8870)
     parser.add_argument("--static-root", type=Path)
+    parser.add_argument(
+        "--public-base-url",
+        help=(
+            "Optional future public base URL for share links; defaults to "
+            f"{PUBLIC_BASE_URL_ENV} when set, otherwise local origin."
+        ),
+    )
     args = parser.parse_args(argv)
 
     try:
@@ -640,6 +747,7 @@ def main(argv: list[str] | None = None) -> int:
             args.host,
             args.port,
             static_root=args.static_root,
+            public_base_url=args.public_base_url,
         )
     except (OSError, ValueError) as error:
         print(f"edh.citizen_api: {error}", file=sys.stderr)

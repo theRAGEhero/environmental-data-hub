@@ -1,22 +1,39 @@
-# Terra Italia — citizen environmental discovery (`citizen/immersive-experience`)
+# Cosa ci circonda? (cosacicirconda.it) — citizen environmental discovery (`citizen/immersive-experience`)
 
-> **Experimental, not scientifically validated.** Terra Italia is a research
-> prototype and open-source frontend draft; it is not a validated scientific,
-> health or regulatory product. Visibility is `internal_only` and publication
-> is `withheld`: no public deployment, data release or release authorisation
-> exists. The code is open source under the repository's existing licence;
-> underlying datasets and third-party assets remain subject to their own
-> licences and attribution.
+> **Experimental, not scientifically validated.** Cosa ci circonda?
+> (cosacicirconda.it) is the public identity of the Environmental Data Hub's
+> internal research prototype and open-source frontend draft; it is powered by
+> Environmental Data Hub and is not a validated scientific, health or regulatory
+> product. Visibility remains `internal_only` and publication remains
+> `withheld`: no public deployment, domain activation, data release or release
+> authorisation exists. The domain `cosacicirconda.it` is prepared as a future
+> public base URL and is **not live**. The v3.1 functionality, map-first
+> homepage, internal-only/withheld safeguards, 22-question methodology queue
+> and scientific/licensing restrictions are preserved. Historical records
+> (including `docs/citizen/acceptance.json` and milestone documents) retain the
+> previous name "Terra Italia" and are not rewritten. The code is open source
+> under the repository's existing licence; underlying datasets and third-party
+> assets remain subject to their own licences and attribution.
 
 ## Purpose and civic mission
 
-Terra Italia is the Environmental Data Hub's citizen-facing discovery prototype
-for Italy. Its mission is to let residents, local groups, journalists and
-civil-society organisations explore what official environmental monitoring and
-administrative sources actually report in their territory, while keeping the
+**Cosa ci circonda?** — *Cosa respiriamo. Cosa beviamo. Cosa mangiamo.*
+Esplora l'ambiente italiano attraverso i dati. Powered by Environmental Data
+Hub.
+
+Cosa ci circonda? is the Environmental Data Hub's citizen-facing discovery
+prototype for Italy. Its mission is to let residents, local groups, journalists
+and civil-society organisations explore what official environmental monitoring
+and administrative sources actually report in their territory, while keeping the
 provenance, gaps and uncertainties visible. It is a public-communication and
 exploration layer over the archive, not an environmental-health assessment,
-ranking or compliance tool.
+ranking or compliance tool. Environmental Data Hub remains the technical
+infrastructure (acquisition, processing, provenance and scientific methodology);
+CosaCiCirconda.it (Cosa ci circonda?) is the public multidisciplinary
+environmental platform; AcquePulite.it is a separate existing specialist water
+project, unchanged and
+read-only during Phase 1, and a potential future Environmental Data Hub-powered
+project. See [docs/citizen/brand.md](docs/citizen/brand.md).
 
 ## What the prototype contains
 
@@ -48,7 +65,8 @@ ranking or compliance tool.
 
 ## Start here
 
-- [Terra Italia v3 technical overview](docs/citizen/README.md)
+- [Cosa ci circonda? v3.1 technical overview](docs/citizen/README.md)
+- [Brand architecture](docs/citizen/brand.md)
 - [Data contract](docs/citizen/data-contract.md)
 - [Design comparison](docs/citizen/design-comparison.md)
 - [Cartography decision](docs/citizen/cartography.md)
@@ -75,6 +93,18 @@ python -m pip install -e '.[test,geo]'
 
 Use `start --rebuild` to force a deterministic rebuild before starting. Open
 **http://127.0.0.1:8870/** in a local browser.
+
+The server exposes a deterministic same-origin `/app-config.json` identity and
+configuration document (`schema_version` 1, brand strings, `public_base_url`,
+`visibility: "internal_only"`, `publication_state: "withheld"`). The optional
+future public share base URL is configured with
+`EDH_CITIZEN_PUBLIC_BASE_URL` (or `--public-base-url` for `edh.citizen_api`);
+it is **unset by default**, so share links keep using the local page origin
+(`location.origin + location.pathname`), and no domain is made live. Explicit
+values are validated (http/https only; https required outside
+localhost/127.0.0.1/::1; no credentials, query, fragment, backslash or dot path
+segments; trailing slash normalized). The PWA manifest is served locally as
+`manifest.webmanifest` with `application/manifest+json; charset=utf-8`.
 
 The build is executed by `scripts/run_citizen.py` with
 `PYTHONPATH=<repo>/src` and `PYTHONDONTWRITEBYTECODE=1`. By default it uses a
@@ -107,7 +137,8 @@ location and supports these environment overrides (documented in its module
 docstring): `EDH_WORKSPACE`, `EDH_CITIZEN_RUNTIME`, `EDH_BUILD_PYTHON`,
 `EDH_STORAGE`, `EDH_MUNICIPALITY_BUNDLE`, `EDH_GRINS_BUNDLE`,
 `EDH_TERMS_BUNDLE`, `EDH_ATLAS_PREVIEW`, `EDH_CITIZEN_VOCAB`,
-`EDH_BASEMAP_SOURCE` and `EDH_PYTHON`.
+`EDH_BASEMAP_SOURCE`, `EDH_PYTHON` and `EDH_CITIZEN_PUBLIC_BASE_URL` (optional;
+unset by default, localhost share links, no default public URL).
 
 ## Deterministic build and verification
 
@@ -130,6 +161,11 @@ PYTHONPATH=src .venv/bin/python -m pytest -q
 Last verified (v3): **511 passed, 22 skipped** (optional geo libraries absent).
 A geo-enabled environment (shapely/pyproj) recorded **531 passed, 2 skipped**,
 as documented in [`docs/citizen/acceptance.json`](docs/citizen/acceptance.json).
+The Cosa ci circonda? rebrand pass preserves v3.1 functionality and was
+verified with **93 passed, 1 skipped** on the citizen frontend/API suites and
+**562 passed, 22 skipped** on the full suite (optional geo libraries and
+symlink availability); see [`docs/citizen/README.md`](docs/citizen/README.md).
+Historical milestone records keep the previous name.
 
 ## Scientific integrity limits
 

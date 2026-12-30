@@ -27,6 +27,7 @@ STATIC_FILES = {
     "share-card.js": b'"use strict";\n',
     "citizen.js": b'"use strict";\n',
     "favicon.svg": b'<svg xmlns="http://www.w3.org/2000/svg"></svg>',
+    "manifest.webmanifest": b'{"name":"Cosa ci circonda?"}',
     "vendor/maplibre-gl.js": b"/* maplibre js fixture */",
     "vendor/maplibre-gl.css": b"/* maplibre css fixture */",
     "vendor/pmtiles.js": b"/* pmtiles js fixture */",
@@ -55,6 +56,11 @@ STATIC_ROUTES = (
     ),
     ("/citizen.js", "citizen.js", "application/javascript; charset=utf-8"),
     ("/favicon.svg", "favicon.svg", "image/svg+xml"),
+    (
+        "/manifest.webmanifest",
+        "manifest.webmanifest",
+        "application/manifest+json; charset=utf-8",
+    ),
     (
         "/vendor/maplibre-gl.js",
         "vendor/maplibre-gl.js",
@@ -202,7 +208,8 @@ def _make_roots(tmp_path):
 
 
 @pytest.fixture
-def api_server(tmp_path):
+def api_server(tmp_path, monkeypatch):
+    monkeypatch.delenv(citizen_api.PUBLIC_BASE_URL_ENV, raising=False)
     data_root, static_root = _make_roots(tmp_path)
     server = create_server(
         data_root, "127.0.0.1", 0, static_root=static_root
@@ -392,6 +399,9 @@ def test_data_routes_cover_exact_v2_contract_without_listing(api_server):
     assert citizen_api.PMTILES_ROUTE == "/data/basemap/italy.pmtiles"
     assert citizen_api.PMTILES_ROUTE not in citizen_api.DATA_ROUTES
     assert citizen_api.CONTENT_TYPES[".jpg"] == "image/jpeg"
+    assert citizen_api.CONTENT_TYPES[".webmanifest"] == (
+        "application/manifest+json; charset=utf-8"
+    )
     assert citizen_api.CONTENT_TYPES[".pmtiles"] == (
         "application/vnd.pmtiles"
     )
@@ -862,7 +872,10 @@ def test_pmtiles_missing_symlink_directory_and_size_bound(tmp_path, monkeypatch)
         thread.join(timeout=5)
 
 
-def test_create_server_validates_roots_and_default_static_root(tmp_path):
+def test_create_server_validates_roots_and_default_static_root(
+    tmp_path, monkeypatch
+):
+    monkeypatch.delenv(citizen_api.PUBLIC_BASE_URL_ENV, raising=False)
     with pytest.raises(ValueError):
         create_server(tmp_path / "missing", "127.0.0.1", 0)
 
@@ -887,5 +900,242 @@ def test_create_server_validates_roots_and_default_static_root(tmp_path):
         assert server.static_root == citizen_api.DEFAULT_STATIC_ROOT.resolve()
         assert server.visibility == "internal_only"
         assert server.publication_state == "withheld"
+        assert server.public_base_url is None
     finally:
         server.server_close()
+
+
+def _start_server(server):
+    thread = threading.Thread(
+        target=server.serve_forever,
+        kwargs={"poll_interval": 0.05},
+        daemon=True,
+    )
+    thread.start()
+    return thread
+
+
+def _stop_server(server, thread):
+    server.shutdown()
+    server.server_close()
+    thread.join(timeout=5)
+
+
+def _expected_app_config(public_base_url=None):
+    return {
+        "schema_version": 1,
+        "brand": {
+            "display_name": "Cosa ci circonda?",
+            "domain": "cosacicirconda.it",
+            "tagline": "Cosa respiriamo. Cosa beviamo. Cosa mangiamo.",
+            "description": "Esplora l'ambiente italiano attraverso i dati.",
+            "attribution": "Powered by Environmental Data Hub",
+        },
+        "public_base_url": public_base_url,
+        "visibility": "internal_only",
+        "publication_state": "withheld",
+    }
+
+
+def test_app_config_endpoint_default_identity_and_headers(
+    api_server, monkeypatch
+):
+    monkeypatch.delenv(citizen_api.PUBLIC_BASE_URL_ENV, raising=False)
+    server = api_server
+    status, headers, body = _request(server, "GET", "/app-config.json")
+    assert status == 200
+    assert headers["content-type"] == "application/json; charset=utf-8"
+    assert headers["content-length"] == str(len(body))
+    _assert_security_headers(headers)
+    assert _json(body) == _expected_app_config(None)
+    assert body == (
+        b'{"brand":{"attribution":"Powered by Environmental Data Hub",'
+        b'"description":"Esplora l\'ambiente italiano attraverso i dati.",'
+        b'"display_name":"Cosa ci circonda?",'
+        b'"domain":"cosacicirconda.it",'
+        b'"tagline":"Cosa respiriamo. Cosa beviamo. Cosa mangiamo."},'
+        b'"public_base_url":null,"publication_state":"withheld",'
+        b'"schema_version":1,"visibility":"internal_only"}'
+    )
+
+    head_status, head_headers, head_body = _request(
+        server, "HEAD", "/app-config.json"
+    )
+    assert head_status == 200
+    assert head_body == b""
+    assert head_headers["content-type"] == (
+        "application/json; charset=utf-8"
+    )
+    assert head_headers["content-length"] == str(len(body))
+    _assert_security_headers(head_headers)
+
+    for method in ("POST", "PUT", "PATCH", "DELETE", "OPTIONS", "TRACE"):
+        method_status, method_headers, method_body = _request(
+            server, method, "/app-config.json"
+        )
+        assert method_status == 405, method
+        assert method_headers["allow"] == "GET, HEAD"
+        assert _json(method_body)["error"]["code"] == "method_not_allowed"
+
+
+@pytest.mark.parametrize(
+    ("raw_url", "expected"),
+    (
+        ("https://cosacicirconda.it", "https://cosacicirconda.it/"),
+        ("https://cosacicirconda.it/", "https://cosacicirconda.it/"),
+        (
+            "https://cosacicirconda.it/anteprima",
+            "https://cosacicirconda.it/anteprima/",
+        ),
+        ("HTTPS://CosaCiCirconda.IT/Path", "https://cosacicirconda.it/Path/"),
+        (
+            "http://localhost:8870",
+            "http://localhost:8870/",
+        ),
+        (
+            "http://127.0.0.1:8870/base",
+            "http://127.0.0.1:8870/base/",
+        ),
+        ("http://[::1]:8870", "http://[::1]:8870/"),
+    ),
+)
+def test_public_base_url_normalization_accepted(raw_url, expected):
+    assert citizen_api._normalize_public_base_url(raw_url) == expected
+
+
+@pytest.mark.parametrize(
+    "raw_url",
+    (
+        "",
+        "   ",
+        "ftp://cosacicirconda.it/",
+        "javascript:alert(1)",
+        "http://cosacicirconda.it/",
+        "https://",
+        "https:///path",
+        "https://user:pass@cosacicirconda.it/",
+        "https://user@cosacicirconda.it/",
+        "https://cosacicirconda.it/?x=1",
+        "https://cosacicirconda.it/?",
+        "https://cosacicirconda.it/#frag",
+        "https://cosacicirconda.it/#",
+        "https://cosacicirconda.it/a/../b",
+        "https://cosacicirconda.it/a/./b",
+        "https://cosacicirconda.it/%2e%2e/b",
+        "https://cosacicirconda.it/a\\b",
+        "https://cosacicirconda.it/a b",
+        " https://cosacicirconda.it/",
+        "https://cosacicirconda.it/\n",
+        "https://cosacicirconda.it/\x00",
+        "https://cosacicirconda.it:bad/",
+        "https://cosacicirconda.it//../",
+    ),
+)
+def test_public_base_url_normalization_rejects_invalid(raw_url):
+    with pytest.raises(ValueError):
+        citizen_api._normalize_public_base_url(raw_url)
+
+
+def test_app_config_custom_url_and_env_var(tmp_path, monkeypatch):
+    data_root, static_root = _make_roots(tmp_path)
+    monkeypatch.delenv(citizen_api.PUBLIC_BASE_URL_ENV, raising=False)
+    server = create_server(
+        data_root,
+        "127.0.0.1",
+        0,
+        static_root=static_root,
+        public_base_url="https://cosacicirconda.it/anteprima",
+    )
+    assert server.public_base_url == "https://cosacicirconda.it/anteprima/"
+    assert server.visibility == "internal_only"
+    assert server.publication_state == "withheld"
+    thread = _start_server(server)
+    try:
+        status, headers, body = _request(
+            server, "GET", "/app-config.json"
+        )
+        assert status == 200
+        _assert_security_headers(headers)
+        assert _json(body) == _expected_app_config(
+            "https://cosacicirconda.it/anteprima/"
+        )
+    finally:
+        _stop_server(server, thread)
+
+    monkeypatch.setenv(
+        citizen_api.PUBLIC_BASE_URL_ENV,
+        "https://cosacicirconda.it/",
+    )
+    env_server = create_server(
+        data_root, "127.0.0.1", 0, static_root=static_root
+    )
+    assert env_server.public_base_url == "https://cosacicirconda.it/"
+    assert env_server.visibility == "internal_only"
+    assert env_server.publication_state == "withheld"
+    thread = _start_server(env_server)
+    try:
+        status, headers, body = _request(
+            env_server, "GET", "/app-config.json"
+        )
+        assert status == 200
+        _assert_security_headers(headers)
+        assert _json(body) == _expected_app_config(
+            "https://cosacicirconda.it/"
+        )
+    finally:
+        _stop_server(env_server, thread)
+
+    override_server = create_server(
+        data_root,
+        "127.0.0.1",
+        0,
+        static_root=static_root,
+        public_base_url="http://localhost:9000",
+    )
+    try:
+        assert override_server.public_base_url == "http://localhost:9000/"
+    finally:
+        override_server.server_close()
+
+
+def test_create_server_rejects_invalid_public_base_url_and_main_exits_2(
+    tmp_path, monkeypatch, capsys
+):
+    data_root, static_root = _make_roots(tmp_path)
+    monkeypatch.delenv(citizen_api.PUBLIC_BASE_URL_ENV, raising=False)
+    for bad_url in (
+        "http://cosacicirconda.it/",
+        "ftp://cosacicirconda.it/",
+        "https://user@cosacicirconda.it/",
+        "https://cosacicirconda.it/?x=1",
+        "https://cosacicirconda.it/a/../b",
+    ):
+        with pytest.raises(ValueError):
+            create_server(
+                data_root,
+                "127.0.0.1",
+                0,
+                static_root=static_root,
+                public_base_url=bad_url,
+            )
+    monkeypatch.setenv(
+        citizen_api.PUBLIC_BASE_URL_ENV, "http://example.org/"
+    )
+    with pytest.raises(ValueError):
+        create_server(
+            data_root, "127.0.0.1", 0, static_root=static_root
+        )
+
+    exit_code = citizen_api.main([
+        "--data",
+        str(data_root),
+        "--port",
+        "0",
+        "--static-root",
+        str(static_root),
+        "--public-base-url",
+        "http://cosacicirconda.it/",
+    ])
+    assert exit_code == 2
+    captured = capsys.readouterr()
+    assert "https" in captured.err.lower()

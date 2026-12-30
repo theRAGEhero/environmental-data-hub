@@ -1,4 +1,4 @@
-/* Terra Italia — standalone chart model/renderer (classic script, CSP-friendly).
+/* Cosa ci circonda? — standalone chart model/renderer (classic script, CSP-friendly).
    No external libraries, no dynamic code execution, no HTML injection, no inline style attributes.
    The model is pure and deterministic; DOM renderers use createElement/NS only. */
 (function (root) {

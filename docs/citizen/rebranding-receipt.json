@@ -1,0 +1,158 @@
+{
+  "schema_version": 1,
+  "date": "2026-12-31",
+  "branch": "citizen/immersive-experience",
+  "worktree": "Inquinamento-citizen",
+  "milestone": "Cosa ci circonda? (cosacicirconda.it) public-identity rebranding and configurable future public base URL",
+  "previous_name": "Terra Italia",
+  "brand": {
+    "display_name": "Cosa ci circonda?",
+    "domain": "cosacicirconda.it",
+    "tagline": "Cosa respiriamo. Cosa beviamo. Cosa mangiamo.",
+    "description": "Esplora l'ambiente italiano attraverso i dati.",
+    "attribution": "Powered by Environmental Data Hub"
+  },
+  "visibility": "internal_only",
+  "publication_state": "withheld",
+  "public_release": "not_authorized",
+  "domain_live": false,
+  "v31_functionality_preserved": true,
+  "historical_records_preserved": [
+    "docs/citizen/acceptance.json",
+    "docs/citizen/methodology-evidence.md",
+    "docs/citizen/data-contract.md",
+    "docs/citizen/design-comparison.md",
+    "docs/citizen/geographic-validation.md",
+    "docs/citizen/cartography.md",
+    "docs/citizen/implementation-matrix.md"
+  ],
+  "implemented": {
+    "frontend": [
+      "web/citizen/index.html",
+      "web/citizen/tokens.css",
+      "web/citizen/citizen.css",
+      "web/citizen/responsive.css",
+      "web/citizen/citizen.js",
+      "web/citizen/share-card.js",
+      "web/citizen/content.js",
+      "web/citizen/charts.js",
+      "web/citizen/cartography.js",
+      "web/citizen/favicon.svg",
+      "web/citizen/manifest.webmanifest"
+    ],
+    "server": [
+      "src/edh/citizen_api.py",
+      "scripts/run_citizen.py"
+    ],
+    "docs": [
+      "README.md",
+      "docs/citizen/README.md",
+      "docs/citizen/brand.md",
+      "docs/citizen/substance-glossary.md",
+      "docs/REPOSITORY_ORGANIZATION.md",
+      "docs/REVIEWER_NAVIGATION.md"
+    ],
+    "tests": [
+      "tests/test_citizen_frontend.py",
+      "tests/test_citizen_api.py"
+    ],
+    "configurable_public_base_url": {
+      "env": "EDH_CITIZEN_PUBLIC_BASE_URL",
+      "cli": "--public-base-url",
+      "default": null,
+      "endpoint": "/app-config.json",
+      "visibility": "internal_only",
+      "publication_state": "withheld",
+      "localhost_share_url_preserved_by_default": true
+    }
+  },
+  "verification": {
+    "targeted_tests": {
+      "command": "PYTHONPATH=src .venv/bin/python -m pytest -q tests/test_citizen_frontend.py tests/test_citizen_api.py",
+      "result": "93 passed, 1 skipped"
+    },
+    "full_suite": {
+      "command": "PYTHONPATH=src .venv/bin/python -m pytest -q",
+      "result": "562 passed, 22 skipped"
+    },
+    "js_syntax": "node --check passed for app JS",
+    "diff_check": "git diff --check clean",
+    "browser": {
+      "viewports_tested": [1440, 1024, 768, 560, 430, 390, 360],
+      "themes_tested": ["light", "dark"],
+      "horizontal_overflow": false,
+      "wordmark_visible_at_360_and_390": true,
+      "touch_targets_min_px": 44,
+      "default_share_url": "http://127.0.0.1:8870/#layer=acqua-pfas-veneto&category=acqua&param=somma4&year=2025&matrix=SOTTERRANEE&discovery=pfas",
+      "default_share_note_preserved": true,
+      "configured_public_base_url_local_check": {
+        "port": 8871,
+        "env": "EDH_CITIZEN_PUBLIC_BASE_URL=https://cosacicirconda.it/",
+        "share_url": "https://cosacicirconda.it/#layer=acqua-pfas-veneto&category=acqua&lat=46.19371&lng=11.01954&zoom=7.25&period=2013-2026&param=somma4&year=2025&matrix=SOTTERRANEE&style=atlas&discovery=pfas",
+        "internal_preview_note": true,
+        "publication_state": "withheld"
+      },
+      "app_config_endpoint": "200 application/json; charset=utf-8; public_base_url null by default; visibility internal_only; publication_state withheld",
+      "manifest": "200 application/manifest+json; charset=utf-8",
+      "favicon": "200 image/svg+xml",
+      "verify_citizen": {
+        "ok": true,
+        "files": 52,
+        "layers": 19,
+        "visibility": "internal_only",
+        "publication_state": "withheld"
+      },
+      "external_requests": []
+    },
+    "screenshots": {
+      "location": "ws3-review/citizen/screenshots-rebranding/",
+      "in_git": false,
+      "root_files": [
+        "desktop-home-light.png",
+        "desktop-home-dark.png",
+        "mobile-home-light.png",
+        "mobile-home-dark.png",
+        "mobile-small-home-light.png",
+        "tablet-home-light.png",
+        "desktop-info-light.png",
+        "desktop-info-dark.png",
+        "mobile-info-light.png",
+        "desktop-share-pfas.png",
+        "mobile-share-pfas.png",
+        "share-card-export-pfas.png",
+        "mobile-small-loading-light.png",
+        "favicon-preview.png"
+      ],
+      "diagnostics_directory": "diagnostics/"
+    },
+    "independent_review": {
+      "status": "completed",
+      "reviewer_model": "Xiaomi MiMo V2.6 Pro via Ollama Cloud (fixed reviewer model)",
+      "confirmed_defects": 0,
+      "concerns": [
+        {
+          "id": "C1",
+          "severity": "low",
+          "summary": "Attribution/domain are not literally present on every named surface (title/compact header/manifest).",
+          "disposition": "Documented as a remaining owner branding decision; identity strings are present in metadata description, info/methodology panel, share card and exported PNG, native share, app-config and docs. The compact header stays uncluttered."
+        },
+        {
+          "id": "C2",
+          "severity": "low",
+          "summary": "With configured public base URL, share-card footer and image alt still said 'Anteprima locale'.",
+          "disposition": "Fixed: configured mode now uses 'Anteprima interna — non pubblicabile' and 'Anteprima interna della scheda:'; regression assertions added and configured-mode export re-verified."
+        }
+      ],
+      "limitations": "Reviewer performed read-only static review; orchestrator ran tests, server/browser checks and screenshots."
+    },
+    "limitations": [
+      "No DNS, hosting or public deployment was configured; cosacicirconda.it is not live and publication remains withheld.",
+      "22 tests skipped in this environment due to optional geospatial libraries and symlink fixture availability.",
+      "Configured public base URL is opt-in only; unset default keeps localhost share links."
+    ],
+    "remaining_decisions": [
+      "Whether to add technical attribution/domain to every metadata surface (manifest/title/compact header) or keep the compact header.",
+      "Public deployment authorization, DNS/hosting and unresolved dataset/vocabulary licensing remain human decisions."
+    ]
+  }
+}

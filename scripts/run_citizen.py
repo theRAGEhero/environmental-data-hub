@@ -45,6 +45,12 @@ Environment overrides
     Python interpreter used for the read-only server subprocess (default:
     ``sys.executable``, the interpreter running this script; use the branch
     ``.venv/bin/python`` to ensure project dependencies are available).
+``EDH_CITIZEN_PUBLIC_BASE_URL``
+    Optional future public base URL for share links (for example
+    ``https://cosacicirconda.it/``), passed through unchanged to the
+    ``edh.citizen_api`` subprocess. Default: unset, so sharing keeps using the
+    local page origin and the domain is not made live. The value is validated
+    by ``edh.citizen_api`` (https required outside localhost).
 """
 from __future__ import annotations
 

@@ -1,4 +1,4 @@
-"""Static acceptance checks for the Terra Italia v3 citizen frontend.
+"""Static acceptance checks for the Cosa ci circonda? v3.1 citizen frontend.
 
 These tests inspect the shipped files only: no browser, no network and no
 server are required. They guard the local-only asset contract, split CSS
@@ -12,6 +12,7 @@ orchestrator.
 
 from __future__ import annotations
 
+import json
 import re
 import shutil
 import subprocess
@@ -32,6 +33,9 @@ SHARE_CARD_PATH = WEB_DIR / "share-card.js"
 CHARTS_PATH = WEB_DIR / "charts.js"
 CONTENT_PATH = WEB_DIR / "content.js"
 FAVICON_PATH = WEB_DIR / "favicon.svg"
+MANIFEST_PATH = WEB_DIR / "manifest.webmanifest"
+DOCS_DIR = REPO_ROOT / "docs" / "citizen"
+ACCEPTANCE_PATH = DOCS_DIR / "acceptance.json"
 
 ALLOWED_TECHNICAL_URL = "http://127.0.0.1:8868/platform/index.html"
 APP_JS_PATHS = [JS_PATH, CARTOGRAPHY_PATH, SHARE_CARD_PATH, CHARTS_PATH, CONTENT_PATH]
@@ -160,6 +164,7 @@ def test_required_files_exist_and_are_local_assets():
         "charts.js",
         "content.js",
         "favicon.svg",
+        "manifest.webmanifest",
         "vendor/maplibre-gl.js",
         "vendor/maplibre-gl.css",
         "vendor/maplibre-gl.LICENSE.txt",
@@ -195,7 +200,7 @@ def test_html_references_only_local_assets_and_script_order(shell):
             assert (WEB_DIR / src).resolve().is_file(), f"missing local script: {src}"
         if tag == "img":
             assert "src" not in attrs, "shell images are rendered by script from same-origin data"
-    for expected in ("vendor/maplibre-gl.css", "tokens.css", "citizen.css", "responsive.css", "favicon.svg"):
+    for expected in ("vendor/maplibre-gl.css", "tokens.css", "citizen.css", "responsive.css", "favicon.svg", "manifest.webmanifest"):
         assert expected in referenced_links, expected
     for expected in ("vendor/maplibre-gl.js", "vendor/pmtiles.js", "content.js", "charts.js", "cartography.js", "share-card.js", "citizen.js"):
         assert expected in referenced_scripts, expected
@@ -230,7 +235,7 @@ def test_html_external_urls_limited_to_local_technical_platform(shell, html_text
 def test_html_required_structure_roles_and_single_category_nav(shell, html_text):
     assert re.search(r'<html[^>]+lang="it"', html_text)
     assert re.search(r'<meta[^>]+name="viewport"', html_text)
-    assert "Terra Italia" in html_text
+    assert "Cosa ci circonda?" in html_text
     required_ids = {
         "skip-link",
         "map",
@@ -1391,6 +1396,12 @@ def test_favicon_is_local_svg():
     external = [u for u in re.findall(r"https?://[^\s\"'<>]+", svg) if u != "http://www.w3.org/2000/svg"]
     assert external == []
     assert not re.search(r"<script|<image|href=", svg, re.I)
+    # Preliminary typographic question-mark favicon in local brand colours.
+    assert 'fill="#14483a"' in svg
+    assert 'stroke="#fbf8f2"' in svg
+    assert 'fill="#f2b28d"' in svg
+    assert re.search(r"<path\b[^>]*d=\"M21", svg)
+    assert re.search(r"<circle\b[^>]*cx=\"33\.3\"[^>]*cy=\"49\.8\"", svg)
 
 
 def test_css_has_balanced_braces_each_file():
@@ -1714,7 +1725,7 @@ def test_v31_share_card_structured_model_and_preview(js_text, css_text):
         "mapAttribution: model.mapAttribution || activeAttributionText()",
         "mapLocationLabel: model.mapLocationLabel",
         "internalBadge: INTERNAL_BADGE",
-        'localNote: "Anteprima locale — non pubblicabile"',
+        'localNote: configuredPublicBase ? PUBLIC_CARD_NOTE : "Anteprima locale — non pubblicabile"',
     ):
         assert token in js_text, token
     assert 'dom.shareCard.classList.toggle("share-card--rendered", hasRendered)' in js_text
@@ -1739,7 +1750,8 @@ def test_v31_share_card_structured_model_and_preview(js_text, css_text):
     # Technical ids must not lead titles: titles are human headlines or layer labels.
     assert "title: String(p.code" not in js_text
     assert "title = p.code" not in js_text
-    assert "dom.shareImage.alt = \"Anteprima locale della scheda: \"" in js_text
+    assert 'altPrefix = configuredPublicBase ? "Anteprima interna della scheda: " : "Anteprima locale della scheda: "' in js_text
+    assert 'dom.shareImage.alt = altPrefix + sanitizePrimaryCopy(altBits.join(" · "))' in js_text
     for dom_field in ("shareCardTitle", "shareCardSubtitle", "shareCardSelectors", "shareCardCaveat", "shareCardMetric"):
         assert dom_field in js_text, dom_field
     assert 'id="share-card-title"' in _read(HTML_PATH) and 'id="share-card-subtitle"' in _read(HTML_PATH)
@@ -1856,3 +1868,162 @@ def test_js_ne_fill_layers_and_simplified_class_labels(cartography_text, js_text
         assert 'filter: ["==", "$type", "Polygon"]' in m.group(0), layer_id
     assert "maximumFractionDigits: 2, minimumFractionDigits: 0" in js_text
     assert "function simplifyClassLabel" in js_text
+
+
+# ---------------------------------------------------------------------------
+# Cosa ci circonda? rebrand and configurable public base URL
+# ---------------------------------------------------------------------------
+
+
+def test_rebrand_public_identity_in_shell_metadata_and_share(html_text, shell):
+    text = shell.text()
+    for required in (
+        "Cosa ci circonda?",
+        "cosacicirconda.it",
+        "Cosa respiriamo. Cosa beviamo. Cosa mangiamo.",
+        "Esplora l'ambiente italiano attraverso i dati.",
+        "Powered by Environmental Data Hub",
+    ):
+        assert required in html_text, required
+        assert required in text, required
+    assert "<title>Cosa ci circonda? — Esplora l'ambiente italiano attraverso i dati</title>" in html_text
+    for meta in (
+        'name="application-name" content="Cosa ci circonda?"',
+        'name="apple-mobile-web-app-title" content="Cosa ci circonda?"',
+        'property="og:site_name" content="Cosa ci circonda?"',
+        'property="og:locale" content="it_IT"',
+        'name="twitter:title" content="Cosa ci circonda? — Esplora l\'ambiente italiano attraverso i dati"',
+    ):
+        assert meta in html_text, meta
+    assert 'name="description"' in html_text
+    assert 'property="og:title"' in html_text
+    assert 'property="og:description"' in html_text
+    assert 'name="twitter:description"' in html_text
+    assert '<link rel="manifest" href="manifest.webmanifest">' in html_text
+    assert 'aria-label="Cosa ci circonda? — torna alla vista nazionale"' in html_text
+    assert '<span class="brand-word"><span class="brand-word-part">Cosa ci</span><span class="brand-word-part">circonda<span class="brand-word-accent">?</span></span></span>' in html_text
+    assert '<p class="loading-title">Cosa ci circonda?</p>' in html_text
+    assert '<p class="loading-tagline">Cosa respiriamo. Cosa beviamo. Cosa mangiamo.</p>' in html_text
+    assert '<h1>Cosa ci circonda? richiede JavaScript</h1>' in html_text
+    assert '<p class="eyebrow">Cosa ci circonda? · cosacicirconda.it</p>' in html_text
+    assert "Con curiosità e trasparenza, Cosa ci circonda?" in html_text
+    assert "Identità e progetto" in html_text
+    assert "Cosa ci circonda?</strong> (cosacicirconda.it) — Esplora l'ambiente italiano attraverso i dati. Cosa respiriamo. Cosa beviamo. Cosa mangiamo. Powered by Environmental Data Hub." in html_text
+    assert "Environmental Data Hub</strong> — infrastruttura tecnica" in html_text
+    assert "AcquePulite.it</strong> — progetto specialistico esistente dedicato all'acqua" in html_text
+    assert "piattaforma ambientale pubblica e multidisciplinare" in html_text
+    assert '<p class="share-brand">Cosa ci circonda? <span>· Dati interni di prova — non pubblicabili</span></p>' in html_text
+    assert '<h3 id="share-card-title">Cosa ci circonda?</h3>' in html_text
+    assert "Dati interni di prova — non pubblicabili" in text
+    assert "Il link e l'immagine valgono solo su questa istanza locale di prova: non sono un indirizzo pubblico e non vanno diffusi. I dati restano interni e non pubblicabili." in html_text
+    # No public old brand in the shipped citizen assets (vendor excluded).
+    for path in sorted(WEB_DIR.rglob("*")):
+        if not path.is_file() or "vendor" in path.parts:
+            continue
+        if path.suffix.lower() not in {".html", ".css", ".js", ".svg", ".webmanifest"}:
+            continue
+        content = _read(path)
+        assert "Terra Italia" not in content, path.name
+        assert "terra-italia" not in content.lower(), path.name
+
+
+def test_brand_wordmark_css_and_mobile_two_line_lockup(css_text, responsive_text, html_text):
+    assert ".brand-word-part" in css_text
+    assert ".brand-word-accent" in css_text
+    assert "font-size: 19.5px" in css_text
+    accent = re.search(r"\.brand-word-accent\s*\{([^}]*)\}", css_text)
+    assert accent and "var(--accent-strong)" in accent.group(1)
+    assert "flex-direction: column" in responsive_text
+    assert "@media (min-width: 431px) and (max-width: 560px)" in responsive_text
+    block_430 = responsive_text[
+        responsive_text.index("@media (max-width: 430px)"):
+        responsive_text.index("@media (max-width: 390px)")
+    ]
+    block_390 = responsive_text[
+        responsive_text.index("@media (max-width: 390px)"):
+        responsive_text.index("@media (max-width: 360px)")
+    ]
+    block_360 = responsive_text[
+        responsive_text.index("@media (max-width: 360px)"):
+        responsive_text.index("@media (max-width: 900px) and (orientation: landscape)")
+    ]
+    assert ".brand-word" in block_430
+    assert "flex-direction: column" in block_430
+    assert ".brand-word-part" in block_430
+    assert "display: block" in block_430
+    assert ".brand-word" in block_390
+    assert "display: none" not in block_390
+    assert "width: 44px" in block_390
+    assert "height: 44px" in block_390
+    assert ".brand-word" in block_360
+    assert "display: none" not in block_360
+    assert "min-height: 44px" in responsive_text
+    assert 'class="brand-word-part"' in html_text
+    assert 'class="brand-word-accent"' in html_text
+
+
+def test_manifest_is_local_valid_json_and_linked(html_text):
+    manifest = _read(MANIFEST_PATH)
+    assert not re.search(r"https?://", manifest)
+    data = json.loads(manifest)
+    assert data["name"] == "Cosa ci circonda?"
+    assert data["short_name"] == "Cosa ci circonda?"
+    assert data["description"] == (
+        "Esplora l'ambiente italiano attraverso i dati. "
+        "Cosa respiriamo. Cosa beviamo. Cosa mangiamo."
+    )
+    assert data["lang"] == "it"
+    assert data["dir"] == "ltr"
+    assert data["start_url"] == "./"
+    assert data["scope"] == "./"
+    assert data["display"] == "standalone"
+    assert data["background_color"] == "#fbf8f2"
+    assert data["theme_color"] == "#cfe2e4"
+    assert data["icons"] == [{
+        "src": "favicon.svg",
+        "sizes": "any",
+        "type": "image/svg+xml",
+        "purpose": "any",
+    }]
+    assert (WEB_DIR / data["icons"][0]["src"]).is_file()
+    assert '<link rel="manifest" href="manifest.webmanifest">' in html_text
+
+
+def test_share_card_and_app_config_frontend_contract(js_text, share_card_text, html_text):
+    assert "Cosa ci circonda" in share_card_text
+    assert 'ctx.fillText("?",' in share_card_text
+    assert 'ctx.fillText("Powered by Environmental Data Hub"' in share_card_text
+    assert 'CARD_INK' in share_card_text and 'CARD_ACCENT' in share_card_text
+    assert "cosacicirconda-anteprima.png" in share_card_text
+    assert "cosacicirconda-anteprima.png" in js_text
+    assert 'BRAND_NAME = "Cosa ci circonda?"' in js_text
+    assert 'BRAND_ATTRIBUTION = "Powered by Environmental Data Hub"' in js_text
+    assert '"Cosa ci circonda?"' in js_text
+    assert "/app-config.json" in js_text
+    assert "fetchJson(DATA_PATHS.appConfig).catch(function () { return null; })" in js_text
+    assert "function normalizePublicBaseUrl(raw)" in js_text
+    assert "configuredPublicBase" in js_text
+    assert "const base = configuredPublicBase || localBase;" in js_text
+    assert "String(window.location.origin) + String(window.location.pathname)" in js_text
+    assert "function syncShareLinkNote()" in js_text
+    assert "LOCAL_LINK_NOTE" in js_text
+    assert "PUBLIC_LINK_NOTE" in js_text
+    assert 'PUBLIC_CARD_NOTE = "Anteprima interna — non pubblicabile"' in js_text
+    assert 'const localNoteText = configuredPublicBase ? PUBLIC_CARD_NOTE : "Anteprima locale — non pubblicabile"' in js_text
+    assert "non sono un indirizzo pubblico" in js_text
+    assert "non vanno diffusi" in js_text
+    assert "share-local-note" in html_text
+    assert "Dati interni di prova — non pubblicabili" in share_card_text
+    assert "Anteprima locale — non pubblicabile" in share_card_text
+    # No hard-coded local host names or literal URL origins in app JS.
+    assert "localhost" not in js_text.lower()
+    assert "127.0.0.1" not in js_text
+    assert not re.search(r"https?://", js_text)
+    assert js_text.count("fetch(") == 1
+
+
+def test_historical_acceptance_record_keeps_previous_milestone_name():
+    assert ACCEPTANCE_PATH.is_file()
+    content = _read(ACCEPTANCE_PATH)
+    assert '"milestone": "Terra Italia v3 — consumer experience' in content
+    assert "Terra Italia v3.1 targeted visual and cartographic refinement" in content

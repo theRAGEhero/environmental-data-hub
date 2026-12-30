@@ -1,6 +1,6 @@
 "use strict";
 
-/* Terra Italia — downloadable local share card.
+/* Cosa ci circonda? — downloadable local share card.
    Draws a 1200×675 canvas preview with the map snapshot (or a neutral
    cartographic fallback), map attribution and geographic plate, the primary
    environmental observation, source and the methodological/uncertainty
@@ -89,7 +89,7 @@
     const value = cleanText(src.value, "") || cleanText(src.metric, "");
     const location = cleanText(src.location, "");
     const model = {
-      title: cleanText(src.title, "Terra Italia"),
+      title: cleanText(src.title, "Cosa ci circonda?"),
       subtitle: cleanText(src.subtitle, ""),
       kicker: cleanText(src.kicker, ""),
       value: value,
@@ -527,11 +527,14 @@
     drawBrand(ctx, padX, topY - 18);
     ctx.fillStyle = CARD_INK;
     setFont(ctx, 600, 20, "display");
-    ctx.fillText("Terra Italia", padX + 48, topY);
+    ctx.fillText("Cosa ci circonda", padX + 48, topY);
+    const brandWidth = ctx.measureText("Cosa ci circonda").width;
     ctx.fillStyle = CARD_ACCENT;
-    setFont(ctx, 800, 10.5);
+    ctx.fillText("?", padX + 48 + brandWidth, topY);
+    ctx.fillStyle = CARD_MUTED;
+    setFont(ctx, 600, 10.5, "mono");
     ctx.textAlign = "right";
-    ctx.fillText("ANTEPRIMA LOCALE · DATI INTERNI", CARD_W - padX, topY, Math.min(520, maxW * 0.55));
+    ctx.fillText("Powered by Environmental Data Hub", CARD_W - padX, topY, Math.min(360, maxW * 0.5));
     ctx.textAlign = "left";
 
     const footerText = card.internalBadge + " · " + card.localNote;
@@ -624,7 +627,7 @@
     try {
       const link = document.createElement("a");
       link.href = dataUrl;
-      link.setAttribute("download", filename || "terra-italia-anteprima.png");
+      link.setAttribute("download", filename || "cosacicirconda-anteprima.png");
       link.setAttribute("rel", "noopener");
       link.className = "visually-hidden";
       document.body.appendChild(link);

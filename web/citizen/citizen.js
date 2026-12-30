@@ -1,6 +1,6 @@
 "use strict";
 
-/* Terra Italia — citizen environmental discovery (v3)
+/* Cosa ci circonda? — citizen environmental discovery (v3.1)
    All data and assets are loaded same-origin. No eval, no external requests.
    No aggregation, interpolation, thresholds or health-risk judgements.
    Tokens live in tokens.css/responsive.css; cartography in cartography.js,
@@ -25,6 +25,7 @@
     basemapRivers: "/data/basemap/rivers.geojson",
     basemapLabels: "/data/basemap/labels.json",
     basemapSources: "/data/basemap/sources.json",
+    appConfig: "/app-config.json",
   };
 
   // Homepage default chosen after documented v3 evaluation: national
@@ -78,6 +79,9 @@
   const CLASS_VIZ_FIXED_NOTE = "Classi di visualizzazione (intervalli fissi), non soglie.";
   const CLASS_FIXED_NOTE = "Classi fisse per questo parametro o inquinante (confrontabili nel tempo solo a parità di parametro).";
   const LOCAL_LINK_NOTE = "Il link e l'immagine valgono solo su questa istanza locale di prova: non sono un indirizzo pubblico e non vanno diffusi.";
+  const LOCAL_SHARE_NOTE = LOCAL_LINK_NOTE + " I dati restano interni e non pubblicabili.";
+  const PUBLIC_LINK_NOTE = "Anteprima interna: il link usa l'indirizzo pubblico configurato per la futura piattaforma, ma i dati e l'immagine restano interni di prova e non pubblicabili: non vanno diffusi.";
+  const PUBLIC_CARD_NOTE = "Anteprima interna — non pubblicabile";
   const EEA_CROSSWALK_NOTE = "Posizione provvisoria: coordinate dal registro GRINS tramite abbinamento per codice stazione candidato, non verificate da EEA";
   const MOSAICO_UNCERTAINTY_NOTE = "Posizioni convenzionali, fuori dal comune indicato o con comune non verificabile non sono ubicazioni precise verificate: nessuna correzione viene applicata.";
 
@@ -87,6 +91,8 @@
   const NONE_LABEL = "Nessun record diretto";
   const NO_GEO_BANNER = "Questo indice non contiene dati geografici: i dati e le concentrazioni sono nei livelli dedicati";
 
+  const BRAND_NAME = "Cosa ci circonda?";
+  const BRAND_ATTRIBUTION = "Powered by Environmental Data Hub";
   const INTERNAL_BADGE = "Dati interni di prova — non pubblicabili";
   const EEA_TIME_NOTE = "valori orari come riportati dalla fonte; nessuna media; sentinella -9999 esclusa; classe = visualizzazione, non soglia.";
   const SERIES_NO_AGG_NOTE = "Nessuna aggregazione: ogni valore è il dato grezzo del giorno selezionato.";
@@ -520,6 +526,8 @@
   let stationsMapMode = "thematic";
   let selectorRefreshRaf = 0;
   let basemapSources = null;
+  let appConfig = null;
+  let configuredPublicBase = "";
   let basemapLoadStarted = false;
   let basemapMode = "natural-earth";
   let pmtilesConfig = null;
@@ -1755,6 +1763,8 @@
     dashboardData = null;
     dashboardLayerId = null;
     basemapSources = null;
+    appConfig = null;
+    configuredPublicBase = "";
     basemapMode = "natural-earth";
     pmtilesConfig = null;
     pmtilesFailed = false;
@@ -1772,14 +1782,18 @@
       const results = await Promise.all([
         fetchJson(DATA_PATHS.meta),
         loadCachedJson(DATA_PATHS.basemapSources).catch(function () { return null; }),
+        fetchJson(DATA_PATHS.appConfig).catch(function () { return null; }),
       ]);
       const metaData = results[0];
       const sourcesData = results[1];
+      const configData = results[2];
       if (!metaData || typeof metaData !== "object" || !metaData.layers || typeof metaData.layers !== "object") {
         throw new Error("Formato di /data/meta.json non riconosciuto.");
       }
       meta = metaData;
       if (sourcesData && typeof sourcesData === "object") basemapSources = sourcesData;
+      appConfig = configData && typeof configData === "object" ? configData : null;
+      configuredPublicBase = normalizePublicBaseUrl(appConfig ? appConfig.public_base_url : null);
       prepareMetaIndexes();
       renderCategories();
       renderDiscovery();
@@ -2170,9 +2184,48 @@
     return params.toString();
   }
 
+  function normalizePublicBaseUrl(raw) {
+    if (typeof raw !== "string") return "";
+    const value = raw.trim();
+    if (!value) return "";
+    if (value.indexOf("\\") !== -1) return "";
+    if (value.indexOf("?") !== -1 || value.indexOf("#") !== -1) return "";
+    if (/[\s\u0000-\u001f\u007f]/.test(value)) return "";
+    const schemeEnd = value.indexOf("://");
+    if (schemeEnd <= 0) return "";
+    const rest = value.slice(schemeEnd + 3);
+    const slashIndex = rest.indexOf("/");
+    const rawPath = slashIndex === -1 ? "" : rest.slice(slashIndex);
+    const rawSegments = rawPath.split("/");
+    for (let i = 0; i < rawSegments.length; i++) {
+      const seg = rawSegments[i].toLowerCase();
+      if (seg === "." || seg === ".." || seg === "%2e" || seg === "%2e%2e") return "";
+    }
+    let parsed;
+    try {
+      parsed = new URL(value);
+    } catch (err) {
+      return "";
+    }
+    const protocol = String(parsed.protocol || "").toLowerCase();
+    if (protocol !== "https:" && protocol !== "http:") return "";
+    if (!parsed.hostname) return "";
+    if (parsed.username || parsed.password) return "";
+    if (parsed.search || parsed.hash) return "";
+    const path = parsed.pathname || "/";
+    const normalizedPath = path.charAt(path.length - 1) === "/" ? path : path + "/";
+    return protocol + "//" + parsed.host + normalizedPath;
+  }
+
   function buildShareUrl() {
-    const base = String(window.location.origin) + String(window.location.pathname);
+    const localBase = String(window.location.origin) + String(window.location.pathname);
+    const base = configuredPublicBase || localBase;
     return base + "#" + serializeHash();
+  }
+
+  function syncShareLinkNote() {
+    if (!dom.shareLocalNote) return;
+    dom.shareLocalNote.textContent = configuredPublicBase ? PUBLIC_LINK_NOTE : LOCAL_SHARE_NOTE;
   }
 
   function syncHash() {
@@ -2436,7 +2489,7 @@
     stationsMapMode = "thematic";
     return {
       version: 8,
-      name: "Terra Italia",
+      name: "Cosa ci circonda?",
       sources: sources,
       layers: layers,
     };
@@ -9945,8 +9998,8 @@
     const layerLabel = layer ? (layer.short_label || layer.label || "—") : "—";
     const category = categoryLabelOf(state.category || (layer && layer.category) || "");
     const model = {
-      kicker: category || "Terra Italia",
-      title: layer ? (sanitizePrimaryCopy(layer.short_label || layer.label || "Terra Italia") || "Terra Italia") : "Terra Italia",
+      kicker: category || "Cosa ci circonda?",
+      title: layer ? (sanitizePrimaryCopy(layer.short_label || layer.label || "Cosa ci circonda?") || "Cosa ci circonda?") : "Cosa ci circonda?",
       value: "",
       location: coverageAreaLabel(layer) || "Italia",
       dateLine: period,
@@ -9961,7 +10014,7 @@
       mapAttribution: activeAttributionText(),
       mapLocationLabel: coverageAreaLabel(layer) || "Italia",
       internalBadge: INTERNAL_BADGE,
-      localNote: "Anteprima locale — non pubblicabile",
+      localNote: configuredPublicBase ? PUBLIC_CARD_NOTE : "Anteprima locale — non pubblicabile",
     };
     if (!layer) {
       model.caveat = model.qualification;
@@ -10235,7 +10288,7 @@
         parameter = "Procedimenti amministrativi · conteggi di record";
       }
       model.kicker = (sanitizePrimaryCopy(category) || "Italia") + " · " + (sanitizePrimaryCopy(layer.short_label || layer.label || "") || "Livello");
-      model.title = sanitizePrimaryCopy(layer.short_label || layer.label || "Terra Italia") || "Terra Italia";
+      model.title = sanitizePrimaryCopy(layer.short_label || layer.label || "Cosa ci circonda?") || "Cosa ci circonda?";
       model.value = countText ? (countText + " " + noun + " sulla mappa") : (parameter || period || coverageAreaLabel(layer) || "Italia");
       model.location = coverageAreaLabel(layer) || "Italia";
       model.dateLine = period;
@@ -10259,7 +10312,7 @@
       return finish();
     }
     if (isUnavailableLayer(layer)) {
-      model.kicker = sanitizePrimaryCopy(category) || "Terra Italia";
+      model.kicker = sanitizePrimaryCopy(category) || "Cosa ci circonda?";
       model.title = sanitizePrimaryCopy(layer.label || layer.short_label || "Dati non disponibili") || "Dati non disponibili";
       model.value = "Dati non disponibili in questa versione";
       model.location = coverageAreaLabel(layer) || "Italia";
@@ -10275,8 +10328,9 @@
     const runtime = layerRuntime.get(state.layer);
     const url = buildShareUrl();
     dom.shareUrl.value = url;
+    syncShareLinkNote();
     const model = buildShareModel(layer, runtime);
-    const titleText = sanitizePrimaryCopy(model.title) || "Terra Italia";
+    const titleText = sanitizePrimaryCopy(model.title) || "Cosa ci circonda?";
     const subtitleText = sanitizePrimaryCopy([model.kicker, model.location, model.dateLine].filter(Boolean).join(" · "));
     const selectorText = sanitizePrimaryCopy(model.parameter || buildSelectorSummary(layer));
     const metricText = sanitizePrimaryCopy(model.value || buildShareMetric(layer));
@@ -10301,6 +10355,8 @@
       dom.shareImage.alt = "";
     }
     const shareLib = window.TerraShareCard;
+    const localNoteText = configuredPublicBase ? PUBLIC_CARD_NOTE : "Anteprima locale — non pubblicabile";
+    const altPrefix = configuredPublicBase ? "Anteprima interna della scheda: " : "Anteprima locale della scheda: ";
     if (shareLib && typeof shareLib.renderShareCard === "function") {
       try {
         const rendered = shareLib.renderShareCard({
@@ -10323,13 +10379,13 @@
           mapAttribution: model.mapAttribution || activeAttributionText(),
           mapLocationLabel: model.mapLocationLabel,
           internalBadge: INTERNAL_BADGE,
-          localNote: "Anteprima locale — non pubblicabile",
+          localNote: localNoteText,
         });
         shareCardRendered = rendered;
         if (rendered && rendered.dataUrl && dom.shareImage) {
           dom.shareImage.src = rendered.dataUrl;
           const altBits = [titleText, metricText, model.location, model.dateLine].filter(Boolean);
-          dom.shareImage.alt = "Anteprima locale della scheda: " + sanitizePrimaryCopy(altBits.join(" · "));
+          dom.shareImage.alt = altPrefix + sanitizePrimaryCopy(altBits.join(" · "));
           dom.shareImage.hidden = false;
         }
       } catch (err) {
@@ -10376,7 +10432,7 @@
       dom.shareCopy.classList.add("is-copied");
       const copyLabel = dom.shareCopy.querySelector("span");
       if (copyLabel) copyLabel.textContent = "Link copiato";
-      showToast("Link locale copiato negli appunti (valido solo su questa istanza)");
+      showToast(configuredPublicBase ? "Link dell'anteprima interna copiato negli appunti (dati non pubblicabili)" : "Link locale copiato negli appunti (valido solo su questa istanza)");
       window.setTimeout(function () {
         if (!dom.shareCopy) return;
         dom.shareCopy.classList.remove("is-copied");
@@ -10393,11 +10449,11 @@
   async function nativeShare() {
     const url = buildShareUrl();
     const layer = getDisplayLayer(state.layer);
-    const titleText = dom.shareCardTitle.textContent || "Terra Italia";
+    const titleText = dom.shareCardTitle.textContent || BRAND_NAME;
     const source = layer ? (layer.source_short || layer.source || "") : "";
-    const text = "Terra Italia — " + titleText + (source ? " · " + source : "");
+    const text = BRAND_NAME + " — " + titleText + (source ? " · " + source : "") + " · " + BRAND_ATTRIBUTION;
     try {
-      await navigator.share({ title: titleText + " · Terra Italia", text: text, url: url });
+      await navigator.share({ title: titleText + " · " + BRAND_NAME, text: text, url: url });
     } catch (err) {
       if (err && err.name === "AbortError") return;
       showToast("Condivisione non disponibile su questo dispositivo");
@@ -11618,7 +11674,7 @@
         }
         if (!shareCardRendered || !shareCardRendered.dataUrl) renderShareModal();
         if (shareCardRendered && shareCardRendered.dataUrl) {
-          const ok = shareLib.downloadDataUrl(shareCardRendered.dataUrl, "terra-italia-anteprima.png");
+          const ok = shareLib.downloadDataUrl(shareCardRendered.dataUrl, "cosacicirconda-anteprima.png");
           showToast(ok ? "Immagine della vista scaricata" : "Download non riuscito: riprova");
         } else {
           showToast("Immagine non disponibile in questa vista");

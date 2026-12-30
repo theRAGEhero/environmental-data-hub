@@ -1,4 +1,4 @@
-/* Terra Italia — layout, components and visual hierarchy.
+/* Cosa ci circonda? — layout, components and visual hierarchy.
    Tokens live in tokens.css; responsive rules and motion live in responsive.css. */
 
 *,
@@ -631,18 +631,24 @@ body.dashboard-open .cluster-badges {
 .brand-word {
   display: inline-flex;
   align-items: baseline;
-  gap: 5px;
+  gap: 0.24em;
   font-family: var(--font-display);
-  font-size: 21.5px;
+  font-size: 19.5px;
   font-weight: 600;
   letter-spacing: -0.015em;
   line-height: 1;
   color: var(--ink);
 }
 
+.brand-word-part {
+  display: inline-flex;
+  align-items: baseline;
+  white-space: nowrap;
+}
+
 .brand-word-accent {
   color: var(--accent-strong);
-  font-weight: 500;
+  font-weight: 600;
 }
 
 .icon-btn {
@@ -4599,6 +4605,17 @@ body.dashboard-open .maplibregl-control-container {
   letter-spacing: -0.02em;
   line-height: 1;
   color: var(--ink);
+}
+
+.loading-tagline {
+  max-width: 30ch;
+  font-family: var(--font-display);
+  font-size: 13px;
+  font-weight: 500;
+  font-style: italic;
+  line-height: 1.25;
+  color: var(--ink-soft);
+  opacity: 0.82;
 }
 
 .loading-text {
