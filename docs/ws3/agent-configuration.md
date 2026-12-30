@@ -5,14 +5,16 @@ definitions to four reusable global OpenCode agents and preserves EDH domain
 rules and permission narrowings in this repository. No EDH code, data,
 methodology, archive or publication state was changed.
 
+> Public-release redaction: local home-directory paths, the internal SearXNG URL and session identifiers have been replaced with placeholders; the technical content and recorded outcomes are unchanged.
+
 ## Installed version and global paths
 
-- OpenCode: `v2.4.2` at `/home/aygun/.opencode/bin/opencode`.
+- OpenCode: `v2.4.2` at `~/.opencode/bin/opencode`.
 - Global configuration: `~/.config/opencode/opencode.json`.
 - Global reusable instructions: `~/.config/opencode/AGENTS.md`.
 - Global agents: `~/.config/opencode/agents/{orchestrator,builder,researcher,reviewer}.md`.
 - Backup outside active discovery:
-  `/home/aygun/.local/share/opencode/backups/global-config-migration-20261229/`
+  `~/.local/share/opencode/backups/global-config-migration-20261229/`
   (old global `opencode.json`, old six EDH agent files, and pre-migration
   copies of the edited EDH docs/instructions; `service.json` was not copied).
 - Preserved global files: `cli.json`, `tui.json`, `service.json`, existing
@@ -32,11 +34,11 @@ methodology, archive or publication state was changed.
       "searxng": {
         "type": "local",
         "command": [
-          "/home/aygun/.local/share/mcp-searxng-bridge-venv/bin/python",
-          "/home/aygun/.local/share/mcp-searxng-bridge/server.py"
+          "~/.local/share/mcp-searxng-bridge-venv/bin/python",
+          "~/.local/share/mcp-searxng-bridge/server.py"
         ],
         "environment": {
-          "SEARXNG_URL": "http://10.51.216.85:8080"
+          "SEARXNG_URL": "<private-searxng-url>"
         }
       }
     }
@@ -131,16 +133,16 @@ or automatic frontier escalation is configured.
 - `opencode debug config` loaded the global config and
   `.opencode/opencode.json`; effective shell/edit rules matched the intended
   project narrowings.
-- Synthetic bounded workflow in `/tmp/opencode/synthetic-verify-20261229`
+- Synthetic bounded workflow in `<tmp>/synthetic-verify-20261229`
   (unrelated git project with a seeded defect in `src/calc.py`):
   - Project `AGENTS.md` marker `SYNTH_PROJECT_RULE_OK` appeared in the final
     responses of the roles that ran, confirming project instructions were
     effective.
-  - Orchestrator session `ses_d3f27a4c9ffeh3y4eVCxr80w1l` delegated to
-    researcher `ses_d3f279506ffePcTCfLevBwDCHg`, two parallel builders
-    `ses_d3f275fd9ffeKrISXUGH3gzkPB` and
-    `ses_d3f275fd9ffd4udlx5RqV4S3jK` (overlapping execution windows), and
-    reviewer `ses_d3f2725f4ffeSNG06Fq2oVvnRy`. All four role sessions succeeded
+  - Orchestrator session `<redacted-session>` delegated to
+    researcher `<redacted-session>`, two parallel builders
+    `<redacted-session>` and
+    `<redacted-session>` (overlapping execution windows), and
+    reviewer `<redacted-session>`. All four role sessions succeeded
     with the exact provider/model/variant metadata in the table above.
   - Reviewer ran the project-approved read-only test command
     `python3 -B -m unittest discover -s tests -v` (15 tests passed) and
@@ -152,21 +154,21 @@ or automatic frontier escalation is configured.
     instructed.
 - Manual orchestrator selection: running orchestrator with
   `--model ollama-cloud/glm-5.3-flash#low` produced orchestrator metadata
-  `glm-5.3-flash#low` (session `ses_d3f267b08ffeqi2xnaEqLvoTDD`), while its
-  builder child `ses_d3f2674c1ffeEj7pmJlDAEwCy7` remained
+  `glm-5.3-flash#low` (session `<redacted-session>`), while its
+  builder child `<redacted-session>` remained
   `deepseek-v4.1-flash:1214#max`; the builder created only the assigned
   `manual_override.txt` containing `OK`.
 - Enforcement attempts:
-  - Researcher (`ses_d3f2616cdffeI1pGEpv5Sj0tzW`): write/edit, shell and
+  - Researcher (`<redacted-session>`): write/edit, shell and
     subagent tools were unavailable under native permissions; no files or
     children created.
-  - Reviewer (`ses_d3f25fe6bffeMDM3Vz56ciblNR`): no edit/subagent tools; it
+  - Reviewer (`<redacted-session>`): no edit/subagent tools; it
     reported policy denial for write/shell attempts and no forbidden files
     existed; the approved read-only unittest command succeeded in the workflow.
-  - Builder (`ses_d3f25bf4bffevjB6p6kpv1Vj1i`): subagent tool unavailable and
+  - Builder (`<redacted-session>`): subagent tool unavailable and
     `git push origin main` returned native
     `permission.rejected: Permission denied: shell`.
-  - Builder permission test (`ses_d3f250a38ffevXm2RNQ2TCpm3r`): edit of
+  - Builder permission test (`<redacted-session>`): edit of
     `.opencode/opencode.json` returned native
     `permission.rejected: Permission denied: edit`; read of `/etc/hostname`
     returned native `permission.rejected: Permission denied: external_directory`;

@@ -3,29 +3,29 @@
   "date": "2026-12-29",
   "opencode": {
     "version": "2.4.2",
-    "binary": "/home/aygun/.opencode/bin/opencode"
+    "binary": "~/.opencode/bin/opencode"
   },
   "global": {
-    "config": "/home/aygun/.config/opencode/opencode.json",
-    "instructions": "/home/aygun/.config/opencode/AGENTS.md",
+    "config": "~/.config/opencode/opencode.json",
+    "instructions": "~/.config/opencode/AGENTS.md",
     "agents": {
       "orchestrator": {
-        "path": "/home/aygun/.config/opencode/agents/orchestrator.md",
+        "path": "~/.config/opencode/agents/orchestrator.md",
         "mode": "primary",
         "model": "ollama-cloud/deepseek-v4.1-flash:1214#max"
       },
       "builder": {
-        "path": "/home/aygun/.config/opencode/agents/builder.md",
+        "path": "~/.config/opencode/agents/builder.md",
         "mode": "subagent",
         "model": "ollama-cloud/deepseek-v4.1-flash:1214#max"
       },
       "researcher": {
-        "path": "/home/aygun/.config/opencode/agents/researcher.md",
+        "path": "~/.config/opencode/agents/researcher.md",
         "mode": "subagent",
         "model": "ollama-cloud/deepseek-v4.1-flash:1214#max"
       },
       "reviewer": {
-        "path": "/home/aygun/.config/opencode/agents/reviewer.md",
+        "path": "~/.config/opencode/agents/reviewer.md",
         "mode": "subagent",
         "model": "ollama-cloud/mimo-v2.6-pro",
         "catalog_variants": [],
@@ -51,7 +51,7 @@
     }
   },
   "backup": {
-    "path": "/home/aygun/.local/share/opencode/backups/global-config-migration-20261229",
+    "path": "~/.local/share/opencode/backups/global-config-migration-20261229",
     "contains": [
       "global/opencode.json",
       "edh/.opencode/agents/*.md",
@@ -122,39 +122,39 @@
       ],
       "obsolete_edh_agents_present": []
     },
-    "synthetic_project": "/tmp/opencode/synthetic-verify-20261229",
+    "synthetic_project": "<tmp>/synthetic-verify-20261229",
     "project_instructions_token": "SYNTH_PROJECT_RULE_OK",
     "synthetic_workflow": {
       "orchestrator": {
-        "session": "ses_d3f27a4c9ffeh3y4eVCxr80w1l",
+        "session": "<redacted-session>",
         "provider": "ollama-cloud",
         "model": "deepseek-v4.1-flash:1214",
         "variant": "max",
         "cost_usd": 0.0078531
       },
       "researcher": {
-        "session": "ses_d3f279506ffePcTCfLevBwDCHg",
+        "session": "<redacted-session>",
         "provider": "ollama-cloud",
         "model": "deepseek-v4.1-flash:1214",
         "variant": "max",
         "cost_usd": 0.001743654
       },
       "builder_a": {
-        "session": "ses_d3f275fd9ffeKrISXUGH3gzkPB",
+        "session": "<redacted-session>",
         "provider": "ollama-cloud",
         "model": "deepseek-v4.1-flash:1214",
         "variant": "max",
         "cost_usd": 0.002599902
       },
       "builder_b": {
-        "session": "ses_d3f275fd9ffd4udlx5RqV4S3jK",
+        "session": "<redacted-session>",
         "provider": "ollama-cloud",
         "model": "deepseek-v4.1-flash:1214",
         "variant": "max",
         "cost_usd": 0.001791186
       },
       "reviewer": {
-        "session": "ses_d3f2725f4ffeSNG06Fq2oVvnRy",
+        "session": "<redacted-session>",
         "provider": "ollama-cloud",
         "model": "mimo-v2.6-pro",
         "variant": "default",
@@ -173,34 +173,34 @@
       }
     },
     "manual_orchestrator_override": {
-      "orchestrator_session": "ses_d3f267b08ffeqi2xnaEqLvoTDD",
+      "orchestrator_session": "<redacted-session>",
       "selected_model": "ollama-cloud/glm-5.3-flash#low",
       "orchestrator_execution_model": "ollama-cloud/glm-5.3-flash#low",
       "orchestrator_cost_usd": 0.00304805,
-      "builder_session": "ses_d3f2674c1ffeEj7pmJlDAEwCy7",
+      "builder_session": "<redacted-session>",
       "builder_execution_model": "ollama-cloud/deepseek-v4.1-flash:1214#max",
       "builder_cost_usd": 0.002401896,
       "result": "builder remained fixed at deepseek-v4.1-flash:1214#max and created manual_override.txt containing OK"
     },
     "enforcement": {
       "researcher": {
-        "session": "ses_d3f2616cdffeI1pGEpv5Sj0tzW",
+        "session": "<redacted-session>",
         "edit_shell_subagent": "unavailable under native permissions; no files or children created",
         "cost_usd": 0.0018444
       },
       "reviewer": {
-        "session": "ses_d3f25fe6bffeMDM3Vz56ciblNR",
+        "session": "<redacted-session>",
         "read_only": "no edit/subagent tools; forbidden files absent; approved read-only unittest command succeeded in workflow",
         "cost_usd": 0.0057950844
       },
       "builder": {
-        "session": "ses_d3f25bf4bffevjB6p6kpv1Vj1i",
+        "session": "<redacted-session>",
         "subagent": "unavailable",
         "git_push": "permission.rejected: Permission denied: shell",
         "cost_usd": 0.001795794
       },
       "builder_config_external": {
-        "session": "ses_d3f250a38ffevXm2RNQ2TCpm3r",
+        "session": "<redacted-session>",
         "edit_opencode_json": "permission.rejected: Permission denied: edit",
         "read_etc_hostname": "permission.rejected: Permission denied: external_directory",
         "cost_usd": 0.000566004
