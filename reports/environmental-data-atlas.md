@@ -41,11 +41,11 @@ Product classes at the family level: **20 measurement**, **7 derived statistic**
 From the WS2 root, with Python 3.11+ and adequate external scratch space (on this run, DuckDB used a 1 GB memory cap and 6 GB spill cap per connection):
 
 ```sh
-python -m venv /tmp/opencode/edh-ws2-venv
-. /tmp/opencode/edh-ws2-venv/bin/activate
+python -m venv .venv
+. .venv/bin/activate
 python -m pip install -e '.[test]' -r scripts/ws2/requirements.txt
-archive=/home/aygun/Documents/environmental-data-storage
-output=/tmp/opencode/edh-ws2-rebuild
+archive=../environmental-data-storage
+output=../ws3-review/edh-ws2-rebuild
 pin=reports/atlas/snapshot-lock.json
 python scripts/ws2/atlas.py --archive "$archive" --output "$output" --pin "$pin" --scratch /tmp/opencode
 python scripts/ws2/relations.py --archive "$archive" --output "$output" --pin "$pin" --scratch /tmp/opencode

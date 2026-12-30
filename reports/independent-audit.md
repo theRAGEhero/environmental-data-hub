@@ -4,7 +4,7 @@
 
 ## Scope and baseline
 
-On 2026-12-28 the resolved WS1 checkout was `/home/aygun/Documents/Inquinamento`, clean on `main`; its HEAD, local `origin/main`, and GitHub `refs/heads/main` returned `98d84eddb6f2394a3be406fc0df9aa1a85c7ad1e`. WS2 ran in `/home/aygun/Documents/Inquinamento-ws2` on `ws2/independent-audit` against `/home/aygun/Documents/environmental-data-storage`, with scratch and analysis outputs outside the shared archive. [Snapshot lock](atlas/snapshot-lock.json) records the exact filenames, URLs/selections, versions, retrieval timestamps, payload/manifest/profile digests and licence claims. [Baseline JSON](atlas/baseline.json) and [operational checks](atlas/verification.json) record the audit outcomes.
+On 2026-12-28 the resolved WS1 checkout was the workspace-relative `Inquinamento` checkout, clean on `main`; its HEAD, local `origin/main`, and GitHub `refs/heads/main` returned `98d84eddb6f2394a3be406fc0df9aa1a85c7ad1e`. WS2 ran in the sibling `Inquinamento-ws2` worktree on `ws2/independent-audit` against the external `environmental-data-storage` archive, with scratch and analysis outputs outside the shared archive. [Snapshot lock](atlas/snapshot-lock.json) records the exact filenames, URLs/selections, versions, retrieval timestamps, payload/manifest/profile digests and licence claims. [Baseline JSON](atlas/baseline.json) and [operational checks](atlas/verification.json) record the audit outcomes.
 
 | Reported metric | Independent result | Definition and caveat |
 |---|---:|---|

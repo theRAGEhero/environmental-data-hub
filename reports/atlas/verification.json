@@ -2,9 +2,9 @@
   "date": "2026-12-28",
   "audit_base": "98d84eddb6f2394a3be406fc0df9aa1a85c7ad1e",
   "remote_main_at_start": "98d84eddb6f2394a3be406fc0df9aa1a85c7ad1e",
-  "worktree": "/home/aygun/Documents/Inquinamento-ws2",
-  "baseline_checkout": "/home/aygun/Documents/Inquinamento",
-  "archive": "/home/aygun/Documents/environmental-data-storage",
+  "worktree": "<workspace>/Inquinamento-ws2",
+  "baseline_checkout": "<workspace>/Inquinamento",
+  "archive": "<workspace>/environmental-data-storage",
   "python": "3.14.4",
   "checks": [
     {"check": "python -m pytest", "outcome": "passed", "passed": 23, "failed": 0, "skipped": 0},
