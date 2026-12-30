@@ -60,8 +60,8 @@ and an additional-domains discovery registry.
 - **Git identity missing** (`user.name` and `user.email` are unset). Exact commands
   to configure an author (repo-local example):
   ```bash
-  git -C /home/aygun/Documents/Inquinamento config user.name "Your Name"
-  git -C /home/aygun/Documents/Inquinamento config user.email "you@example.com"
+  git -C /path/to/Inquinamento config user.name "Your Name"
+  git -C /path/to/Inquinamento config user.email "you@example.com"
   ```
   No identity was invented and Git configuration did not block acquisition.
 
@@ -357,5 +357,5 @@ Acquisition continued without resolving these interpretations automatically.
 5. Add remaining low-coverage regional sources and autonomous-province datasets,
    legacy-XLS ISS archives when supported, more Puglia/Toscana domains,
    updated ARPAT/ARPAE endpoints and unresolved-licence Piemonte.
-6. Commit and push meaningful milestones to the private GitHub repository;
+6. Commit and push meaningful milestones to the public GitHub repository;
    external storage remains excluded via `.gitignore`.
