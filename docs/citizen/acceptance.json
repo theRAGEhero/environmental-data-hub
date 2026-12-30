@@ -317,7 +317,7 @@
     "browser_cdp": {
       "status": "passed",
       "method": "Chromium headless via CDP with MapLibre WebGL (SwiftShader), desktop 1440x900 and mobile 390x844",
-      "diagnostics_directory": "/home/aygun/Documents/Environmental-Data-Hub/ws3-review/citizen/screenshots-v2/",
+      "diagnostics_directory": "ws3-review/citizen/screenshots-v2/",
       "runs": [
         "final-desktop-initial",
         "final-desktop-pfas",
@@ -457,7 +457,7 @@
       "Environmental point layers verified against municipality polygons and known places; Veneto EPSG:3003, MOSAICO EPSG:32632 transforms correct; MOSAICO source coordinate anomalies preserved/disclosed.",
       "Desktop 1440x900 and mobile 390x844 screenshots at national, regional (Sardinia, Sicily, north) and local (Venice, Rome, Sardinia) zoom: screenshots-alignment/."
     ],
-    "screenshots_directory": "/home/aygun/Documents/Environmental-Data-Hub/ws3-review/citizen/screenshots-alignment/",
+    "screenshots_directory": "ws3-review/citizen/screenshots-alignment/",
     "data_unchanged_except_basemap_terrain": true
   }
 }

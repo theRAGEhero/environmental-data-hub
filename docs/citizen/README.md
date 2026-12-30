@@ -21,7 +21,7 @@ The prototype lives in worktree `Inquinamento-citizen/` on branch
 an internal vocabulary file; the basemap is derived from pinned Natural Earth
 public-domain sources.
 
-From `/home/aygun/Documents/Environmental-Data-Hub`:
+From the workspace root (the parent directory containing `Inquinamento-citizen/` and `ws3-review/`):
 
 ```bash
 # Build derived data if missing and start the read-only server
@@ -157,7 +157,7 @@ glyphs, tiles or requests.
   EEA, FVG, MOSAICO, Cibo, Puglia water, share, info and detail views: 0 runtime
   exceptions, 0 console errors, 0 external requests, no horizontal overflow.
 - Desktop/mobile screenshots and diagnostics are outside Git under
-  `/home/aygun/Documents/Environmental-Data-Hub/ws3-review/citizen/screenshots-v2/`
+  `ws3-review/citizen/screenshots-v2/`
   (`final-*.png` / `final-*.json`).
 - Acceptance record: `docs/citizen/acceptance.json`.
 - Data contract: `docs/citizen/data-contract.md`; activation matrix:

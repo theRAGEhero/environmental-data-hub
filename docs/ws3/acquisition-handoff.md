@@ -227,7 +227,7 @@ operator; endpoints that returned 403/503 were not retried.
   withheld pending rights clarification and a release-matched official
   FoodEx2 catalogue.
 - **Current location (outside archive and Git):**
-  `/home/aygun/Documents/Environmental-Data-Hub/ws3-review/citizen/vocab/efsa_vocab.json`
+  `ws3-review/citizen/vocab/efsa_vocab.json`
   (78,820 bytes; subset maps + provenance/hashes).
 - **Operator action:** decide whether to store the SSD2 catalogue under
   `environmental-data-storage/metadata/vocabularies/efsa-ssd2/<version>/`
