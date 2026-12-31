@@ -1,12 +1,16 @@
 import hashlib
+import io
 import json
+import os
+from pathlib import Path
 
 import pytest
 import yaml
 
+from edh import importing
 from edh.catalog import Dataset, Distribution
 from edh.cli import parser, run
-from edh.importing import import_snapshot
+from edh.importing import bounded_copy, import_snapshot
 from edh.profile import profile_snapshot
 from edh.storage import snapshots
 
@@ -243,3 +247,277 @@ def test_import_rejects_manifest_path_traversal(tmp_path):
     (snap_dir / "manifest.json").write_text(json.dumps(tampered), encoding="utf-8")
     with pytest.raises(ValueError, match="unsafe filename"):
         import_snapshot(dataset, root, source, provenance_note="test")
+
+
+def test_import_cap_equal_to_source_size_succeeds_after_preflight_fix(tmp_path):
+    source = tmp_path / "source.json"
+    source.write_text(json.dumps(fixture_document()), encoding="utf-8")
+    source_size = source.stat().st_size
+    root = tmp_path / "storage"
+    dataset = fixture_dataset()
+
+    # Previously the staged copy was charged again, so cap == source_size failed.
+    manifest = import_snapshot(
+        dataset, root, source, provenance_note="preflight budget test", cap=source_size)
+    assert manifest["size_bytes"] == source_size
+    assert manifest["sha256"] == hashlib.sha256(source.read_bytes()).hexdigest()
+    assert (root / "raw" / dataset.id / manifest["snapshot_id"] / "fixture.json").is_file()
+    assert not (root / "staging" / dataset.id).exists() or not any(
+        (root / "staging" / dataset.id).iterdir())
+
+
+def test_import_over_budget_fails_before_staging_or_copy(tmp_path, monkeypatch):
+    source = tmp_path / "source.json"
+    source.write_text(json.dumps(fixture_document()), encoding="utf-8")
+    source_size = source.stat().st_size
+    root = tmp_path / "storage"
+    dataset = fixture_dataset()
+    bounded_calls = []
+    copyfileobj_calls = []
+
+    def record_bounded(*args, **kwargs):
+        bounded_calls.append((args, kwargs))
+        raise AssertionError("bounded_copy must not run for over-budget import")
+
+    def record_copyfileobj(*args, **kwargs):
+        copyfileobj_calls.append((args, kwargs))
+        raise AssertionError("shutil.copyfileobj must not run for over-budget import")
+
+    monkeypatch.setattr(importing, "bounded_copy", record_bounded)
+    monkeypatch.setattr(importing.shutil, "copyfileobj", record_copyfileobj)
+    with pytest.raises(ValueError, match="budget available"):
+        import_snapshot(
+            dataset, root, source, provenance_note="over budget",
+            cap=source_size - 1)
+    assert bounded_calls == []
+    assert copyfileobj_calls == []
+    assert not (root / "staging").exists()
+    assert not (root / "raw").exists()
+
+
+def test_bounded_copy_rejects_source_exceeding_bound_and_truncation():
+    output = io.BytesIO()
+    with pytest.raises(ValueError, match="grew beyond expected size"):
+        bounded_copy(io.BytesIO(b"12345"), output, 4)
+    assert output.getvalue() == b"1234"
+
+    short_output = io.BytesIO()
+    with pytest.raises(ValueError, match="shorter than expected size"):
+        bounded_copy(io.BytesIO(b"123"), short_output, 4)
+    assert short_output.getvalue() == b"123"
+
+    exact_output = io.BytesIO()
+    assert bounded_copy(io.BytesIO(b"1234"), exact_output, 4, chunk_size=2) == 4
+    assert exact_output.getvalue() == b"1234"
+
+
+def test_import_reuses_existing_snapshot_with_restrictive_cap_without_copy(
+        tmp_path, monkeypatch):
+    source = tmp_path / "source.json"
+    source.write_text(json.dumps(fixture_document()), encoding="utf-8")
+    root = tmp_path / "storage"
+    dataset = fixture_dataset()
+    first = import_snapshot(dataset, root, source, provenance_note="reuse test")
+    bounded_calls = []
+
+    def fail_bounded(*args, **kwargs):
+        bounded_calls.append((args, kwargs))
+        raise AssertionError("reuse must not copy into staging")
+
+    monkeypatch.setattr(importing, "bounded_copy", fail_bounded)
+    second = import_snapshot(dataset, root, source, provenance_note="reuse test", cap=1)
+    assert second == first
+    assert bounded_calls == []
+    assert len(list(snapshots(root, dataset.id))) == 1
+    assert not (root / "staging").exists()
+    statuses = [
+        json.loads(path.read_text())["status"]
+        for path in (root / "logs" / dataset.id).glob("*.json")
+    ]
+    assert "reused" in statuses
+
+
+def test_import_reuses_equivalent_duplicate_with_restrictive_cap_without_copy(
+        tmp_path, monkeypatch):
+    source = tmp_path / "source.json"
+    source.write_text(json.dumps(fixture_document()), encoding="utf-8")
+    root = tmp_path / "storage"
+    dataset = fixture_dataset()
+    first = import_snapshot(dataset, root, source, provenance_note="equivalent reuse")
+    other_version = fixture_dataset()
+    other_version.distribution.version = "v2"
+    bounded_calls = []
+
+    def fail_bounded(*args, **kwargs):
+        bounded_calls.append((args, kwargs))
+        raise AssertionError("equivalent duplicate reuse must not copy into staging")
+
+    monkeypatch.setattr(importing, "bounded_copy", fail_bounded)
+    second = import_snapshot(
+        other_version, root, source, provenance_note="equivalent reuse", cap=1)
+    assert second == first
+    assert bounded_calls == []
+    assert len(list(snapshots(root, dataset.id))) == 1
+    assert not (root / "staging").exists()
+    statuses = [
+        json.loads(path.read_text())["status"]
+        for path in (root / "logs" / dataset.id).glob("*.json")
+    ]
+    assert "equivalent_duplicate_reused" in statuses
+
+
+def install_mutating_source_open(monkeypatch, source, mutation):
+    source = Path(source)
+    real_open = Path.open
+    state = {"triggered": False}
+
+    class MutatingReader:
+        def __init__(self, handle):
+            self._handle = handle
+
+        def __enter__(self):
+            self._handle.__enter__()
+            return self
+
+        def __exit__(self, *args):
+            return self._handle.__exit__(*args)
+
+        def __getattr__(self, name):
+            return getattr(self._handle, name)
+
+        def read(self, size=-1):
+            data = self._handle.read(size)
+            if not state["triggered"]:
+                state["triggered"] = True
+                if mutation == "grow":
+                    with real_open(source, "ab") as extra:
+                        extra.write(b"x")
+                elif mutation == "truncate":
+                    os.truncate(source, 0)
+                else:
+                    raise AssertionError(f"unsupported mutation: {mutation}")
+            return data
+
+    def patched_open(self, *args, **kwargs):
+        handle = real_open(self, *args, **kwargs)
+        if Path(self) == source and args and args[0] == "rb" and not state["triggered"]:
+            return MutatingReader(handle)
+        return handle
+
+    monkeypatch.setattr(Path, "open", patched_open)
+
+
+@pytest.mark.parametrize(("mutation", "message"), [
+    ("grow", "grew"),
+    ("truncate", "truncated"),
+])
+def test_guarded_source_digest_rejects_mutation_during_read(
+        tmp_path, monkeypatch, mutation, message):
+    source = tmp_path / "source.json"
+    source.write_text(json.dumps(fixture_document()) * 20, encoding="utf-8")
+    install_mutating_source_open(monkeypatch, source, mutation)
+    with pytest.raises(ValueError, match=message):
+        importing.guarded_source_digest(source, chunk_size=16)
+
+
+@pytest.mark.parametrize("reuse_mode", ["existing", "equivalent"])
+@pytest.mark.parametrize("mutation", ["grow", "truncate"])
+def test_import_reuse_rejects_source_mutation_without_reuse_log(
+        tmp_path, monkeypatch, reuse_mode, mutation):
+    source = tmp_path / "source.json"
+    source.write_text(json.dumps(fixture_document()), encoding="utf-8")
+    root = tmp_path / "storage"
+    dataset = fixture_dataset()
+    import_snapshot(dataset, root, source, provenance_note="mutation reuse")
+    logs_before = sorted((root / "logs" / dataset.id).glob("*.json"))
+    if reuse_mode == "existing":
+        target_dataset = dataset
+    else:
+        target_dataset = fixture_dataset()
+        target_dataset.distribution.version = "v2"
+    install_mutating_source_open(monkeypatch, source, mutation)
+    with pytest.raises(ValueError, match="changed"):
+        import_snapshot(
+            target_dataset, root, source, provenance_note="mutation reuse", cap=1)
+    logs_after = sorted((root / "logs" / dataset.id).glob("*.json"))
+    assert logs_after == logs_before
+    statuses = [json.loads(path.read_text())["status"] for path in logs_after]
+    assert "reused" not in statuses
+    assert "equivalent_duplicate_reused" not in statuses
+    assert len(list(snapshots(root, dataset.id))) == 1
+
+
+@pytest.mark.parametrize("reuse_mode", ["existing", "equivalent"])
+def test_import_reuse_rechecks_source_identity_before_logging(
+        tmp_path, monkeypatch, reuse_mode):
+    source = tmp_path / "source.json"
+    source.write_text(json.dumps(fixture_document()), encoding="utf-8")
+    root = tmp_path / "storage"
+    dataset = fixture_dataset()
+    import_snapshot(dataset, root, source, provenance_note="identity reuse")
+    logs_before = sorted((root / "logs" / dataset.id).glob("*.json"))
+    original_validate = importing._validate_import_payload
+    mutated = {"done": False}
+
+    def validate_then_mutate(path, distribution):
+        original_validate(path, distribution)
+        if not mutated["done"]:
+            mutated["done"] = True
+            with source.open("ab") as extra:
+                extra.write(b"x")
+
+    monkeypatch.setattr(importing, "_validate_import_payload", validate_then_mutate)
+    if reuse_mode == "existing":
+        target_dataset = dataset
+    else:
+        target_dataset = fixture_dataset()
+        target_dataset.distribution.version = "v2"
+    with pytest.raises(ValueError, match="source identity changed"):
+        import_snapshot(
+            target_dataset, root, source, provenance_note="identity reuse", cap=1)
+    logs_after = sorted((root / "logs" / dataset.id).glob("*.json"))
+    assert logs_after == logs_before
+
+
+def write_manual_local_snapshot(root, dataset, payload_bytes, provenance_note):
+    sha256 = hashlib.sha256(payload_bytes).hexdigest()
+    snapshot_id = hashlib.sha256(
+        f"{dataset.distribution.url}\n{dataset.distribution.version}\n{sha256}".encode()
+    ).hexdigest()
+    destination = root / "raw" / dataset.id / snapshot_id
+    destination.mkdir(parents=True)
+    (destination / dataset.distribution.filename).write_bytes(payload_bytes)
+    manifest = {
+        "dataset_id": dataset.id,
+        "snapshot_id": snapshot_id,
+        "source_url": dataset.distribution.url,
+        "original_source_url": dataset.distribution.url,
+        "filename": dataset.distribution.filename,
+        "format": dataset.distribution.format,
+        "version": dataset.distribution.version,
+        "sha256": sha256,
+        "request_method": "local_recovery",
+        "recovered_from": provenance_note,
+    }
+    (destination / "manifest.json").write_text(json.dumps(manifest), encoding="utf-8")
+    return destination
+
+
+@pytest.mark.parametrize("reuse_mode", ["existing", "equivalent"])
+def test_import_reuse_rejects_existing_snapshot_with_invalid_current_payload(
+        tmp_path, reuse_mode):
+    payload_bytes = json.dumps({"records": "not-a-list"}).encode("utf-8")
+    source = tmp_path / "source.json"
+    source.write_bytes(payload_bytes)
+    root = tmp_path / "storage"
+    dataset = fixture_dataset()
+    write_manual_local_snapshot(root, dataset, payload_bytes, "invalid payload reuse")
+    if reuse_mode == "existing":
+        target_dataset = dataset
+    else:
+        target_dataset = fixture_dataset()
+        target_dataset.distribution.version = "v2"
+    with pytest.raises(ValueError, match="non-list records field"):
+        import_snapshot(
+            target_dataset, root, source, provenance_note="invalid payload reuse", cap=1)
+    assert not (root / "logs").exists() or not list((root / "logs").rglob("*.json"))

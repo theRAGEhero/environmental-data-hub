@@ -75,7 +75,10 @@ def test_jsonstat_linear_index_decode_and_duplicate_detection(tmp_path):
     profile = profile_jsonstat(path, "fixture")
     assert profile["record_count"] == 4
     assert profile["grid_cells"] == 4
-    assert profile["missing_cells"] == 0
+    assert profile["explicit_null_cells"] == 1
+    assert profile["omitted_cells"] == 0
+    assert profile["missing_cells"] == 1
+    assert profile["documented_field_checks"]["observed_value_cells"] == 3
     assert profile["duplicate_rows_after_first"] == 0
     value_column = next(column for column in profile["columns"] if column["name"] == "value")
     assert value_column["null_count"] == 1
@@ -205,6 +208,7 @@ def test_jsonstat_dense_arrays_and_status_only_cells(tmp_path):
     }
     dense = profile_jsonstat(write_json(tmp_path / "dense.json", document), "fixture")
     assert dense["record_count"] == 2 and dense["missing_cells"] == 0
+    assert dense["explicit_null_cells"] == 0 and dense["omitted_cells"] == 0
     assert dense["documented_field_checks"]["status_value_counts"] == {"e": 1, "a": 1}
     sparse = {
         "class": "dataset", "id": ["time"], "size": [2],
@@ -213,10 +217,61 @@ def test_jsonstat_dense_arrays_and_status_only_cells(tmp_path):
     }
     result = profile_jsonstat(write_json(tmp_path / "status-only.json", sparse), "fixture")
     assert result["record_count"] == 2
+    assert result["explicit_null_cells"] == 0
+    assert result["omitted_cells"] == 1
     assert result["missing_cells"] == 1
     assert result["documented_field_checks"]["status_only_cells"] == 1
     status_col = next(c for c in result["columns"] if c["name"] == "status")
     assert status_col["null_count"] == 1
+
+
+def test_jsonstat_explicit_null_omitted_and_status_only_missingness(tmp_path):
+    document = {
+        "class": "dataset", "id": ["time"], "size": [4],
+        "dimension": {"time": {"category": {"index": {
+            "2020": 0, "2021": 1, "2022": 2, "2023": 3}}}},
+        "value": {"0": 1.0, "1": None}, "status": {"2": "e"},
+    }
+    result = profile_jsonstat(write_json(tmp_path / "sparse-null.json", document), "fixture")
+    assert result["grid_cells"] == 4
+    assert result["record_count"] == 3  # present value, explicit null and status-only rows
+    assert result["explicit_null_cells"] == 1
+    assert result["omitted_cells"] == 2  # status-only cell 2 + completely absent cell 3
+    assert result["missing_cells"] == 3
+    assert result["missing_cells"] == result["explicit_null_cells"] + result["omitted_cells"]
+    checks = result["documented_field_checks"]
+    assert checks["observed_value_cells"] == 1
+    assert checks["status_only_cells"] == 1
+    value_column = next(c for c in result["columns"] if c["name"] == "value")
+    assert value_column["null_count"] == 2  # explicit null + status-only row
+    assert value_column["distinct_non_null_count"] == 1
+
+    dense_document = {
+        "class": "dataset", "id": ["time"], "size": [3],
+        "dimension": {"time": {"category": {"index": {
+            "2020": 0, "2021": 1, "2022": 2}}}},
+        "value": [1.0, None, 0.0],
+    }
+    dense = profile_jsonstat(
+        write_json(tmp_path / "dense-null.json", dense_document), "fixture")
+    assert dense["record_count"] == 3
+    assert dense["explicit_null_cells"] == 1
+    assert dense["omitted_cells"] == 0
+    assert dense["missing_cells"] == 1
+    assert dense["documented_field_checks"]["observed_value_cells"] == 2
+
+    short_document = {
+        "class": "dataset", "id": ["time"], "size": [3],
+        "dimension": {"time": {"category": {"index": {
+            "2020": 0, "2021": 1, "2022": 2}}}},
+        "value": [1.0, None],
+    }
+    short = profile_jsonstat(write_json(tmp_path / "short-dense.json", short_document), "fixture")
+    assert short["record_count"] == 2
+    assert short["explicit_null_cells"] == 1
+    assert short["omitted_cells"] == 1
+    assert short["missing_cells"] == 2
+    assert short["documented_field_checks"]["observed_value_cells"] == 1
 
 
 def test_jsonstat_rejects_incomplete_duplicate_and_noncanonical_indices(tmp_path):

@@ -30,6 +30,56 @@ XLSX_MAIN = "http://schemas.openxmlformats.org/spreadsheetml/2006/main"
 XLSX_REL = "http://schemas.openxmlformats.org/officeDocument/2006/relationships"
 XLSX_PKG = "http://schemas.openxmlformats.org/package/2006/relationships"
 
+POS_SOURCE_COLUMNS = (
+    "Codice comune",
+    "Comune",
+    "Età",
+    "Celibi",
+    "Coniugati",
+    "Divorziati",
+    "Vedovi",
+    "Uniti civilmente",
+    "Maschi già in unione civile (per scioglimento unione)",
+    "Maschi già in unione civile (per decesso del partner)",
+    "Totale maschi",
+    "Nubili",
+    "Coniugate",
+    "Divorziate",
+    "Vedove",
+    "Unite civilmente",
+    "Femmine già in unione civile (per scioglimento unione)",
+    "Femmine già in unione civile (per decesso del partner)",
+    "Totale femmine",
+    "Totale",
+)
+POS_SOURCE_ID_COLUMNS = ("Codice comune", "Età")
+POS_DETAIL_COLUMNS = (
+    "Celibi",
+    "Coniugati",
+    "Divorziati",
+    "Vedovi",
+    "Uniti civilmente",
+    "Maschi già in unione civile (per scioglimento unione)",
+    "Maschi già in unione civile (per decesso del partner)",
+    "Nubili",
+    "Coniugate",
+    "Divorziate",
+    "Vedove",
+    "Unite civilmente",
+    "Femmine già in unione civile (per scioglimento unione)",
+    "Femmine già in unione civile (per decesso del partner)",
+)
+POS_TOTAL_COLUMNS = ("Totale maschi", "Totale femmine", "Totale")
+POS_SUPPRESSION_COLUMNS = (
+    "Uniti civilmente",
+    "Maschi già in unione civile (per scioglimento unione)",
+    "Maschi già in unione civile (per decesso del partner)",
+    "Unite civilmente",
+    "Femmine già in unione civile (per scioglimento unione)",
+    "Femmine già in unione civile (per decesso del partner)",
+)
+POS_AGGREGATE_AGE_CODE = "999"
+
 
 def quote_identifier(value: str) -> str:
     return '"' + value.replace('"', '""') + '"'
@@ -108,6 +158,55 @@ def profile_table(path: Path, work: Path, disk_budget: int, dataset_id: str) -> 
         return result
 
 
+def pos_field_checks(db, dataset_id: str, columns: list[dict]) -> dict:
+    """Validate the exact 20-column wide POS schema and report layout/totals/suppression."""
+    actual_columns = [column["name"] for column in columns]
+    expected_columns = list(POS_SOURCE_COLUMNS)
+    if actual_columns != expected_columns:
+        missing = [name for name in expected_columns if name not in actual_columns]
+        unexpected = [name for name in actual_columns if name not in expected_columns]
+        if not missing and not unexpected:
+            detail = "column order differs from the published wide schema"
+        else:
+            detail = f"missing={missing!r}, unexpected={unexpected!r}"
+        raise ValueError(
+            f"POS source schema drift for {dataset_id}: {detail}; expected exactly the "
+            f"{len(expected_columns)}-column wide ISTAT schema")
+    by_name = {column["name"]: column for column in columns}
+    aggregate_age_count = db.execute(
+        f"SELECT count(*) FROM source WHERE cast({quote_identifier('Età')} AS VARCHAR) = "
+        f"'{POS_AGGREGATE_AGE_CODE}'").fetchone()[0]
+    suppression_null_counts = {
+        name: by_name[name].get("null_count", 0) for name in POS_SUPPRESSION_COLUMNS
+    }
+    return {
+        "source_layout": "wide",
+        "source_columns": actual_columns,
+        "source_ids": list(POS_SOURCE_ID_COLUMNS),
+        "normalised_dimensions": ["sex", "marital_status"],
+        "wide_format_note": (
+            "The source is wide: there are no Sesso or Stato civile columns; sex and "
+            "marital status are encoded in the separate male/female and marital-status "
+            "columns."),
+        "detail_columns": list(POS_DETAIL_COLUMNS),
+        "marital_status_columns": list(POS_DETAIL_COLUMNS),
+        "totals_columns": list(POS_TOTAL_COLUMNS),
+        "suppression_columns": list(POS_SUPPRESSION_COLUMNS),
+        "aggregate_age_code": POS_AGGREGATE_AGE_CODE,
+        "aggregate_age_999_row_count": aggregate_age_count,
+        "eta_999_row_count": aggregate_age_count,
+        "suppression_null_counts": suppression_null_counts,
+        "suppression_null_cells_total": sum(suppression_null_counts.values()),
+        "totals_note": (
+            "Totale maschi, Totale femmine and Totale are subtotals/grand total of the "
+            "detail columns; do not add totals columns to detail columns (double-counting). "
+            "Età=999 is an aggregate total row and is not an age."),
+        "suppression_note": (
+            "Null cells in the six suppression columns represent statistical-secrecy "
+            "missing/combined categories; preserve as missing, never as zero."),
+    }
+
+
 def field_checks(db, dataset_id: str, columns: list[dict]) -> dict:
     names = {column["name"].casefold(): column["name"] for column in columns}
     if dataset_id == "eea-air-quality" or dataset_id.startswith("eea-air-quality-"):
@@ -136,6 +235,8 @@ def field_checks(db, dataset_id: str, columns: list[dict]) -> dict:
                 GROUP BY {identifier} ORDER BY count(*) DESC, {identifier} LIMIT 30
             """).fetchall()
         return checks
+    if dataset_id.startswith("istat-popolazione-residente-comuni-"):
+        return pos_field_checks(db, dataset_id, columns)
     if dataset_id != "efsa-pesticides-it":
         return {}
     required = {"resid_a", "sampy", "repyear", "resunit", "restype", "resval"}
@@ -216,6 +317,40 @@ def profile_snapshot(dataset: Dataset, directory: Path, manifest: dict, root: Pa
                 members = [profile_json(payload, dataset.id, manifest.get("crs"))]
             else:
                 raise ValueError(f"no profiler for {payload.suffix}; raw snapshot is preserved")
+        profiled_file_count = sum("record_count" in member for member in members)
+        all_files_profiled = all(
+            "record_count" in member
+            or member.get("profile_status") in {
+                "shapefile_companion_metadata", "supporting_metadata_file"}
+            for member in members)
+        workbook_members = [
+            member["coverage"] for member in members
+            if isinstance(member.get("coverage"), dict)
+            and member["coverage"].get("applicable")
+            and member["coverage"].get("level") in {"worksheet", "table"}
+        ]
+        if workbook_members:
+            worksheet_total = sum(coverage["total"] for coverage in workbook_members)
+            worksheet_profiled = sum(coverage["profiled"] for coverage in workbook_members)
+            worksheet_unprofiled = [
+                name for coverage in workbook_members
+                for name in coverage.get("unprofiled", [])
+            ]
+            worksheet_complete = (
+                all(coverage.get("complete") is True for coverage in workbook_members)
+                and worksheet_profiled == worksheet_total)
+            worksheet_note = (
+                f"{len(workbook_members)} XLSX/ODS workbook member(s): "
+                f"{worksheet_profiled} of {worksheet_total} worksheets/tables profiled; "
+                "all_files_profiled describes file/member-level profiling only.")
+        else:
+            worksheet_total = 0
+            worksheet_profiled = 0
+            worksheet_unprofiled = []
+            worksheet_complete = None
+            worksheet_note = (
+                "Not applicable: this snapshot has no XLSX/ODS workbook member; "
+                "all_files_profiled describes file/member-level profiling only.")
         profile = {
             "dataset_id": dataset.id,
             "snapshot_id": manifest["snapshot_id"],
@@ -223,16 +358,35 @@ def profile_snapshot(dataset: Dataset, directory: Path, manifest: dict, root: Pa
             "method": "full-table counts and distinct rows; no sampling of reported statistics",
             "duckdb_version": duckdb.__version__,
             "file_count": len(members),
-            "profiled_file_count": sum("record_count" in member for member in members),
+            "profiled_file_count": profiled_file_count,
             "files": members,
             "technical_validation": {
                 "checksum_verified": True,
                 "nonempty_supported_tables": any("record_count" in member for member in members),
-                "all_files_profiled": all(
-                    "record_count" in member
-                    or member.get("profile_status") in {
-                        "shapefile_companion_metadata", "supporting_metadata_file"}
-                    for member in members),
+                "all_files_profiled": all_files_profiled,
+                "file_coverage": {
+                    "applicable": True,
+                    "complete": all_files_profiled,
+                    "total": len(members),
+                    "profiled": profiled_file_count,
+                    "recognized_metadata_files": sum(
+                        "record_count" not in member
+                        and member.get("profile_status") in {
+                            "shapefile_companion_metadata", "supporting_metadata_file"}
+                        for member in members),
+                    "note": (
+                        "File/member-level coverage only: complete is true when every "
+                        "member is profiled or is recognised companion/supporting metadata; "
+                        "see worksheet_coverage for XLSX/ODS worksheet/table completeness."),
+                },
+                "worksheet_coverage": {
+                    "applicable": bool(workbook_members),
+                    "complete": worksheet_complete,
+                    "total": worksheet_total,
+                    "profiled": worksheet_profiled,
+                    "unprofiled": worksheet_unprofiled,
+                    "note": worksheet_note,
+                },
             },
             "scientific_validation": "not_performed",
         }
@@ -240,9 +394,94 @@ def profile_snapshot(dataset: Dataset, directory: Path, manifest: dict, root: Pa
         return profile
 
 
+def _is_workbook_member(member: dict) -> bool:
+    if str(member.get("format", "")).lower() in {"xlsx", "ods"}:
+        return True
+    return any(
+        key in member for key in (
+            "worksheet_count", "table_count", "selected_worksheet", "selected_table",
+            "worksheet_names", "table_names"))
+
+
+def profile_completeness(profile: dict) -> dict:
+    """Summarize file-level and worksheet/table-level completeness for a profile.
+
+    Legacy or partially documented workbook members without trustworthy
+    worksheet/table coverage fail closed: applicable=true and incomplete=true.
+    Non-workbook profiles remain not applicable.
+    """
+    technical = profile.get("technical_validation")
+    if not isinstance(technical, dict):
+        technical = {}
+    raw_file_coverage = technical.get("file_coverage")
+    file_coverage = raw_file_coverage if isinstance(raw_file_coverage, dict) else {}
+    raw_worksheet_coverage = technical.get("worksheet_coverage")
+    worksheet_coverage = (
+        raw_worksheet_coverage if isinstance(raw_worksheet_coverage, dict) else {})
+    files = profile.get("files")
+    workbook_members = [
+        member for member in files
+        if isinstance(member, dict) and _is_workbook_member(member)
+    ] if isinstance(files, list) else []
+    files_complete = bool(technical.get("all_files_profiled"))
+    if workbook_members:
+        worksheet_applicable = True
+        declared_complete = worksheet_coverage.get("complete")
+        worksheet_coverage_known = (
+            isinstance(raw_worksheet_coverage, dict)
+            and "complete" in worksheet_coverage
+            and isinstance(declared_complete, bool)
+            and worksheet_coverage.get("applicable") is True)
+        member_coverage_complete = all(
+            isinstance(member.get("coverage"), dict)
+            and member["coverage"].get("applicable") is True
+            and member["coverage"].get("complete") is True
+            and isinstance(member["coverage"].get("total"), int)
+            and isinstance(member["coverage"].get("profiled"), int)
+            and member["coverage"]["profiled"] + len(
+                member["coverage"].get("unprofiled") or [])
+            == member["coverage"]["total"]
+            for member in workbook_members)
+        worksheet_complete = bool(
+            worksheet_coverage_known
+            and declared_complete is True
+            and member_coverage_complete)
+        worksheet_incomplete = not worksheet_complete
+    elif (isinstance(raw_worksheet_coverage, dict)
+          and worksheet_coverage.get("applicable") is True):
+        worksheet_applicable = True
+        worksheet_coverage_known = isinstance(worksheet_coverage.get("complete"), bool)
+        worksheet_complete = worksheet_coverage.get("complete") is True
+        worksheet_incomplete = not worksheet_complete
+    else:
+        worksheet_applicable = False
+        worksheet_coverage_known = True
+        worksheet_complete = (
+            worksheet_coverage.get("complete")
+            if isinstance(raw_worksheet_coverage, dict)
+            and worksheet_coverage.get("applicable") is False
+            else None)
+        worksheet_incomplete = False
+    return {
+        "profiling_status": (
+            "profiled" if files_complete and not worksheet_incomplete else "partial"),
+        "file_profiling_complete": files_complete,
+        "file_coverage_complete": (
+            bool(file_coverage.get("complete")) if file_coverage else files_complete),
+        "worksheet_coverage_applicable": worksheet_applicable,
+        "worksheet_coverage_known": worksheet_coverage_known,
+        "worksheet_coverage_complete": worksheet_complete,
+        "worksheet_coverage_incomplete": worksheet_incomplete,
+    }
+
+
 def profile_ods(path: Path, work: Path, disk_budget: int, dataset_id: str,
                 max_rows: int = 250_000) -> dict:
-    """Profile the first ODS table by materializing raw cell text as CSV in the work area."""
+    """Profile the first ODS table and report table-level coverage metadata.
+
+    Only the first table is materialized and profiled; coverage.complete is true only
+    when the document contains a single table.
+    """
     office = f"{{{ODS_NS['office']}}}"
     table_ns = f"{{{ODS_NS['table']}}}"
     with zipfile.ZipFile(path) as archive:
@@ -255,6 +494,12 @@ def profile_ods(path: Path, work: Path, disk_budget: int, dataset_id: str,
     tables = root.findall(f".//{table_ns}table")
     if not tables:
         raise ValueError("ODS document contains no table")
+    table_names = [
+        table.get(f"{table_ns}name") or f"table_{index + 1}"
+        for index, table in enumerate(tables)
+    ]
+    selected_table = table_names[0]
+    unprofiled_tables = table_names[1:]
     table = tables[0]
     rows: list[list[str]] = []
 
@@ -290,7 +535,28 @@ def profile_ods(path: Path, work: Path, disk_budget: int, dataset_id: str,
         rows.extend([list(cells) for _ in range(repeated_rows)])
     if not rows:
         raise ValueError("ODS table has no records")
-    return profile_materialized_rows(rows, work, disk_budget, dataset_id, "ods")
+    result = profile_materialized_rows(rows, work, disk_budget, dataset_id, "ods")
+    result.update({
+        "table_count": len(tables),
+        "profiled_table_count": 1,
+        "selected_table": selected_table,
+        "table_names": table_names,
+        "unprofiled_table_names": unprofiled_tables,
+        "coverage": {
+            "level": "table",
+            "applicable": True,
+            "complete": len(tables) == 1,
+            "total": len(tables),
+            "profiled": 1,
+            "selected": selected_table,
+            "unprofiled": unprofiled_tables,
+            "note": (
+                "Only the first ODS table is profiled; table-level coverage is incomplete "
+                "when other tables exist." if len(tables) > 1 else
+                "The single ODS table is profiled."),
+        },
+    })
+    return result
 
 
 def profile_materialized_rows(rows: list[list[str]], work: Path, disk_budget: int,
@@ -461,7 +727,11 @@ def profile_dbf(path: Path, work: Path, disk_budget: int, dataset_id: str,
 
 def profile_xlsx(path: Path, work: Path, disk_budget: int, dataset_id: str,
                  max_rows: int = 250_000) -> dict:
-    """Profile the first non-index data worksheet of an XLSX workbook as raw text."""
+    """Profile the first non-index worksheet and report worksheet-level coverage metadata.
+
+    Only one worksheet is materialized and profiled; coverage.complete is true only when
+    the workbook contains a single worksheet.
+    """
     with zipfile.ZipFile(path) as archive:
         names = set(archive.namelist())
         try:
@@ -476,30 +746,44 @@ def profile_xlsx(path: Path, work: Path, disk_budget: int, dataset_id: str,
             relationship.get("Id"): relationship.get("Target", "")
             for relationship in relationships.findall(f"{{{XLSX_PKG}}}Relationship")
         }
-        sheets: list[tuple[str, str | None]] = []
-        for element in sheet_elements:
+        sheets: list[dict] = []
+        for index, element in enumerate(sheet_elements):
             name = element.get("name", "")
-            target = relationship_targets.get(element.get(f"{{{XLSX_REL}}}id"), "")
+            relationship_id = element.get(f"{{{XLSX_REL}}}id")
+            target = relationship_targets.get(relationship_id, "") if relationship_id else ""
             target_path = None
             if target:
                 target_path = (target.lstrip("/") if target.startswith("/")
                                else posixpath.normpath("xl/" + target))
                 if target_path not in names:
                     target_path = None
-            sheets.append((name, target_path))
+            sheets.append({
+                "index": index,
+                "name": name,
+                "relationship_id": relationship_id,
+                "target_path": target_path,
+            })
         cover_name = re.compile(
             r"^(?:index|indice|titolo|descrizione.*|copertina|cover|serie storiche.*)$", re.I)
-        chosen = next(((name, sheet_path) for name, sheet_path in sheets
-                       if sheet_path and not cover_name.match(name)), None)
+        chosen = next(
+            (sheet for sheet in sheets
+             if sheet["target_path"] and not cover_name.match(sheet["name"])), None)
         if chosen is None:
-            chosen = next(((name, sheet_path) for name, sheet_path in sheets if sheet_path), None)
+            chosen = next((sheet for sheet in sheets if sheet["target_path"]), None)
+        fallback_worksheet = False
         if chosen is None:
             candidates = sorted(name for name in names
                                 if name.startswith("xl/worksheets/sheet") and name.endswith(".xml"))
             if not candidates:
                 raise ValueError("XLSX workbook contains no worksheet XML")
-            chosen = ("first_worksheet", candidates[0])
-        selected_worksheet, sheet_path = chosen
+            selected_worksheet = "first_worksheet"
+            sheet_path = candidates[0]
+            selected_worksheet_index = None
+            fallback_worksheet = True
+        else:
+            selected_worksheet = chosen["name"]
+            sheet_path = chosen["target_path"]
+            selected_worksheet_index = chosen["index"]
         shared_strings: list[str] = []
         if "xl/sharedStrings.xml" in names:
             shared_root = ET.fromstring(archive.read("xl/sharedStrings.xml"))
@@ -554,9 +838,58 @@ def profile_xlsx(path: Path, work: Path, disk_budget: int, dataset_id: str,
     if not rows:
         raise ValueError("XLSX sheet has no records")
     result = profile_materialized_rows(rows, work, disk_budget, dataset_id, "xlsx")
+    worksheet_names = [sheet["name"] for sheet in sheets]
+    unresolved_worksheets = [
+        sheet["name"] for sheet in sheets if sheet["target_path"] is None
+    ]
+    if selected_worksheet_index is None:
+        profiled_worksheet_count = 0
+        unprofiled_worksheets = worksheet_names
+        worksheet_mapping_status = "unresolved_fallback"
+        coverage_complete = False
+        coverage_note = (
+            "No declared worksheet relationship resolved; profiled fallback archive "
+            f"worksheet `{sheet_path}` instead. Mapping is unresolved and worksheet-level "
+            "coverage is not complete.")
+    else:
+        profiled_worksheet_count = 1
+        unprofiled_worksheets = [
+            sheet["name"] for sheet in sheets
+            if sheet["index"] != selected_worksheet_index
+        ]
+        worksheet_mapping_status = (
+            "resolved" if not unresolved_worksheets else "partially_resolved")
+        coverage_complete = (
+            len(sheets) == 1
+            and profiled_worksheet_count == 1
+            and not unprofiled_worksheets)
+        coverage_note = (
+            "The single worksheet is profiled." if coverage_complete else
+            "Only the selected worksheet is profiled; worksheet-level coverage is incomplete "
+            "when other worksheets exist or declared relationships are unresolved.")
     result["worksheet_count"] = len(sheets)
+    result["profiled_worksheet_count"] = profiled_worksheet_count
     result["selected_worksheet"] = selected_worksheet
-    result["worksheet_names"] = [name for name, _ in sheets]
+    result["selected_worksheet_index"] = selected_worksheet_index
+    result["selected_worksheet_path"] = sheet_path
+    result["fallback_worksheet_selection"] = fallback_worksheet
+    result["worksheet_mapping_status"] = worksheet_mapping_status
+    result["worksheet_names"] = worksheet_names
+    result["unprofiled_worksheet_names"] = unprofiled_worksheets
+    result["unresolved_worksheet_names"] = unresolved_worksheets
+    result["coverage"] = {
+        "level": "worksheet",
+        "applicable": True,
+        "complete": coverage_complete,
+        "total": len(sheets),
+        "profiled": profiled_worksheet_count,
+        "selected": selected_worksheet,
+        "unprofiled": unprofiled_worksheets,
+        "mapping_status": worksheet_mapping_status,
+        "fallback_worksheet_path": sheet_path if fallback_worksheet else None,
+        "unresolved": unresolved_worksheets,
+        "note": coverage_note,
+    }
     return result
 
 
@@ -703,6 +1036,9 @@ def profile_jsonstat(path: Path, dataset_id: str, document: dict | None = None) 
             value_items[index] = value
     else:
         raise ValueError(f"{path.name}: JSON-stat value must be an array or linear-index mapping")
+    explicit_null_cells = sum(value is None for value in value_items.values())
+    omitted_cells = grid_cells - len(value_items)
+    missing_cells = explicit_null_cells + omitted_cells
 
     status_raw = document.get("status")
     status_map: dict[int, object] = {}
@@ -831,8 +1167,8 @@ def profile_jsonstat(path: Path, dataset_id: str, document: dict | None = None) 
                 "Standardised mortality rate only, broken down by ICD-10 cause, sex and age. "
                 "It is not an incidence or prevalence measure, not a hospitalisation or exposure "
                 "measure, and does not establish causation or pollution attribution. Missing cells "
-                "are omitted from the JSON-stat value map; preserve ICD-10 codes, source flags and "
-                "the RT unit.")
+                "may be omitted from the JSON-stat value map/array or present as explicit null; "
+                "both are missing, not zero. Preserve ICD-10 codes, source flags and the RT unit.")
         else:
             checks["interpretation_status"] = (
                 "unresolved: expected Eurostat dimensions and observed unit RT were not verified; "
@@ -840,7 +1176,9 @@ def profile_jsonstat(path: Path, dataset_id: str, document: dict | None = None) 
     return {
         "name": path.name, "size_bytes": path.stat().st_size, "format": "json",
         "record_count": count, "grid_cells": grid_cells,
-        "missing_cells": grid_cells - len(value_items), "all_null_rows": all_null_rows,
+        "explicit_null_cells": explicit_null_cells,
+        "omitted_cells": omitted_cells,
+        "missing_cells": missing_cells, "all_null_rows": all_null_rows,
         "columns": columns, "duplicate_rows_after_first": count - len(unique_rows),
         "candidate_single_column_keys": [
             name for name in columns_order
@@ -1142,10 +1480,17 @@ def profile_archive(path: Path, work: Path, root: Path, cap: int, extraction_lim
 
 def write_documentation(dataset: Dataset, manifest: dict, profile: dict, root: Path) -> None:
     output = root / "profiles" / dataset.id / manifest["snapshot_id"]
+    technical = profile.get("technical_validation", {})
+    completeness = profile_completeness(profile)
     metadata = dataset.model_dump(mode="json")
     metadata["snapshot_id"] = manifest["snapshot_id"]
     metadata["download_status"] = "downloaded"
-    metadata["profiling_status"] = "profiled" if profile["technical_validation"]["all_files_profiled"] else "partial"
+    metadata["profiling_status"] = completeness["profiling_status"]
+    metadata["file_coverage"] = technical.get("file_coverage", {})
+    metadata["worksheet_coverage"] = technical.get("worksheet_coverage", {})
+    metadata["file_profiling_complete"] = completeness["file_profiling_complete"]
+    metadata["worksheet_coverage_applicable"] = completeness["worksheet_coverage_applicable"]
+    metadata["worksheet_coverage_complete"] = completeness["worksheet_coverage_complete"]
     write_text(output / "metadata.yaml", yaml.safe_dump(metadata, sort_keys=False, allow_unicode=True))
     write_json(output / "manifest.json", manifest)
     lines = [
@@ -1174,6 +1519,24 @@ def write_documentation(dataset: Dataset, manifest: dict, profile: dict, root: P
             lines.append(f"  - Geometry types: {kinds}; null geometries: {geometry['null_count']}.")
             lines.append(f"  - CRS: {geometry['crs']} ({geometry['crs_source']}). Native X bounds: "
                          f"{bounds['x']}; Y bounds: {bounds['y']}.")
+        if coverage := member.get("coverage"):
+            if coverage.get("applicable"):
+                unprofiled = coverage.get("unprofiled") or []
+                lines.append(
+                    f"  - {str(coverage.get('level', 'worksheet')).capitalize()} coverage: "
+                    f"{coverage.get('profiled', 0)} of {coverage.get('total', 0)} profiled; "
+                    f"selected `{coverage.get('selected')}`"
+                    + (f"; unprofiled: {', '.join(unprofiled)}." if unprofiled else "; complete."))
+                if coverage.get("mapping_status") == "unresolved_fallback":
+                    lines.append(
+                        "  - Worksheet mapping unresolved; profiled fallback archive worksheet "
+                        f"`{coverage.get('fallback_worksheet_path')}` instead of a declared "
+                        "worksheet relationship.")
+    coverage = profile["technical_validation"].get("worksheet_coverage", {})
+    if coverage.get("applicable") and not coverage.get("complete"):
+        lines.append(
+            f"- Worksheet/table coverage: {coverage.get('profiled')} of {coverage.get('total')} "
+            f"profiled; file-level `all_files_profiled` does not imply complete workbook coverage.")
     lines.extend(["", "See `profile.json` for column names, missing values, distinct counts, and duplicates.",
                   "", "## Limitations", ""])
     lines.extend(f"- {item}" for item in dataset.limitations)
@@ -1202,6 +1565,16 @@ def write_documentation(dataset: Dataset, manifest: dict, profile: dict, root: P
                       "Potential use: examine the measurements returned for the requested area and period. "
                       "Review station identifiers and flag definitions before linking to station metadata "
                       "or other air quality products. The summary count is not a filtered coverage guarantee."])
+    elif dataset.id.startswith("istat-popolazione-residente-comuni-"):
+        lines.extend(["", "## Record interpretation and proposed use", "",
+                      "This source is a wide 20-column municipal table: there are no `Sesso` or "
+                      "`Stato civile` source columns. Sex and marital status are encoded in wide "
+                      "column groups. The six marital-status columns with null cells are "
+                      "statistical-secrecy missing/combined values; preserve null as missing, never "
+                      "zero. `Totale maschi`, `Totale femmine` and `Totale` are subtotals/grand total "
+                      "of the detail columns and must not be added to detail columns; `Età=999` is an "
+                      "aggregate total row, not an age. Do not join cross-year municipal identifiers "
+                      "to a different boundary vintage without a reviewed crosswalk."])
     elif dataset.id == "ispra-mosaico":
         lines.extend(["", "## Record interpretation and proposed use", "",
                       "The WFS layer describes remediation procedures, with fields for procedure status, "

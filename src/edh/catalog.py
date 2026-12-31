@@ -6,6 +6,8 @@ from urllib.parse import urlsplit
 import yaml
 from pydantic import BaseModel, ConfigDict, Field, field_validator
 
+from .geography import normalize_vintage
+
 
 def public_url(value: str) -> str:
     url = urlsplit(value)
@@ -69,6 +71,7 @@ class Dataset(CatalogueModel):
     dataset_type: str | None = None
     geographic_coverage: str | None = None
     spatial_resolution: str | None = None
+    boundary_vintage: str | None = None
     temporal_coverage: str | None = None
     temporal_resolution: str | None = None
     update_frequency: str | None = None
@@ -84,6 +87,13 @@ class Dataset(CatalogueModel):
     distribution: Distribution | None = None
     integration_status: Literal["not_started", "mapping_proposed", "awaiting_review"] = "not_started"
     human_review_required: bool | None = None
+
+    @field_validator("boundary_vintage", mode="before")
+    @classmethod
+    def valid_boundary_vintage(cls, value):
+        if value is None:
+            return None
+        return normalize_vintage(value)
 
     @property
     def eligible(self) -> bool:

@@ -431,6 +431,7 @@
   dataset_type: official territorial boundaries
   geographic_coverage: Italy — regions, provinces/metropolitan cities, municipalities
     and geographic partitions
+  boundary_vintage: '2026-01-01'
   temporal_coverage: 2026-01-01 reference date
   formats:
   - ZIP
@@ -452,6 +453,9 @@
     or surveying geometry.
   - Attribute tables preserve ISTAT codes and names; geometry bounds/CRS are not yet
     profiled by the hub.
+  - Boundary vintage is 2026-01-01; no 2025 or 2023 municipal boundary vintage is catalogued.
+    Annual municipal identifiers change through mergers, suppressions and recoding;
+    cross-vintage municipal joins require a reviewed crosswalk and human review.
   distribution:
     url: https://www.istat.it/storage/cartografia/confini_amministrativi/generalizzati/2026/Limiti01012026_g.zip
     filename: Limiti01012026_g.zip

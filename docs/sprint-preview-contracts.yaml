@@ -4,19 +4,166 @@
 generated_on: '2026-12-31'
 preview_location: '<storage>/previews/2026-12-31/'
 publication_clearance: withheld
+geography_vintage_policy:
+  exact_match_required: true
+  silent_cross_year_join: rejected
+  enforcement_boundary: >-
+    Main has no municipal join or preview producer at this baseline. Future join or
+    preview code must explicitly call edh.geography.validate_municipal_join_vintages
+    for actual identifier/boundary pairs or
+    edh.geography.validate_municipal_preview_contract with an available boundary
+    dataset, and must require join_ready=true (with actual boundary_vintage matching
+    the required vintage) before joining. Contract-only metadata validation is not
+    join clearance. No joined output exists yet.
+  contract_validation:
+    metadata_valid_is_not_clearance: true
+    require_join_ready_true_for_join: true
+    declared_unavailable_boundary_dataset: explicit_not_join_ready
+    malformed_or_mismatched_declared_data: rejected_with_error
+    note: >-
+      validate_municipal_preview_contract returns contract_metadata_valid=true with
+      join_ready=false and compatible=false when no verified boundary dataset is
+      identified, when a declared boundary_dataset_id is not supplied/available in
+      boundary_datasets, or when boundary precision remains unresolved. A declared
+      but unavailable boundary dataset does not raise; malformed/missing
+      boundary_vintage on an available dataset and actual/declared vintage mismatches
+      raise reviewed-crosswalk errors. Callers must fail closed unless
+      join_ready=true.
+  precision_semantics:
+    comparison: exact_normalized_token_only
+    supported_tokens: [YYYY, YYYY-MM, YYYY-MM-DD]
+    precision_levels_distinct: true
+    year_only_expansion: prohibited_no_guessed_date
+    note: >-
+      Normalized tokens are compared exactly. YYYY, YYYY-MM and YYYY-MM-DD are distinct
+      precision levels: 2023 does not match 2023-01-01 or 2023-01, and year-only or
+      month-only tokens are never expanded to a guessed date.
+  crosswalk_requirement: >-
+    Municipal identifier and boundary vintages must match exactly. Any cross-vintage
+    join requires a reviewed crosswalk; no identifier or boundary vintage may be
+    substituted silently.
+  notes:
+    - >-
+      POS 2025 identifiers (reference date 2025-01-01; 7,896 Codice comune values) do
+      not match the only catalogued generalized boundary vintage, 2026-01-01
+      (istat-limiti-amministrativi-2026-generalizzati, boundary_vintage 2026-01-01).
+      Observed identifier code sets share 7,519 of 7,896 codes (377 differ on each
+      side, including Sardinian provincial recoding), even where aggregate record
+      counts happen to coincide.
+    - >-
+      The ISTAT 21 February 2026 municipal code list has 7,894 municipalities (after
+      the Castegnero Nanto merger), whereas the 1 January 2026 generalized boundary
+      archive has 7,896 records. Annual municipal universes also change through
+      mergers, suppressions and recoding.
+    - >-
+      No 2025 or 2023 municipal boundary vintage is catalogued. Merger, recoding and
+      historical-to-current code crosswalks remain unresolved and require human
+      review before use.
+    - >-
+      ISPRA 2023 uses year-only precision ('2023'); its boundary precision is unresolved
+      until a verified 2023 candidate exists. Do not expand '2023' to a guessed date
+      such as '2023-01-01'; a full-date candidate is rejected as incompatible unless
+      exact-token evidence and contract policy are revised through human review.
 contracts:
   - dataset_id: istat-popolazione-residente-comuni-2025
     preview_file: istat-popolazione-residente-comuni-2025.preview.json
-    grain: municipality x age x sex x marital status (plus Età=999 aggregate total row per municipality)
-    source_ids: [Codice comune, Età, Sesso, Stato civile]
-    key_notes: preserve 6-digit alphanumeric municipality code; Età=999 is an aggregate code, not an age; preserve null cells as missing, not zero
+    source_layout: wide
+    grain: municipality x age (Età 0–100 plus aggregate Età=999 total row per municipality) with wide sex and marital-status columns
+    source_ids: [Codice comune, Età]
+    source_columns:
+      - Codice comune
+      - Comune
+      - Età
+      - Celibi
+      - Coniugati
+      - Divorziati
+      - Vedovi
+      - Uniti civilmente
+      - Maschi già in unione civile (per scioglimento unione)
+      - Maschi già in unione civile (per decesso del partner)
+      - Totale maschi
+      - Nubili
+      - Coniugate
+      - Divorziate
+      - Vedove
+      - Unite civilmente
+      - Femmine già in unione civile (per scioglimento unione)
+      - Femmine già in unione civile (per decesso del partner)
+      - Totale femmine
+      - Totale
+    normalised_dimensions: [sex, marital_status]
+    normalisation_note: >-
+      The 20-column source is wide: there are no Sesso or Stato civile source columns.
+      Sex is encoded by separate male/female column groups and marital status by
+      marital-status columns; any normalised sex or marital-status dimension must be
+      derived explicitly from those columns without rewriting source rows.
+    totals_columns: [Totale maschi, Totale femmine, Totale]
+    detail_columns:
+      - Celibi
+      - Coniugati
+      - Divorziati
+      - Vedovi
+      - Uniti civilmente
+      - Maschi già in unione civile (per scioglimento unione)
+      - Maschi già in unione civile (per decesso del partner)
+      - Nubili
+      - Coniugate
+      - Divorziate
+      - Vedove
+      - Unite civilmente
+      - Femmine già in unione civile (per scioglimento unione)
+      - Femmine già in unione civile (per decesso del partner)
+    marital_status_columns:
+      - Celibi
+      - Coniugati
+      - Divorziati
+      - Vedovi
+      - Uniti civilmente
+      - Maschi già in unione civile (per scioglimento unione)
+      - Maschi già in unione civile (per decesso del partner)
+      - Nubili
+      - Coniugate
+      - Divorziate
+      - Vedove
+      - Unite civilmente
+      - Femmine già in unione civile (per scioglimento unione)
+      - Femmine già in unione civile (per decesso del partner)
+    double_counting_warning: >-
+      Totale maschi, Totale femmine and Totale are subtotals/grand total of the detail
+      columns; never add totals columns to detail/marital-status columns because that
+      double-counts residents. Età=999 is also an aggregate total row and must not be
+      treated as an age or summed with ages 0–100.
+    suppression_columns:
+      - Uniti civilmente
+      - Maschi già in unione civile (per scioglimento unione)
+      - Maschi già in unione civile (per decesso del partner)
+      - Unite civilmente
+      - Femmine già in unione civile (per scioglimento unione)
+      - Femmine già in unione civile (per decesso del partner)
+    suppression_handling: >-
+      Six marital-status columns contain statistical-secrecy nulls for some
+      municipalities (categories are combined/suppressed). Preserve null cells as
+      missing/combined, never as zero.
+    key_notes: preserve 6-digit alphanumeric municipality code; Età=999 is an aggregate code, not an age; preserve null cells as missing, not zero; totals are not additive with detail columns
     units: counts of resident persons
     reference_date: '2025-01-01'
+    identifier_vintage: '2025-01-01'
+    required_boundary_vintage: '2025-01-01'
+    boundary_precision_status: unresolved_no_verified_2025_boundary_vintage
+    vintage_policy: exact_match_only_no_silent_cross_year_join
+    vintage_notes: >-
+      Municipal identifiers are 1 January 2025 full-date vintage; exact matching
+      full-date boundary vintage is required. The only catalogued generalized boundary
+      dataset is 1 January 2026 (boundary_vintage 2026-01-01) and is incompatible with
+      these identifiers. No 2025 boundary vintage is catalogued; year-only or month-only
+      candidates are distinct precision levels and are rejected without exact-token
+      evidence. Cross-vintage joins require a reviewed crosswalk and human review.
     license: CC-BY-4.0
     attribution: ISTAT — Popolazione residente per età, sesso e stato civile
     methodology_dependencies:
       - historical municipal code/merger equivalence before cross-year joins
       - statistical-secrecy null handling review
+      - exact boundary-vintage compatibility or reviewed crosswalk for municipal joins
     downstream_preview: source-faithful internal municipal demographic charts
   - dataset_id: ispra-catasto-rifiuti-urbani-comunale-2023
     preview_file: ispra-catasto-rifiuti-urbani-comunale-2023.preview.json
@@ -25,16 +172,31 @@ contracts:
     key_notes: preserve aggregate and referral rows; do not assign aggregate values to individual municipalities; preserve '-' missing markers and comma decimals/source column names
     units: tonnes (t) and percentages (%) as named in source columns
     reference_year: 2023
+    identifier_vintage: '2023'
+    required_boundary_vintage: '2023'
+    boundary_precision_status: unresolved_no_verified_2023_boundary_vintage
+    vintage_policy: exact_match_only_no_silent_cross_year_join
+    vintage_notes: >-
+      Municipal identifiers are 2023 year-only vintage; exact matching boundary
+      vintage is required and '2023' is never expanded to a guessed date such as
+      '2023-01-01'. Boundary precision/vintage is unresolved until a verified 2023
+      candidate exists; a full-date boundary candidate such as '2023-01-01' is rejected
+      unless exact-token evidence supports revising the contract. No 2023 municipal
+      boundary vintage is catalogued, and annual municipal universes
+      change through mergers, suppressions and recoding. The only catalogued
+      generalized boundary dataset is 2026-01-01 and must not be joined silently;
+      cross-vintage joins require a reviewed crosswalk and human review.
     license: CC-BY-4.0
     attribution: ISPRA — Catasto Nazionale Rifiuti
     methodology_dependencies:
       - reporting scope and aggregate/referral handling review before cross-year comparisons
+      - exact boundary-vintage compatibility or reviewed crosswalk for municipal joins
     downstream_preview: source-faithful internal historical municipal waste charts
   - dataset_id: eurostat-hlth-cd-asdr2-italy
     preview_file: eurostat-hlth-cd-asdr2-italy.preview.json
     grain: annual cause x sex x age x Italy (unit RT)
     source_ids: [freq, unit, sex, age, icd10, geo, time]
-    key_notes: keep ICD-10 cause codes, sex/age categories, geo and time exactly; JSON-stat omitted cells are missing, not zero
+    key_notes: keep ICD-10 cause codes, sex/age categories, geo and time exactly; JSON-stat explicit null and omitted cells are missing, not zero
     units: standardised death rate per 100,000 (unit RT)
     temporal_coverage: 2011-2023 observed cells (dataset updated 2026-06-08)
     license: Eurostat reuse policy / CC-BY-4.0 editorial notice
