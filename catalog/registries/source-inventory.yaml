@@ -1,7 +1,8 @@
 generated_on: '2026-12-28'
+updated_on: '2026-12-31'
 method: Bounded GET probe of catalogued or candidate official landing pages; max 1.5
   MB body inspected; no dataset download; at most 2 attempts for 403/503.
-total_catalogue_entries: 127
+total_catalogue_entries: 163
 entries:
 - id: comune-firenze-controlli-rumore-2013
   name: Comune di Firenze — noise control inspections by source type, 2013
@@ -4096,3 +4097,552 @@ entries:
     bytes_inspected: 688781
     outcome: reachable
   checked_on: '2026-12-28'
+- id: istat-popolazione-residente-comuni-2019
+  name: ISTAT — resident population by age, sex and marital status, 1 January 2019
+  publisher: ISTAT — Istituto Nazionale di Statistica
+  domain: cross-domain
+  catalogue_access_status: verified_headers
+  catalogue_license: CC-BY-4.0
+  landing_page: https://demo.istat.it/app/?i=POS&l=it
+  probe_candidate: https://demo.istat.it/app/?i=POS&l=it
+  candidate_source: catalogue
+  probe:
+    outcome: not_probed_acquisition_sprint
+    note: Added during 2026-12-31 acquisition sprint after source-inventory probe
+      generation; acquisition evidence is recorded in stream reports and external
+      manifests.
+  checked_on: null
+- id: istat-popolazione-residente-comuni-2020
+  name: ISTAT — resident population by age, sex and marital status, 1 January 2020
+  publisher: ISTAT — Istituto Nazionale di Statistica
+  domain: cross-domain
+  catalogue_access_status: verified_headers
+  catalogue_license: CC-BY-4.0
+  landing_page: https://demo.istat.it/app/?i=POS&l=it
+  probe_candidate: https://demo.istat.it/app/?i=POS&l=it
+  candidate_source: catalogue
+  probe:
+    outcome: not_probed_acquisition_sprint
+    note: Added during 2026-12-31 acquisition sprint after source-inventory probe
+      generation; acquisition evidence is recorded in stream reports and external
+      manifests.
+  checked_on: null
+- id: istat-popolazione-residente-comuni-2021
+  name: ISTAT — resident population by age, sex and marital status, 1 January 2021
+  publisher: ISTAT — Istituto Nazionale di Statistica
+  domain: cross-domain
+  catalogue_access_status: verified_headers
+  catalogue_license: CC-BY-4.0
+  landing_page: https://demo.istat.it/app/?i=POS&l=it
+  probe_candidate: https://demo.istat.it/app/?i=POS&l=it
+  candidate_source: catalogue
+  probe:
+    outcome: not_probed_acquisition_sprint
+    note: Added during 2026-12-31 acquisition sprint after source-inventory probe
+      generation; acquisition evidence is recorded in stream reports and external
+      manifests.
+  checked_on: null
+- id: istat-popolazione-residente-comuni-2022
+  name: ISTAT — resident population by age, sex and marital status, 1 January 2022
+  publisher: ISTAT — Istituto Nazionale di Statistica
+  domain: cross-domain
+  catalogue_access_status: verified_headers
+  catalogue_license: CC-BY-4.0
+  landing_page: https://demo.istat.it/app/?i=POS&l=it
+  probe_candidate: https://demo.istat.it/app/?i=POS&l=it
+  candidate_source: catalogue
+  probe:
+    outcome: not_probed_acquisition_sprint
+    note: Added during 2026-12-31 acquisition sprint after source-inventory probe
+      generation; acquisition evidence is recorded in stream reports and external
+      manifests.
+  checked_on: null
+- id: istat-popolazione-residente-comuni-2023
+  name: ISTAT — resident population by age, sex and marital status, 1 January 2023
+  publisher: ISTAT — Istituto Nazionale di Statistica
+  domain: cross-domain
+  catalogue_access_status: verified_headers
+  catalogue_license: CC-BY-4.0
+  landing_page: https://demo.istat.it/app/?i=POS&l=it
+  probe_candidate: https://demo.istat.it/app/?i=POS&l=it
+  candidate_source: catalogue
+  probe:
+    outcome: not_probed_acquisition_sprint
+    note: Added during 2026-12-31 acquisition sprint after source-inventory probe
+      generation; acquisition evidence is recorded in stream reports and external
+      manifests.
+  checked_on: null
+- id: istat-popolazione-residente-comuni-2024
+  name: ISTAT — resident population by age, sex and marital status, 1 January 2024
+  publisher: ISTAT — Istituto Nazionale di Statistica
+  domain: cross-domain
+  catalogue_access_status: verified_headers
+  catalogue_license: CC-BY-4.0
+  landing_page: https://demo.istat.it/app/?i=POS&l=it
+  probe_candidate: https://demo.istat.it/app/?i=POS&l=it
+  candidate_source: catalogue
+  probe:
+    outcome: not_probed_acquisition_sprint
+    note: Added during 2026-12-31 acquisition sprint after source-inventory probe
+      generation; acquisition evidence is recorded in stream reports and external
+      manifests.
+  checked_on: null
+- id: istat-popolazione-residente-comuni-2025
+  name: ISTAT — resident population by age, sex and marital status, 1 January 2025
+  publisher: ISTAT — Istituto Nazionale di Statistica
+  domain: cross-domain
+  catalogue_access_status: verified_headers
+  catalogue_license: CC-BY-4.0
+  landing_page: https://demo.istat.it/app/?i=POS&l=it
+  probe_candidate: https://demo.istat.it/app/?i=POS&l=it
+  candidate_source: catalogue
+  probe:
+    outcome: not_probed_acquisition_sprint
+    note: Added during 2026-12-31 acquisition sprint after source-inventory probe
+      generation; acquisition evidence is recorded in stream reports and external
+      manifests.
+  checked_on: null
+- id: istat-popolazione-residente-comuni-2026
+  name: ISTAT — resident population by age, sex and marital status, 1 January 2026
+  publisher: ISTAT — Istituto Nazionale di Statistica
+  domain: cross-domain
+  catalogue_access_status: verified_headers
+  catalogue_license: CC-BY-4.0
+  landing_page: https://demo.istat.it/app/?i=POS&l=it
+  probe_candidate: https://demo.istat.it/app/?i=POS&l=it
+  candidate_source: catalogue
+  probe:
+    outcome: not_probed_acquisition_sprint
+    note: Added during 2026-12-31 acquisition sprint after source-inventory probe
+      generation; acquisition evidence is recorded in stream reports and external
+      manifests.
+  checked_on: null
+- id: istat-bilancio-demografico-comuni-2019
+  name: ISTAT — annual demographic balance and resident population by sex, 2019
+  publisher: ISTAT — Istituto Nazionale di Statistica
+  domain: cross-domain
+  catalogue_access_status: verified_headers
+  catalogue_license: CC-BY-4.0
+  landing_page: https://demo.istat.it/app/?i=P02&l=it
+  probe_candidate: https://demo.istat.it/app/?i=P02&l=it
+  candidate_source: catalogue
+  probe:
+    outcome: not_probed_acquisition_sprint
+    note: Added during 2026-12-31 acquisition sprint after source-inventory probe
+      generation; acquisition evidence is recorded in stream reports and external
+      manifests.
+  checked_on: null
+- id: istat-bilancio-demografico-comuni-2020
+  name: ISTAT — annual demographic balance and resident population by sex, 2020
+  publisher: ISTAT — Istituto Nazionale di Statistica
+  domain: cross-domain
+  catalogue_access_status: verified_headers
+  catalogue_license: CC-BY-4.0
+  landing_page: https://demo.istat.it/app/?i=P02&l=it
+  probe_candidate: https://demo.istat.it/app/?i=P02&l=it
+  candidate_source: catalogue
+  probe:
+    outcome: not_probed_acquisition_sprint
+    note: Added during 2026-12-31 acquisition sprint after source-inventory probe
+      generation; acquisition evidence is recorded in stream reports and external
+      manifests.
+  checked_on: null
+- id: istat-bilancio-demografico-comuni-2021
+  name: ISTAT — annual demographic balance and resident population by sex, 2021
+  publisher: ISTAT — Istituto Nazionale di Statistica
+  domain: cross-domain
+  catalogue_access_status: verified_headers
+  catalogue_license: CC-BY-4.0
+  landing_page: https://demo.istat.it/app/?i=P02&l=it
+  probe_candidate: https://demo.istat.it/app/?i=P02&l=it
+  candidate_source: catalogue
+  probe:
+    outcome: not_probed_acquisition_sprint
+    note: Added during 2026-12-31 acquisition sprint after source-inventory probe
+      generation; acquisition evidence is recorded in stream reports and external
+      manifests.
+  checked_on: null
+- id: istat-bilancio-demografico-comuni-2022
+  name: ISTAT — annual demographic balance and resident population by sex, 2022
+  publisher: ISTAT — Istituto Nazionale di Statistica
+  domain: cross-domain
+  catalogue_access_status: verified_headers
+  catalogue_license: CC-BY-4.0
+  landing_page: https://demo.istat.it/app/?i=P02&l=it
+  probe_candidate: https://demo.istat.it/app/?i=P02&l=it
+  candidate_source: catalogue
+  probe:
+    outcome: not_probed_acquisition_sprint
+    note: Added during 2026-12-31 acquisition sprint after source-inventory probe
+      generation; acquisition evidence is recorded in stream reports and external
+      manifests.
+  checked_on: null
+- id: istat-bilancio-demografico-comuni-2023
+  name: ISTAT — annual demographic balance and resident population by sex, 2023
+  publisher: ISTAT — Istituto Nazionale di Statistica
+  domain: cross-domain
+  catalogue_access_status: verified_headers
+  catalogue_license: CC-BY-4.0
+  landing_page: https://demo.istat.it/app/?i=P02&l=it
+  probe_candidate: https://demo.istat.it/app/?i=P02&l=it
+  candidate_source: catalogue
+  probe:
+    outcome: not_probed_acquisition_sprint
+    note: Added during 2026-12-31 acquisition sprint after source-inventory probe
+      generation; acquisition evidence is recorded in stream reports and external
+      manifests.
+  checked_on: null
+- id: istat-bilancio-demografico-comuni-2024
+  name: ISTAT — annual demographic balance and resident population by sex, 2024
+  publisher: ISTAT — Istituto Nazionale di Statistica
+  domain: cross-domain
+  catalogue_access_status: verified_headers
+  catalogue_license: CC-BY-4.0
+  landing_page: https://demo.istat.it/app/?i=P02&l=it
+  probe_candidate: https://demo.istat.it/app/?i=P02&l=it
+  candidate_source: catalogue
+  probe:
+    outcome: not_probed_acquisition_sprint
+    note: Added during 2026-12-31 acquisition sprint after source-inventory probe
+      generation; acquisition evidence is recorded in stream reports and external
+      manifests.
+  checked_on: null
+- id: istat-bilancio-demografico-comuni-2025
+  name: ISTAT — annual demographic balance and resident population by sex, 2025
+  publisher: ISTAT — Istituto Nazionale di Statistica
+  domain: cross-domain
+  catalogue_access_status: verified_headers
+  catalogue_license: CC-BY-4.0
+  landing_page: https://demo.istat.it/app/?i=P02&l=it
+  probe_candidate: https://demo.istat.it/app/?i=P02&l=it
+  candidate_source: catalogue
+  probe:
+    outcome: not_probed_acquisition_sprint
+    note: Added during 2026-12-31 acquisition sprint after source-inventory probe
+      generation; acquisition evidence is recorded in stream reports and external
+      manifests.
+  checked_on: null
+- id: istat-elenco-comuni-italiani
+  name: ISTAT — list of Italian municipalities, provinces and regions (current code
+    list, 21 February 2026)
+  publisher: ISTAT — Istituto Nazionale di Statistica
+  domain: cross-domain
+  catalogue_access_status: verified_headers
+  catalogue_license: CC-BY-4.0
+  landing_page: https://www.istat.it/classificazione/codici-dei-comuni-delle-province-e-delle-regioni/
+  probe_candidate: https://www.istat.it/classificazione/codici-dei-comuni-delle-province-e-delle-regioni/
+  candidate_source: catalogue
+  probe:
+    outcome: not_probed_acquisition_sprint
+    note: Added during 2026-12-31 acquisition sprint after source-inventory probe
+      generation; acquisition evidence is recorded in stream reports and external
+      manifests.
+  checked_on: null
+- id: istat-variazioni-amministrative-comuni-1991-2025
+  name: ISTAT — administrative and territorial variations of municipalities, 1991–2025
+  publisher: ISTAT — Istituto Nazionale di Statistica
+  domain: cross-domain
+  catalogue_access_status: verified_headers
+  catalogue_license: CC-BY-4.0
+  landing_page: https://www.istat.it/classificazione/codici-dei-comuni-delle-province-e-delle-regioni/
+  probe_candidate: https://www.istat.it/classificazione/codici-dei-comuni-delle-province-e-delle-regioni/
+  candidate_source: catalogue
+  probe:
+    outcome: not_probed_acquisition_sprint
+    note: Added during 2026-12-31 acquisition sprint after source-inventory probe
+      generation; acquisition evidence is recorded in stream reports and external
+      manifests.
+  checked_on: null
+- id: istat-bilancio-annuale-demografia-comunale-1991-2025
+  name: ISTAT — annual municipal demographic balance, 1991–2025
+  publisher: ISTAT — Istituto Nazionale di Statistica
+  domain: cross-domain
+  catalogue_access_status: verified_headers
+  catalogue_license: CC-BY-4.0
+  landing_page: https://www.istat.it/classificazione/codici-dei-comuni-delle-province-e-delle-regioni/
+  probe_candidate: https://www.istat.it/classificazione/codici-dei-comuni-delle-province-e-delle-regioni/
+  candidate_source: catalogue
+  probe:
+    outcome: not_probed_acquisition_sprint
+    note: Added during 2026-12-31 acquisition sprint after source-inventory probe
+      generation; acquisition evidence is recorded in stream reports and external
+      manifests.
+  checked_on: null
+- id: anpr-archivio-storico-comuni
+  name: ANPR — historical archive of Italian municipalities
+  publisher: Ministero dell'Interno — Anagrafe Nazionale della Popolazione Residente
+    (ANPR)
+  domain: cross-domain
+  catalogue_access_status: verified_headers
+  catalogue_license: CC-BY-4.0
+  landing_page: https://www.anagrafenazionale.interno.it/area-tecnica/archivio-storico-dei-comuni/
+  probe_candidate: https://www.anagrafenazionale.interno.it/area-tecnica/archivio-storico-dei-comuni/
+  candidate_source: catalogue
+  probe:
+    outcome: not_probed_acquisition_sprint
+    note: Added during 2026-12-31 acquisition sprint after source-inventory probe
+      generation; acquisition evidence is recorded in stream reports and external
+      manifests.
+  checked_on: null
+- id: ispra-catasto-rifiuti-urbani-comunale-2023
+  name: ISPRA — municipal waste production and separate collection, 2023
+  publisher: ISPRA — Catasto Nazionale Rifiuti
+  domain: industrial
+  catalogue_access_status: verified_headers
+  catalogue_license: CC-BY-4.0
+  landing_page: https://www.catasto-rifiuti.isprambiente.it/index.php?pg=downloadComune
+  probe_candidate: https://www.catasto-rifiuti.isprambiente.it/index.php?pg=downloadComune
+  candidate_source: catalogue
+  probe:
+    outcome: not_probed_acquisition_sprint
+    note: Added during 2026-12-31 acquisition sprint after source-inventory probe
+      generation; acquisition evidence is recorded in stream reports and external
+      manifests.
+  checked_on: null
+- id: ispra-catasto-rifiuti-urbani-comunale-2022
+  name: ISPRA — municipal waste production and separate collection, 2022
+  publisher: ISPRA — Catasto Nazionale Rifiuti
+  domain: industrial
+  catalogue_access_status: verified_headers
+  catalogue_license: CC-BY-4.0
+  landing_page: https://www.catasto-rifiuti.isprambiente.it/index.php?pg=downloadComune
+  probe_candidate: https://www.catasto-rifiuti.isprambiente.it/index.php?pg=downloadComune
+  candidate_source: catalogue
+  probe:
+    outcome: not_probed_acquisition_sprint
+    note: Added during 2026-12-31 acquisition sprint after source-inventory probe
+      generation; acquisition evidence is recorded in stream reports and external
+      manifests.
+  checked_on: null
+- id: ispra-catasto-rifiuti-urbani-comunale-2021
+  name: ISPRA — municipal waste production and separate collection, 2021
+  publisher: ISPRA — Catasto Nazionale Rifiuti
+  domain: industrial
+  catalogue_access_status: verified_headers
+  catalogue_license: CC-BY-4.0
+  landing_page: https://www.catasto-rifiuti.isprambiente.it/index.php?pg=downloadComune
+  probe_candidate: https://www.catasto-rifiuti.isprambiente.it/index.php?pg=downloadComune
+  candidate_source: catalogue
+  probe:
+    outcome: not_probed_acquisition_sprint
+    note: Added during 2026-12-31 acquisition sprint after source-inventory probe
+      generation; acquisition evidence is recorded in stream reports and external
+      manifests.
+  checked_on: null
+- id: ispra-catasto-rifiuti-urbani-comunale-2020
+  name: ISPRA — municipal waste production and separate collection, 2020
+  publisher: ISPRA — Catasto Nazionale Rifiuti
+  domain: industrial
+  catalogue_access_status: verified_headers
+  catalogue_license: CC-BY-4.0
+  landing_page: https://www.catasto-rifiuti.isprambiente.it/index.php?pg=downloadComune
+  probe_candidate: https://www.catasto-rifiuti.isprambiente.it/index.php?pg=downloadComune
+  candidate_source: catalogue
+  probe:
+    outcome: not_probed_acquisition_sprint
+    note: Added during 2026-12-31 acquisition sprint after source-inventory probe
+      generation; acquisition evidence is recorded in stream reports and external
+      manifests.
+  checked_on: null
+- id: arpat-toscana-qualita-aria-oraria-ar-2008
+  name: ARPAT Toscana — validated hourly air-quality data, Arezzo (AR), 2008
+  publisher: ARPAT — Agenzia Regionale per la Protezione Ambientale della Toscana
+  domain: air
+  catalogue_access_status: verified_headers
+  catalogue_license: CC-BY-NC-SA-4.0
+  landing_page: https://www.arpat.toscana.it/datiemappe/qualita-dellaria-dati-orari
+  probe_candidate: https://www.arpat.toscana.it/datiemappe/qualita-dellaria-dati-orari
+  candidate_source: catalogue
+  probe:
+    outcome: not_probed_acquisition_sprint
+    note: Added during 2026-12-31 acquisition sprint after source-inventory probe
+      generation; acquisition evidence is recorded in stream reports and external
+      manifests.
+  checked_on: null
+- id: arpat-toscana-qualita-aria-oraria-fi-2008
+  name: ARPAT Toscana — validated hourly air-quality data, Firenze (FI), 2008
+  publisher: ARPAT — Agenzia Regionale per la Protezione Ambientale della Toscana
+  domain: air
+  catalogue_access_status: verified_headers
+  catalogue_license: CC-BY-NC-SA-4.0
+  landing_page: https://www.arpat.toscana.it/datiemappe/qualita-dellaria-dati-orari
+  probe_candidate: https://www.arpat.toscana.it/datiemappe/qualita-dellaria-dati-orari
+  candidate_source: catalogue
+  probe:
+    outcome: not_probed_acquisition_sprint
+    note: Added during 2026-12-31 acquisition sprint after source-inventory probe
+      generation; acquisition evidence is recorded in stream reports and external
+      manifests.
+  checked_on: null
+- id: arpat-toscana-qualita-aria-oraria-ar-2015
+  name: ARPAT Toscana — validated hourly air-quality data, Arezzo (AR), 2015
+  publisher: ARPAT — Agenzia Regionale per la Protezione Ambientale della Toscana
+  domain: air
+  catalogue_access_status: verified_headers
+  catalogue_license: CC-BY-NC-SA-4.0
+  landing_page: https://www.arpat.toscana.it/datiemappe/qualita-dellaria-dati-orari
+  probe_candidate: https://www.arpat.toscana.it/datiemappe/qualita-dellaria-dati-orari
+  candidate_source: catalogue
+  probe:
+    outcome: not_probed_acquisition_sprint
+    note: Added during 2026-12-31 acquisition sprint after source-inventory probe
+      generation; acquisition evidence is recorded in stream reports and external
+      manifests.
+  checked_on: null
+- id: arpat-toscana-qualita-aria-oraria-fi-2024
+  name: ARPAT Toscana — validated hourly air-quality data, Firenze (FI), 2024
+  publisher: ARPAT — Agenzia Regionale per la Protezione Ambientale della Toscana
+  domain: air
+  catalogue_access_status: verified_headers
+  catalogue_license: CC-BY-NC-SA-4.0
+  landing_page: https://www.arpat.toscana.it/datiemappe/qualita-dellaria-dati-orari
+  probe_candidate: https://www.arpat.toscana.it/datiemappe/qualita-dellaria-dati-orari
+  candidate_source: catalogue
+  probe:
+    outcome: not_probed_acquisition_sprint
+    note: Added during 2026-12-31 acquisition sprint after source-inventory probe
+      generation; acquisition evidence is recorded in stream reports and external
+      manifests.
+  checked_on: null
+- id: arpa-puglia-meteo-rrqa-andria-2024
+  name: ARPA Puglia — RRQA Meteo station data, Andria (BT), 2024
+  publisher: ARPA Puglia — Direzione Scientifica — Servizio Agenti Fisici
+  domain: cross-domain
+  catalogue_access_status: verified_headers
+  catalogue_license: CC-BY-4.0
+  landing_page: https://dati.puglia.it/v2/dataset/dati-meteo-rrqa-2024
+  probe_candidate: https://dati.puglia.it/v2/dataset/dati-meteo-rrqa-2024
+  candidate_source: catalogue
+  probe:
+    outcome: not_probed_acquisition_sprint
+    note: Added during 2026-12-31 acquisition sprint after source-inventory probe
+      generation; acquisition evidence is recorded in stream reports and external
+      manifests.
+  checked_on: null
+- id: eea-air-quality-it-2023-01
+  name: EEA Air Quality E1a — Italy, all main pollutants, January 2023
+  publisher: European Environment Agency
+  domain: air
+  catalogue_access_status: verified_api
+  catalogue_license: CC-BY-4.0
+  landing_page: https://www.eea.europa.eu/en/datahub/datahubitem-view/778ef9f5-6293-4846-badd-56a29c70880d
+  probe_candidate: https://www.eea.europa.eu/en/datahub/datahubitem-view/778ef9f5-6293-4846-badd-56a29c70880d
+  candidate_source: catalogue
+  probe:
+    outcome: not_probed_acquisition_sprint
+    note: Added during 2026-12-31 acquisition sprint after source-inventory probe
+      generation; acquisition evidence is recorded in stream reports and external
+      manifests.
+  checked_on: null
+- id: eurostat-hlth-cd-asdr2-italy
+  name: Eurostat — causes of death, standardised death rate by NUTS 2 region of residence,
+    Italy (hlth_cd_asdr2)
+  publisher: Eurostat — European Commission
+  domain: health
+  catalogue_access_status: verified_api
+  catalogue_license: CC-BY-4.0 (editorial content) / Eurostat reuse policy (statistical
+    data, Commission Decision 2011/833/EU)
+  landing_page: https://ec.europa.eu/eurostat/databrowser/view/hlth_cd_asdr2/default/table
+  probe_candidate: https://ec.europa.eu/eurostat/databrowser/view/hlth_cd_asdr2/default/table
+  candidate_source: catalogue
+  probe:
+    outcome: not_probed_acquisition_sprint
+    note: Added during 2026-12-31 acquisition sprint after source-inventory probe
+      generation; acquisition evidence is recorded in stream reports and external
+      manifests.
+  checked_on: null
+- id: eurostat-hlth-cd-asdr2-italy-regions
+  name: Eurostat — causes of death, standardised death rate by NUTS 2 region, Italian
+    regions (hlth_cd_asdr2)
+  publisher: Eurostat — European Commission
+  domain: health
+  catalogue_access_status: verified_api
+  catalogue_license: CC-BY-4.0 (editorial content) / Eurostat reuse policy (statistical
+    data, Commission Decision 2011/833/EU)
+  landing_page: https://ec.europa.eu/eurostat/databrowser/view/hlth_cd_asdr2/default/table
+  probe_candidate: https://ec.europa.eu/eurostat/databrowser/view/hlth_cd_asdr2/default/table
+  candidate_source: catalogue
+  probe:
+    outcome: not_probed_acquisition_sprint
+    note: Added during 2026-12-31 acquisition sprint after source-inventory probe
+      generation; acquisition evidence is recorded in stream reports and external
+      manifests.
+  checked_on: null
+- id: dpc-covid19-italia-andamento-nazionale
+  name: Dipartimento della Protezione Civile — COVID-19 Italia, national daily monitoring
+    time series
+  publisher: Dipartimento della Protezione Civile — Presidenza del Consiglio dei Ministri
+  domain: health
+  catalogue_access_status: verified_headers
+  catalogue_license: CC-BY-4.0
+  landing_page: https://github.com/pcm-dpc/COVID-19
+  probe_candidate: https://github.com/pcm-dpc/COVID-19
+  candidate_source: catalogue
+  probe:
+    outcome: not_probed_acquisition_sprint
+    note: Added during 2026-12-31 acquisition sprint after source-inventory probe
+      generation; acquisition evidence is recorded in stream reports and external
+      manifests.
+  checked_on: null
+- id: arpa-veneto-comuni-zonizzazione-acustica-2024
+  name: ARPA Veneto — comuni con piano di zonizzazione acustica approvato (settembre
+    2024)
+  publisher: ARPA Veneto
+  domain: industrial
+  catalogue_access_status: verified_headers
+  catalogue_license: CC-BY-4.0
+  landing_page: https://www.arpa.veneto.it/dati-ambientali/open-data/agenti-fisici/comuni-con-piano-di-classificazione-acustica-approvato
+  probe_candidate: https://www.arpa.veneto.it/dati-ambientali/open-data/agenti-fisici/comuni-con-piano-di-classificazione-acustica-approvato
+  candidate_source: catalogue
+  probe:
+    outcome: not_probed_acquisition_sprint
+    note: Added during 2026-12-31 acquisition sprint after source-inventory probe
+      generation; acquisition evidence is recorded in stream reports and external
+      manifests.
+  checked_on: null
+- id: appa-trento-radioattivita-gamma-ambientale
+  name: APPA Trentino — rateo di dose gamma ambientale nell'aria (sintesi decennali)
+  publisher: APPA Trentino / Provincia Autonoma di Trento (dati.trentino.it)
+  domain: air
+  catalogue_access_status: verified_api
+  catalogue_license: CC-BY-4.0
+  landing_page: https://dati.trentino.it/dataset/radioattivita-nellaria-rateo-di-dose-gamma-ambientale
+  probe_candidate: https://dati.trentino.it/dataset/radioattivita-nellaria-rateo-di-dose-gamma-ambientale
+  candidate_source: catalogue
+  probe:
+    outcome: not_probed_acquisition_sprint
+    note: Added during 2026-12-31 acquisition sprint after source-inventory probe
+      generation; acquisition evidence is recorded in stream reports and external
+      manifests.
+  checked_on: null
+- id: regione-liguria-amianto-dm101-siti-2023
+  name: Regione Liguria — mappatura siti con segnalata presenza di amianto (D.M. 101/2003,
+    2023)
+  publisher: Regione Liguria
+  domain: industrial
+  catalogue_access_status: verified_wfs
+  catalogue_license: CC-BY-4.0
+  landing_page: https://dati.regione.liguria.it/dataset/ds-275
+  probe_candidate: https://dati.regione.liguria.it/dataset/ds-275
+  candidate_source: catalogue
+  probe:
+    outcome: not_probed_acquisition_sprint
+    note: Added during 2026-12-31 acquisition sprint after source-inventory probe
+      generation; acquisition evidence is recorded in stream reports and external
+      manifests.
+  checked_on: null
+- id: eea-wise-wfd-2022-it-status-recovered
+  name: WISE WFD 2022 — Italian river water-body status (recovered reference snapshot)
+  publisher: European Environment Agency
+  domain: water
+  catalogue_access_status: documented
+  catalogue_license: CC-BY-4.0
+  landing_page: https://water.discomap.eea.europa.eu/arcgis/rest/services/WISE_WFD/WFD2022_SurfaceWaterBody_WM/MapServer/2
+  probe_candidate: https://water.discomap.eea.europa.eu/arcgis/rest/services/WISE_WFD/WFD2022_SurfaceWaterBody_WM/MapServer/2
+  candidate_source: catalogue
+  probe:
+    outcome: not_probed_acquisition_sprint
+    note: Added during 2026-12-31 acquisition sprint after source-inventory probe
+      generation; acquisition evidence is recorded in stream reports and external
+      manifests.
+  checked_on: null

@@ -166,7 +166,10 @@ def transfer_export(client: requests.Session, pending: Path, expected: dict) -> 
 def validate_payload(path: Path, distribution: Distribution) -> None:
     with path.open("rb") as file:
         prefix = file.read(4096)
-    if not prefix or re.search(rb"^\s*(?:\xef\xbb\xbf)?\s*<(?:!doctype\s+html|html\b)", prefix, re.I):
+    html_prefix = re.compile(
+        rb"^\s*(?:\xef\xbb\xbf)?\s*(?:<\?xml[^>]*\?>\s*)?(?:<!--.*?-->\s*)*"
+        rb"<(?:!doctype\s+html|html\b|head\b|body\b)", re.I | re.S)
+    if not prefix or html_prefix.search(prefix):
         raise ValueError("empty payload or HTML masquerading as data")
     if distribution.format in MAGIC and not prefix.startswith(MAGIC[distribution.format]):
         raise ValueError(f"payload does not match expected {distribution.format} signature")

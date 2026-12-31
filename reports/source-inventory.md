@@ -136,7 +136,42 @@ and `edh status`; unresolved entries remain explicit.
 | `arpa-lombardia-acque-sotterranee-qualita-2013` | water | verified_headers | reachable | 200 | https://www.dati.lombardia.it/Ambiente/QUALITA-ACQUE-SOTTERRANEE/48pe-a97y |
 | `arpa-lombardia-acque-sotterranee-analitico` | water | verified_headers | reachable | 200 | https://www.dati.lombardia.it/Ambiente/Dato-analitico-puntuale-relativo-a-ciascun-punto-d/4fvy-q2d2 |
 | `arpa-lombardia-catasto-impianti-rifiuti` | industrial | verified_headers | reachable | 200 | https://www.dati.lombardia.it/Ambiente/Catasto-Georeferenziato-impianti-Rifiuti/epn7-g3jz |
-
+| `istat-popolazione-residente-comuni-2019` | cross-domain | verified_headers | not_probed_acquisition_sprint |  | https://demo.istat.it/app/?i=POS&l=it |
+| `istat-popolazione-residente-comuni-2020` | cross-domain | verified_headers | not_probed_acquisition_sprint |  | https://demo.istat.it/app/?i=POS&l=it |
+| `istat-popolazione-residente-comuni-2021` | cross-domain | verified_headers | not_probed_acquisition_sprint |  | https://demo.istat.it/app/?i=POS&l=it |
+| `istat-popolazione-residente-comuni-2022` | cross-domain | verified_headers | not_probed_acquisition_sprint |  | https://demo.istat.it/app/?i=POS&l=it |
+| `istat-popolazione-residente-comuni-2023` | cross-domain | verified_headers | not_probed_acquisition_sprint |  | https://demo.istat.it/app/?i=POS&l=it |
+| `istat-popolazione-residente-comuni-2024` | cross-domain | verified_headers | not_probed_acquisition_sprint |  | https://demo.istat.it/app/?i=POS&l=it |
+| `istat-popolazione-residente-comuni-2025` | cross-domain | verified_headers | not_probed_acquisition_sprint |  | https://demo.istat.it/app/?i=POS&l=it |
+| `istat-popolazione-residente-comuni-2026` | cross-domain | verified_headers | not_probed_acquisition_sprint |  | https://demo.istat.it/app/?i=POS&l=it |
+| `istat-bilancio-demografico-comuni-2019` | cross-domain | verified_headers | not_probed_acquisition_sprint |  | https://demo.istat.it/app/?i=P02&l=it |
+| `istat-bilancio-demografico-comuni-2020` | cross-domain | verified_headers | not_probed_acquisition_sprint |  | https://demo.istat.it/app/?i=P02&l=it |
+| `istat-bilancio-demografico-comuni-2021` | cross-domain | verified_headers | not_probed_acquisition_sprint |  | https://demo.istat.it/app/?i=P02&l=it |
+| `istat-bilancio-demografico-comuni-2022` | cross-domain | verified_headers | not_probed_acquisition_sprint |  | https://demo.istat.it/app/?i=P02&l=it |
+| `istat-bilancio-demografico-comuni-2023` | cross-domain | verified_headers | not_probed_acquisition_sprint |  | https://demo.istat.it/app/?i=P02&l=it |
+| `istat-bilancio-demografico-comuni-2024` | cross-domain | verified_headers | not_probed_acquisition_sprint |  | https://demo.istat.it/app/?i=P02&l=it |
+| `istat-bilancio-demografico-comuni-2025` | cross-domain | verified_headers | not_probed_acquisition_sprint |  | https://demo.istat.it/app/?i=P02&l=it |
+| `istat-elenco-comuni-italiani` | cross-domain | verified_headers | not_probed_acquisition_sprint |  | https://www.istat.it/classificazione/codici-dei-comuni-delle-province-e-delle-regioni/ |
+| `istat-variazioni-amministrative-comuni-1991-2025` | cross-domain | verified_headers | not_probed_acquisition_sprint |  | https://www.istat.it/classificazione/codici-dei-comuni-delle-province-e-delle-regioni/ |
+| `istat-bilancio-annuale-demografia-comunale-1991-2025` | cross-domain | verified_headers | not_probed_acquisition_sprint |  | https://www.istat.it/classificazione/codici-dei-comuni-delle-province-e-delle-regioni/ |
+| `anpr-archivio-storico-comuni` | cross-domain | verified_headers | not_probed_acquisition_sprint |  | https://www.anagrafenazionale.interno.it/area-tecnica/archivio-storico-dei-comuni/ |
+| `ispra-catasto-rifiuti-urbani-comunale-2023` | industrial | verified_headers | not_probed_acquisition_sprint |  | https://www.catasto-rifiuti.isprambiente.it/index.php?pg=downloadComune |
+| `ispra-catasto-rifiuti-urbani-comunale-2022` | industrial | verified_headers | not_probed_acquisition_sprint |  | https://www.catasto-rifiuti.isprambiente.it/index.php?pg=downloadComune |
+| `ispra-catasto-rifiuti-urbani-comunale-2021` | industrial | verified_headers | not_probed_acquisition_sprint |  | https://www.catasto-rifiuti.isprambiente.it/index.php?pg=downloadComune |
+| `ispra-catasto-rifiuti-urbani-comunale-2020` | industrial | verified_headers | not_probed_acquisition_sprint |  | https://www.catasto-rifiuti.isprambiente.it/index.php?pg=downloadComune |
+| `arpat-toscana-qualita-aria-oraria-ar-2008` | air | verified_headers | not_probed_acquisition_sprint |  | https://www.arpat.toscana.it/datiemappe/qualita-dellaria-dati-orari |
+| `arpat-toscana-qualita-aria-oraria-fi-2008` | air | verified_headers | not_probed_acquisition_sprint |  | https://www.arpat.toscana.it/datiemappe/qualita-dellaria-dati-orari |
+| `arpat-toscana-qualita-aria-oraria-ar-2015` | air | verified_headers | not_probed_acquisition_sprint |  | https://www.arpat.toscana.it/datiemappe/qualita-dellaria-dati-orari |
+| `arpat-toscana-qualita-aria-oraria-fi-2024` | air | verified_headers | not_probed_acquisition_sprint |  | https://www.arpat.toscana.it/datiemappe/qualita-dellaria-dati-orari |
+| `arpa-puglia-meteo-rrqa-andria-2024` | cross-domain | verified_headers | not_probed_acquisition_sprint |  | https://dati.puglia.it/v2/dataset/dati-meteo-rrqa-2024 |
+| `eea-air-quality-it-2023-01` | air | verified_api | not_probed_acquisition_sprint |  | https://www.eea.europa.eu/en/datahub/datahubitem-view/778ef9f5-6293-4846-badd-56a29c70880d |
+| `eurostat-hlth-cd-asdr2-italy` | health | verified_api | not_probed_acquisition_sprint |  | https://ec.europa.eu/eurostat/databrowser/view/hlth_cd_asdr2/default/table |
+| `eurostat-hlth-cd-asdr2-italy-regions` | health | verified_api | not_probed_acquisition_sprint |  | https://ec.europa.eu/eurostat/databrowser/view/hlth_cd_asdr2/default/table |
+| `dpc-covid19-italia-andamento-nazionale` | health | verified_headers | not_probed_acquisition_sprint |  | https://github.com/pcm-dpc/COVID-19 |
+| `arpa-veneto-comuni-zonizzazione-acustica-2024` | industrial | verified_headers | not_probed_acquisition_sprint |  | https://www.arpa.veneto.it/dati-ambientali/open-data/agenti-fisici/comuni-con-piano-di-classificazione-acustica-approvato |
+| `appa-trento-radioattivita-gamma-ambientale` | air | verified_api | not_probed_acquisition_sprint |  | https://dati.trentino.it/dataset/radioattivita-nellaria-rateo-di-dose-gamma-ambientale |
+| `regione-liguria-amianto-dm101-siti-2023` | industrial | verified_wfs | not_probed_acquisition_sprint |  | https://dati.regione.liguria.it/dataset/ds-275 |
+| `eea-wise-wfd-2022-it-status-recovered` | water | documented | not_probed_acquisition_sprint |  | https://water.discomap.eea.europa.eu/arcgis/rest/services/WISE_WFD/WFD2022_SurfaceWaterBody_WM/MapServer/2 |
 ## Outcome counts
 
 - `http_403`: 1
@@ -145,5 +180,6 @@ and `edh status`; unresolved entries remain explicit.
 - `http_502`: 3
 - `http_503`: 1
 - `no_verified_candidate_url`: 3
+- `not_probed_acquisition_sprint`: 36 (added 2026-12-31; see stream reports/acquisition evidence)
 - `reachable`: 108
 - `request_failed`: 5

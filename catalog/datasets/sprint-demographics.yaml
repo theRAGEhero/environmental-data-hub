@@ -1,0 +1,963 @@
+# Stream A demographics, historical municipal geography and territorial context (2026-12-31).
+# Internal profiling only; publication eligibility not cleared.
+- id: istat-popolazione-residente-comuni-2019
+  name: ISTAT — resident population by age, sex and marital status, 1 January 2019
+  publisher: ISTAT — Istituto Nazionale di Statistica
+  landing_page: https://demo.istat.it/app/?i=POS&l=it
+  domain: cross-domain
+  matrix: demographics and resident population
+  dataset_type: official municipal population statistics
+  geographic_coverage: Italy — all municipalities (annual administrative layout)
+  spatial_resolution: municipality (with age, sex and marital status detail)
+  temporal_coverage: 2019-01-01 reference date
+  temporal_resolution: annual
+  update_frequency: annual
+  formats:
+  - ZIP
+  - CSV
+  license: CC-BY-4.0
+  attribution: ISTAT — Popolazione residente per età, sesso e stato civile al 1° gennaio 2019 (CC BY 4.0 per Istat
+    open-data/legal notices)
+  access_restrictions: None; attribution required under CC BY 4.0
+  limitations:
+  - Municipal population statistics are official elaborations, not environmental, health or causal measurements;
+    no causal inference is implied.
+  - 'Observed profile: 811,308 rows in 20 columns for 7,954 distinct 6-digit Codice comune values, 102 rows per
+    municipality; Età values are 0–100 plus 999, an aggregate total row per municipality (verified for Abano Terme,
+    where row Età=999 equals the sum of ages 0–100); preserve 999 as a publisher code, not an age. Six marital-status
+    columns contain large null counts (about 4.5 million cells per year; e.g. 753,576 rows each in 2026); landing-page
+    note describes statistical-secrecy combination for municipalities under 20,000. Preserve nulls as missing, not
+    zero.'
+  - The municipal universe follows each year's administrative set; compare years only after reviewing municipal
+    mergers, suppressions and code changes.
+  - Raw ZIP bytes are preserved unchanged; source column names, codes and values are not normalized.
+  - Internal profiling only; publication eligibility not cleared.
+  last_verified: '2026-12-31'
+  access_status: verified_headers
+  access_notes: 'Direct URL HEAD returned HTTP 200, Content-Type application/zip, Content-Length 8,533,757 bytes
+    on 2026-12-31; range GET returned HTTP 206 with Content-Range total 8,533,757. Landing page https://demo.istat.it/app/?i=POS&l=it
+    returned HTTP 200 and lists years 2019–2026 including 2019. Istat-wide open-data page states all data published
+    on Istat sites and dissemination databases are CC BY 4.0; demo.istat.it has no separate per-page licence line
+    (documented assumption of Istat-wide coverage). Observed ZIP contains one CSV member (UTF-8 BOM, title line
+    followed by semicolon-delimited header); profile: 811,308 records, 20 columns, 7,954 distinct Codice comune,
+    0 duplicate rows, 0 all-null rows.'
+  human_review_required: true
+  distribution:
+    url: https://demo.istat.it/data/posas/POSAS_2019_it_Comuni.zip
+    filename: POSAS_2019_it_Comuni.zip
+    format: zip
+    size_bytes: 8533757
+    authentication: none
+    subset: All municipalities, resident population by age, sex and marital status, 1 January 2019
+- id: istat-popolazione-residente-comuni-2020
+  name: ISTAT — resident population by age, sex and marital status, 1 January 2020
+  publisher: ISTAT — Istituto Nazionale di Statistica
+  landing_page: https://demo.istat.it/app/?i=POS&l=it
+  domain: cross-domain
+  matrix: demographics and resident population
+  dataset_type: official municipal population statistics
+  geographic_coverage: Italy — all municipalities (annual administrative layout)
+  spatial_resolution: municipality (with age, sex and marital status detail)
+  temporal_coverage: 2020-01-01 reference date
+  temporal_resolution: annual
+  update_frequency: annual
+  formats:
+  - ZIP
+  - CSV
+  license: CC-BY-4.0
+  attribution: ISTAT — Popolazione residente per età, sesso e stato civile al 1° gennaio 2020 (CC BY 4.0 per Istat
+    open-data/legal notices)
+  access_restrictions: None; attribution required under CC BY 4.0
+  limitations:
+  - Municipal population statistics are official elaborations, not environmental, health or causal measurements;
+    no causal inference is implied.
+  - 'Observed profile: 807,228 rows in 20 columns for 7,914 distinct 6-digit Codice comune values, 102 rows per
+    municipality; Età values are 0–100 plus 999, an aggregate total row per municipality (verified for Abano Terme,
+    where row Età=999 equals the sum of ages 0–100); preserve 999 as a publisher code, not an age. Six marital-status
+    columns contain large null counts (about 4.5 million cells per year; e.g. 753,576 rows each in 2026); landing-page
+    note describes statistical-secrecy combination for municipalities under 20,000. Preserve nulls as missing, not
+    zero.'
+  - The municipal universe follows each year's administrative set; compare years only after reviewing municipal
+    mergers, suppressions and code changes.
+  - Raw ZIP bytes are preserved unchanged; source column names, codes and values are not normalized.
+  - Internal profiling only; publication eligibility not cleared.
+  last_verified: '2026-12-31'
+  access_status: verified_headers
+  access_notes: 'Direct URL HEAD returned HTTP 200, Content-Type application/zip, Content-Length 8,508,839 bytes
+    on 2026-12-31; range GET returned HTTP 206 with Content-Range total 8,508,839. Landing page https://demo.istat.it/app/?i=POS&l=it
+    returned HTTP 200 and lists years 2019–2026 including 2020. Istat-wide open-data page states all data published
+    on Istat sites and dissemination databases are CC BY 4.0; demo.istat.it has no separate per-page licence line
+    (documented assumption of Istat-wide coverage). Observed ZIP contains one CSV member (UTF-8 BOM, title line
+    followed by semicolon-delimited header); profile: 807,228 records, 20 columns, 7,914 distinct Codice comune,
+    0 duplicate rows, 0 all-null rows.'
+  human_review_required: true
+  distribution:
+    url: https://demo.istat.it/data/posas/POSAS_2020_it_Comuni.zip
+    filename: POSAS_2020_it_Comuni.zip
+    format: zip
+    size_bytes: 8508839
+    authentication: none
+    subset: All municipalities, resident population by age, sex and marital status, 1 January 2020
+- id: istat-popolazione-residente-comuni-2021
+  name: ISTAT — resident population by age, sex and marital status, 1 January 2021
+  publisher: ISTAT — Istituto Nazionale di Statistica
+  landing_page: https://demo.istat.it/app/?i=POS&l=it
+  domain: cross-domain
+  matrix: demographics and resident population
+  dataset_type: official municipal population statistics
+  geographic_coverage: Italy — all municipalities (annual administrative layout)
+  spatial_resolution: municipality (with age, sex and marital status detail)
+  temporal_coverage: 2021-01-01 reference date
+  temporal_resolution: annual
+  update_frequency: annual
+  formats:
+  - ZIP
+  - CSV
+  license: CC-BY-4.0
+  attribution: ISTAT — Popolazione residente per età, sesso e stato civile al 1° gennaio 2021 (CC BY 4.0 per Istat
+    open-data/legal notices)
+  access_restrictions: None; attribution required under CC BY 4.0
+  limitations:
+  - Municipal population statistics are official elaborations, not environmental, health or causal measurements;
+    no causal inference is implied.
+  - 'Observed profile: 806,106 rows in 20 columns for 7,903 distinct 6-digit Codice comune values, 102 rows per
+    municipality; Età values are 0–100 plus 999, an aggregate total row per municipality (verified for Abano Terme,
+    where row Età=999 equals the sum of ages 0–100); preserve 999 as a publisher code, not an age. Six marital-status
+    columns contain large null counts (about 4.5 million cells per year; e.g. 753,576 rows each in 2026); landing-page
+    note describes statistical-secrecy combination for municipalities under 20,000. Preserve nulls as missing, not
+    zero.'
+  - The municipal universe follows each year's administrative set; compare years only after reviewing municipal
+    mergers, suppressions and code changes.
+  - Raw ZIP bytes are preserved unchanged; source column names, codes and values are not normalized.
+  - Internal profiling only; publication eligibility not cleared.
+  last_verified: '2026-12-31'
+  access_status: verified_headers
+  access_notes: 'Direct URL HEAD returned HTTP 200, Content-Type application/zip, Content-Length 8,484,828 bytes
+    on 2026-12-31; range GET returned HTTP 206 with Content-Range total 8,484,828. Landing page https://demo.istat.it/app/?i=POS&l=it
+    returned HTTP 200 and lists years 2019–2026 including 2021. Istat-wide open-data page states all data published
+    on Istat sites and dissemination databases are CC BY 4.0; demo.istat.it has no separate per-page licence line
+    (documented assumption of Istat-wide coverage). Observed ZIP contains one CSV member (UTF-8 BOM, title line
+    followed by semicolon-delimited header); profile: 806,106 records, 20 columns, 7,903 distinct Codice comune,
+    0 duplicate rows, 0 all-null rows.'
+  human_review_required: true
+  distribution:
+    url: https://demo.istat.it/data/posas/POSAS_2021_it_Comuni.zip
+    filename: POSAS_2021_it_Comuni.zip
+    format: zip
+    size_bytes: 8484828
+    authentication: none
+    subset: All municipalities, resident population by age, sex and marital status, 1 January 2021
+- id: istat-popolazione-residente-comuni-2022
+  name: ISTAT — resident population by age, sex and marital status, 1 January 2022
+  publisher: ISTAT — Istituto Nazionale di Statistica
+  landing_page: https://demo.istat.it/app/?i=POS&l=it
+  domain: cross-domain
+  matrix: demographics and resident population
+  dataset_type: official municipal population statistics
+  geographic_coverage: Italy — all municipalities (annual administrative layout)
+  spatial_resolution: municipality (with age, sex and marital status detail)
+  temporal_coverage: 2022-01-01 reference date
+  temporal_resolution: annual
+  update_frequency: annual
+  formats:
+  - ZIP
+  - CSV
+  license: CC-BY-4.0
+  attribution: ISTAT — Popolazione residente per età, sesso e stato civile al 1° gennaio 2022 (CC BY 4.0 per Istat
+    open-data/legal notices)
+  access_restrictions: None; attribution required under CC BY 4.0
+  limitations:
+  - Municipal population statistics are official elaborations, not environmental, health or causal measurements;
+    no causal inference is implied.
+  - 'Observed profile: 806,208 rows in 20 columns for 7,904 distinct 6-digit Codice comune values, 102 rows per
+    municipality; Età values are 0–100 plus 999, an aggregate total row per municipality (verified for Abano Terme,
+    where row Età=999 equals the sum of ages 0–100); preserve 999 as a publisher code, not an age. Six marital-status
+    columns contain large null counts (about 4.5 million cells per year; e.g. 753,576 rows each in 2026); landing-page
+    note describes statistical-secrecy combination for municipalities under 20,000. Preserve nulls as missing, not
+    zero.'
+  - The municipal universe follows each year's administrative set; compare years only after reviewing municipal
+    mergers, suppressions and code changes.
+  - Raw ZIP bytes are preserved unchanged; source column names, codes and values are not normalized.
+  - Internal profiling only; publication eligibility not cleared.
+  last_verified: '2026-12-31'
+  access_status: verified_headers
+  access_notes: 'Direct URL HEAD returned HTTP 200, Content-Type application/zip, Content-Length 8,494,380 bytes
+    on 2026-12-31; range GET returned HTTP 206 with Content-Range total 8,494,380. Landing page https://demo.istat.it/app/?i=POS&l=it
+    returned HTTP 200 and lists years 2019–2026 including 2022. Istat-wide open-data page states all data published
+    on Istat sites and dissemination databases are CC BY 4.0; demo.istat.it has no separate per-page licence line
+    (documented assumption of Istat-wide coverage). Observed ZIP contains one CSV member (UTF-8 BOM, title line
+    followed by semicolon-delimited header); profile: 806,208 records, 20 columns, 7,904 distinct Codice comune,
+    0 duplicate rows, 0 all-null rows.'
+  human_review_required: true
+  distribution:
+    url: https://demo.istat.it/data/posas/POSAS_2022_it_Comuni.zip
+    filename: POSAS_2022_it_Comuni.zip
+    format: zip
+    size_bytes: 8494380
+    authentication: none
+    subset: All municipalities, resident population by age, sex and marital status, 1 January 2022
+- id: istat-popolazione-residente-comuni-2023
+  name: ISTAT — resident population by age, sex and marital status, 1 January 2023
+  publisher: ISTAT — Istituto Nazionale di Statistica
+  landing_page: https://demo.istat.it/app/?i=POS&l=it
+  domain: cross-domain
+  matrix: demographics and resident population
+  dataset_type: official municipal population statistics
+  geographic_coverage: Italy — all municipalities (annual administrative layout)
+  spatial_resolution: municipality (with age, sex and marital status detail)
+  temporal_coverage: 2023-01-01 reference date
+  temporal_resolution: annual
+  update_frequency: annual
+  formats:
+  - ZIP
+  - CSV
+  license: CC-BY-4.0
+  attribution: ISTAT — Popolazione residente per età, sesso e stato civile al 1° gennaio 2023 (CC BY 4.0 per Istat
+    open-data/legal notices)
+  access_restrictions: None; attribution required under CC BY 4.0
+  limitations:
+  - Municipal population statistics are official elaborations, not environmental, health or causal measurements;
+    no causal inference is implied.
+  - 'Observed profile: 805,902 rows in 20 columns for 7,901 distinct 6-digit Codice comune values, 102 rows per
+    municipality; Età values are 0–100 plus 999, an aggregate total row per municipality (verified for Abano Terme,
+    where row Età=999 equals the sum of ages 0–100); preserve 999 as a publisher code, not an age. Six marital-status
+    columns contain large null counts (about 4.5 million cells per year; e.g. 753,576 rows each in 2026); landing-page
+    note describes statistical-secrecy combination for municipalities under 20,000. Preserve nulls as missing, not
+    zero.'
+  - The municipal universe follows each year's administrative set; compare years only after reviewing municipal
+    mergers, suppressions and code changes.
+  - Raw ZIP bytes are preserved unchanged; source column names, codes and values are not normalized.
+  - Internal profiling only; publication eligibility not cleared.
+  last_verified: '2026-12-31'
+  access_status: verified_headers
+  access_notes: 'Direct URL HEAD returned HTTP 200, Content-Type application/zip, Content-Length 8,508,089 bytes
+    on 2026-12-31; range GET returned HTTP 206 with Content-Range total 8,508,089. Landing page https://demo.istat.it/app/?i=POS&l=it
+    returned HTTP 200 and lists years 2019–2026 including 2023. Istat-wide open-data page states all data published
+    on Istat sites and dissemination databases are CC BY 4.0; demo.istat.it has no separate per-page licence line
+    (documented assumption of Istat-wide coverage). Observed ZIP contains one CSV member (UTF-8 BOM, title line
+    followed by semicolon-delimited header); profile: 805,902 records, 20 columns, 7,901 distinct Codice comune,
+    0 duplicate rows, 0 all-null rows.'
+  human_review_required: true
+  distribution:
+    url: https://demo.istat.it/data/posas/POSAS_2023_it_Comuni.zip
+    filename: POSAS_2023_it_Comuni.zip
+    format: zip
+    size_bytes: 8508089
+    authentication: none
+    subset: All municipalities, resident population by age, sex and marital status, 1 January 2023
+- id: istat-popolazione-residente-comuni-2024
+  name: ISTAT — resident population by age, sex and marital status, 1 January 2024
+  publisher: ISTAT — Istituto Nazionale di Statistica
+  landing_page: https://demo.istat.it/app/?i=POS&l=it
+  domain: cross-domain
+  matrix: demographics and resident population
+  dataset_type: official municipal population statistics
+  geographic_coverage: Italy — all municipalities (annual administrative layout)
+  spatial_resolution: municipality (with age, sex and marital status detail)
+  temporal_coverage: 2024-01-01 reference date
+  temporal_resolution: annual
+  update_frequency: annual
+  formats:
+  - ZIP
+  - CSV
+  license: CC-BY-4.0
+  attribution: ISTAT — Popolazione residente per età, sesso e stato civile al 1° gennaio 2024 (CC BY 4.0 per Istat
+    open-data/legal notices)
+  access_restrictions: None; attribution required under CC BY 4.0
+  limitations:
+  - Municipal population statistics are official elaborations, not environmental, health or causal measurements;
+    no causal inference is implied.
+  - 'Observed profile: 805,800 rows in 20 columns for 7,900 distinct 6-digit Codice comune values, 102 rows per
+    municipality; Età values are 0–100 plus 999, an aggregate total row per municipality (verified for Abano Terme,
+    where row Età=999 equals the sum of ages 0–100); preserve 999 as a publisher code, not an age. Six marital-status
+    columns contain large null counts (about 4.5 million cells per year; e.g. 753,576 rows each in 2026); landing-page
+    note describes statistical-secrecy combination for municipalities under 20,000. Preserve nulls as missing, not
+    zero.'
+  - The municipal universe follows each year's administrative set; compare years only after reviewing municipal
+    mergers, suppressions and code changes.
+  - Raw ZIP bytes are preserved unchanged; source column names, codes and values are not normalized.
+  - Internal profiling only; publication eligibility not cleared.
+  last_verified: '2026-12-31'
+  access_status: verified_headers
+  access_notes: 'Direct URL HEAD returned HTTP 200, Content-Type application/zip, Content-Length 8,517,397 bytes
+    on 2026-12-31; range GET returned HTTP 206 with Content-Range total 8,517,397. Landing page https://demo.istat.it/app/?i=POS&l=it
+    returned HTTP 200 and lists years 2019–2026 including 2024. Istat-wide open-data page states all data published
+    on Istat sites and dissemination databases are CC BY 4.0; demo.istat.it has no separate per-page licence line
+    (documented assumption of Istat-wide coverage). Observed ZIP contains one CSV member (UTF-8 BOM, title line
+    followed by semicolon-delimited header); profile: 805,800 records, 20 columns, 7,900 distinct Codice comune,
+    0 duplicate rows, 0 all-null rows.'
+  human_review_required: true
+  distribution:
+    url: https://demo.istat.it/data/posas/POSAS_2024_it_Comuni.zip
+    filename: POSAS_2024_it_Comuni.zip
+    format: zip
+    size_bytes: 8517397
+    authentication: none
+    subset: All municipalities, resident population by age, sex and marital status, 1 January 2024
+- id: istat-popolazione-residente-comuni-2025
+  name: ISTAT — resident population by age, sex and marital status, 1 January 2025
+  publisher: ISTAT — Istituto Nazionale di Statistica
+  landing_page: https://demo.istat.it/app/?i=POS&l=it
+  domain: cross-domain
+  matrix: demographics and resident population
+  dataset_type: official municipal population statistics
+  geographic_coverage: Italy — all municipalities (annual administrative layout)
+  spatial_resolution: municipality (with age, sex and marital status detail)
+  temporal_coverage: 2025-01-01 reference date
+  temporal_resolution: annual
+  update_frequency: annual
+  formats:
+  - ZIP
+  - CSV
+  license: CC-BY-4.0
+  attribution: ISTAT — Popolazione residente per età, sesso e stato civile al 1° gennaio 2025 (CC BY 4.0 per Istat
+    open-data/legal notices)
+  access_restrictions: None; attribution required under CC BY 4.0
+  limitations:
+  - Municipal population statistics are official elaborations, not environmental, health or causal measurements;
+    no causal inference is implied.
+  - 'Observed profile: 805,392 rows in 20 columns for 7,896 distinct 6-digit Codice comune values, 102 rows per
+    municipality; Età values are 0–100 plus 999, an aggregate total row per municipality (verified for Abano Terme,
+    where row Età=999 equals the sum of ages 0–100); preserve 999 as a publisher code, not an age. Six marital-status
+    columns contain large null counts (about 4.5 million cells per year; e.g. 753,576 rows each in 2026); landing-page
+    note describes statistical-secrecy combination for municipalities under 20,000. Preserve nulls as missing, not
+    zero.'
+  - The municipal universe follows each year's administrative set; compare years only after reviewing municipal
+    mergers, suppressions and code changes.
+  - Raw ZIP bytes are preserved unchanged; source column names, codes and values are not normalized.
+  - Internal profiling only; publication eligibility not cleared.
+  last_verified: '2026-12-31'
+  access_status: verified_headers
+  access_notes: 'Direct URL HEAD returned HTTP 200, Content-Type application/zip, Content-Length 8,522,158 bytes
+    on 2026-12-31; range GET returned HTTP 206 with Content-Range total 8,522,158. Landing page https://demo.istat.it/app/?i=POS&l=it
+    returned HTTP 200 and lists years 2019–2026 including 2025. Istat-wide open-data page states all data published
+    on Istat sites and dissemination databases are CC BY 4.0; demo.istat.it has no separate per-page licence line
+    (documented assumption of Istat-wide coverage). Observed ZIP contains one CSV member (UTF-8 BOM, title line
+    followed by semicolon-delimited header); profile: 805,392 records, 20 columns, 7,896 distinct Codice comune,
+    0 duplicate rows, 0 all-null rows.'
+  human_review_required: true
+  distribution:
+    url: https://demo.istat.it/data/posas/POSAS_2025_it_Comuni.zip
+    filename: POSAS_2025_it_Comuni.zip
+    format: zip
+    size_bytes: 8522158
+    authentication: none
+    subset: All municipalities, resident population by age, sex and marital status, 1 January 2025
+- id: istat-popolazione-residente-comuni-2026
+  name: ISTAT — resident population by age, sex and marital status, 1 January 2026
+  publisher: ISTAT — Istituto Nazionale di Statistica
+  landing_page: https://demo.istat.it/app/?i=POS&l=it
+  domain: cross-domain
+  matrix: demographics and resident population
+  dataset_type: official municipal population statistics
+  geographic_coverage: Italy — all municipalities (annual administrative layout)
+  spatial_resolution: municipality (with age, sex and marital status detail)
+  temporal_coverage: 2026-01-01 reference date
+  temporal_resolution: annual
+  update_frequency: annual
+  formats:
+  - ZIP
+  - CSV
+  license: CC-BY-4.0
+  attribution: ISTAT — Popolazione residente per età, sesso e stato civile al 1° gennaio 2026 (CC BY 4.0 per Istat
+    open-data/legal notices)
+  access_restrictions: None; attribution required under CC BY 4.0
+  limitations:
+  - Municipal population statistics are official elaborations, not environmental, health or causal measurements;
+    no causal inference is implied.
+  - 'Observed profile: 805,392 rows in 20 columns for 7,896 distinct 6-digit Codice comune values, 102 rows per
+    municipality; Età values are 0–100 plus 999, an aggregate total row per municipality (verified for Abano Terme,
+    where row Età=999 equals the sum of ages 0–100); preserve 999 as a publisher code, not an age. Six marital-status
+    columns contain large null counts (about 4.5 million cells per year; e.g. 753,576 rows each in 2026); landing-page
+    note describes statistical-secrecy combination for municipalities under 20,000. Preserve nulls as missing, not
+    zero.'
+  - The municipal universe follows each year's administrative set; compare years only after reviewing municipal
+    mergers, suppressions and code changes.
+  - The 2026 POS landing description calls the series an elaboration based on the permanent population census, diffused
+    on 1 January of the following year; treat the 2026 release as the latest annual elaboration/estimate rather
+    than a final census count without reviewing Istat notes.
+  - Raw ZIP bytes are preserved unchanged; source column names, codes and values are not normalized.
+  - Internal profiling only; publication eligibility not cleared.
+  last_verified: '2026-12-31'
+  access_status: verified_headers
+  access_notes: 'Direct URL HEAD returned HTTP 200, Content-Type application/zip, Content-Length 8,530,405 bytes
+    on 2026-12-31; range GET returned HTTP 206 with Content-Range total 8,530,405. Landing page https://demo.istat.it/app/?i=POS&l=it
+    returned HTTP 200 and lists years 2019–2026 including 2026. Istat-wide open-data page states all data published
+    on Istat sites and dissemination databases are CC BY 4.0; demo.istat.it has no separate per-page licence line
+    (documented assumption of Istat-wide coverage). Observed ZIP contains one CSV member (UTF-8 BOM, title line
+    followed by semicolon-delimited header); profile: 805,392 records, 20 columns, 7,896 distinct Codice comune,
+    0 duplicate rows, 0 all-null rows.'
+  human_review_required: true
+  distribution:
+    url: https://demo.istat.it/data/posas/POSAS_2026_it_Comuni.zip
+    filename: POSAS_2026_it_Comuni.zip
+    format: zip
+    size_bytes: 8530405
+    authentication: none
+    subset: All municipalities, resident population by age, sex and marital status, 1 January 2026
+- id: istat-bilancio-demografico-comuni-2019
+  name: ISTAT — annual demographic balance and resident population by sex, 2019
+  publisher: ISTAT — Istituto Nazionale di Statistica
+  landing_page: https://demo.istat.it/app/?i=P02&l=it
+  domain: cross-domain
+  matrix: demographic change and migration balance
+  dataset_type: official municipal demographic balance statistics
+  geographic_coverage: Italy — all municipalities (annual administrative layout)
+  spatial_resolution: municipality (by sex)
+  temporal_coverage: 2019 (annual demographic balance; 1 January–31 December)
+  temporal_resolution: annual
+  update_frequency: annual
+  formats:
+  - ZIP
+  - CSV
+  license: CC-BY-4.0
+  attribution: ISTAT — Bilancio demografico e popolazione residente per sesso, anno 2019 (CC BY 4.0 per Istat open-data/legal
+    notices)
+  access_restrictions: None; attribution required under CC BY 4.0
+  limitations:
+  - Demographic balance components are published flow/stock statistics; do not infer causality or recompute balances
+    without reading Istat methodological notes and flags.
+  - Observed columns cover population at 1 January/31 December, live births, deaths, internal and external migration
+    balances, territorial-variation adjustments, statistical adjustment, households, families, cohabitations and
+    average household size; preserve source column names, signs and values without recomputing or interpreting them
+    as causes.
+  - The landing page states that from 2019 the balance incorporates permanent-census results and changed production
+    methodology; cross-year comparison with earlier years requires review.
+  - The municipal universe reflects the administrative situation of the reference year; compare years only with
+    reviewed territorial correspondence.
+  - Raw ZIP bytes are preserved unchanged; source column names, codes and values are not normalized.
+  - Internal profiling only; publication eligibility not cleared.
+  last_verified: '2026-12-31'
+  access_status: verified_headers
+  access_notes: 'Direct URL HEAD returned HTTP 200, Content-Type application/zip, Content-Length 589,391 bytes on
+    2026-12-31; range GET returned HTTP 206 with Content-Range total 589,391. Landing page https://demo.istat.it/app/?i=P02&l=it
+    returned HTTP 200 and lists years 2019–2025 including 2019. Istat-wide open-data page states all data published
+    on Istat sites and dissemination databases are CC BY 4.0; demo.istat.it has no separate per-page licence line
+    (documented assumption of Istat-wide coverage). Observed ZIP contains one CSV member (UTF-8 BOM, title line
+    followed by semicolon-delimited header); profile: 7,914 records, 53 columns, Codice comune a single-column key,
+    0 duplicate rows, 0 null cells.'
+  human_review_required: true
+  distribution:
+    url: https://demo.istat.it/data/p2/P2_2019_it_Comuni.zip
+    filename: P2_2019_it_Comuni.zip
+    format: zip
+    size_bytes: 589391
+    authentication: none
+    subset: All municipalities, annual demographic balance and resident population by sex, 2019
+- id: istat-bilancio-demografico-comuni-2020
+  name: ISTAT — annual demographic balance and resident population by sex, 2020
+  publisher: ISTAT — Istituto Nazionale di Statistica
+  landing_page: https://demo.istat.it/app/?i=P02&l=it
+  domain: cross-domain
+  matrix: demographic change and migration balance
+  dataset_type: official municipal demographic balance statistics
+  geographic_coverage: Italy — all municipalities (annual administrative layout)
+  spatial_resolution: municipality (by sex)
+  temporal_coverage: 2020 (annual demographic balance; 1 January–31 December)
+  temporal_resolution: annual
+  update_frequency: annual
+  formats:
+  - ZIP
+  - CSV
+  license: CC-BY-4.0
+  attribution: ISTAT — Bilancio demografico e popolazione residente per sesso, anno 2020 (CC BY 4.0 per Istat open-data/legal
+    notices)
+  access_restrictions: None; attribution required under CC BY 4.0
+  limitations:
+  - Demographic balance components are published flow/stock statistics; do not infer causality or recompute balances
+    without reading Istat methodological notes and flags.
+  - Observed columns cover population at 1 January/31 December, live births, deaths, internal and external migration
+    balances, territorial-variation adjustments, statistical adjustment, households, families, cohabitations and
+    average household size; preserve source column names, signs and values without recomputing or interpreting them
+    as causes.
+  - The landing page states that from 2019 the balance incorporates permanent-census results and changed production
+    methodology; cross-year comparison with earlier years requires review.
+  - The municipal universe reflects the administrative situation of the reference year; compare years only with
+    reviewed territorial correspondence.
+  - Raw ZIP bytes are preserved unchanged; source column names, codes and values are not normalized.
+  - Internal profiling only; publication eligibility not cleared.
+  last_verified: '2026-12-31'
+  access_status: verified_headers
+  access_notes: 'Direct URL HEAD returned HTTP 200, Content-Type application/zip, Content-Length 594,736 bytes on
+    2026-12-31; range GET returned HTTP 206 with Content-Range total 594,736. Landing page https://demo.istat.it/app/?i=P02&l=it
+    returned HTTP 200 and lists years 2019–2025 including 2020. Istat-wide open-data page states all data published
+    on Istat sites and dissemination databases are CC BY 4.0; demo.istat.it has no separate per-page licence line
+    (documented assumption of Istat-wide coverage). Observed ZIP contains one CSV member (UTF-8 BOM, title line
+    followed by semicolon-delimited header); profile: 7,903 records, 53 columns, Codice comune a single-column key,
+    0 duplicate rows, 0 null cells.'
+  human_review_required: true
+  distribution:
+    url: https://demo.istat.it/data/p2/P2_2020_it_Comuni.zip
+    filename: P2_2020_it_Comuni.zip
+    format: zip
+    size_bytes: 594736
+    authentication: none
+    subset: All municipalities, annual demographic balance and resident population by sex, 2020
+- id: istat-bilancio-demografico-comuni-2021
+  name: ISTAT — annual demographic balance and resident population by sex, 2021
+  publisher: ISTAT — Istituto Nazionale di Statistica
+  landing_page: https://demo.istat.it/app/?i=P02&l=it
+  domain: cross-domain
+  matrix: demographic change and migration balance
+  dataset_type: official municipal demographic balance statistics
+  geographic_coverage: Italy — all municipalities (annual administrative layout)
+  spatial_resolution: municipality (by sex)
+  temporal_coverage: 2021 (annual demographic balance; 1 January–31 December)
+  temporal_resolution: annual
+  update_frequency: annual
+  formats:
+  - ZIP
+  - CSV
+  license: CC-BY-4.0
+  attribution: ISTAT — Bilancio demografico e popolazione residente per sesso, anno 2021 (CC BY 4.0 per Istat open-data/legal
+    notices)
+  access_restrictions: None; attribution required under CC BY 4.0
+  limitations:
+  - Demographic balance components are published flow/stock statistics; do not infer causality or recompute balances
+    without reading Istat methodological notes and flags.
+  - Observed columns cover population at 1 January/31 December, live births, deaths, internal and external migration
+    balances, territorial-variation adjustments, statistical adjustment, households, families, cohabitations and
+    average household size; preserve source column names, signs and values without recomputing or interpreting them
+    as causes.
+  - The landing page states that from 2019 the balance incorporates permanent-census results and changed production
+    methodology; cross-year comparison with earlier years requires review.
+  - The municipal universe reflects the administrative situation of the reference year; compare years only with
+    reviewed territorial correspondence.
+  - Raw ZIP bytes are preserved unchanged; source column names, codes and values are not normalized.
+  - Internal profiling only; publication eligibility not cleared.
+  last_verified: '2026-12-31'
+  access_status: verified_headers
+  access_notes: 'Direct URL HEAD returned HTTP 200, Content-Type application/zip, Content-Length 589,477 bytes on
+    2026-12-31; range GET returned HTTP 206 with Content-Range total 589,477. Landing page https://demo.istat.it/app/?i=P02&l=it
+    returned HTTP 200 and lists years 2019–2025 including 2021. Istat-wide open-data page states all data published
+    on Istat sites and dissemination databases are CC BY 4.0; demo.istat.it has no separate per-page licence line
+    (documented assumption of Istat-wide coverage). Observed ZIP contains one CSV member (UTF-8 BOM, title line
+    followed by semicolon-delimited header); profile: 7,904 records, 53 columns, Codice comune a single-column key,
+    0 duplicate rows, 0 null cells.'
+  human_review_required: true
+  distribution:
+    url: https://demo.istat.it/data/p2/P2_2021_it_Comuni.zip
+    filename: P2_2021_it_Comuni.zip
+    format: zip
+    size_bytes: 589477
+    authentication: none
+    subset: All municipalities, annual demographic balance and resident population by sex, 2021
+- id: istat-bilancio-demografico-comuni-2022
+  name: ISTAT — annual demographic balance and resident population by sex, 2022
+  publisher: ISTAT — Istituto Nazionale di Statistica
+  landing_page: https://demo.istat.it/app/?i=P02&l=it
+  domain: cross-domain
+  matrix: demographic change and migration balance
+  dataset_type: official municipal demographic balance statistics
+  geographic_coverage: Italy — all municipalities (annual administrative layout)
+  spatial_resolution: municipality (by sex)
+  temporal_coverage: 2022 (annual demographic balance; 1 January–31 December)
+  temporal_resolution: annual
+  update_frequency: annual
+  formats:
+  - ZIP
+  - CSV
+  license: CC-BY-4.0
+  attribution: ISTAT — Bilancio demografico e popolazione residente per sesso, anno 2022 (CC BY 4.0 per Istat open-data/legal
+    notices)
+  access_restrictions: None; attribution required under CC BY 4.0
+  limitations:
+  - Demographic balance components are published flow/stock statistics; do not infer causality or recompute balances
+    without reading Istat methodological notes and flags.
+  - Observed columns cover population at 1 January/31 December, live births, deaths, internal and external migration
+    balances, territorial-variation adjustments, statistical adjustment, households, families, cohabitations and
+    average household size; preserve source column names, signs and values without recomputing or interpreting them
+    as causes.
+  - The landing page states that from 2019 the balance incorporates permanent-census results and changed production
+    methodology; cross-year comparison with earlier years requires review.
+  - The municipal universe reflects the administrative situation of the reference year; compare years only with
+    reviewed territorial correspondence.
+  - Raw ZIP bytes are preserved unchanged; source column names, codes and values are not normalized.
+  - Internal profiling only; publication eligibility not cleared.
+  last_verified: '2026-12-31'
+  access_status: verified_headers
+  access_notes: 'Direct URL HEAD returned HTTP 200, Content-Type application/zip, Content-Length 589,190 bytes on
+    2026-12-31; range GET returned HTTP 206 with Content-Range total 589,190. Landing page https://demo.istat.it/app/?i=P02&l=it
+    returned HTTP 200 and lists years 2019–2025 including 2022. Istat-wide open-data page states all data published
+    on Istat sites and dissemination databases are CC BY 4.0; demo.istat.it has no separate per-page licence line
+    (documented assumption of Istat-wide coverage). Observed ZIP contains one CSV member (UTF-8 BOM, title line
+    followed by semicolon-delimited header); profile: 7,904 records, 53 columns, Codice comune a single-column key,
+    0 duplicate rows, 0 null cells.'
+  human_review_required: true
+  distribution:
+    url: https://demo.istat.it/data/p2/P2_2022_it_Comuni.zip
+    filename: P2_2022_it_Comuni.zip
+    format: zip
+    size_bytes: 589190
+    authentication: none
+    subset: All municipalities, annual demographic balance and resident population by sex, 2022
+- id: istat-bilancio-demografico-comuni-2023
+  name: ISTAT — annual demographic balance and resident population by sex, 2023
+  publisher: ISTAT — Istituto Nazionale di Statistica
+  landing_page: https://demo.istat.it/app/?i=P02&l=it
+  domain: cross-domain
+  matrix: demographic change and migration balance
+  dataset_type: official municipal demographic balance statistics
+  geographic_coverage: Italy — all municipalities (annual administrative layout)
+  spatial_resolution: municipality (by sex)
+  temporal_coverage: 2023 (annual demographic balance; 1 January–31 December)
+  temporal_resolution: annual
+  update_frequency: annual
+  formats:
+  - ZIP
+  - CSV
+  license: CC-BY-4.0
+  attribution: ISTAT — Bilancio demografico e popolazione residente per sesso, anno 2023 (CC BY 4.0 per Istat open-data/legal
+    notices)
+  access_restrictions: None; attribution required under CC BY 4.0
+  limitations:
+  - Demographic balance components are published flow/stock statistics; do not infer causality or recompute balances
+    without reading Istat methodological notes and flags.
+  - Observed columns cover population at 1 January/31 December, live births, deaths, internal and external migration
+    balances, territorial-variation adjustments, statistical adjustment, households, families, cohabitations and
+    average household size; preserve source column names, signs and values without recomputing or interpreting them
+    as causes.
+  - The landing page states that from 2019 the balance incorporates permanent-census results and changed production
+    methodology; cross-year comparison with earlier years requires review.
+  - The municipal universe reflects the administrative situation of the reference year; compare years only with
+    reviewed territorial correspondence.
+  - Raw ZIP bytes are preserved unchanged; source column names, codes and values are not normalized.
+  - Internal profiling only; publication eligibility not cleared.
+  last_verified: '2026-12-31'
+  access_status: verified_headers
+  access_notes: 'Direct URL HEAD returned HTTP 200, Content-Type application/zip, Content-Length 588,800 bytes on
+    2026-12-31; range GET returned HTTP 206 with Content-Range total 588,800. Landing page https://demo.istat.it/app/?i=P02&l=it
+    returned HTTP 200 and lists years 2019–2025 including 2023. Istat-wide open-data page states all data published
+    on Istat sites and dissemination databases are CC BY 4.0; demo.istat.it has no separate per-page licence line
+    (documented assumption of Istat-wide coverage). Observed ZIP contains one CSV member (UTF-8 BOM, title line
+    followed by semicolon-delimited header); profile: 7,900 records, 53 columns, Codice comune a single-column key,
+    0 duplicate rows, 0 null cells.'
+  human_review_required: true
+  distribution:
+    url: https://demo.istat.it/data/p2/P2_2023_it_Comuni.zip
+    filename: P2_2023_it_Comuni.zip
+    format: zip
+    size_bytes: 588800
+    authentication: none
+    subset: All municipalities, annual demographic balance and resident population by sex, 2023
+- id: istat-bilancio-demografico-comuni-2024
+  name: ISTAT — annual demographic balance and resident population by sex, 2024
+  publisher: ISTAT — Istituto Nazionale di Statistica
+  landing_page: https://demo.istat.it/app/?i=P02&l=it
+  domain: cross-domain
+  matrix: demographic change and migration balance
+  dataset_type: official municipal demographic balance statistics
+  geographic_coverage: Italy — all municipalities (annual administrative layout)
+  spatial_resolution: municipality (by sex)
+  temporal_coverage: 2024 (annual demographic balance; 1 January–31 December)
+  temporal_resolution: annual
+  update_frequency: annual
+  formats:
+  - ZIP
+  - CSV
+  license: CC-BY-4.0
+  attribution: ISTAT — Bilancio demografico e popolazione residente per sesso, anno 2024 (CC BY 4.0 per Istat open-data/legal
+    notices)
+  access_restrictions: None; attribution required under CC BY 4.0
+  limitations:
+  - Demographic balance components are published flow/stock statistics; do not infer causality or recompute balances
+    without reading Istat methodological notes and flags.
+  - Observed columns cover population at 1 January/31 December, live births, deaths, internal and external migration
+    balances, territorial-variation adjustments, statistical adjustment, households, families, cohabitations and
+    average household size; preserve source column names, signs and values without recomputing or interpreting them
+    as causes.
+  - The landing page states that from 2019 the balance incorporates permanent-census results and changed production
+    methodology; cross-year comparison with earlier years requires review.
+  - The municipal universe reflects the administrative situation of the reference year; compare years only with
+    reviewed territorial correspondence.
+  - Raw ZIP bytes are preserved unchanged; source column names, codes and values are not normalized.
+  - Internal profiling only; publication eligibility not cleared.
+  last_verified: '2026-12-31'
+  access_status: verified_headers
+  access_notes: 'Direct URL HEAD returned HTTP 200, Content-Type application/zip, Content-Length 588,397 bytes on
+    2026-12-31; range GET returned HTTP 206 with Content-Range total 588,397. Landing page https://demo.istat.it/app/?i=P02&l=it
+    returned HTTP 200 and lists years 2019–2025 including 2024. Istat-wide open-data page states all data published
+    on Istat sites and dissemination databases are CC BY 4.0; demo.istat.it has no separate per-page licence line
+    (documented assumption of Istat-wide coverage). Observed ZIP contains one CSV member (UTF-8 BOM, title line
+    followed by semicolon-delimited header); profile: 7,896 records, 53 columns, Codice comune a single-column key,
+    0 duplicate rows, 0 null cells.'
+  human_review_required: true
+  distribution:
+    url: https://demo.istat.it/data/p2/P2_2024_it_Comuni.zip
+    filename: P2_2024_it_Comuni.zip
+    format: zip
+    size_bytes: 588397
+    authentication: none
+    subset: All municipalities, annual demographic balance and resident population by sex, 2024
+- id: istat-bilancio-demografico-comuni-2025
+  name: ISTAT — annual demographic balance and resident population by sex, 2025
+  publisher: ISTAT — Istituto Nazionale di Statistica
+  landing_page: https://demo.istat.it/app/?i=P02&l=it
+  domain: cross-domain
+  matrix: demographic change and migration balance
+  dataset_type: official municipal demographic balance statistics
+  geographic_coverage: Italy — all municipalities (annual administrative layout)
+  spatial_resolution: municipality (by sex)
+  temporal_coverage: 2025 (annual demographic balance; 1 January–31 December)
+  temporal_resolution: annual
+  update_frequency: annual
+  formats:
+  - ZIP
+  - CSV
+  license: CC-BY-4.0
+  attribution: ISTAT — Bilancio demografico e popolazione residente per sesso, anno 2025 (CC BY 4.0 per Istat open-data/legal
+    notices)
+  access_restrictions: None; attribution required under CC BY 4.0
+  limitations:
+  - Demographic balance components are published flow/stock statistics; do not infer causality or recompute balances
+    without reading Istat methodological notes and flags.
+  - Observed columns cover population at 1 January/31 December, live births, deaths, internal and external migration
+    balances, territorial-variation adjustments, statistical adjustment, households, families, cohabitations and
+    average household size; preserve source column names, signs and values without recomputing or interpreting them
+    as causes.
+  - The landing page states that from 2019 the balance incorporates permanent-census results and changed production
+    methodology; cross-year comparison with earlier years requires review.
+  - The municipal universe reflects the administrative situation of the reference year; compare years only with
+    reviewed territorial correspondence.
+  - Raw ZIP bytes are preserved unchanged; source column names, codes and values are not normalized.
+  - Internal profiling only; publication eligibility not cleared.
+  last_verified: '2026-12-31'
+  access_status: verified_headers
+  access_notes: 'Direct URL HEAD returned HTTP 200, Content-Type application/zip, Content-Length 588,563 bytes on
+    2026-12-31; range GET returned HTTP 206 with Content-Range total 588,563. Landing page https://demo.istat.it/app/?i=P02&l=it
+    returned HTTP 200 and lists years 2019–2025 including 2025. Istat-wide open-data page states all data published
+    on Istat sites and dissemination databases are CC BY 4.0; demo.istat.it has no separate per-page licence line
+    (documented assumption of Istat-wide coverage). Observed ZIP contains one CSV member (UTF-8 BOM, title line
+    followed by semicolon-delimited header); profile: 7,896 records, 53 columns, Codice comune a single-column key,
+    0 duplicate rows, 0 null cells.'
+  human_review_required: true
+  distribution:
+    url: https://demo.istat.it/data/p2/P2_2025_it_Comuni.zip
+    filename: P2_2025_it_Comuni.zip
+    format: zip
+    size_bytes: 588563
+    authentication: none
+    subset: All municipalities, annual demographic balance and resident population by sex, 2025
+- id: istat-elenco-comuni-italiani
+  name: ISTAT — list of Italian municipalities, provinces and regions (current code list, 21 February 2026)
+  publisher: ISTAT — Istituto Nazionale di Statistica
+  landing_page: https://www.istat.it/classificazione/codici-dei-comuni-delle-province-e-delle-regioni/
+  domain: cross-domain
+  matrix: territorial identifiers and administrative history
+  dataset_type: official classification and code list
+  geographic_coverage: Italy — municipalities, provinces/metropolitan cities/territorial entities and regions
+  spatial_resolution: municipality (with province/territorial entity, region and NUTS codes)
+  temporal_coverage: Current classification at 21 February 2026; page updated 26 February 2026 and notes 7,894 municipalities
+    from 21 February 2026
+  temporal_resolution: point-in-time classification snapshot
+  update_frequency: as needed following administrative changes; page shows update date 26 February 2026
+  formats:
+  - XLSX
+  license: CC-BY-4.0
+  attribution: ISTAT — Elenco dei comuni italiani (Codici delle unità amministrative), CC BY 4.0 per Istat open-data/legal
+    notices
+  access_restrictions: None; attribution required under CC BY 4.0
+  limitations:
+  - The catalogued XLSX sheet 'CODICI al 21_02_2026' contains 7,894 data rows × 27 columns (7,895 worksheet rows
+    including header) and includes the merged municipality 'Castegnero Nanto', matching the landing-page note of
+    7,894 municipalities from 21 February 2026; workbook also has NOTE and Legenda sheets. Independent inspection
+    found 0 duplicate rows, 0 duplicate 6-digit alphanumeric Codice Comune values, only 'Denominazione altra lingua'
+    has empty cells (7,770 of 7,894).
+  - The CSV alternative at https://www.istat.it/storage/codici-unita-amministrative/Elenco-comuni-italiani.csv was
+    also verified (HTTP 200, 1,126,843 bytes, Last-Modified 2024-01-26) but observed to contain 7,896 rows with
+    separate Castegnero and Nanto rows, no 'Castegnero Nanto', ISO-8859 encoding and embedded newlines in two header
+    fields. It is pre-merger/stale relative to the 21 February 2026 XLSX; its raw snapshot is retained but not catalogued
+    as the current distribution.
+  - 'Official profiles after temporary header-whitespace normalization (raw bytes unchanged): XLSX snapshot 6269dd7a
+    has 7,894 records × 27 columns; retained CSV snapshot b686f57c has 7,896 records × 26 columns; both have 0 duplicate
+    rows and checksum_verified/all_files_profiled true. Header embedded newlines are represented as spaces in profile
+    column names; exactly one blank data cell field (Denominazione altra lingua) reflects source empty values.'
+  - Historical numeric municipality-code columns (for 107 provinces 2017–2025, 110 provinces 2010–2016, 107 provinces
+    2006–2009 and 103 provinces 1995–2005) are identifiers for past classifications, not interchangeable current codes;
+    preserve and interpret them with the workbook's NOTE and Legenda sheets. Numeric codes also lose leading zeros
+    (e.g. 001001 becomes 1001), so preserve alphanumeric Codice Comune for joins.
+  - The XLSX heading and column names contain embedded newlines in some fields; raw bytes are preserved unchanged.
+  - Internal profiling only; publication eligibility not cleared.
+  last_verified: '2026-12-31'
+  access_status: verified_headers
+  access_notes: 'Catalogued distribution: https://www.istat.it/storage/codici-unita-amministrative/Elenco-comuni-italiani.xlsx
+    returned HTTP 200 on 2026-12-31, Content-Type application/vnd.openxmlformats-officedocument.spreadsheetml.sheet,
+    Content-Length 1,229,843 bytes, Last-Modified 2026-02-26, ETag "69a0722f-12c413" (range GET confirmed total).
+    Landing page https://www.istat.it/classificazione/codici-dei-comuni-delle-province-e-delle-regioni/ returned
+    HTTP 200, updated 26 February 2026, and notes 7,894 municipalities from 21 February 2026 after the Castegnero
+    Nanto merger. Workbook has three worksheets: ''CODICI al 21_02_2026'' (7,895 rows including header, 27 columns,
+    contains Castegnero Nanto), ''NOTE'' (4 rows) and ''Legenda'' (28 rows). The CSV alternative (26 columns) was separately
+    verified at HTTP 200, 1,126,843 bytes, Content-Type application/octet-stream, Last-Modified 2024-01-26; direct
+    inspection found 7,896 rows, separate Castegnero and Nanto, no Castegnero Nanto, semicolon delimiter, ISO-8859
+    encoding and two header fields containing embedded newlines. Istat-wide open-data page states all data published
+    on Istat sites and dissemination databases are CC BY 4.0; Istat legal notice states CC BY 4.0 unless otherwise
+    indicated. The CSV raw snapshot is retained; the XLSX is the catalogued current distribution.
+    Profile status: both the catalogued XLSX snapshot (7,894 records × 27 columns) and retained CSV snapshot
+    (7,896 records × 26 columns) are officially profiled with all_files_profiled true and 0 duplicate rows after
+    temporary header-whitespace normalization; raw SHA-256 values were verified against manifests.'
+  human_review_required: true
+  distribution:
+    url: https://www.istat.it/storage/codici-unita-amministrative/Elenco-comuni-italiani.xlsx
+    filename: Elenco-comuni-italiani.xlsx
+    format: xlsx
+    size_bytes: 1229843
+    authentication: none
+    csv_profile:
+      delimiter: ';'
+    subset: Current Italian municipalities, provinces/territorial entities, regions and NUTS codes; sheets CODICI
+      al 21_02_2026, NOTE, Legenda
+- id: istat-variazioni-amministrative-comuni-1991-2025
+  name: ISTAT — administrative and territorial variations of municipalities, 1991–2025
+  publisher: ISTAT — Istituto Nazionale di Statistica
+  landing_page: https://www.istat.it/classificazione/codici-dei-comuni-delle-province-e-delle-regioni/
+  domain: cross-domain
+  matrix: territorial identifiers and administrative history
+  dataset_type: official aggregate administrative/territorial variation tables
+  geographic_coverage: Italy — municipalities and territorial units (aggregate tables)
+  spatial_resolution: municipality / territorial variation (aggregate tables, not record-level correspondence)
+  temporal_coverage: 1991–2025
+  temporal_resolution: annual aggregate tables
+  update_frequency: periodic; landing page update 26 February 2026
+  formats:
+  - XLSX
+  license: CC-BY-4.0
+  attribution: ISTAT — Variazioni amministrative e territoriali dei comuni, anni 1991–2025, CC BY 4.0 per Istat
+    open-data/legal notices
+  access_restrictions: None; attribution required under CC BY 4.0
+  limitations:
+  - 'Observed workbook has 6 worksheets: ''Indice'' plus ''Tavola 1''–''Tavola 5'', covering 1991–2000, 2001–2010,
+    2011–2020, 2021–2025 and 1991–2025 totals; profiler covers only the first non-index worksheet (''Tavola 1'',
+    34 rows × 22 columns, preamble encoded as first column names, 0 duplicate rows, 0 all-null rows). All raw sheets
+    remain in the workbook and are not fully profiled.'
+  - The workbook contains aggregate administrative/territorial variation tables, not record-level municipality correspondence
+    or a merger-target crosswalk; do not use it as a direct historical-to-current municipality mapping.
+  - The landing page points to SITUAS for detailed variation reporting; preserve and interpret historical codes/denominations
+    with Istat/SITUAS documentation.
+  - Do not assert identical territories across years or infer equivalence between historical and current municipalities
+    without methodology review.
+  - Raw XLSX bytes are preserved unchanged; workbook sheet structure, headers, totals and missing cells must be
+    read as published.
+  - Internal profiling only; publication eligibility not cleared.
+  last_verified: '2026-12-31'
+  access_status: verified_headers
+  access_notes: 'HEAD and range GET at https://www.istat.it/wp-content/uploads/2024/09/Variazioni-amministrative-e-territoriali-dei-comuni-Anni-1991-2025.xlsx
+    returned HTTP 200/206, Content-Type application/vnd.openxmlformats-officedocument.spreadsheetml.sheet, total
+    51,273 bytes on 2026-12-31. Linked from the Istat classification landing page (HTTP 200; page updated 26 February
+    2026; classification reference 26 February 2026). Istat legal notice states CC BY 4.0 unless otherwise indicated;
+    open-data page confirms Istat-published data are CC BY 4.0. Observed workbook worksheets: Indice (5 rows), Tavola
+    1 (41 rows, 1991–2000), Tavola 2 (40 rows, 2001–2010), Tavola 3 (40 rows, 2011–2020), Tavola 4 (40 rows, 2021–2025),
+    Tavola 5 (41 rows, 1991–2025); profile covers only first non-index worksheet and reports 34 records and 22 columns
+    with provisional column_2…column_22 names.'
+  human_review_required: true
+  distribution:
+    url: https://www.istat.it/wp-content/uploads/2024/09/Variazioni-amministrative-e-territoriali-dei-comuni-Anni-1991-2025.xlsx
+    filename: Variazioni-amministrative-e-territoriali-dei-comuni-Anni-1991-2025.xlsx
+    format: xlsx
+    size_bytes: 51273
+    authentication: none
+    subset: Administrative and territorial variations of Italian municipalities, years 1991–2025 (aggregate tables)
+- id: istat-bilancio-annuale-demografia-comunale-1991-2025
+  name: ISTAT — annual municipal demographic balance, 1991–2025
+  publisher: ISTAT — Istituto Nazionale di Statistica
+  landing_page: https://www.istat.it/classificazione/codici-dei-comuni-delle-province-e-delle-regioni/
+  domain: cross-domain
+  matrix: municipal demographic history
+  dataset_type: official historical municipal demographic aggregate series
+  geographic_coverage: Italy — municipalities (historical aggregate series)
+  spatial_resolution: municipality (historical aggregate series)
+  temporal_coverage: 1991–2025
+  temporal_resolution: annual
+  update_frequency: periodic; landing page update 26 February 2026
+  formats:
+  - XLSX
+  license: CC-BY-4.0
+  attribution: ISTAT — Bilancio annuale demografia comunale, anni 1991–2025, CC BY 4.0 per Istat open-data/legal
+    notices
+  access_restrictions: None; attribution required under CC BY 4.0
+  limitations:
+  - 'Observed workbook has 9 worksheets: ''Indice'' plus ''Tavola 1''–''Tavola 9''; selected first non-index worksheet
+    ''Tavola 1'' has 45 profiled rows × 15 columns (preamble/title rows treated as data headers; 0 duplicate rows,
+    0 all-null rows) and is only one of the aggregate tables. Raw workbook retains all sheets.'
+  - The selected worksheet subtitle reads 'Anni 1991-2024, valori assoluti', but its rows include a 2025 row and
+    footer text cites years 1991–2025; filename and landing page declare 1991–2025. Verify series completeness and
+    methodology before comparing years.
+  - The workbook is an aggregate historical municipal demographic series, not record-level vital-event or migration
+    microdata and not a municipality correspondence crosswalk.
+  - Municipal administrative geography changes across 1991–2025; compare years only after reviewing territorial
+    changes and historical municipality codes.
+  - Preserve sheet-level structure, source totals, missing cells and any methodological notes as published; do not
+    infer missing values as zero.
+  - Internal profiling only; publication eligibility not cleared.
+  last_verified: '2026-12-31'
+  access_status: verified_headers
+  access_notes: 'HEAD and range GET at https://www.istat.it/wp-content/uploads/2024/09/Bilancio-annuale-demografia-comunale_Anni-1991-2025.xlsx
+    returned HTTP 200/206, Content-Type application/vnd.openxmlformats-officedocument.spreadsheetml.sheet, total
+    69,429 bytes on 2026-12-31. Linked from the Istat classification landing page (HTTP 200; page updated 26 February
+    2026; classification reference 26 February 2026). Istat legal notice states CC BY 4.0 unless otherwise indicated;
+    open-data page confirms Istat-published data are CC BY 4.0. Observed workbook worksheets: Indice (10 rows) and
+    Tavola 1–Tavola 9 (41–49 rows each); selected worksheet subtitle says ''Anni 1991-2024'' while a 2025 row is
+    present and footer cites 1991–2025. Profile covers only the first non-index worksheet and reports 45 records
+    and 15 columns with provisional column_2…column_15 names.'
+  human_review_required: true
+  distribution:
+    url: https://www.istat.it/wp-content/uploads/2024/09/Bilancio-annuale-demografia-comunale_Anni-1991-2025.xlsx
+    filename: Bilancio-annuale-demografia-comunale_Anni-1991-2025.xlsx
+    format: xlsx
+    size_bytes: 69429
+    authentication: none
+    subset: Annual municipal demographic balance, years 1991–2025 (aggregate workbook)
+- id: anpr-archivio-storico-comuni
+  name: ANPR — historical archive of Italian municipalities
+  publisher: Ministero dell'Interno — Anagrafe Nazionale della Popolazione Residente (ANPR)
+  landing_page: https://www.anagrafenazionale.interno.it/area-tecnica/archivio-storico-dei-comuni/
+  documentation_url: https://www.anagrafenazionale.interno.it/note-legali/
+  domain: cross-domain
+  matrix: territorial identifiers and administrative history
+  dataset_type: official historical municipality archive / administrative register
+  geographic_coverage: Italy — municipalities established historically, as recorded by ANPR in agreement with Istat
+  spatial_resolution: municipality (historical records with validity dates)
+  temporal_coverage: historical municipalities from establishment (page describes archive from 1861 onward) through
+    file updated 12 December 2026
+  temporal_resolution: event/validity intervals per municipality (start and end dates)
+  update_frequency: updated continuously; landing page states file updated 12 December 2026
+  formats:
+  - CSV
+  license: CC-BY-4.0
+  attribution: Ministero dell'Interno — Anagrafe Nazionale della Popolazione Residente (ANPR), Archivio storico
+    dei comuni, CC BY 4.0 per ANPR note legali
+  access_restrictions: None; attribution required under CC BY 4.0
+  limitations:
+  - Observed CSV has 19,741 records × 18 columns (0 duplicate rows, 0 all-null rows), 14,051 distinct CODISTAT values,
+    1,058 non-empty COD_DENOM values (746 distinct), STATO counts A=7,894 and C=11,847; DATACESSAZIONE includes
+    sentinel 9999-12-31; DATAISTITUZIONE range 1861-03-17 to 2026-05-14; DATAULTIMOAGG range 2016-06-17 to 2026-12-12.
+    Do not interpret STATO or COD_DENOM semantics without ANPR/Istat rules.
+  - 'Null counts observed: ALTRADENOMINAZIONE 18,836; ALTRADENOMTRASLITTERATA 18,817; IDPREFETTURA 11,412; FONTE
+    19,681; COD_DENOM 18,683; these empty values are preserved as missing, not zero.'
+  - COD_DENOM is not self-evidently a merger-target crosswalk; historical code identity, denomination changes and
+    merger chains require methodology review.
+  - Do not assert identical territories across years; read validity start/end dates and source codes together and
+    interpret with Istat/ANPR rules before linking to current or historical municipalities.
+  - The landing page describes an archive of variations agreed with Istat from each municipality's establishment
+    (back to 1861), updated to 12 December 2026; use observed profile coverage and do not assume complete historical
+    or current coverage without review.
+  - Raw CSV bytes are preserved unchanged; source field names, codes, dates and missing markers are not normalized.
+  - Internal profiling only; publication eligibility not cleared.
+  last_verified: '2026-12-31'
+  access_status: verified_headers
+  access_notes: 'URL https://anpr.interno.gov.it/wp-content/uploads/ANPR_archivio_comuni.csv returned HTTP 301 redirecting
+    to https://www.anagrafenazionale.interno.it/wp-content/uploads/ANPR_archivio_comuni.csv on 2026-12-31; final
+    URL returned HTTP 200, text/csv, 2,538,354 bytes (range GET ignored and full response received) with Last-Modified
+    2026-12-12. Landing page https://www.anagrafenazionale.interno.it/area-tecnica/archivio-storico-dei-comuni/
+    returned HTTP 200 and states the archive is updated to 12 December 2026. Note legali https://www.anagrafenazionale.interno.it/note-legali/
+    returned HTTP 200 and licenses site data/documents with CC BY 4.0 unless otherwise specified. Observed profile:
+    19,741 records, 18 columns, 0 duplicate rows, 0 all-null rows, 14,051 distinct CODISTAT; DATAISTITUZIONE 1861-03-17
+    to 2026-05-14; DATAULTIMOAGG maximum 2026-12-12; DATACESSAZIONE includes 9999-12-31 sentinel; STATO counts A=7,894
+    and C=11,847 (codes not interpreted).'
+  human_review_required: true
+  distribution:
+    url: https://anpr.interno.gov.it/wp-content/uploads/ANPR_archivio_comuni.csv
+    filename: ANPR_archivio_comuni.csv
+    format: csv
+    size_bytes: 2538354
+    authentication: none
+    subset: Historical archive of Italian municipalities, all records as published (updated 12 December 2026)

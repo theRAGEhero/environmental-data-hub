@@ -1,0 +1,145 @@
+# Stream D — verified small acquisitions for missing environmental domains (2026-12-31).
+# Internal profiling only; publication eligibility not cleared.
+- id: arpa-veneto-comuni-zonizzazione-acustica-2024
+  name: ARPA Veneto — comuni con piano di zonizzazione acustica approvato (settembre 2024)
+  publisher: ARPA Veneto
+  landing_page: https://www.arpa.veneto.it/dati-ambientali/open-data/agenti-fisici/comuni-con-piano-di-classificazione-acustica-approvato
+  documentation_url: https://www.arpa.veneto.it/dati-ambientali/open-data/agenti-fisici/comuni-con-piano-di-classificazione-acustica-approvato
+  domain: industrial
+  matrix: ambient noise — municipal acoustic zoning governance
+  dataset_type: governance indicator (approved acoustic zoning plans)
+  geographic_coverage: Veneto — seven provinces (Belluno, Padova, Rovigo, Treviso, Venezia,
+    Verona, Vicenza)
+  spatial_resolution: province
+  temporal_coverage: '2024-09-30'
+  temporal_resolution: annual snapshot
+  update_frequency: annual (last source update 2024-11-25)
+  formats:
+  - CSV
+  license: CC-BY-4.0
+  attribution: ARPA Veneto — Comuni con piano di classificazione acustica approvato, aggiornamento
+    al 30 settembre 2024 (CC BY 4.0 per dataset page).
+  access_restrictions: None; attribution required under CC BY 4.0
+  access_status: verified_headers
+  last_verified: '2026-12-31'
+  human_review_required: true
+  access_notes: Landing page returned HTTP 200 and states "Questa opera è distribuita con licenza
+    Creative Commons Attribuzione 4.0" with CSV download. Direct file URL on canonical host
+    www.arpa.veneto.it returned HTTP 200, text/csv; charset=utf-8, 249 bytes, Content-Disposition
+    filename*=UTF-8''2024_totali_comuni_zonizzati_per_provincia.csv on 2026-12-31; bare host
+    arpa.veneto.it failed DNS resolution in this environment. File has a UTF-8 BOM; first row
+    contains year 2024 plus seven province names and next three rows are count categories
+    (N. Comuni; approved; not approved). Profiled as 3 data records x 8 columns, with province
+    names in the header row preserved as column names.
+  limitations:
+  - Governance indicator only — counts of municipalities with approved or non-approved acoustic
+    zoning plans per province. It is not noise exposure, measured noise levels, limit exceedance
+    or compliance evidence.
+  - Small aggregate table (3 count rows); preserve original Italian category labels and BOM.
+  - Internal profiling only; publication eligibility not cleared.
+  distribution:
+    url: https://www.arpa.veneto.it/dati-ambientali/open-data/file-e-allegati/agenti-fisici/zonizzazione-acustica/n-_comuni_per_provincia_zonizzazione-acustica_agg_sett_2024_2.csv/@@download/file
+    filename: ARPAV_comuni_zonizzazione_acustica_2024.csv
+    format: csv
+    size_bytes: 249
+    authentication: none
+    subset: Numero comuni per provincia con piano di zonizzazione acustica approvato e non
+      approvato, settembre 2024.
+- id: appa-trento-radioattivita-gamma-ambientale
+  name: APPA Trentino — rateo di dose gamma ambientale nell'aria (sintesi decennali)
+  publisher: APPA Trentino / Provincia Autonoma di Trento (dati.trentino.it)
+  landing_page: https://dati.trentino.it/dataset/radioattivita-nellaria-rateo-di-dose-gamma-ambientale
+  documentation_url: https://dati.trentino.it/api/3/action/package_show?id=radioattivita-nellaria-rateo-di-dose-gamma-ambientale
+  domain: air
+  matrix: ambient air — environmental radioactivity (gamma dose rate)
+  dataset_type: monitoring summary statistics (10-day min/mean/max)
+  geographic_coverage: Trento — fixed station in Via Lidorno 1, Settore Laboratorio APPA
+  spatial_resolution: single monitoring station
+  temporal_coverage: 2020–2026 (10-day periods; acquired snapshot ends 2026-12-30)
+  temporal_resolution: 10-day summary of hourly measurements
+  update_frequency: periodic (10-day periods)
+  formats:
+  - CSV
+  license: CC-BY-4.0
+  attribution: APPA Trentino — Radioattività nell'aria — rateo di dose gamma ambientale,
+    dati.trentino.it CKAN package license_id cc-by (Creative Commons Attribution 4.0).
+  access_restrictions: None; attribution required under CC BY 4.0
+  access_status: verified_api
+  last_verified: '2026-12-31'
+  human_review_required: true
+  access_notes: CKAN package_show returned HTTP 200 success on 2026-12-31 with license_id
+    cc-by and license_title "Creative Commons Attribution 4.0"; metadata_modified
+    2026-12-26T03:54:09.761067, resource last_modified 2022-09-23. One CSV resource is hosted
+    at a Google Sheets pub output URL (final host doc-00-60-sheets.googleusercontent.com via
+    HTTP 307); resolved download returned HTTP 200 text/csv, 32,703 bytes, Content-Disposition
+    DoseGamma-DoseGamma.csv on 2026-12-31. Dataset notes describe hourly radioactivity
+    measurements at a single fixed APPA Trentino station in Via Lidorno 1, Trento, summarised
+    as 10-day minimum, mean and maximum gamma dose rates in nSv/h. CSV has 618 data rows
+    (2020–2026) with columns Id, Numero misurazione, Anno, Dal, Al and three H*(10) columns.
+  limitations:
+  - Single fixed monitoring station; not spatially representative of Trentino or Italy.
+  - Contains 10-day minimum/mean/maximum summaries of hourly gamma dose rate in nSv/h, not the
+    raw hourly series; source date strings and column labels are preserved as supplied.
+  - Environmental background radioactivity summary only; not an individual or population dose
+    assessment, health-risk threshold, or evidence of an event. Source notes state background
+    gamma levels vary with local conditions and no risk threshold is defined.
+  - Internal profiling only; publication eligibility not cleared.
+  distribution:
+    url: https://docs.google.com/spreadsheets/d/e/2PACX-1vSQ4zG1qCql6seGQ7GpMVIlcQKHNhevMNJZHDXk_XztbybBtwVT7y6Wuohw7-KCtK9xBLUjUIHb3zn6/pub?gid=1095929933&single=true&output=csv
+    filename: APPA_Trentino_dose_gamma_ambientale.csv
+    format: csv
+    size_bytes: 32703
+    authentication: none
+    subset: Radioattività nell'aria — rateo di dose gamma ambientale — 10-day summary table,
+      all available periods in the single CSV resource (2020–2026).
+- id: regione-liguria-amianto-dm101-siti-2023
+  name: Regione Liguria — mappatura siti con segnalata presenza di amianto (D.M. 101/2003, 2023)
+  publisher: Regione Liguria
+  landing_page: https://dati.regione.liguria.it/dataset/ds-275
+  documentation_url: https://dati.regione.liguria.it/dataset/ds-275
+  domain: industrial
+  matrix: asbestos-containing materials — reported site locations
+  dataset_type: presence/notification point layer (administrative declarations)
+  geographic_coverage: Liguria — entire regional territory
+  spatial_resolution: site point; source map declared scale 1:5000, Gauss Boaga (Fuso Ovest)
+  temporal_coverage: "2023 (dataset page states Anno 2023; per-feature DATA_AGG and DATA_RIL
+    fields vary)"
+  temporal_resolution: annual snapshot
+  formats:
+  - GeoJSON
+  license: CC-BY-4.0
+  attribution: Regione Liguria — Mappatura dell'amianto ai sensi del D.M. 101 del 18 marzo
+    2003 (CC BY 4.0 per CKAN API license_id).
+  access_restrictions: None; attribution required under CC BY 4.0
+  access_status: verified_wfs
+  last_verified: '2026-12-31'
+  human_review_required: true
+  access_notes: CKAN package_show id=ds-275 returned HTTP 200 success on 2026-12-31 with
+    license_id "Creative Commons Attribuzione 4.0 Internazionale (CC BY 4.0)"; dataset page
+    describes localizzazione di siti per i quali è segnalata la presenza di manufatti contenenti
+    amianto from public/private notifications, Anno 2023, Intero Territorio Ligure, Gauss
+    Boaga Fuso Ovest, scala 1:5000. The catalogued SHP/GPKG service URL returned a 951-byte
+    HTML viewer shell, and GPKG is unsupported, so the official GeoServer WFS layer
+    M2185:L7932 ("Siti") was used with outputFormat=application/json. WFS GetCapabilities
+    returned HTTP 200; GetFeature returned HTTP 200 application/json;charset=UTF-8, 75,367
+    bytes, GeoJSON FeatureCollection with 184 features on 2026-12-31. Properties include
+    ID_SITO, PROVINCIA, COMUNE, NOME, INDIRIZZO, CAP, X, Y, DATA_AGG, DATA_RIL, ID.
+  limitations:
+  - Presence/notification layer — sites for which public or private parties reported
+    asbestos-containing materials; it is not a fibre measurement, air concentration,
+    confirmed contamination, exposure estimate or health-risk map.
+  - Geometry consists of point locations in source coordinates (Gauss Boaga Fuso Ovest X/Y
+    metres); no CRS transformation or geocoding is applied. Source ID/date fields are preserved.
+  - The dataset page reports Anno 2023 while per-feature DATA_AGG/DATA_RIL values vary;
+    verify temporal semantics before trend or compliance use.
+  - Internal profiling only; publication eligibility not cleared.
+  distribution:
+    url: https://geoservizi.regione.liguria.it/geoserver/M2185/wfs?service=WFS&version=2.0.0&request=GetFeature&typeNames=M2185:L7932&outputFormat=application/json
+    filename: Regione_Liguria_amianto_siti_2023.geojson
+    format: geojson
+    size_bytes: 75367
+    authentication: none
+    crs: urn:ogc:def:crs:EPSG::3003
+    subset: source native Gauss Boaga Fuso Ovest (EPSG::3003) coordinates X/Y; no CRS transformation applied
+    subset: WFS layer M2185:L7932 "Siti" — reported asbestos-containing-material sites, full
+      layer (184 features).

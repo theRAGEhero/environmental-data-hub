@@ -1,0 +1,144 @@
+# Stream B health/epidemiology acquisitions (2026-12-31). Internal profiling only.
+- id: eurostat-hlth-cd-asdr2-italy
+  name: Eurostat — causes of death, standardised death rate by NUTS 2 region of residence, Italy (hlth_cd_asdr2)
+  publisher: Eurostat — European Commission
+  landing_page: https://ec.europa.eu/eurostat/databrowser/view/hlth_cd_asdr2/default/table
+  domain: health
+  matrix: mortality and health outcomes
+  dataset_type: official aggregate statistics (standardised mortality rates)
+  geographic_coverage: Italy (NUTS 0 national via geo=IT); source series defined by NUTS 2 region of residence
+  spatial_resolution: NUTS 0 national (filtered request); source dimension by NUTS 2 region of residence
+  temporal_coverage: '2011–2023 observed cells; dataset updated 2026-06-08'
+  temporal_resolution: annual
+  update_frequency: annual
+  formats:
+  - JSON
+  license: CC-BY-4.0 (editorial content) / Eurostat reuse policy (statistical data, Commission Decision 2011/833/EU)
+  attribution: Eurostat — hlth_cd_asdr2, Causes of death - standardised death rate by NUTS 2 region of residence, European Commission
+  access_restrictions: None; reuse of statistical data authorised with source acknowledgement per Eurostat copyright notice; individual documents may carry additional conditions
+  access_status: verified_api
+  last_verified: '2026-12-31'
+  human_review_required: true
+  access_notes: >-
+    Direct statistics API GET returned HTTP 200 application/json (chunked, no Content-Length),
+    139,228 bytes on 2026-12-31, SHA-256 b31b1dd0b07465145d25477f44bc95893d7f31261c118059a20ba8460464c70b.
+    JSON-stat 2.0 dataset (class=dataset) with id freq,unit,sex,age,icd10,geo,time and size
+    [1,1,3,3,93,1,13]; 10,521 observed value cells; updated 2026-06-08; unit RT, sex T/M/F,
+    age TOTAL/Y_LT65/Y_GE65, 93 ICD-10 categories, geo IT, years 2011–2023. HEAD returns 200
+    without Content-Length; acquisition streams under the transfer cap and records the measured
+    size and digest. Data browser landing page and copyright notice returned HTTP 200; the
+    copyright notice states editorial content is CC BY 4.0 and statistical data reuse is
+    authorised with source acknowledgement under the Commission Decision of 12 December 2011,
+    subject to individual copyright notices. The ESMS metadata URL pattern tested returned 404,
+    so no metadata URL is asserted.
+  limitations:
+    - Standardised death rate per 100 000 (unit RT) by ICD-10 cause, sex and age; a mortality
+      outcome indicator only, not incidence, prevalence, hospitalisation, exposure or causal effect.
+    - Missing cells are omitted from the JSON-stat value map; missingness is counted by technical
+      profiling and must not be interpreted as zero or absence.
+    - Preserve ICD-10 cause codes, sex and age categories, unit RT, geo identifiers and any source
+      flags/status; do not recode, aggregate or compare causes without methodological review.
+    - No pollution attribution or causal inference; health and environmental indicators remain
+      separate and are not joined or interpreted here.
+    - Internal profiling only; publication eligibility not cleared; human review required.
+  distribution:
+    url: https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/HLTH_CD_ASDR2?format=JSON&lang=EN&geo=IT
+    filename: eurostat_hlth_cd_asdr2_italy.json
+    format: json
+    authentication: none
+    subset: Italy (geo=IT), annual, all ICD-10 causes, sex and age groups
+- id: eurostat-hlth-cd-asdr2-italy-regions
+  name: Eurostat — causes of death, standardised death rate by NUTS 2 region, Italian regions (hlth_cd_asdr2)
+  publisher: Eurostat — European Commission
+  landing_page: https://ec.europa.eu/eurostat/databrowser/view/hlth_cd_asdr2/default/table
+  domain: health
+  matrix: mortality and health outcomes
+  dataset_type: official aggregate statistics (standardised mortality rates)
+  geographic_coverage: Italy — 21 NUTS 2 regions (ITC1–ITI4)
+  spatial_resolution: NUTS 2
+  temporal_coverage: '2011–2023 observed cells; dataset updated 2026-06-08'
+  temporal_resolution: annual
+  update_frequency: annual
+  formats:
+  - JSON
+  license: CC-BY-4.0 (editorial content) / Eurostat reuse policy (statistical data, Commission Decision 2011/833/EU)
+  attribution: Eurostat — hlth_cd_asdr2, Causes of death - standardised death rate by NUTS 2 region of residence, European Commission
+  access_restrictions: None; reuse of statistical data authorised with source acknowledgement per Eurostat copyright notice; individual documents may carry additional conditions
+  access_status: verified_api
+  last_verified: '2026-12-31'
+  human_review_required: true
+  access_notes: >-
+    Direct statistics API GET with repeated geo parameters for the 21 Italian NUTS 2 regions
+    (ITC1 ITC2 ITC3 ITC4 ITF1 ITF2 ITF3 ITF4 ITF5 ITF6 ITG1 ITG2 ITH1 ITH2 ITH3 ITH4 ITH5
+    ITI1 ITI2 ITI3 ITI4) returned HTTP 200 application/json (chunked, no Content-Length),
+    2,886,360 bytes on 2026-12-31, SHA-256
+    b662a2de4b3f8870619efbbb0cc1ff3229e9a4a6696c232d6f0942b08171cee4. JSON-stat 2.0 dataset with
+    id freq,unit,sex,age,icd10,geo,time and size [1,1,3,3,93,21,13]; 207,618 observed value cells;
+    updated 2026-06-08; unit RT, sex T/M/F, age TOTAL/Y_LT65/Y_GE65, 93 ICD-10 categories, 21 geo
+    codes, years 2011–2023. HEAD returns 200 without Content-Length; acquisition streams under the
+    transfer cap. Same landing page and copyright notice evidence as eurostat-hlth-cd-asdr2-italy.
+  limitations:
+    - Standardised death rate per 100 000 (unit RT) by ICD-10 cause, sex and age; a mortality
+      outcome indicator only, not incidence, prevalence, hospitalisation, exposure or causal effect.
+    - Filtered to 21 NUTS 2 regions; national aggregate IT is not included in this distribution.
+    - Missing cells are omitted from the JSON-stat value map; missingness is counted by technical
+      profiling and must not be interpreted as zero or absence.
+    - Preserve NUTS 2 codes, ICD-10 cause codes, sex and age categories, unit RT and source flags;
+      regional comparisons require review of population sizes, suppression and standardisation.
+    - No pollution attribution or causal inference; health and environmental indicators remain
+      separate and are not joined or interpreted here.
+    - Internal profiling only; publication eligibility not cleared; human review required.
+  distribution:
+    url: https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/HLTH_CD_ASDR2?format=JSON&lang=EN&geo=ITC1&geo=ITC2&geo=ITC3&geo=ITC4&geo=ITF1&geo=ITF2&geo=ITF3&geo=ITF4&geo=ITF5&geo=ITF6&geo=ITG1&geo=ITG2&geo=ITH1&geo=ITH2&geo=ITH3&geo=ITH4&geo=ITH5&geo=ITI1&geo=ITI2&geo=ITI3&geo=ITI4
+    filename: eurostat_hlth_cd_asdr2_italy_regions.json
+    format: json
+    authentication: none
+    subset: 21 Italian NUTS 2 regions (ITC1–ITI4), annual, all ICD-10 causes, sex and age groups
+- id: dpc-covid19-italia-andamento-nazionale
+  name: Dipartimento della Protezione Civile — COVID-19 Italia, national daily monitoring time series
+  publisher: Dipartimento della Protezione Civile — Presidenza del Consiglio dei Ministri
+  landing_page: https://github.com/pcm-dpc/COVID-19
+  documentation_url: https://github.com/pcm-dpc/COVID-19/blob/master/README.md
+  domain: health
+  matrix: infectious disease surveillance and health outcomes
+  dataset_type: official aggregate epidemiological surveillance time series
+  geographic_coverage: Italy (national, stato=ITA)
+  spatial_resolution: national
+  temporal_coverage: '2020-02-24 to 2025-01-08 observed in acquired snapshot; source states daily updates at 18:30'
+  temporal_resolution: daily
+  update_frequency: daily (per source README; observed series ends 2025-01-08)
+  formats:
+  - CSV
+  license: CC-BY-4.0
+  attribution: Dipartimento della Protezione Civile — Dati COVID-19 Italia, national monitoring series (CC BY 4.0 per repository README)
+  access_restrictions: None; attribution required under CC BY 4.0
+  access_status: verified_headers
+  last_verified: '2026-12-31'
+  human_review_required: true
+  access_notes: >-
+    Direct raw GitHub file GET returned HTTP 200 text/plain; charset=utf-8, 253,811 bytes on
+    2026-12-31, SHA-256 30f6a1bd3aa3d99d9072af0e9be8ab23c7cab78e09651e1017b37ae0b97a050b.
+    Observed header and rows from 2020-02-24T18:00:00 to 2025-01-08T17:00:00 with stato=ITA.
+    Repository landing page returned HTTP 200; README states data are made available under
+    CC-BY-4.0 and updated daily at 18:30. GitHub API metadata reports license NOASSERTION
+    (custom/other), so the README's explicit CC-BY-4.0 statement and repository LICENSE badge
+    are the licence evidence. Aggregate national counts only; no patient-level records.
+  limitations:
+    - Daily national aggregate surveillance counts; not unique individuals. Columns mix prevalent
+      counts (e.g. totale_positivi, ricoverati_con_sintomi, terapia_intensiva), daily flows
+      (e.g. nuovi_positivi, deceduti) and cumulative totals (e.g. totale_casi, tamponi); preserve
+      column names and do not treat counts as incidence or prevalence without checking definitions.
+    - Testing volume and case definitions vary over time; tamponi counts tests, not necessarily
+      unique people; casi_testati is documented as tested cases. Missing cells are preserved as null.
+    - No patient-level or identifiable information; no reconstruction of individuals and no
+      pollution attribution or causal claims. Health indicators remain separate from environmental
+      indicators and are not joined or interpreted here.
+    - Observed series ends 2025-01-08; do not assume currentness beyond the captured snapshot.
+    - Internal profiling only; publication eligibility not cleared; human review required.
+  distribution:
+    url: https://raw.githubusercontent.com/pcm-dpc/COVID-19/master/dati-andamento-nazionale/dpc-covid19-ita-andamento-nazionale.csv
+    filename: dpc-covid19-ita-andamento-nazionale.csv
+    format: csv
+    size_bytes: 253811
+    authentication: none
+    subset: National daily aggregate COVID-19 monitoring series (stato=ITA)

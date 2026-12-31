@@ -44,7 +44,7 @@ decisions are not approvals.
 
 | Branch | Local worktree | Scope | Latest verified status |
 |---|---|---|---|
-| `main` | `Inquinamento/` | Phase 1 backend: acquisition, profiling, catalogue, `edh` CLI, tests and reports | 127 catalogue entries; 81 acquired and profiled datasets; 83 raw snapshots; 14 pending methodology requests; `python -m pytest -q`: **23 passed** |
+| `main` | `Inquinamento/` | Phase 1 backend: acquisition, profiling, catalogue, `edh` CLI, tests and reports | 163 catalogue entries; 117 acquired and profiled datasets; 120 raw snapshots; 14 pending methodology requests; `python -m pytest -q`: **56 passed** (2026-12-31 synthesis sprint; see [reports/sprint-2026-12-31.md](reports/sprint-2026-12-31.md)) |
 | `ws2/independent-audit` | `Inquinamento-ws2/` | Independent audit, environmental data atlas outputs, consultation dossiers, draft data-model schema, WS2 scripts and interoperability analysis | Report/data-output branch; no production code change; inherits the 23-passing Phase 1 baseline |
 | `ws3/architecture-plan` | `Inquinamento-ws3/` | Proposed data architecture, products, consultation plan, backlog, review documents and extended methodology queue | Documentation branch; no code; extended queue has 22 pending decisions; inherits the 23-passing baseline |
 | `integration/ws2-evidence` | `Inquinamento-integration/` | WS3 technical platform: read-only APIs, query/build modules, sealed release bundles, technical explorer UIs, platform docs and tests | Last verified suite: **288 passed, 10 skipped** (optional geospatial libraries absent); local read-only services on `127.0.0.1:8865-8868`; not deployed |
@@ -295,6 +295,11 @@ Main branch:
   methodology decisions.
 - [reports/phase1-status.md](reports/phase1-status.md) — measured Phase 1
   status, provenance and blockers.
+- [reports/sprint-2026-12-31.md](reports/sprint-2026-12-31.md) and
+  [reports/sprint-2026-12-31-summary.json](reports/sprint-2026-12-31-summary.json)
+  — 2026-12-31 autonomous acquisition sprint results, provenance, readiness
+  classification and disclosure audit (internal profiling only; publication
+  not cleared).
 - [reports/acquepulite-compatibility.md](reports/acquepulite-compatibility.md),
   [reports/source-inventory.md](reports/source-inventory.md),
   [reports/regional-coverage.md](reports/regional-coverage.md),

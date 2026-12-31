@@ -210,8 +210,10 @@ def profile_snapshot(dataset: Dataset, directory: Path, manifest: dict, root: Pa
                 members = [{"name": payload.name, "size_bytes": payload.stat().st_size,
                             "format": "dbf",
                             **profile_dbf(payload, work, budget, dataset.id)}]
-            elif payload.suffix.lower() in {".geojson", ".json"}:
+            elif payload.suffix.lower() == ".geojson":
                 members = [profile_geojson(payload, dataset.id, manifest.get("crs"))]
+            elif payload.suffix.lower() == ".json":
+                members = [profile_json(payload, dataset.id, manifest.get("crs"))]
             else:
                 raise ValueError(f"no profiler for {payload.suffix}; raw snapshot is preserved")
         profile = {
@@ -299,7 +301,9 @@ def profile_materialized_rows(rows: list[list[str]], work: Path, disk_budget: in
     seen: Counter[str] = Counter()
     names: list[str] = []
     for index, value in enumerate(header):
-        name = value.strip() or f"column_{index + 1}"
+        # Normalize embedded line breaks/whitespace for temporary header materialization;
+        # raw source bytes are never modified.
+        name = re.sub(r"\s+", " ", value).strip() or f"column_{index + 1}"
         seen[name] += 1
         names.append(name if seen[name] == 1 else f"{name}_{seen[name]}")
     with tempfile.NamedTemporaryFile(mode="w", encoding="utf-8", newline="",
@@ -327,8 +331,14 @@ def profile_csv_with_options(path: Path, work: Path, disk_budget: int, dataset_i
     parsed = list(csv.reader(io.StringIO(text), delimiter=delimiter or ","))
     rows = []
     for row in parsed[skip_rows:]:
-        while row and row[-1] == "":
-            row.pop()
+        # Blank lines (zero CSV fields) are structural. Retain rows containing empty
+        # strings (genuine all-null rows); trim only trailing empty padding beyond the
+        # header width so ragged short rows are padded normally.
+        if not row:
+            continue
+        if rows and len(row) > len(rows[0]):
+            while len(row) > len(rows[0]) and row[-1] == "":
+                row.pop()
         if row:
             rows.append(row)
     if not rows:
@@ -550,6 +560,407 @@ def profile_xlsx(path: Path, work: Path, disk_budget: int, dataset_id: str,
     return result
 
 
+def load_json_document(path: Path):
+    try:
+        with path.open(encoding="utf-8-sig") as file:
+            return json.load(file)
+    except json.JSONDecodeError as error:
+        raise ValueError(f"{path.name}: invalid JSON: {error}") from error
+
+
+def profile_json(path: Path, dataset_id: str, manifest_crs: str | None = None) -> dict:
+    """Dispatch a .json snapshot to JSON-stat, records-wrapper or GeoJSON profiling."""
+    document = load_json_document(path)
+    if isinstance(document, dict):
+        if document.get("class") == "dataset" and "value" in document and "dimension" in document:
+            return profile_jsonstat(path, dataset_id, document)
+        if isinstance(document.get("records"), list):
+            return profile_json_records(path, dataset_id, document)
+        if document.get("type") == "FeatureCollection" and isinstance(document.get("features"), list):
+            return profile_geojson(path, dataset_id, manifest_crs)
+    raise ValueError(
+        f"{path.name}: unsupported JSON payload; expected a GeoJSON FeatureCollection, "
+        "a JSON-stat dataset or an object with a 'records' list")
+
+
+def observed_json_type(value) -> str:
+    if value is None:
+        return "null"
+    if isinstance(value, bool):
+        return "boolean"
+    if isinstance(value, (int, float)):
+        return "number"
+    if isinstance(value, str):
+        return "string"
+    if isinstance(value, list):
+        return "array"
+    return "object"
+
+
+def canonical_json(value) -> str:
+    return json.dumps(value, ensure_ascii=False, sort_keys=True, separators=(",", ":"))
+
+
+def profile_jsonstat(path: Path, dataset_id: str, document: dict | None = None) -> dict:
+    """Flatten a JSON-stat 2.0 dataset grid into observed/status cells and report missing cells."""
+    if document is None:
+        document = load_json_document(path)
+    if not isinstance(document, dict) or document.get("class") != "dataset":
+        raise ValueError(f"{path.name}: JSON payload is not a JSON-stat dataset")
+    dimension_ids = document.get("id")
+    sizes = document.get("size")
+    dimensions = document.get("dimension")
+    values = document.get("value")
+    if (not isinstance(dimension_ids, list) or not isinstance(sizes, list)
+            or not isinstance(dimensions, dict)):
+        raise ValueError(f"{path.name}: JSON-stat dataset lacks id, size or dimension maps")
+    if len(dimension_ids) != len(sizes):
+        raise ValueError(f"{path.name}: JSON-stat id and size lengths differ")
+    if any(not isinstance(size, int) or isinstance(size, bool) or size < 0 for size in sizes):
+        raise ValueError(f"{path.name}: JSON-stat size entries must be non-negative integers")
+
+    codes_by_dimension: dict[str, list[str]] = {}
+    labels_by_dimension: dict[str, dict] = {}
+    dimension_labels: dict[str, str | None] = {}
+    for dimension_id, size in zip(dimension_ids, sizes, strict=True):
+        if not isinstance(dimension_id, str):
+            raise ValueError(f"{path.name}: JSON-stat dimension IDs must be strings")
+        dimension = dimensions.get(dimension_id)
+        if not isinstance(dimension, dict):
+            raise ValueError(f"{path.name}: JSON-stat dimension {dimension_id!r} is missing")
+        category = dimension.get("category") or {}
+        if not isinstance(category, dict):
+            raise ValueError(f"{path.name}: JSON-stat category for {dimension_id!r} is not an object")
+        index = category.get("index")
+        labels = category.get("label") or {}
+        if not isinstance(labels, dict):
+            raise ValueError(f"{path.name}: JSON-stat category labels for {dimension_id!r} must be an object")
+        if isinstance(index, dict):
+            if len(index) != size:
+                raise ValueError(
+                    f"{path.name}: explicit category index for {dimension_id!r} is incomplete/oversized")
+            ordered: list[str | None] = [None] * size
+            for code, position in index.items():
+                if (not isinstance(position, int) or isinstance(position, bool)
+                        or not 0 <= position < size):
+                    raise ValueError(
+                        f"{path.name}: invalid category index for {dimension_id!r}: {position!r}")
+                if ordered[position] is not None:
+                    raise ValueError(
+                        f"{path.name}: duplicate category index position for {dimension_id!r}: {position!r}")
+                ordered[position] = str(code)
+            if any(code is None for code in ordered):
+                raise ValueError(
+                    f"{path.name}: incomplete explicit category index for {dimension_id!r}")
+            codes = [str(code) for code in ordered]
+        elif isinstance(index, list):
+            if len(index) != size:
+                raise ValueError(
+                    f"{path.name}: category index length differs from size for {dimension_id!r}")
+            if len({str(code) for code in index}) != size:
+                raise ValueError(f"{path.name}: duplicate category codes for {dimension_id!r}")
+            codes = [str(code) for code in index]
+        elif len(labels) == size and size:
+            if len(set(labels)) != size:
+                raise ValueError(f"{path.name}: duplicate category labels for {dimension_id!r}")
+            codes = [str(code) for code in labels]
+        else:
+            raise ValueError(
+                f"{path.name}: category mapping for {dimension_id!r} is absent or incomplete")
+        codes_by_dimension[dimension_id] = codes
+        labels_by_dimension[dimension_id] = labels
+        dimension_labels[dimension_id] = dimension.get("label")
+
+    grid_cells = 1
+    for size in sizes:
+        grid_cells *= size
+
+    def canonical_index(raw_index) -> int:
+        if isinstance(raw_index, bool):
+            raise ValueError(f"{path.name}: invalid JSON-stat linear index {raw_index!r}")
+        if isinstance(raw_index, int):
+            index = raw_index
+        elif isinstance(raw_index, str) and raw_index.isdigit() and str(int(raw_index)) == raw_index:
+            index = int(raw_index)
+        else:
+            raise ValueError(f"{path.name}: invalid JSON-stat linear index {raw_index!r}")
+        if not 0 <= index < grid_cells:
+            raise ValueError(f"{path.name}: JSON-stat linear index out of grid: {index}")
+        return index
+
+    if isinstance(values, list):
+        if len(values) > grid_cells:
+            raise ValueError(f"{path.name}: JSON-stat dense value array exceeds grid size")
+        value_items: dict[int, object] = {index: value for index, value in enumerate(values)}
+    elif isinstance(values, dict):
+        value_items = {}
+        seen_indices: set[int] = set()
+        for raw_index, value in values.items():
+            index = canonical_index(raw_index)
+            if index in seen_indices:
+                raise ValueError(f"{path.name}: duplicate JSON-stat linear index {index}")
+            seen_indices.add(index)
+            value_items[index] = value
+    else:
+        raise ValueError(f"{path.name}: JSON-stat value must be an array or linear-index mapping")
+
+    status_raw = document.get("status")
+    status_map: dict[int, object] = {}
+    if isinstance(status_raw, dict):
+        seen_status: set[int] = set()
+        for raw_index, status_value in status_raw.items():
+            index = canonical_index(raw_index)
+            if index in seen_status:
+                raise ValueError(f"{path.name}: duplicate JSON-stat status index {index}")
+            seen_status.add(index)
+            if status_value is not None:
+                status_map[index] = status_value
+    elif isinstance(status_raw, list):
+        if len(status_raw) > grid_cells:
+            raise ValueError(f"{path.name}: JSON-stat dense status array exceeds grid size")
+        for index, status_value in enumerate(status_raw):
+            if status_value is not None:
+                status_map[index] = status_value
+    elif status_raw is not None:
+        raise ValueError(f"{path.name}: JSON-stat status must be an array or linear-index mapping")
+    has_status = bool(status_map)
+    columns_order = [*dimension_ids, "value"] + (["status"] if has_status else [])
+
+    all_indices = sorted(set(value_items) | set(status_map))
+    rows: list[dict] = []
+    for index in all_indices:
+        remainder = index
+        coordinates: dict[str, str] = {}
+        for dimension_id, size in reversed(list(zip(dimension_ids, sizes, strict=True))):
+            position = remainder % size if size else 0
+            remainder //= size if size else 1
+            coordinates[dimension_id] = codes_by_dimension[dimension_id][position]
+        row = {dimension_id: coordinates[dimension_id] for dimension_id in dimension_ids}
+        row["value"] = value_items.get(index)
+        if has_status:
+            row["status"] = status_map.get(index)
+        rows.append(row)
+
+    count = len(rows)
+    nulls: Counter[str] = Counter()
+    distinct: dict[str, set[str]] = {name: set() for name in columns_order}
+    types: dict[str, set[str]] = {name: set() for name in columns_order}
+    frequencies: dict[str, Counter[str]] = {name: Counter() for name in columns_order}
+    unique_rows: set[str] = set()
+    all_null_rows = 0
+    for row in rows:
+        if all(row.get(name) is None for name in columns_order):
+            all_null_rows += 1
+        for name in columns_order:
+            value = row.get(name)
+            if value is None:
+                nulls[name] += 1
+            else:
+                encoded = canonical_json(value)
+                distinct[name].add(encoded)
+                types[name].add(observed_json_type(value))
+                frequencies[name][encoded] += 1
+        unique_rows.add(canonical_json({name: row.get(name) for name in columns_order}))
+
+    columns = []
+    for name in columns_order:
+        observed_types = types[name] | ({"null"} if nulls[name] else set())
+        columns.append({
+            "name": name,
+            "read_type": "|".join(sorted(observed_types)) or "null",
+            "null_count": nulls[name],
+            "distinct_non_null_count": len(distinct[name]),
+        })
+
+    checks: dict = {}
+    for key in ("label", "source", "updated", "version"):
+        if document.get(key) is not None:
+            checks[f"dataset_{key}"] = document[key]
+    time_dimension = next(
+        (dimension_id for dimension_id in dimension_ids
+         if dimension_id.casefold() in {"time", "time_period", "year"}),
+        None)
+    if time_dimension is not None:
+        def time_sort_key(value: str):
+            try:
+                return (0, float(value), value)
+            except ValueError:
+                return (1, 0.0, value)
+
+        declared_time = sorted(codes_by_dimension[time_dimension], key=time_sort_key)
+        observed_time = sorted({
+            row[time_dimension] for row in rows
+            if row.get("value") is not None and row.get(time_dimension) is not None
+        }, key=time_sort_key)
+        checks["time_dimension"] = time_dimension
+        checks["declared_time_start"] = declared_time[0] if declared_time else None
+        checks["declared_time_end"] = declared_time[-1] if declared_time else None
+        checks["observation_start"] = observed_time[0] if observed_time else None
+        checks["observation_end"] = observed_time[-1] if observed_time else None
+        checks["observed_time_category_count"] = len(observed_time)
+    checks["dimensions"] = {
+        dimension_id: {
+            "label": dimension_labels.get(dimension_id),
+            "size": size,
+            "category_count": len(codes_by_dimension[dimension_id]),
+            "categories": {
+                code: labels_by_dimension[dimension_id].get(code)
+                for code in codes_by_dimension[dimension_id]
+            },
+        }
+        for dimension_id, size in zip(dimension_ids, sizes, strict=True)
+    }
+    if has_status:
+        checks["status_value_counts"] = dict(Counter(str(item) for item in status_map.values()))
+    checks["observed_value_cells"] = sum(value is not None for value in value_items.values())
+    checks["status_only_cells"] = len(set(status_map) - set(value_items))
+    if dataset_id.startswith("eurostat-hlth-cd-asdr2-"):
+        expected_roles = {"unit", "sex", "age", "icd10", "geo", "time"}
+        unit_codes = codes_by_dimension.get("unit", [])
+        checks["dimension_codes"] = {
+            role: sorted(codes_by_dimension[role])
+            for role in ("unit", "sex", "age", "icd10", "geo")
+            if role in codes_by_dimension
+        }
+        if expected_roles <= set(codes_by_dimension) and unit_codes == ["RT"]:
+            checks["indicator_definition"] = (
+                "Causes of death — standardised death rate by NUTS 2 region of residence "
+                "(Eurostat hlth_cd_asdr2). Observed unit RT is an age-standardised death rate per 100 000.")
+            checks["interpretation_status"] = "verified_observed_schema_and_unit_RT"
+            checks["interpretation"] = (
+                "Standardised mortality rate only, broken down by ICD-10 cause, sex and age. "
+                "It is not an incidence or prevalence measure, not a hospitalisation or exposure "
+                "measure, and does not establish causation or pollution attribution. Missing cells "
+                "are omitted from the JSON-stat value map; preserve ICD-10 codes, source flags and "
+                "the RT unit.")
+        else:
+            checks["interpretation_status"] = (
+                "unresolved: expected Eurostat dimensions and observed unit RT were not verified; "
+                "do not attach standardised-mortality interpretation without review")
+    return {
+        "name": path.name, "size_bytes": path.stat().st_size, "format": "json",
+        "record_count": count, "grid_cells": grid_cells,
+        "missing_cells": grid_cells - len(value_items), "all_null_rows": all_null_rows,
+        "columns": columns, "duplicate_rows_after_first": count - len(unique_rows),
+        "candidate_single_column_keys": [
+            name for name in columns_order
+            if nulls[name] == 0 and len(distinct[name]) == count
+        ],
+        "documented_field_checks": checks,
+    }
+
+
+def profile_json_records(path: Path, dataset_id: str, document: dict | None = None) -> dict:
+    """Profile a JSON wrapper object containing a flat 'records' list of objects."""
+    if document is None:
+        document = load_json_document(path)
+    if not isinstance(document, dict) or not isinstance(document.get("records"), list):
+        raise ValueError(f"{path.name}: JSON payload lacks a 'records' list")
+    records = document["records"]
+    if not records:
+        raise ValueError(f"{path.name}: JSON records wrapper has no records")
+    for position, record in enumerate(records):
+        if not isinstance(record, dict):
+            raise ValueError(f"{path.name}: record {position} is not an object")
+        if any(isinstance(value, (dict, list)) for value in record.values()):
+            raise ValueError(f"{path.name}: record {position} has nested values; expected flat objects")
+
+    names: list[str] = []
+    seen: set[str] = set()
+    for record in records:
+        for name in record:
+            if name not in seen:
+                seen.add(name)
+                names.append(name)
+    nulls: Counter[str] = Counter()
+    distinct: dict[str, set[str]] = {name: set() for name in names}
+    types: dict[str, set[str]] = {name: set() for name in names}
+    frequencies: dict[str, Counter[str]] = {name: Counter() for name in names}
+    unique_rows: set[str] = set()
+    all_null_rows = 0
+    for record in records:
+        if all(record.get(name) is None for name in names):
+            all_null_rows += 1
+        for name in names:
+            value = record.get(name)
+            if value is None:
+                nulls[name] += 1
+            else:
+                encoded = canonical_json(value)
+                distinct[name].add(encoded)
+                types[name].add(observed_json_type(value))
+                frequencies[name][encoded] += 1
+        unique_rows.add(canonical_json({name: record.get(name) for name in names}))
+
+    columns = [{
+        "name": name,
+        "read_type": "|".join(sorted(types[name] | ({"null"} if nulls[name] else set()))) or "null",
+        "null_count": nulls[name], "distinct_non_null_count": len(distinct[name]),
+    } for name in names]
+    count = len(records)
+    metadata = {}
+    other_metadata = []
+    for key, value in document.items():
+        if key == "records":
+            continue
+        if value is None or isinstance(value, (str, int, float, bool)):
+            metadata[key] = value
+        else:
+            other_metadata.append({"key": key, "type": observed_json_type(value)})
+    checks: dict = {"wrapper_metadata": metadata}
+    if other_metadata:
+        checks["wrapper_non_scalar_metadata"] = other_metadata
+    if dataset_id == "eea-wise-wfd-2022-it-status-recovered":
+        year_field = next(
+            (name for name in names if name.casefold() in {"cyear", "c_year", "year"}),
+            next((name for name in names if "year" in name.casefold()), None))
+        if year_field is not None:
+            raw_years = [record.get(year_field) for record in records
+                         if record.get(year_field) is not None]
+            numeric_years = []
+            non_numeric_years = []
+            for raw_year in raw_years:
+                try:
+                    if isinstance(raw_year, bool):
+                        raise ValueError
+                    numeric_years.append(float(raw_year))
+                except (TypeError, ValueError):
+                    non_numeric_years.append(raw_year)
+            checks["cYear_range"] = {
+                "field": year_field,
+                "minimum": min(numeric_years) if numeric_years else None,
+                "maximum": max(numeric_years) if numeric_years else None,
+                "non_null_count": len(raw_years),
+            }
+            if non_numeric_years:
+                checks["cYear_range"]["numeric_count"] = len(numeric_years)
+                checks["cYear_range"]["non_numeric_count"] = len(non_numeric_years)
+        status_fields = {
+            name: {
+                "top_values": [
+                    [json.loads(value), frequency]
+                    for value, frequency in frequencies[name].most_common(30)
+                ],
+                "limit": 30,
+            }
+            for name in names if "status" in name.casefold()
+        }
+        checks["status_fields"] = status_fields
+        checks["interpretation"] = (
+            "Counts describe records in the recovered wrapper; field names are used only to "
+            "locate candidate year/status fields and no compliance, health or causal meaning "
+            "is assigned to labels.")
+    return {
+        "name": path.name, "size_bytes": path.stat().st_size, "format": "json",
+        "record_count": count, "all_null_rows": all_null_rows, "columns": columns,
+        "duplicate_rows_after_first": count - len(unique_rows),
+        "candidate_single_column_keys": [
+            name for name in names if nulls[name] == 0 and len(distinct[name]) == count
+        ],
+        "documented_field_checks": checks,
+    }
+
+
 def profile_geojson(path: Path, dataset_id: str, manifest_crs: str | None) -> dict:
     with path.open(encoding="utf-8-sig") as file:
         document = json.load(file)
@@ -627,8 +1038,7 @@ def profile_geojson(path: Path, dataset_id: str, manifest_crs: str | None) -> di
                 encoded = canonical(value)
                 distinct[name].add(encoded)
                 types[name].add(observed(value))
-                if len(frequencies[name]) <= 100:
-                    frequencies[name][encoded] += 1
+                frequencies[name][encoded] += 1
         rows.add(hashlib.sha256(canonical(
             {"id": feature.get("id"), "geometry": geometry, "properties": properties}).encode()).hexdigest())
 

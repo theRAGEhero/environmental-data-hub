@@ -1,0 +1,60 @@
+# Source-faithful internal preview contracts prepared during the 2026-12-31
+# acquisition sprint. Internal profiling only; not publication-cleared; no
+# scientific, regulatory or causal interpretation is implied.
+generated_on: '2026-12-31'
+preview_location: '<storage>/previews/2026-12-31/'
+publication_clearance: withheld
+contracts:
+  - dataset_id: istat-popolazione-residente-comuni-2025
+    preview_file: istat-popolazione-residente-comuni-2025.preview.json
+    grain: municipality x age x sex x marital status (plus Età=999 aggregate total row per municipality)
+    source_ids: [Codice comune, Età, Sesso, Stato civile]
+    key_notes: preserve 6-digit alphanumeric municipality code; Età=999 is an aggregate code, not an age; preserve null cells as missing, not zero
+    units: counts of resident persons
+    reference_date: '2025-01-01'
+    license: CC-BY-4.0
+    attribution: ISTAT — Popolazione residente per età, sesso e stato civile
+    methodology_dependencies:
+      - historical municipal code/merger equivalence before cross-year joins
+      - statistical-secrecy null handling review
+    downstream_preview: source-faithful internal municipal demographic charts
+  - dataset_id: ispra-catasto-rifiuti-urbani-comunale-2023
+    preview_file: ispra-catasto-rifiuti-urbani-comunale-2023.preview.json
+    grain: municipal waste reporting row (including aggregate/referral rows as published)
+    source_ids: [IstatComune, Regione, Provincia, Comune]
+    key_notes: preserve aggregate and referral rows; do not assign aggregate values to individual municipalities; preserve '-' missing markers and comma decimals/source column names
+    units: tonnes (t) and percentages (%) as named in source columns
+    reference_year: 2023
+    license: CC-BY-4.0
+    attribution: ISPRA — Catasto Nazionale Rifiuti
+    methodology_dependencies:
+      - reporting scope and aggregate/referral handling review before cross-year comparisons
+    downstream_preview: source-faithful internal historical municipal waste charts
+  - dataset_id: eurostat-hlth-cd-asdr2-italy
+    preview_file: eurostat-hlth-cd-asdr2-italy.preview.json
+    grain: annual cause x sex x age x Italy (unit RT)
+    source_ids: [freq, unit, sex, age, icd10, geo, time]
+    key_notes: keep ICD-10 cause codes, sex/age categories, geo and time exactly; JSON-stat omitted cells are missing, not zero
+    units: standardised death rate per 100,000 (unit RT)
+    temporal_coverage: 2011-2023 observed cells (dataset updated 2026-06-08)
+    license: Eurostat reuse policy / CC-BY-4.0 editorial notice
+    attribution: Eurostat — hlth_cd_asdr2
+    methodology_dependencies:
+      - mortality-only definition (not incidence/prevalence/hospitalisation)
+      - ICD-10 cause selection and standardised-rate interpretation review
+      - no pollution attribution, exposure or causal inference
+    downstream_preview: source-faithful internal mortality time-series explorer
+  - dataset_id: eea-wise-wfd-2022-it-status-recovered
+    preview_file: eea-wise-wfd-2022-it-status-recovered.preview.json
+    grain: WISE WFD 2022 Italian river water-body status record
+    source_ids: [euSurfaceWaterBodyCode, surfaceWaterBodyName, cYear]
+    key_notes: preserve numeric/Unknown status codes without relabelling; wrapper snapshot recovered via AcquePulite read-only clone, original EEA endpoint 403
+    units: source classification codes (not decoded in preview)
+    reference_year: 2022 (third River Basin Management Plan)
+    license: EEA standard re-use policy / CC-BY-4.0
+    attribution: European Environment Agency WISE WFD; recovered via AcquePulite reference snapshot
+    methodology_dependencies:
+      - verify recovered-wrapper provenance/transformation status
+      - map numeric status codes from official EEA documentation before display
+      - no compliance determination or aggregate score
+    downstream_preview: internal river/water-body status exploration after documentary clarification

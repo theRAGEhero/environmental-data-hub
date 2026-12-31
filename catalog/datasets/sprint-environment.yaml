@@ -1,0 +1,434 @@
+# Stream C historical environment acquisitions (2026-12-31). Internal profiling only.
+- id: ispra-catasto-rifiuti-urbani-comunale-2023
+  name: ISPRA — municipal waste production and separate collection, 2023
+  publisher: ISPRA — Catasto Nazionale Rifiuti
+  landing_page: https://www.catasto-rifiuti.isprambiente.it/index.php?pg=downloadComune
+  documentation_url: https://www.isprambiente.gov.it/it/note-legali
+  domain: industrial
+  matrix: municipal waste generation and separate collection
+  dataset_type: municipal waste statistics and administrative data
+  geographic_coverage: Italy — all municipalities
+  spatial_resolution: municipality
+  temporal_coverage: '2023'
+  temporal_resolution: annual
+  formats:
+  - CSV
+  license: CC-BY-4.0
+  attribution: ISPRA — Catasto Nazionale Rifiuti, produzione e raccolta differenziata su
+    scala comunale, anno 2023 (CC BY 4.0 per ISPRA legal notice)
+  access_restrictions: None; attribution required under CC BY 4.0
+  access_status: verified_headers
+  last_verified: '2026-12-31'
+  human_review_required: true
+  access_notes: Direct URL returned HTTP 200, text/csv;charset=UTF-8, 3,023,941 bytes on
+    2026-12-31. ISPRA legal notice (https://www.isprambiente.gov.it/it/note-legali) states
+    that unless otherwise indicated site data are CC BY 4.0. CSV has title preamble line,
+    semicolon delimiter, UTF-8 BOM, leading tabs in municipality rows and comma decimals;
+    profiling uses csv_profile skip_rows=1 and delimiter=';'.
+  limitations:
+  - Municipal waste statistics are administrative declarations, not direct measurements;
+    preserve source `-` missing markers, formatting and calculation notes.
+  - Raw file contains a title preamble, trailing semicolons and some ragged rows; raw bytes
+    are preserved and only a temporary profiling representation is normalized.
+  - Aggregate/referral rows are preserved and must not be attributed to individual municipalities.
+  - Internal profiling only; publication eligibility not cleared.
+  distribution:
+    url: https://www.catasto-rifiuti.isprambiente.it/get/getDettaglioComunale.csv.php?aa=2023
+    filename: ISPRA_RUComunali_2023.csv
+    format: csv
+    size_bytes: 3023941
+    authentication: none
+    csv_profile:
+      skip_rows: 1
+      delimiter: ;
+    subset: Municipal waste production and separate collection, year 2023, all municipalities
+- id: ispra-catasto-rifiuti-urbani-comunale-2022
+  name: ISPRA — municipal waste production and separate collection, 2022
+  publisher: ISPRA — Catasto Nazionale Rifiuti
+  landing_page: https://www.catasto-rifiuti.isprambiente.it/index.php?pg=downloadComune
+  documentation_url: https://www.isprambiente.gov.it/it/note-legali
+  domain: industrial
+  matrix: municipal waste generation and separate collection
+  dataset_type: municipal waste statistics and administrative data
+  geographic_coverage: Italy — all municipalities
+  spatial_resolution: municipality
+  temporal_coverage: '2022'
+  temporal_resolution: annual
+  formats:
+  - CSV
+  license: CC-BY-4.0
+  attribution: ISPRA — Catasto Nazionale Rifiuti, produzione e raccolta differenziata su
+    scala comunale, anno 2022 (CC BY 4.0 per ISPRA legal notice)
+  access_restrictions: None; attribution required under CC BY 4.0
+  access_status: verified_headers
+  last_verified: '2026-12-31'
+  human_review_required: true
+  access_notes: Direct URL returned HTTP 200, text/csv;charset=UTF-8, 3,000,638 bytes on
+    2026-12-31. ISPRA legal notice states site data are CC BY 4.0 unless otherwise indicated.
+    CSV uses the same preamble/BOM/semicolon format as the 2024 file; profiling uses
+    csv_profile skip_rows=1 and delimiter=';'.
+  limitations:
+  - Municipal waste statistics are administrative declarations, not direct measurements;
+    preserve source `-` missing markers, formatting and calculation notes.
+  - Raw file contains a title preamble, trailing semicolons and some ragged rows; raw bytes
+    are preserved and only a temporary profiling representation is normalized.
+  - Aggregate/referral rows are preserved and must not be attributed to individual municipalities.
+  - Internal profiling only; publication eligibility not cleared.
+  distribution:
+    url: https://www.catasto-rifiuti.isprambiente.it/get/getDettaglioComunale.csv.php?aa=2022
+    filename: ISPRA_RUComunali_2022.csv
+    format: csv
+    size_bytes: 3000638
+    authentication: none
+    csv_profile:
+      skip_rows: 1
+      delimiter: ;
+    subset: Municipal waste production and separate collection, year 2022, all municipalities
+- id: ispra-catasto-rifiuti-urbani-comunale-2021
+  name: ISPRA — municipal waste production and separate collection, 2021
+  publisher: ISPRA — Catasto Nazionale Rifiuti
+  landing_page: https://www.catasto-rifiuti.isprambiente.it/index.php?pg=downloadComune
+  documentation_url: https://www.isprambiente.gov.it/it/note-legali
+  domain: industrial
+  matrix: municipal waste generation and separate collection
+  dataset_type: municipal waste statistics and administrative data
+  geographic_coverage: Italy — all municipalities
+  spatial_resolution: municipality
+  temporal_coverage: '2021'
+  temporal_resolution: annual
+  formats:
+  - CSV
+  license: CC-BY-4.0
+  attribution: ISPRA — Catasto Nazionale Rifiuti, produzione e raccolta differenziata su
+    scala comunale, anno 2021 (CC BY 4.0 per ISPRA legal notice)
+  access_restrictions: None; attribution required under CC BY 4.0
+  access_status: verified_headers
+  last_verified: '2026-12-31'
+  human_review_required: true
+  access_notes: Direct URL returned HTTP 200, text/csv;charset=UTF-8, 2,983,467 bytes on
+    2026-12-31. ISPRA legal notice states site data are CC BY 4.0 unless otherwise indicated.
+    CSV uses the same preamble/BOM/semicolon format as the 2024 file; profiling uses
+    csv_profile skip_rows=1 and delimiter=';'.
+  limitations:
+  - Municipal waste statistics are administrative declarations, not direct measurements;
+    preserve source `-` missing markers, formatting and calculation notes.
+  - Raw file contains a title preamble, trailing semicolons and some ragged rows; raw bytes
+    are preserved and only a temporary profiling representation is normalized.
+  - Aggregate/referral rows are preserved and must not be attributed to individual municipalities.
+  - Internal profiling only; publication eligibility not cleared.
+  distribution:
+    url: https://www.catasto-rifiuti.isprambiente.it/get/getDettaglioComunale.csv.php?aa=2021
+    filename: ISPRA_RUComunali_2021.csv
+    format: csv
+    size_bytes: 2983467
+    authentication: none
+    csv_profile:
+      skip_rows: 1
+      delimiter: ;
+    subset: Municipal waste production and separate collection, year 2021, all municipalities
+- id: ispra-catasto-rifiuti-urbani-comunale-2020
+  name: ISPRA — municipal waste production and separate collection, 2020
+  publisher: ISPRA — Catasto Nazionale Rifiuti
+  landing_page: https://www.catasto-rifiuti.isprambiente.it/index.php?pg=downloadComune
+  documentation_url: https://www.isprambiente.gov.it/it/note-legali
+  domain: industrial
+  matrix: municipal waste generation and separate collection
+  dataset_type: municipal waste statistics and administrative data
+  geographic_coverage: Italy — all municipalities
+  spatial_resolution: municipality
+  temporal_coverage: '2020'
+  temporal_resolution: annual
+  formats:
+  - CSV
+  license: CC-BY-4.0
+  attribution: ISPRA — Catasto Nazionale Rifiuti, produzione e raccolta differenziata su
+    scala comunale, anno 2020 (CC BY 4.0 per ISPRA legal notice)
+  access_restrictions: None; attribution required under CC BY 4.0
+  access_status: verified_headers
+  last_verified: '2026-12-31'
+  human_review_required: true
+  access_notes: Direct URL returned HTTP 200, text/csv;charset=UTF-8, 2,972,521 bytes on
+    2026-12-31. ISPRA legal notice states site data are CC BY 4.0 unless otherwise indicated.
+    CSV uses the same preamble/BOM/semicolon format as the 2024 file; profiling uses
+    csv_profile skip_rows=1 and delimiter=';'.
+  limitations:
+  - Municipal waste statistics are administrative declarations, not direct measurements;
+    preserve source `-` missing markers, formatting and calculation notes.
+  - Raw file contains a title preamble, trailing semicolons and some ragged rows; raw bytes
+    are preserved and only a temporary profiling representation is normalized.
+  - Aggregate/referral rows are preserved and must not be attributed to individual municipalities.
+  - Internal profiling only; publication eligibility not cleared.
+  distribution:
+    url: https://www.catasto-rifiuti.isprambiente.it/get/getDettaglioComunale.csv.php?aa=2020
+    filename: ISPRA_RUComunali_2020.csv
+    format: csv
+    size_bytes: 2972521
+    authentication: none
+    csv_profile:
+      skip_rows: 1
+      delimiter: ;
+    subset: Municipal waste production and separate collection, year 2020, all municipalities
+- id: arpat-toscana-qualita-aria-oraria-ar-2008
+  name: ARPAT Toscana — validated hourly air-quality data, Arezzo (AR), 2008
+  publisher: ARPAT — Agenzia Regionale per la Protezione Ambientale della Toscana
+  landing_page: https://www.arpat.toscana.it/datiemappe/qualita-dellaria-dati-orari
+  documentation_url: https://www.arpat.toscana.it/note-legali
+  domain: air
+  matrix: ambient air
+  dataset_type: observed measurements
+  geographic_coverage: Toscana — province of Arezzo (AR) monitoring stations in the ZIP
+  spatial_resolution: monitoring station
+  temporal_coverage: '2008'
+  temporal_resolution: mixed — hourly gas/NOx tables and daily PM10/PM2.5 tables
+  formats:
+  - ZIP
+  - CSV
+  license: CC-BY-NC-SA-4.0
+  attribution: ARPAT Toscana — Qualità dell'aria, dati orari validati (AR, 2008); ARPAT
+    legal notice default licence CC BY-NC-SA 4.0
+  access_restrictions: Non-commercial restriction under site default CC BY-NC-SA 4.0; dataset-specific
+    IODL 2.0 claim not verified — human review required before any reuse
+  access_status: verified_headers
+  last_verified: '2026-12-31'
+  human_review_required: true
+  access_notes: Landing page lists province-year CSV/XLS ZIPs for 2008–2025; direct ZIP
+    https://www.arpat.toscana.it/app/uploads/2025/08/AR_DATI_QA_2008_CSV.zip returned HTTP
+    200, application/zip, 567,019 bytes on 2026-12-31. ARPAT note-legali (https://www.arpat.toscana.it/note-legali,
+    HTTP 200) states website contents default to CC BY-NC-SA 4.0, with CC BY 4.0 for vector
+    databases unless otherwise specified. The brief's open-data URL https://www.arpat.toscana.it/open-data/open-data-sulla-qualita-dellaria
+    redirected (HTTP 200) to https://api.arpat.toscana.it/swagger/aria/ (734-byte Swagger
+    HTML); IODL 2.0 could not be verified there.
+  limitations:
+  - ZIP contains one CSV per station-pollutant with semicolon delimiter; gas/NOx members
+    have hourly rows (MEDIA ORARIA) while PM10/PM2.5 members contain daily averages
+    (MEDIA GIORNALIERA, one row per day), so temporal resolution is mixed. Missing/failed
+    records are coded NaN (validity 0) and are preserved without imputation; CSV encoding
+    is not UTF-8 and units are embedded in column headers.
+  - Station and pollutant coverage (e.g. NO/NO2/NOX/O3/PM10/CO) varies by member; units
+    and flags must be verified before comparisons.
+  - XLS variant of the same release exists; this entry records the CSV ZIP only.
+  - Default site licence is non-commercial CC BY-NC-SA 4.0 and dataset-specific licence
+    is unresolved; internal profiling only, publication eligibility not cleared.
+  distribution:
+    url: https://www.arpat.toscana.it/app/uploads/2025/08/AR_DATI_QA_2008_CSV.zip
+    filename: ARPAToscana_AR_QA_2008_CSV.zip
+    format: zip
+    size_bytes: 567019
+    authentication: none
+    subset: Arezzo (AR) province, validated hourly air-quality CSVs, calendar year 2008
+- id: arpat-toscana-qualita-aria-oraria-fi-2008
+  name: ARPAT Toscana — validated hourly air-quality data, Firenze (FI), 2008
+  publisher: ARPAT — Agenzia Regionale per la Protezione Ambientale della Toscana
+  landing_page: https://www.arpat.toscana.it/datiemappe/qualita-dellaria-dati-orari
+  documentation_url: https://www.arpat.toscana.it/note-legali
+  domain: air
+  matrix: ambient air
+  dataset_type: observed measurements
+  geographic_coverage: Toscana — province of Firenze (FI) monitoring stations in the ZIP
+  spatial_resolution: monitoring station
+  temporal_coverage: '2008'
+  temporal_resolution: mixed — hourly gas/NOx tables and daily PM10/PM2.5 tables
+  formats:
+  - ZIP
+  - CSV
+  license: CC-BY-NC-SA-4.0
+  attribution: ARPAT Toscana — Qualità dell'aria, dati orari validati (FI, 2008); ARPAT
+    legal notice default licence CC BY-NC-SA 4.0
+  access_restrictions: Non-commercial restriction under site default CC BY-NC-SA 4.0; dataset-specific
+    IODL 2.0 claim not verified — human review required before any reuse
+  access_status: verified_headers
+  last_verified: '2026-12-31'
+  human_review_required: true
+  access_notes: Landing page lists province-year CSV/XLS ZIPs for 2008–2025; direct ZIP
+    https://www.arpat.toscana.it/app/uploads/2025/08/FI_DATI_QA_2008_CSV.zip returned HTTP
+    200, application/zip, 1,957,624 bytes on 2026-12-31. ARPAT note-legali states default
+    CC BY-NC-SA 4.0; the brief's open-data URL redirects to the API Swagger page, so IODL
+    2.0 is unverified.
+  limitations:
+  - ZIP contains one CSV per station-pollutant with semicolon delimiter; gas/NOx members
+    are hourly while PM10/PM2.5 members are daily averages (MEDIA GIORNALIERA), so temporal
+    resolution is mixed. NaN markers and VALIDITA' flags are preserved without imputation.
+  - Station and pollutant coverage varies; units and flags must be verified before comparisons.
+  - Default site licence is non-commercial CC BY-NC-SA 4.0 and dataset-specific licence
+    is unresolved; internal profiling only, publication eligibility not cleared.
+  distribution:
+    url: https://www.arpat.toscana.it/app/uploads/2025/08/FI_DATI_QA_2008_CSV.zip
+    filename: ARPAToscana_FI_QA_2008_CSV.zip
+    format: zip
+    size_bytes: 1957624
+    authentication: none
+    subset: Firenze (FI) province, validated hourly air-quality CSVs, calendar year 2008
+- id: arpat-toscana-qualita-aria-oraria-ar-2015
+  name: ARPAT Toscana — validated hourly air-quality data, Arezzo (AR), 2015
+  publisher: ARPAT — Agenzia Regionale per la Protezione Ambientale della Toscana
+  landing_page: https://www.arpat.toscana.it/datiemappe/qualita-dellaria-dati-orari
+  documentation_url: https://www.arpat.toscana.it/note-legali
+  domain: air
+  matrix: ambient air
+  dataset_type: observed measurements
+  geographic_coverage: Toscana — province of Arezzo (AR) monitoring stations in the ZIP
+  spatial_resolution: monitoring station
+  temporal_coverage: '2015'
+  temporal_resolution: mixed — hourly gas/NOx tables and daily PM10/PM2.5 tables
+  formats:
+  - ZIP
+  - CSV
+  license: CC-BY-NC-SA-4.0
+  attribution: ARPAT Toscana — Qualità dell'aria, dati orari validati (AR, 2015); ARPAT
+    legal notice default licence CC BY-NC-SA 4.0
+  access_restrictions: Non-commercial restriction under site default CC BY-NC-SA 4.0; dataset-specific
+    IODL 2.0 claim not verified — human review required before any reuse
+  access_status: verified_headers
+  last_verified: '2026-12-31'
+  human_review_required: true
+  access_notes: Direct ZIP https://www.arpat.toscana.it/app/uploads/2025/08/AR_DATI_QA_2015_CSV.zip
+    returned HTTP 200, application/zip, 389,990 bytes on 2026-12-31. ARPAT note-legali states
+    default CC BY-NC-SA 4.0; open-data URL redirects to API Swagger, IODL 2.0 unverified.
+  limitations:
+  - ZIP contains one CSV per station-pollutant with semicolon delimiter; gas/NOx members
+    are hourly while PM10/PM2.5 members are daily averages (MEDIA GIORNALIERA), so temporal
+    resolution is mixed. NaN markers and VALIDITA' flags are preserved without imputation.
+  - Station and pollutant coverage varies; units and flags must be verified before comparisons.
+  - Default site licence is non-commercial CC BY-NC-SA 4.0 and dataset-specific licence
+    is unresolved; internal profiling only, publication eligibility not cleared.
+  distribution:
+    url: https://www.arpat.toscana.it/app/uploads/2025/08/AR_DATI_QA_2015_CSV.zip
+    filename: ARPAToscana_AR_QA_2015_CSV.zip
+    format: zip
+    size_bytes: 389990
+    authentication: none
+    subset: Arezzo (AR) province, validated hourly air-quality CSVs, calendar year 2015
+- id: arpat-toscana-qualita-aria-oraria-fi-2024
+  name: ARPAT Toscana — validated hourly air-quality data, Firenze (FI), 2024
+  publisher: ARPAT — Agenzia Regionale per la Protezione Ambientale della Toscana
+  landing_page: https://www.arpat.toscana.it/datiemappe/qualita-dellaria-dati-orari
+  documentation_url: https://www.arpat.toscana.it/note-legali
+  domain: air
+  matrix: ambient air
+  dataset_type: observed measurements
+  geographic_coverage: Toscana — province of Firenze (FI) monitoring stations in the ZIP
+  spatial_resolution: monitoring station
+  temporal_coverage: '2024'
+  temporal_resolution: mixed — hourly gas/NOx tables and daily PM10/PM2.5 tables
+  formats:
+  - ZIP
+  - CSV
+  license: CC-BY-NC-SA-4.0
+  attribution: ARPAT Toscana — Qualità dell'aria, dati orari validati (FI, 2024); ARPAT
+    legal notice default licence CC BY-NC-SA 4.0
+  access_restrictions: Non-commercial restriction under site default CC BY-NC-SA 4.0; dataset-specific
+    IODL 2.0 claim not verified — human review required before any reuse
+  access_status: verified_headers
+  last_verified: '2026-12-31'
+  human_review_required: true
+  access_notes: Direct ZIP https://www.arpat.toscana.it/app/uploads/2025/08/FI_DATI_QA_2024_CSV.zip
+    returned HTTP 200, application/zip, 1,158,565 bytes on 2026-12-31. (The 2026/05 uploads
+    path serves 2025 releases only; 2024 files remain under 2025/08.) ARPAT note-legali
+    states default CC BY-NC-SA 4.0; open-data URL redirects to API Swagger, IODL 2.0 unverified.
+  limitations:
+  - ZIP contains one CSV per station-pollutant with semicolon delimiter; gas/NOx members
+    are hourly while PM10/PM2.5 members are daily averages (MEDIA GIORNALIERA), so temporal
+    resolution is mixed. NaN markers and VALIDITA' flags are preserved without imputation.
+  - Station and pollutant coverage varies; units and flags must be verified before comparisons.
+  - Default site licence is non-commercial CC BY-NC-SA 4.0 and dataset-specific licence
+    is unresolved; internal profiling only, publication eligibility not cleared.
+  distribution:
+    url: https://www.arpat.toscana.it/app/uploads/2025/08/FI_DATI_QA_2024_CSV.zip
+    filename: ARPAToscana_FI_QA_2024_CSV.zip
+    format: zip
+    size_bytes: 1158565
+    authentication: none
+    subset: Firenze (FI) province, validated hourly air-quality CSVs, calendar year 2024
+- id: arpa-puglia-meteo-rrqa-andria-2024
+  name: ARPA Puglia — RRQA Meteo station data, Andria (BT), 2024
+  publisher: ARPA Puglia — Direzione Scientifica — Servizio Agenti Fisici
+  landing_page: https://dati.puglia.it/v2/dataset/dati-meteo-rrqa-2024
+  domain: cross-domain
+  matrix: meteorological observations
+  dataset_type: observed meteorological measurements
+  geographic_coverage: Puglia — Andria (BT) RRQA Meteo station (id_station=11)
+  spatial_resolution: monitoring station
+  temporal_coverage: '2024'
+  temporal_resolution: hourly
+  formats:
+  - CSV
+  license: CC-BY-4.0
+  attribution: ARPA Puglia — RRQA Meteo, anno 2024 (CC BY 4.0 per CKAN package metadata)
+  access_restrictions: None; attribution required under CC BY 4.0
+  access_status: verified_headers
+  last_verified: '2026-12-31'
+  human_review_required: true
+  access_notes: CKAN package_show (https://dati.puglia.it/ckan/api/3/action/package_show?id=dati-meteo-rrqa-2024)
+    returned HTTP 200 on 2026-12-31 with license_id CC-BY-4.0 and 19 per-station CSV
+    resources (plus PDF/API documentation). The selected Andria resource returned HTTP
+    200, 824,266 bytes, content-type application/json despite a comma-separated CSV body
+    with header and 8,784 data rows (hourly 2024). CKAN reports no resource size; observed
+    size is 824,266 bytes.
+  limitations:
+  - One station resource (Andria) is catalogued from a 19-resource package; station and
+    parameter coverage across the package requires review.
+  - CSV columns include per-variable validation codes (cod_validazione_*) preserved as-is;
+    units are not stated in the CSV header and require the package documentation PDF.
+  - Meteorological measurements, not air-quality concentrations; do not infer pollution or
+    health impacts. Internal profiling only; publication eligibility not cleared.
+  distribution:
+    url: https://dati.arpa.puglia.it/Meteo/dati_rrqa.jsp?id_station=11&year=2024
+    filename: ARPAPuglia_RRQA_meteo_Andria_2024.csv
+    format: csv
+    size_bytes: 824266
+    authentication: none
+    subset: Station RRQA Meteo Andria (BT), id_station=11, calendar year 2024, CSV export
+- id: eea-air-quality-it-2023-01
+  name: EEA Air Quality E1a — Italy, all main pollutants, January 2023
+  publisher: European Environment Agency
+  landing_page: https://www.eea.europa.eu/en/datahub/datahubitem-view/778ef9f5-6293-4846-badd-56a29c70880d
+  documentation_url: https://eeadmz1-downloads-webapp.azurewebsites.net/content/documentation/How_To_Downloads.pdf
+  domain: air
+  matrix: ambient air
+  dataset_type: observed measurements
+  geographic_coverage: Italy (all cities in the EEA download service filter)
+  spatial_resolution: monitoring station (E1a reporting)
+  temporal_coverage: '2023-01-01T00:00:00Z to 2023-02-01T00:00:00Z requested (hourly aggregation)'
+  temporal_resolution: hourly
+  formats:
+  - ZIP
+  - Parquet
+  license: CC-BY-4.0
+  attribution: European Environment Agency, Air Quality Download Service (EEA AQ e-Reporting)
+  access_status: verified_api
+  last_verified: '2026-12-31'
+  human_review_required: true
+  access_notes: DownloadSummary POST returned HTTP 200 JSON {"numberFiles":3313,"size":2550}
+    on 2026-12-31; the summary endpoint ignores dates and aggregation, so it does not
+    establish filtered completeness. Bounded national extract requested with countries=[IT],
+    cities=[], seven pollutant notations, hourly aggregation, 2023-01-01T00:00:00Z to
+    2023-02-01T00:00:00Z, max_bytes 100000000. Actual POST response returned HTTP 200,
+    application/zip, Content-Length 42,933,342 bytes with 1 Parquet member
+    (E1a/data.parquet, 1,342,739 rows).
+  limitations:
+  - One calendar month is a deliberate bounded extract, not historical coverage.
+  - All raw validity, verification and negative/sentinel values are preserved without
+    interpretation.
+  - Pollutant coverage and station completeness require review before comparisons.
+  - The response contains a single Parquet member when cities is empty; summary counts
+    do not establish filtered record completeness. Internal profiling only; publication
+    eligibility not cleared.
+  distribution:
+    url: https://eeadmz1-downloads-api-appservice.azurewebsites.net/ParquetFile/dynamic
+    filename: EEA_E1a_IT_7pollutants_202301.zip
+    format: zip
+    size_bytes: 42933342
+    authentication: none
+    subset: Verified E1a, IT all cities, NO2/PM10/PM2.5/O3/SO2/CO/C6H6, hourly, 2023-01-01T00:00:00Z to 2023-02-01T00:00:00Z
+    filtered_export:
+      summary_url: https://eeadmz1-downloads-api-appservice.azurewebsites.net/DownloadSummary
+      max_bytes: 100000000
+      parameters:
+        countries: [IT]
+        cities: []
+        pollutants: [NO2, PM10, PM2.5, O3, SO2, CO, C6H6]
+        dataset: 2
+        dateTimeStart: "2023-01-01T00:00:00Z"
+        dateTimeEnd: "2023-02-01T00:00:00Z"
+        aggregationType: hour
+        compress: true

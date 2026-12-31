@@ -64,7 +64,7 @@ class Dataset(CatalogueModel):
     publisher: str | None = None
     landing_page: str | None = None
     documentation_url: str | None = None
-    domain: Literal["air", "water", "soil", "food", "industrial", "cross-domain"]
+    domain: Literal["air", "water", "soil", "food", "industrial", "cross-domain", "health"]
     matrix: str | None = None
     dataset_type: str | None = None
     geographic_coverage: str | None = None

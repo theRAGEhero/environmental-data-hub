@@ -9,6 +9,7 @@ import yaml
 
 from . import acquire as acquisition
 from .catalog import Dataset, load_catalogue
+from .importing import import_snapshot
 from .profile import profile_snapshot
 from .storage import read_json, snapshots, storage_bytes, write_json
 
@@ -51,6 +52,13 @@ def parser() -> argparse.ArgumentParser:
             command.add_argument("--dry-run", action="store_true")
     for name in ("status", "coverage", "failures", "reviews", "storage"):
         commands.add_parser(name)
+    import_command = commands.add_parser("import-snapshot")
+    import_command.add_argument("dataset_id")
+    import_command.add_argument("--source", type=Path, required=True)
+    import_command.add_argument("--provenance", required=True)
+    import_command.add_argument("--expected-sha256")
+    import_command.add_argument("--upstream-downloaded-at")
+    import_command.add_argument("--original-source-url")
     return cli
 
 
@@ -182,9 +190,23 @@ def run_operation(args, catalogue: dict[str, Dataset], root: Path) -> int:
 def run(args) -> int:
     catalogue = load_catalogue(args.catalogue)
     repository = args.catalogue.resolve().parent.parent
+    project_root = Path(__file__).resolve().parents[2]
     root = (args.storage or repository.parent / "environmental-data-storage").expanduser().resolve()
-    if repository == root or repository in root.parents:
+    if (repository == root or repository in root.parents
+            or project_root == root or project_root in root.parents):
         raise ValueError("data storage must be outside the repository")
+    if args.command == "import-snapshot":
+        if args.dataset_id not in catalogue:
+            raise ValueError(f"unknown dataset: {args.dataset_id}")
+        print_json(import_snapshot(
+            catalogue[args.dataset_id], root, args.source,
+            provenance_note=args.provenance,
+            expected_sha256=args.expected_sha256,
+            original_retrieved_at=args.upstream_downloaded_at,
+            original_source_url=args.original_source_url,
+            cap=args.storage_limit,
+        ))
+        return 0
     if args.command in {"verify", "download", "resume", "profile"}:
         return run_operation(args, catalogue, root)
     if args.command in {"list", "export"}:

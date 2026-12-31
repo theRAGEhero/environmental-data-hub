@@ -1,0 +1,54 @@
+# Stream D — recovered reference snapshots (2026-12-31). Internal profiling only.
+- id: eea-wise-wfd-2022-it-status-recovered
+  name: WISE WFD 2022 — Italian river water-body status (recovered reference snapshot)
+  publisher: European Environment Agency
+  landing_page: https://water.discomap.eea.europa.eu/arcgis/rest/services/WISE_WFD/WFD2022_SurfaceWaterBody_WM/MapServer/2
+  documentation_url: https://water.discomap.eea.europa.eu/arcgis/rest/services/WISE_WFD/WFD2022_SurfaceWaterBody_WM/MapServer/2
+  domain: water
+  matrix: rivers and lakes
+  dataset_type: official classification snapshot (recovered)
+  geographic_coverage: Italy — river water bodies (WISE WFD 2022 Italian river status snapshot)
+  temporal_coverage: 2022 third River Basin Management Plan (snapshot downloaded 2026-08-20)
+  formats:
+  - JSON
+  license: CC-BY-4.0
+  attribution: European Environment Agency — WISE WFD 2022 third River Basin Management Plan;
+    recovered from AcquePulite read-only reference snapshot at commit
+    8295e58b9aee05137cae8c88098d1eacfb4bf348 (EEA standard re-use policy / CC BY 4.0 per
+    snapshot metadata).
+  access_restrictions: None stated; attribution required. Human review required before
+    redistribution or publication.
+  access_status: documented
+  last_verified: '2026-12-31'
+  human_review_required: true
+  access_notes: Original EEA ArcGIS endpoint returned HTTP 403 on 2026-12-31 and was not
+    independently re-fetched. Recovered from the read-only AcquePulite reference clone at
+    commit 8295e58b9aee05137cae8c88098d1eacfb4bf348, file
+    backend/data/regional/wise-wfd-2022-it-status.json (3,556,626 bytes, SHA-256
+    73b4c6fd3980c6c5c214f7ae15eb473cdd38bcaf08c6d5551ae1526c953e8887). The snapshot is a
+    wrapper object with `metadata` and `records` keys, not confirmed raw EEA export bytes;
+    embedded metadata declares source_url
+    https://water.discomap.eea.europa.eu/arcgis/rest/services/WISE_WFD/WFD2022_SurfaceWaterBody_WM/MapServer/2,
+    version "2022 third River Basin Management Plan", license "EEA standard re-use policy /
+    CC BY 4.0", downloaded_at 2026-08-20T23:44:22.786Z and records 6876. Imported into
+    external immutable storage via `edh import-snapshot` with request_method local_recovery.
+  limitations:
+  - Recovered reference wrapper snapshot; not independently re-fetched from the EEA original
+    endpoint, which returned HTTP 403 on 2026-12-31.
+  - AcquePulite may have transformed or normalised the data; do not treat wrapper bytes as
+    raw EEA export bytes without matching them against the original service.
+  - Source classification labels and assessment-year strings are preserved as supplied; no
+    status aggregation, compliance determination or health/causal interpretation is applied.
+  - Catalogue matrix is rivers and lakes at domain level, while the recovered records are
+    described by the snapshot title as Italian river water-body status; verify scope before
+    lake comparisons.
+  - Publication eligibility not cleared; human review required.
+  distribution:
+    url: https://water.discomap.eea.europa.eu/arcgis/rest/services/WISE_WFD/WFD2022_SurfaceWaterBody_WM/MapServer/2
+    filename: wise-wfd-2022-it-status.json
+    format: json
+    version: 2022 third River Basin Management Plan
+    authentication: none
+    subset: Italy river water bodies; WISE WFD 2022 status records (6,876 records) recovered
+      from AcquePulite reference snapshot at commit 8295e58b9aee05137cae8c88098d1eacfb4bf348;
+      wrapper metadata/records format.
