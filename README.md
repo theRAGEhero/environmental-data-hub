@@ -1,6 +1,6 @@
-# Cosa ci circonda? (cosacicirconda.it) — citizen environmental discovery (`citizen/immersive-experience`)
+# CosaCiCirconda.it (cosacicirconda.it) — citizen environmental discovery (`citizen/immersive-experience`)
 
-> **Experimental, not scientifically validated.** Cosa ci circonda?
+> **Experimental, not scientifically validated.** CosaCiCirconda.it
 > (cosacicirconda.it) is the public identity of the Environmental Data Hub's
 > internal research prototype and open-source frontend draft; it is powered by
 > Environmental Data Hub and is not a validated scientific, health or regulatory
@@ -10,18 +10,20 @@
 > public base URL and is **not live**. The v3.1 functionality, map-first
 > homepage, internal-only/withheld safeguards, 22-question methodology queue
 > and scientific/licensing restrictions are preserved. Historical records
-> (including `docs/citizen/acceptance.json` and milestone documents) retain the
-> previous name "Terra Italia" and are not rewritten. The code is open source
-> under the repository's existing licence; underlying datasets and third-party
-> assets remain subject to their own licences and attribution.
+> (including `docs/citizen/acceptance.json`,
+> `docs/citizen/rebranding-receipt.json` and milestone documents) retain the
+> previous names "Terra Italia" and "Cosa ci circonda?" and are not rewritten.
+> The code is open source under the repository's existing licence; underlying
+> datasets and third-party assets remain subject to their own licences and
+> attribution.
 
 ## Purpose and civic mission
 
-**Cosa ci circonda?** — *Cosa respiriamo. Cosa beviamo. Cosa mangiamo.*
+**CosaCiCirconda.it** — *Cosa respiriamo. Cosa beviamo. Cosa mangiamo.*
 Esplora l'ambiente italiano attraverso i dati. Powered by Environmental Data
 Hub.
 
-Cosa ci circonda? is the Environmental Data Hub's citizen-facing discovery
+CosaCiCirconda.it is the Environmental Data Hub's citizen-facing discovery
 prototype for Italy. Its mission is to let residents, local groups, journalists
 and civil-society organisations explore what official environmental monitoring
 and administrative sources actually report in their territory, while keeping the
@@ -29,7 +31,7 @@ provenance, gaps and uncertainties visible. It is a public-communication and
 exploration layer over the archive, not an environmental-health assessment,
 ranking or compliance tool. Environmental Data Hub remains the technical
 infrastructure (acquisition, processing, provenance and scientific methodology);
-CosaCiCirconda.it (Cosa ci circonda?) is the public multidisciplinary
+CosaCiCirconda.it is the public multidisciplinary
 environmental platform; AcquePulite.it is a separate existing specialist water
 project, unchanged and
 read-only during Phase 1, and a potential future Environmental Data Hub-powered
@@ -65,7 +67,7 @@ project. See [docs/citizen/brand.md](docs/citizen/brand.md).
 
 ## Start here
 
-- [Cosa ci circonda? v3.1 technical overview](docs/citizen/README.md)
+- [CosaCiCirconda.it v3.1 technical overview](docs/citizen/README.md)
 - [Brand architecture](docs/citizen/brand.md)
 - [Data contract](docs/citizen/data-contract.md)
 - [Design comparison](docs/citizen/design-comparison.md)
@@ -75,6 +77,7 @@ project. See [docs/citizen/brand.md](docs/citizen/brand.md).
 - [Geographic validation](docs/citizen/geographic-validation.md)
 - [Methodology evidence](docs/citizen/methodology-evidence.md)
 - [Acceptance record](docs/citizen/acceptance.json)
+- [Visual identity receipt](docs/citizen/visual-identity-receipt.json)
 - [WS3 architecture and documentation index](docs/ws3/README.md)
 - [Methodology review queue](decisions/methodology.yaml)
 
@@ -165,6 +168,18 @@ The Cosa ci circonda? rebrand pass preserves v3.1 functionality and was
 verified with **93 passed, 1 skipped** on the citizen frontend/API suites and
 **562 passed, 22 skipped** on the full suite (optional geo libraries and
 symlink availability); see [`docs/citizen/README.md`](docs/citizen/README.md).
+The CosaCiCirconda.it visual-identity pass (owner-provided symbol, PNG
+favicons/PWA icons and live HTML wordmark) preserves v3.1 functionality and
+was verified with **99 passed, 1 skipped** on the citizen
+frontend/API suites and **568 passed, 22 skipped** on the full suite (optional
+geo libraries and symlink availability); the reviewer follow-up fixes
+(share-card symbol readiness, preview image CSS scoping and owner filename
+provenance) are covered by regression tests. Browser, screenshot,
+delayed-symbol, independent-reviewer, JS-syntax and verification evidence is
+recorded in
+[`docs/citizen/visual-identity-receipt.json`](docs/citizen/visual-identity-receipt.json);
+the single Workstream B commit on `citizen/immersive-experience` is reported
+in the final handoff.
 Historical milestone records keep the previous name.
 
 ## Scientific integrity limits

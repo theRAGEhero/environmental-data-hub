@@ -1,4 +1,4 @@
-/* Cosa ci circonda? — citizen content glossary + discovery metadata (classic script).
+/* CosaCiCirconda.it — citizen content glossary + discovery metadata (classic script).
    Plain Italian environmental literacy wording only: no health, exposure or
    risk conclusions. Citation names/years only; full URLs live in
    docs/citizen/substance-glossary.md. No external requests or URLs. */

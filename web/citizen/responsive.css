@@ -1,4 +1,4 @@
-/* Cosa ci circonda? — responsive layout, mobile sheets, landscape and motion. */
+/* CosaCiCirconda.it — responsive layout, mobile sheets, landscape and motion. */
 
 /* ------------------------------------------------------------------ */
 /* Desktop refinements                                                 */
@@ -120,7 +120,7 @@
 
   .brand-word {
     font-size: 18px;
-    gap: 4px;
+    gap: 0;
   }
 
   .action-btn,

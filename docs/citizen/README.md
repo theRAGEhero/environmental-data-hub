@@ -1,6 +1,6 @@
-# Cosa ci circonda? — citizen-facing environmental discovery (v3.1)
+# CosaCiCirconda.it — citizen-facing environmental discovery (v3.1)
 
-**Cosa ci circonda?** (cosacicirconda.it) — *Cosa respiriamo. Cosa beviamo.
+**CosaCiCirconda.it** (cosacicirconda.it) — *Cosa respiriamo. Cosa beviamo.
 Cosa mangiamo.* Esplora l'ambiente italiano attraverso i dati. **Powered by
 Environmental Data Hub.**
 
@@ -19,13 +19,14 @@ is authorised and the domain `cosacicirconda.it` is not live. The v3.1
 functionality, map-first homepage, internal-only/withheld safeguards, existing
 technical platform, explorers, APIs, sealed bundles, archive, 22-question
 methodology queue and scientific/licensing gates are preserved. Historical
-records (including `docs/citizen/acceptance.json` and milestone documents)
-retain the previous name "Terra Italia" and are not rewritten.
+records (including `docs/citizen/acceptance.json`,
+`docs/citizen/rebranding-receipt.json` and milestone documents) retain the
+previous names "Terra Italia" and "Cosa ci circonda?" and are not rewritten.
 
 The public identity, brand architecture (Environmental Data Hub technical
-infrastructure; CosaCiCirconda.it / Cosa ci circonda? public multidisciplinary
-platform; AcquePulite.it separate unchanged specialist water project) and
-configurable future base URL are documented in [brand.md](brand.md).
+infrastructure; CosaCiCirconda.it public multidisciplinary platform;
+AcquePulite.it separate unchanged specialist water project) and configurable
+future base URL are documented in [brand.md](brand.md).
 
 ## Run locally
 
@@ -106,16 +107,16 @@ The v2 monolith was split incrementally without a framework migration:
 
 | File | Responsibility |
 |---|---|
-| `web/citizen/index.html` | Map-first shell with the Cosa ci circonda? typographic wordmark and metadata, one compact category rail, discovery rail/context banner, compact legend, on-demand layer sheet, detail/dashboard sheets, info/identity/glossary and share modals |
+| `web/citizen/index.html` | Map-first shell with the live HTML CosaCiCirconda.it typographic wordmark and metadata, one compact category rail, discovery rail/context banner, compact legend, on-demand layer sheet, detail/dashboard sheets, info/identity/glossary and share modals |
 | `web/citizen/tokens.css` | Design tokens, `atlas` (default editorial) and `contrast` map directions, light/dark themes, local `@font-face` tokens |
-| `web/citizen/favicon.svg` | Preliminary local typographic question-mark favicon in brand colours (deterministic SVG, no external references) |
-| `web/citizen/manifest.webmanifest` | Local Italian PWA manifest (`Cosa ci circonda?`, standalone, theme/background tokens, local favicon icon) |
+| `web/citizen/assets/` | Owner-provided symbol PNG derivatives (no genuine SVG supplied): `cosacicirconda-symbol.png` 540×512 transparent RGBA for header/loading/share; `favicon-32.png`, `apple-touch-icon.png`, `icon-192.png`, `icon-512.png` transparent RGBA; `icon-maskable-512.png` 512×512 RGB with full-bleed `#fbf8f2` brand paper background |
+| `web/citizen/manifest.webmanifest` | Local Italian PWA manifest (`CosaCiCirconda.it`, standalone, theme/background tokens unchanged, local PNG icons `icon-192.png`, `icon-512.png` and maskable `icon-maskable-512.png`) |
 | `web/citizen/citizen.css` | Components, layout, legend, sheets, detail hierarchy, charts/tables, share card, modals |
 | `web/citizen/responsive.css` | 360/390/430/768 mobile + tablet, short landscape, reduced-motion rules |
 | `web/citizen/cartography.js` | Local PMTiles protocol/style, continuous Natural Earth base plus polygon-safe PMTiles detail, theme-aware paint, fallback relief, PMTiles/NE DOM labels (local fonts) and neutral/composition cluster badges |
 | `web/citizen/charts.js` | Pure timestamp-based chart model + accessible SVG renderer + underlying data table; scatter for irregular series, gap-broken line for regular series, censored markers distinct |
 | `web/citizen/content.js` | Plain-Italian substance glossary, discovery views with coverage/period/context, limitations copy |
-| `web/citizen/share-card.js` | Observation-first local canvas share card (Cosa ci circonda? wordmark with accent `?`, "Powered by Environmental Data Hub" attribution, map snapshot/drawn fallback with attribution + location plate, measured value, location, date, parameter, source, concise qualification, secondary technical metadata, internal/local-preview badges in the footer) and PNG download (`cosacicirconda-anteprima.png`) |
+| `web/citizen/share-card.js` | Observation-first local canvas share card (preloaded local symbol PNG drawn with `ctx.drawImage` + canvas wordmark `CosaCiCirconda` in ink and `.it` in accent, "Powered by Environmental Data Hub" attribution, map snapshot/drawn fallback with attribution + location plate, measured value, location, date, parameter, source, concise qualification, secondary technical metadata, internal/local-preview badges in the footer) and PNG download (`cosacicirconda-anteprima.png`) |
 | `web/citizen/citizen.js` | Application state, hash/deep links, lazy loading, layer computations, clustering/overlap chooser, uncertainty filters, details, search, terms, info, sharing, `/app-config.json` loading and optional configured public share base URL with local fallback |
 | `web/citizen/vendor/` | MapLibre GL JS 4.7.1, PMTiles 4.5.0 client + licences; local fonts |
 
@@ -369,6 +370,25 @@ non-blocking error while the basemap remains usable.
   Machine-readable receipt:
   [rebranding-receipt.json](rebranding-receipt.json). Historical
   acceptance/milestone records keep the previous "Terra Italia" name.
+- CosaCiCirconda.it visual-identity integration pass (2026-12-31): the
+  owner-provided CosaCiCirconda.it symbol (source preserved at
+  `docs/citizen/assets/cosacicircondalogo-source.png`; transparent PNG
+  derivatives only because no genuine SVG was supplied) replaces the
+  preliminary circular sun/wave mark and `favicon.svg` across the shell,
+  loading overlay, info/share modals, canvas share card, favicon links and PWA
+  manifest. The live HTML wordmark reads `CosaCiCirconda.it` with accent
+  `.it`; the desktop single line and compact two-line mobile lockup at
+  360/390px remain within the topbar. Reviewer follow-up fixes include
+  share-card symbol readiness/auto-rerender/download awaiting, scoped
+  `.share-card-media > img` CSS so the fallback symbol keeps `object-fit:
+  contain`, and accurate owner filename provenance. Verification:
+  `tests/test_citizen_frontend.py tests/test_citizen_api.py` ->
+  **99 passed, 1 skipped**; full suite -> **568 passed, 22 skipped** (optional
+  geo libraries and symlink availability). Final browser, screenshot,
+  independent-reviewer and JS syntax/`node --check` evidence are recorded in
+  [visual-identity-receipt.json](visual-identity-receipt.json); the single
+  Workstream B commit on `citizen/immersive-experience` is reported in the
+  final handoff.
 - Acceptance record: `docs/citizen/acceptance.json` (historical, unchanged).
 - Data contract: `docs/citizen/data-contract.md`; activation matrix:
   `docs/citizen/implementation-matrix.md`; design comparison:

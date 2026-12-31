@@ -1,0 +1,353 @@
+{
+  "schema_version": 1,
+  "date": "2026-12-31",
+  "branch": "citizen/immersive-experience",
+  "worktree": "Inquinamento-citizen",
+  "milestone": "CosaCiCirconda.it visual identity integration (owner-provided symbol, PNG favicon/PWA assets, live HTML wordmark)",
+  "previous_name": "Cosa ci circonda?",
+  "brand": {
+    "display_name": "CosaCiCirconda.it",
+    "domain": "cosacicirconda.it",
+    "tagline": "Cosa respiriamo. Cosa beviamo. Cosa mangiamo.",
+    "description": "Esplora l'ambiente italiano attraverso i dati.",
+    "attribution": "Powered by Environmental Data Hub"
+  },
+  "visibility": "internal_only",
+  "publication_state": "withheld",
+  "public_release": "not_authorized",
+  "domain_live": false,
+  "v31_functionality_preserved": true,
+  "historical_records_preserved": [
+    "docs/citizen/acceptance.json",
+    "docs/citizen/rebranding-receipt.json",
+    "docs/citizen/methodology-evidence.md",
+    "docs/citizen/data-contract.md",
+    "docs/citizen/design-comparison.md",
+    "docs/citizen/geographic-validation.md",
+    "docs/citizen/cartography.md",
+    "docs/citizen/implementation-matrix.md",
+    "docs/ws3/*"
+  ],
+  "asset_provenance": {
+    "source": {
+      "file": "docs/citizen/assets/cosacicircondalogo-source.png",
+      "preserved_source_path": "docs/citizen/assets/cosacicircondalogo-source.png",
+      "owner_filename": "cosacicircondalogo.png",
+      "sha256": "1204e5a7d54b742ff4c7253f5954af6bcfa9752941d79a8ed913b5f1320488fc",
+      "width": 1312,
+      "height": 1199,
+      "format": "PNG RGBA",
+      "transparent_background": true,
+      "alpha_bbox": [
+        33,
+        35,
+        1210,
+        1150
+      ],
+      "no_genuine_svg": true
+    },
+    "derivation": "Web-optimized transparent PNG reductions and one full-bleed maskable icon prepared from the owner-provided PNG; no auto-traced, reconstructed or fake SVG artwork was created, and the symbol artwork is unmodified.",
+    "derivatives": [
+      {
+        "file": "web/citizen/assets/cosacicirconda-symbol.png",
+        "width": 540,
+        "height": 512,
+        "format": "PNG RGBA",
+        "background": "transparent",
+        "use": "header, loading overlay, share-modal fallback and canvas share-card symbol"
+      },
+      {
+        "file": "web/citizen/assets/favicon-32.png",
+        "width": 32,
+        "height": 32,
+        "format": "PNG RGBA",
+        "background": "transparent",
+        "use": "browser favicon"
+      },
+      {
+        "file": "web/citizen/assets/apple-touch-icon.png",
+        "width": 180,
+        "height": 180,
+        "format": "PNG RGBA",
+        "background": "transparent",
+        "use": "apple-touch-icon"
+      },
+      {
+        "file": "web/citizen/assets/icon-192.png",
+        "width": 192,
+        "height": 192,
+        "format": "PNG RGBA",
+        "background": "transparent",
+        "use": "PWA manifest icon (purpose any)"
+      },
+      {
+        "file": "web/citizen/assets/icon-512.png",
+        "width": 512,
+        "height": 512,
+        "format": "PNG RGBA",
+        "background": "transparent",
+        "use": "PWA manifest icon (purpose any)"
+      },
+      {
+        "file": "web/citizen/assets/icon-maskable-512.png",
+        "width": 512,
+        "height": 512,
+        "format": "PNG RGB",
+        "background": "#fbf8f2 full-bleed brand paper; symbol centered inside PWA safe zone",
+        "use": "PWA manifest icon (purpose maskable)"
+      }
+    ]
+  },
+  "implemented": {
+    "frontend": [
+      "web/citizen/index.html",
+      "web/citizen/citizen.css",
+      "web/citizen/responsive.css",
+      "web/citizen/tokens.css",
+      "web/citizen/charts.js",
+      "web/citizen/cartography.js",
+      "web/citizen/content.js",
+      "web/citizen/share-card.js",
+      "web/citizen/citizen.js",
+      "web/citizen/manifest.webmanifest",
+      "web/citizen/assets/cosacicirconda-symbol.png",
+      "web/citizen/assets/favicon-32.png",
+      "web/citizen/assets/apple-touch-icon.png",
+      "web/citizen/assets/icon-192.png",
+      "web/citizen/assets/icon-512.png",
+      "web/citizen/assets/icon-maskable-512.png"
+    ],
+    "server": [
+      "src/edh/citizen_api.py"
+    ],
+    "docs": [
+      "README.md",
+      "docs/citizen/README.md",
+      "docs/citizen/brand.md",
+      "docs/citizen/substance-glossary.md",
+      "docs/REPOSITORY_ORGANIZATION.md",
+      "docs/REVIEWER_NAVIGATION.md",
+      "docs/citizen/visual-identity-receipt.json"
+    ],
+    "tests": [
+      "tests/test_citizen_frontend.py",
+      "tests/test_citizen_api.py"
+    ]
+  },
+  "review_findings_disposition": {
+    "status": "completed — all confirmed defects fixed and regression-tested; one low concern accepted and documented",
+    "reviewer": {
+      "model": "opencode-go/mimo-v2.6-pro",
+      "provider": "opencode-go",
+      "name": "Xiaomi MiMo V2.6 Pro",
+      "mode": "read-only independent review of the bounded diff and stated acceptance evidence; external screenshot directory was inaccessible to the reviewer"
+    },
+    "confirmed_defects": [
+      {
+        "id": "share-card-symbol-preload-race",
+        "severity": "medium",
+        "confidence": "high",
+        "status": "fixed",
+        "fix": "share-card.js exposes whenSymbolReady() and reports symbolDrawn; citizen.js rerenders an open share preview when the symbol loads (guarded by modal state and render sequence) and download waits for readiness and rerenders before downloading.",
+        "regression_tests": [
+          "test_share_card_symbol_readiness_behavior_with_node",
+          "test_share_card_symbol_readiness_wiring_in_citizen_js"
+        ],
+        "browser_verification": "Delayed symbol request via CDP Fetch: preview rendered before load (807242-byte data URL), rerendered after release (809966-byte data URL, hash changed), download toast \"Immagine della vista scaricata\", no errors."
+      },
+      {
+        "id": "share-fallback-object-fit-specificity",
+        "severity": "low",
+        "confidence": "high",
+        "status": "fixed",
+        "fix": "citizen.css scopes the 16:9 preview rule to .share-card-media > img so the nested .brand-mark img fallback keeps object-fit: contain.",
+        "regression_tests": [
+          "test_share_card_css_scopes_preview_image_and_keeps_symbol_contain"
+        ],
+        "browser_verification": "Computed style check: fallback symbol object-fit = contain; preview image object-fit = cover."
+      },
+      {
+        "id": "owner-filename-provenance",
+        "severity": "low",
+        "confidence": "high",
+        "status": "fixed",
+        "fix": "owner_filename records the original owner filename cosacicircondalogo.png; preserved_source_path and file record the repository copy docs/citizen/assets/cosacicircondalogo-source.png; docs/citizen/brand.md distinguishes the two.",
+        "regression_tests": [
+          "test_owner_source_logo_asset_is_preserved"
+        ]
+      }
+    ],
+    "concerns": [
+      {
+        "id": "transparent-apple-touch-icon",
+        "severity": "low",
+        "status": "accepted-documented",
+        "disposition": "Accepted limitation: the owner requested transparent PNG derivatives; the 180x180 apple-touch-icon.png stays transparent RGBA and the PWA maskable icon uses a full-bleed #fbf8f2 background. iOS home-screen rendering is untested and documented in docs/citizen/brand.md and the receipt limitations."
+      }
+    ]
+  },
+  "verification": {
+    "targeted_tests": {
+      "command": "PYTHONPATH=src .venv/bin/python -m pytest -q tests/test_citizen_frontend.py tests/test_citizen_api.py",
+      "result": "99 passed, 1 skipped",
+      "skip_reason": "symlink-availability skip in tests/test_citizen_api.py"
+    },
+    "full_suite": {
+      "command": "PYTHONPATH=src .venv/bin/python -m pytest -q",
+      "result": "568 passed, 22 skipped",
+      "skip_reason": "optional geospatial libraries and symlink fixture availability"
+    },
+    "js_syntax": {
+      "status": "passed",
+      "command": "node --check web/citizen/citizen.js web/citizen/share-card.js web/citizen/charts.js web/citizen/cartography.js web/citizen/content.js",
+      "result": "all 5 app JS files passed"
+    },
+    "diff_check": {
+      "command": "git diff --check",
+      "status": "clean"
+    },
+    "browser": {
+      "status": "passed",
+      "viewports_tested": [
+        1440,
+        430,
+        390,
+        360
+      ],
+      "themes_tested": [
+        "light",
+        "dark"
+      ],
+      "map_first_layout_preserved": true,
+      "horizontal_overflow": false,
+      "wordmark_live_html": "CosaCiCirconda.it",
+      "wordmark_visible_at_360_and_390": true,
+      "symbol_img_loaded": true,
+      "touch_targets_min_px": 44,
+      "brand_button_height_px": 46,
+      "console_errors": [],
+      "exceptions": [],
+      "external_requests": [],
+      "assets_requested": [
+        "assets/cosacicirconda-symbol.png",
+        "assets/favicon-32.png",
+        "assets/icon-192.png"
+      ],
+      "share_modal": {
+        "image_size": [
+          1200,
+          675
+        ],
+        "brand_text": "CosaCiCirconda.it · Dati interni di prova — non pubblicabili",
+        "default_share_url_preserved": "http://127.0.0.1:8870/#layer=acqua-pfas-veneto&category=acqua&lat=46.19371&lng=11.01954&zoom=7.25&period=2013-2026&param=somma4&year=2025&matrix=SOTTERRANEE&style=atlas&discovery=pfas",
+        "local_preview_note_preserved": true
+      },
+      "share_card_export": {
+        "file": "ws3-review/citizen/screenshots-visual-identity/share-card-export-pfas.png",
+        "bytes": 607458,
+        "dimensions": [
+          1200,
+          675
+        ],
+        "symbol_and_wordmark_present": true,
+        "attribution_preserved": "Powered by Environmental Data Hub"
+      },
+      "share_download": {
+        "toast": "Immagine della vista scaricata",
+        "works": true
+      },
+      "delayed_symbol_check": {
+        "script": "ws3-review/citizen/delayed_symbol_check.js",
+        "evidence": "ws3-review/citizen/screenshots-visual-identity/delayed-symbol-check.json",
+        "paused_symbol_requests": 1,
+        "before_symbol_load_data_url_bytes": 807242,
+        "after_symbol_load_data_url_bytes": 809966,
+        "preview_rerendered": true,
+        "fallback_object_fit": "contain",
+        "preview_object_fit": "cover",
+        "download_toast": "Immagine della vista scaricata",
+        "errors": [],
+        "console_errors": []
+      }
+    },
+    "screenshots": {
+      "location": "ws3-review/citizen/screenshots-visual-identity/",
+      "in_git": false,
+      "png_count": 23,
+      "json_count": 16,
+      "files": [
+        "desktop-home-light.png",
+        "desktop-home-dark.png",
+        "mobile-home-light.png",
+        "mobile-home-dark.png",
+        "mobile-360-home-light.png",
+        "mobile-360-home-dark.png",
+        "mobile-430-home-light.png",
+        "desktop-loading-light.png",
+        "mobile-loading-light.png",
+        "desktop-info-identity-light.png",
+        "desktop-info-identity-dark.png",
+        "desktop-share-modal-light.png",
+        "mobile-share-modal-light.png",
+        "desktop-share-download-check.png",
+        "share-card-export-pfas.png",
+        "icon-proof.png",
+        "header-crop-desktop-home-light.png",
+        "header-crop-desktop-home-dark.png",
+        "header-crop-desktop-info-identity-light.png",
+        "header-crop-mobile-home-light.png",
+        "header-crop-mobile-home-dark.png",
+        "header-crop-mobile-360-home-light.png",
+        "header-crop-mobile-360-home-dark.png"
+      ],
+      "diagnostics_directory": "ws3-review/citizen/screenshots-visual-identity/ (per-viewport JSON/log reports)",
+      "verification_scripts": "ws3-review/citizen/visual-identity-actions/ and ws3-review/citizen/delayed_symbol_check.js"
+    },
+    "independent_review": {
+      "status": "completed",
+      "reviewer_model": "Xiaomi MiMo V2.6 Pro (Xiaomi MiMo V2.6 Pro via opencode-go/mimo-v2.6-pro)",
+      "provider": "opencode-go",
+      "confirmed_defects": 3,
+      "confirmed_defects_fixed": 3,
+      "concerns": 1,
+      "concerns_disposition": "transparent apple-touch-icon limitation accepted and documented",
+      "limitations": "Reviewer performed read-only static review of the bounded diff; external screenshot directory was inaccessible to the reviewer. Orchestrator ran tests, server, browser and delayed-symbol checks and captures."
+    },
+    "commit": {
+      "status": "single Workstream B commit created on citizen/immersive-experience; commit hash reported in final handoff and git log (cannot be embedded in the same commit)",
+      "branch": "citizen/immersive-experience",
+      "base_commit": "1b0eb4e8ff048b864c9f0caf3719a3580886fc6e",
+      "commit_id": null,
+      "commit_count": 1,
+      "pushed": false
+    },
+    "limitations": [
+      "Only raster PNG derivatives are available because the owner supplied no genuine SVG source; no auto-traced or fake vector artwork was created.",
+      "The 180x180 apple-touch-icon.png retains a transparent background as an accepted, documented limitation per the owner request for transparent derivatives plus a maskable variant; iOS and other platforms may composite transparency on their own background (iOS home-screen rendering untested).",
+      "The canvas share card draws the symbol once the preloaded local image has loaded; the open preview rerenders when symbol readiness resolves and the download action awaits readiness and rerenders before downloading. If the image is unavailable or errors, the export still succeeds with the brand wordmark and without the symbol.",
+      "Transparent symbol contrast on dark themes relies on subtle CSS drop-shadow; the supplied artwork is unmodified.",
+      "22 tests skipped due to optional geospatial libraries and symlink fixture availability.",
+      "Screenshots and verification scripts remain outside Git under ws3-review/citizen/; browser verification used the local workspace build inputs."
+    ],
+    "baseline": {
+      "full_suite_command": "PYTHONPATH=src .venv/bin/python -m pytest -q",
+      "result": "562 passed, 22 skipped",
+      "commit": "1b0eb4e8ff048b864c9f0caf3719a3580886fc6e"
+    },
+    "server_restart": {
+      "command_portable": "stop-citizen.sh && start-citizen.sh --rebuild (workspace wrappers)",
+      "url": "http://127.0.0.1:8870/",
+      "status": "serving after deterministic rebuild",
+      "app_config": "200 application/json; charset=utf-8; brand.display_name CosaCiCirconda.it; public_base_url null; visibility internal_only; publication_state withheld",
+      "assets": "six /assets/*.png routes return 200 image/png; /manifest.webmanifest returns 200 application/manifest+json; charset=utf-8; /favicon.svg returns 404; /assets/ returns 404",
+      "command": "workspace stop-citizen.sh && workspace start-citizen.sh --rebuild"
+    }
+  },
+  "provider_models": {
+    "provider": "opencode-go",
+    "orchestrator": "opencode-go/deepseek-v4.1-flash",
+    "builder": "opencode-go/deepseek-v4.1-flash#max",
+    "reviewer": "opencode-go/mimo-v2.6-pro",
+    "notes": "Only OpenCode Go models were used; subagents received explicit model overrides; no frontier models or automatic fallbacks were invoked."
+  }
+}

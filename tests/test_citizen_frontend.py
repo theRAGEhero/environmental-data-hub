@@ -1,4 +1,4 @@
-"""Static acceptance checks for the Cosa ci circonda? v3.1 citizen frontend.
+"""Static acceptance checks for the CosaCiCirconda.it v3.1 citizen frontend.
 
 These tests inspect the shipped files only: no browser, no network and no
 server are required. They guard the local-only asset contract, split CSS
@@ -12,10 +12,13 @@ orchestrator.
 
 from __future__ import annotations
 
+import hashlib
 import json
 import re
 import shutil
+import struct
 import subprocess
+import textwrap
 from html.parser import HTMLParser
 from pathlib import Path
 
@@ -32,10 +35,17 @@ CARTOGRAPHY_PATH = WEB_DIR / "cartography.js"
 SHARE_CARD_PATH = WEB_DIR / "share-card.js"
 CHARTS_PATH = WEB_DIR / "charts.js"
 CONTENT_PATH = WEB_DIR / "content.js"
-FAVICON_PATH = WEB_DIR / "favicon.svg"
+ASSETS_DIR = WEB_DIR / "assets"
+SYMBOL_PATH = ASSETS_DIR / "cosacicirconda-symbol.png"
+FAVICON_32_PATH = ASSETS_DIR / "favicon-32.png"
+APPLE_TOUCH_ICON_PATH = ASSETS_DIR / "apple-touch-icon.png"
+ICON_192_PATH = ASSETS_DIR / "icon-192.png"
+ICON_512_PATH = ASSETS_DIR / "icon-512.png"
+ICON_MASKABLE_512_PATH = ASSETS_DIR / "icon-maskable-512.png"
 MANIFEST_PATH = WEB_DIR / "manifest.webmanifest"
 DOCS_DIR = REPO_ROOT / "docs" / "citizen"
 ACCEPTANCE_PATH = DOCS_DIR / "acceptance.json"
+SOURCE_LOGO_PATH = DOCS_DIR / "assets" / "cosacicircondalogo-source.png"
 
 ALLOWED_TECHNICAL_URL = "http://127.0.0.1:8868/platform/index.html"
 APP_JS_PATHS = [JS_PATH, CARTOGRAPHY_PATH, SHARE_CARD_PATH, CHARTS_PATH, CONTENT_PATH]
@@ -163,7 +173,12 @@ def test_required_files_exist_and_are_local_assets():
         "share-card.js",
         "charts.js",
         "content.js",
-        "favicon.svg",
+        "assets/cosacicirconda-symbol.png",
+        "assets/favicon-32.png",
+        "assets/apple-touch-icon.png",
+        "assets/icon-192.png",
+        "assets/icon-512.png",
+        "assets/icon-maskable-512.png",
         "manifest.webmanifest",
         "vendor/maplibre-gl.js",
         "vendor/maplibre-gl.css",
@@ -176,6 +191,7 @@ def test_required_files_exist_and_are_local_assets():
         path = WEB_DIR / relative
         assert path.is_file(), relative
         assert path.stat().st_size > 0, relative
+    assert not (WEB_DIR / "favicon.svg").exists()
     assert (WEB_DIR / "vendor/maplibre-gl.js").stat().st_size > 100_000
     assert (WEB_DIR / "vendor/pmtiles.js").stat().st_size > 1_000
     assert (WEB_DIR / "fonts/manrope-latin-wght-normal.woff2").read_bytes()[:4] == b"wOF2"
@@ -199,9 +215,25 @@ def test_html_references_only_local_assets_and_script_order(shell):
             assert not re.match(r"^(?:https?:)?//", src), src
             assert (WEB_DIR / src).resolve().is_file(), f"missing local script: {src}"
         if tag == "img":
-            assert "src" not in attrs, "shell images are rendered by script from same-origin data"
-    for expected in ("vendor/maplibre-gl.css", "tokens.css", "citizen.css", "responsive.css", "favicon.svg", "manifest.webmanifest"):
+            src = attrs.get("src")
+            if src is None:
+                assert attrs.get("id") == "share-image", f"img without src: {attrs}"
+                continue
+            assert re.match(r"^assets/[A-Za-z0-9._/-]+\.png$", src), f"img src must be a local assets PNG: {attrs}"
+            assert not re.match(r"^(?:https?:)?//", src), src
+            assert not src.startswith("data:"), src
+            assert (WEB_DIR / src).resolve().is_file(), f"missing local image: {src}"
+    for expected in (
+        "vendor/maplibre-gl.css",
+        "tokens.css",
+        "citizen.css",
+        "responsive.css",
+        "assets/favicon-32.png",
+        "assets/apple-touch-icon.png",
+        "manifest.webmanifest",
+    ):
         assert expected in referenced_links, expected
+    assert "favicon.svg" not in referenced_links
     for expected in ("vendor/maplibre-gl.js", "vendor/pmtiles.js", "content.js", "charts.js", "cartography.js", "share-card.js", "citizen.js"):
         assert expected in referenced_scripts, expected
     order = [referenced_scripts.index(name) for name in ("content.js", "charts.js", "cartography.js", "share-card.js", "citizen.js")]
@@ -235,7 +267,7 @@ def test_html_external_urls_limited_to_local_technical_platform(shell, html_text
 def test_html_required_structure_roles_and_single_category_nav(shell, html_text):
     assert re.search(r'<html[^>]+lang="it"', html_text)
     assert re.search(r'<meta[^>]+name="viewport"', html_text)
-    assert "Cosa ci circonda?" in html_text
+    assert "CosaCiCirconda.it" in html_text
     required_ids = {
         "skip-link",
         "map",
@@ -1385,23 +1417,75 @@ def test_js_curated_terms_and_legacy_dom_ids(js_text, shell):
 
 
 # ---------------------------------------------------------------------------
-# Misc: favicon, CSS braces, node syntax, const scanner
+# Misc: PNG assets, CSS braces, node syntax, const scanner
 # ---------------------------------------------------------------------------
 
 
-def test_favicon_is_local_svg():
-    svg = _read(FAVICON_PATH)
-    assert svg.lstrip().startswith("<svg")
-    assert "viewBox" in svg
-    external = [u for u in re.findall(r"https?://[^\s\"'<>]+", svg) if u != "http://www.w3.org/2000/svg"]
-    assert external == []
-    assert not re.search(r"<script|<image|href=", svg, re.I)
-    # Preliminary typographic question-mark favicon in local brand colours.
-    assert 'fill="#14483a"' in svg
-    assert 'stroke="#fbf8f2"' in svg
-    assert 'fill="#f2b28d"' in svg
-    assert re.search(r"<path\b[^>]*d=\"M21", svg)
-    assert re.search(r"<circle\b[^>]*cx=\"33\.3\"[^>]*cy=\"49\.8\"", svg)
+def _png_ihdr(path: Path) -> tuple[int, int, int, int]:
+    data = path.read_bytes()
+    assert data[:8] == b"\x89PNG\r\n\x1a\n", path.name
+    assert data[12:16] == b"IHDR", path.name
+    width, height, bit_depth, color_type = struct.unpack(">IIBB", data[16:26])
+    assert data[-8:-4] == b"IEND", path.name
+    return width, height, bit_depth, color_type
+
+
+def test_brand_png_assets_are_local_and_well_formed():
+    expected = {
+        SYMBOL_PATH: (540, 512, 8, {6}),
+        FAVICON_32_PATH: (32, 32, 8, {6}),
+        APPLE_TOUCH_ICON_PATH: (180, 180, 8, {6}),
+        ICON_192_PATH: (192, 192, 8, {6}),
+        ICON_512_PATH: (512, 512, 8, {6}),
+        ICON_MASKABLE_512_PATH: (512, 512, 8, {2, 6}),
+    }
+    for path, (width, height, bit_depth, color_types) in expected.items():
+        assert path.is_file(), path.name
+        actual_width, actual_height, actual_bit_depth, actual_color_type = _png_ihdr(path)
+        assert (actual_width, actual_height) == (width, height), path.name
+        assert actual_bit_depth == bit_depth, path.name
+        assert actual_color_type in color_types, path.name
+
+
+def test_owner_source_logo_asset_is_preserved():
+    assert SOURCE_LOGO_PATH.is_file()
+    digest = hashlib.sha256(SOURCE_LOGO_PATH.read_bytes()).hexdigest()
+    assert digest == "1204e5a7d54b742ff4c7253f5954af6bcfa9752941d79a8ed913b5f1320488fc"
+    width, height, bit_depth, color_type = _png_ihdr(SOURCE_LOGO_PATH)
+    assert (width, height) == (1312, 1199)
+    assert bit_depth == 8
+    assert color_type == 6
+    receipt_path = DOCS_DIR / "visual-identity-receipt.json"
+    receipt_text = _read(receipt_path)
+    receipt = json.loads(receipt_text)
+    source = receipt["asset_provenance"]["source"]
+    assert source["file"] == "docs/citizen/assets/cosacicircondalogo-source.png"
+    assert source["preserved_source_path"] == "docs/citizen/assets/cosacicircondalogo-source.png"
+    assert source["owner_filename"] == "cosacicircondalogo.png"
+    assert source["sha256"] == digest
+    assert (source["width"], source["height"]) == (1312, 1199)
+    assert source["transparent_background"] is True
+    assert source["no_genuine_svg"] is True
+    assert "/home/" not in receipt_text
+
+
+def test_referenced_asset_pngs_are_allowlisted(html_text):
+    from edh import citizen_api
+
+    manifest = json.loads(_read(MANIFEST_PATH))
+    referenced = set(re.findall(r'(?:src|href)="(assets/[^"]+\.png)"', html_text))
+    referenced.update(icon["src"] for icon in manifest["icons"])
+    referenced.update(re.findall(r'"(assets/[A-Za-z0-9._/-]+\.png)"', _read(SHARE_CARD_PATH)))
+    assert "assets/cosacicirconda-symbol.png" in referenced
+    assert "assets/favicon-32.png" in referenced
+    assert "assets/apple-touch-icon.png" in referenced
+    shipped_assets = sorted(f"assets/{path.name}" for path in ASSETS_DIR.glob("*.png"))
+    assert shipped_assets == sorted(referenced), (shipped_assets, sorted(referenced))
+    assert "/favicon.svg" not in citizen_api.STATIC_ROUTES
+    assert citizen_api.CONTENT_TYPES[".png"] == "image/png"
+    for relative in shipped_assets:
+        assert (WEB_DIR / relative).is_file(), relative
+        assert citizen_api.STATIC_ROUTES.get("/" + relative) == relative, relative
 
 
 def test_css_has_balanced_braces_each_file():
@@ -1418,6 +1502,171 @@ def test_js_syntax_with_node_when_available():
     for path in APP_JS_PATHS:
         result = subprocess.run(["node", "--check", str(path)], capture_output=True, text=True, timeout=30)
         assert result.returncode == 0, f"{path.name}: {result.stderr}"
+
+
+@pytest.mark.skipif(shutil.which("node") is None, reason="node not installed; share-card readiness behavior not executed")
+def test_share_card_symbol_readiness_behavior_with_node(tmp_path):
+    script = textwrap.dedent(
+        r"""
+        "use strict";
+        const fs = require("fs");
+        const vm = require("vm");
+
+        const source = fs.readFileSync(process.argv[2], "utf8");
+
+        function makeContext() {
+          const state = { drawn: [], images: [], canvases: [] };
+          function StubImage() {
+            this.complete = false;
+            this.naturalWidth = 0;
+            this.naturalHeight = 0;
+            this.onload = null;
+            this.onerror = null;
+            this._src = "";
+            const self = this;
+            state.images.push(this);
+            Object.defineProperty(this, "src", {
+              configurable: true,
+              enumerable: true,
+              get: function () { return self._src; },
+              set: function (value) { self._src = String(value); },
+            });
+          }
+          function makeCtx(canvas) {
+            const gradient = { addColorStop: function () {} };
+            return {
+              canvas: canvas,
+              fillStyle: "",
+              strokeStyle: "",
+              lineWidth: 1,
+              globalAlpha: 1,
+              shadowColor: "",
+              shadowBlur: 0,
+              shadowOffsetY: 0,
+              font: "",
+              textBaseline: "alphabetic",
+              textAlign: "left",
+              clearRect: function () {},
+              fillRect: function () {},
+              strokeRect: function () {},
+              beginPath: function () {},
+              closePath: function () {},
+              moveTo: function () {},
+              lineTo: function () {},
+              bezierCurveTo: function () {},
+              arc: function () {},
+              arcTo: function () {},
+              fill: function () {},
+              stroke: function () {},
+              save: function () {},
+              restore: function () {},
+              createLinearGradient: function () { return gradient; },
+              measureText: function (text) { return { width: String(text).length * 6 }; },
+              fillText: function () {},
+              strokeText: function () {},
+              drawImage: function (image) { state.drawn.push(image); },
+            };
+          }
+          const document = {
+            createElement: function (tag) {
+              if (tag === "canvas") {
+                const canvas = {
+                  width: 0,
+                  height: 0,
+                  getContext: function () { return makeCtx(canvas); },
+                  toDataURL: function () { return "data:image/png;base64,c3R1Yg=="; },
+                };
+                state.canvases.push(canvas);
+                return canvas;
+              }
+              return {};
+            },
+            body: { appendChild: function () {} },
+          };
+          const context = {
+            window: {},
+            document: document,
+            Image: StubImage,
+            console: console,
+          };
+          vm.createContext(context);
+          vm.runInContext(source, context, { filename: "share-card.js" });
+          return { api: context.window.TerraShareCard, state: state };
+        }
+
+        function fail(message) { throw new Error(message); }
+
+        (async function main() {
+          // Pending image: render has no symbol and drawImage is not called.
+          const pending = makeContext();
+          const api = pending.api;
+          if (!api || typeof api.whenSymbolReady !== "function") fail("missing whenSymbolReady API");
+          if (typeof api.renderShareCard !== "function") fail("missing renderShareCard API");
+          if (pending.state.images.length !== 1) fail("expected one Image instance");
+          const pendingImage = pending.state.images[0];
+          if (pendingImage.src !== "assets/cosacicirconda-symbol.png") fail("unexpected symbol src: " + pendingImage.src);
+          const first = api.renderShareCard({ title: "Scheda di prova", value: "42" });
+          if (first.symbolDrawn !== false) fail("pending render must report symbolDrawn false");
+          if (pending.state.drawn.length !== 0) fail("pending render must not call drawImage");
+
+          let readySettled = false;
+          const readyPromise = api.whenSymbolReady().then(function (value) {
+            readySettled = true;
+            return value;
+          });
+          await Promise.resolve();
+          if (readySettled) fail("whenSymbolReady resolved before image load");
+
+          // Loaded image: readiness resolves true and rerender draws the symbol.
+          pendingImage.complete = true;
+          pendingImage.naturalWidth = 540;
+          pendingImage.naturalHeight = 512;
+          if (typeof pendingImage.onload === "function") pendingImage.onload();
+          const ready = await readyPromise;
+          if (ready !== true) fail("whenSymbolReady must resolve true after load");
+          const second = api.renderShareCard({ title: "Scheda di prova", value: "42" });
+          if (second.symbolDrawn !== true) fail("loaded render must report symbolDrawn true");
+          if (pending.state.drawn.length !== 1) fail("loaded render must call drawImage once");
+          if (pending.state.drawn[0] !== pendingImage) fail("drawImage must receive the loaded image");
+          if (typeof second.dataUrl !== "string" || !second.dataUrl) fail("render must still produce dataUrl");
+          const drawCanvas = pending.state.canvases[pending.state.canvases.length - 1];
+          if (api.drawShareCard(drawCanvas, { title: "Scheda di prova" }) !== drawCanvas) {
+            fail("drawShareCard must preserve its canvas return value");
+          }
+
+          // Error path: readiness resolves false and render still works without drawImage.
+          const errored = makeContext();
+          const errorApi = errored.api;
+          const errorImage = errored.state.images[0];
+          const errorReadyPromise = errorApi.whenSymbolReady();
+          errorImage.complete = true;
+          errorImage.naturalWidth = 0;
+          errorImage.naturalHeight = 0;
+          if (typeof errorImage.onerror === "function") errorImage.onerror();
+          const errorReady = await errorReadyPromise;
+          if (errorReady !== false) fail("whenSymbolReady must resolve false on error");
+          const errorRender = errorApi.renderShareCard({ title: "Scheda di prova" });
+          if (errorRender.symbolDrawn !== false) fail("error render must report symbolDrawn false");
+          if (errored.state.drawn.length !== 0) fail("error render must not call drawImage");
+          if (typeof errorRender.dataUrl !== "string" || !errorRender.dataUrl) fail("error render must still produce dataUrl");
+
+          console.log("SHARE_CARD_SYMBOL_READY_OK");
+        })().catch(function (err) {
+          console.error(err && err.stack ? err.stack : String(err));
+          process.exit(1);
+        });
+        """
+    )
+    script_path = tmp_path / "share_card_readiness_test.js"
+    script_path.write_text(script, encoding="utf-8")
+    result = subprocess.run(
+        ["node", str(script_path), str(SHARE_CARD_PATH)],
+        capture_output=True,
+        text=True,
+        timeout=30,
+    )
+    assert result.returncode == 0, result.stderr or result.stdout
+    assert "SHARE_CARD_SYMBOL_READY_OK" in result.stdout
 
 
 def _js_const_reassignments(text: str):
@@ -1871,14 +2120,14 @@ def test_js_ne_fill_layers_and_simplified_class_labels(cartography_text, js_text
 
 
 # ---------------------------------------------------------------------------
-# Cosa ci circonda? rebrand and configurable public base URL
+# CosaCiCirconda.it rebrand, visual identity and configurable public base URL
 # ---------------------------------------------------------------------------
 
 
 def test_rebrand_public_identity_in_shell_metadata_and_share(html_text, shell):
     text = shell.text()
     for required in (
-        "Cosa ci circonda?",
+        "CosaCiCirconda.it",
         "cosacicirconda.it",
         "Cosa respiriamo. Cosa beviamo. Cosa mangiamo.",
         "Esplora l'ambiente italiano attraverso i dati.",
@@ -1886,37 +2135,51 @@ def test_rebrand_public_identity_in_shell_metadata_and_share(html_text, shell):
     ):
         assert required in html_text, required
         assert required in text, required
-    assert "<title>Cosa ci circonda? — Esplora l'ambiente italiano attraverso i dati</title>" in html_text
+    assert "<title>CosaCiCirconda.it — Esplora l'ambiente italiano attraverso i dati</title>" in html_text
     for meta in (
-        'name="application-name" content="Cosa ci circonda?"',
-        'name="apple-mobile-web-app-title" content="Cosa ci circonda?"',
-        'property="og:site_name" content="Cosa ci circonda?"',
+        'name="description" content="CosaCiCirconda.it (cosacicirconda.it) — Esplora l\'ambiente italiano attraverso i dati. Cosa respiriamo. Cosa beviamo. Cosa mangiamo."',
+        'name="application-name" content="CosaCiCirconda.it"',
+        'name="apple-mobile-web-app-title" content="CosaCiCirconda.it"',
+        'property="og:site_name" content="CosaCiCirconda.it"',
+        'property="og:title" content="CosaCiCirconda.it — Esplora l\'ambiente italiano attraverso i dati"',
+        'property="og:description" content="Cosa respiriamo. Cosa beviamo. Cosa mangiamo. Esplora l\'ambiente italiano attraverso i dati."',
+        'name="twitter:title" content="CosaCiCirconda.it — Esplora l\'ambiente italiano attraverso i dati"',
+        'name="twitter:description" content="Cosa respiriamo. Cosa beviamo. Cosa mangiamo. Esplora l\'ambiente italiano attraverso i dati."',
         'property="og:locale" content="it_IT"',
-        'name="twitter:title" content="Cosa ci circonda? — Esplora l\'ambiente italiano attraverso i dati"',
     ):
         assert meta in html_text, meta
-    assert 'name="description"' in html_text
-    assert 'property="og:title"' in html_text
-    assert 'property="og:description"' in html_text
-    assert 'name="twitter:description"' in html_text
     assert '<link rel="manifest" href="manifest.webmanifest">' in html_text
-    assert 'aria-label="Cosa ci circonda? — torna alla vista nazionale"' in html_text
-    assert '<span class="brand-word"><span class="brand-word-part">Cosa ci</span><span class="brand-word-part">circonda<span class="brand-word-accent">?</span></span></span>' in html_text
-    assert '<p class="loading-title">Cosa ci circonda?</p>' in html_text
+    assert '<link rel="icon" href="assets/favicon-32.png" type="image/png" sizes="32x32">' in html_text
+    assert '<link rel="apple-touch-icon" href="assets/apple-touch-icon.png" sizes="180x180">' in html_text
+    assert "favicon.svg" not in html_text
+    assert 'aria-label="CosaCiCirconda.it — torna alla vista nazionale"' in html_text
+    assert '<span class="brand-word"><span class="brand-word-part">CosaCi</span><span class="brand-word-part">Circonda<span class="brand-word-accent">.it</span></span></span>' in html_text
+    assert '<p class="loading-title">CosaCiCirconda.it</p>' in html_text
     assert '<p class="loading-tagline">Cosa respiriamo. Cosa beviamo. Cosa mangiamo.</p>' in html_text
-    assert '<h1>Cosa ci circonda? richiede JavaScript</h1>' in html_text
-    assert '<p class="eyebrow">Cosa ci circonda? · cosacicirconda.it</p>' in html_text
-    assert "Con curiosità e trasparenza, Cosa ci circonda?" in html_text
+    assert '<h1>CosaCiCirconda.it richiede JavaScript</h1>' in html_text
+    assert '<p class="eyebrow">CosaCiCirconda.it · cosacicirconda.it</p>' in html_text
+    assert "Con curiosità e trasparenza, CosaCiCirconda.it" in html_text
     assert "Identità e progetto" in html_text
-    assert "Cosa ci circonda?</strong> (cosacicirconda.it) — Esplora l'ambiente italiano attraverso i dati. Cosa respiriamo. Cosa beviamo. Cosa mangiamo. Powered by Environmental Data Hub." in html_text
+    assert "CosaCiCirconda.it</strong> (cosacicirconda.it) — Esplora l'ambiente italiano attraverso i dati. Cosa respiriamo. Cosa beviamo. Cosa mangiamo. Powered by Environmental Data Hub." in html_text
     assert "Environmental Data Hub</strong> — infrastruttura tecnica" in html_text
     assert "AcquePulite.it</strong> — progetto specialistico esistente dedicato all'acqua" in html_text
     assert "piattaforma ambientale pubblica e multidisciplinare" in html_text
-    assert '<p class="share-brand">Cosa ci circonda? <span>· Dati interni di prova — non pubblicabili</span></p>' in html_text
-    assert '<h3 id="share-card-title">Cosa ci circonda?</h3>' in html_text
+    assert '<p class="share-brand">CosaCiCirconda.it <span>· Dati interni di prova — non pubblicabili</span></p>' in html_text
+    assert '<h3 id="share-card-title">CosaCiCirconda.it</h3>' in html_text
     assert "Dati interni di prova — non pubblicabili" in text
     assert "Il link e l'immagine valgono solo su questa istanza locale di prova: non sono un indirizzo pubblico e non vanno diffusi. I dati restano interni e non pubblicabili." in html_text
-    # No public old brand in the shipped citizen assets (vendor excluded).
+    symbol_imgs = [
+        attrs for tag, attrs in shell.tags
+        if tag == "img" and attrs.get("src") == "assets/cosacicirconda-symbol.png"
+    ]
+    assert len(symbol_imgs) == 3
+    for attrs in symbol_imgs:
+        assert attrs.get("alt") == ""
+        assert attrs.get("aria-hidden") == "true"
+    assert 'src="assets/cosacicirconda-symbol.png"' in html_text.split('id="loading-overlay"', 1)[1].split('id="error-overlay"', 1)[0]
+    assert 'src="assets/cosacicirconda-symbol.png"' in html_text.split('id="topbar"', 1)[1].split('id="category-strip"', 1)[0]
+    assert 'src="assets/cosacicirconda-symbol.png"' in html_text.split('id="share-modal"', 1)[1].split('id="toast"', 1)[0]
+    # No old brand, old mark classes or old favicon in the shipped citizen assets (vendor excluded).
     for path in sorted(WEB_DIR.rglob("*")):
         if not path.is_file() or "vendor" in path.parts:
             continue
@@ -1925,14 +2188,26 @@ def test_rebrand_public_identity_in_shell_metadata_and_share(html_text, shell):
         content = _read(path)
         assert "Terra Italia" not in content, path.name
         assert "terra-italia" not in content.lower(), path.name
+        assert "Cosa ci circonda?" not in content, path.name
+        assert "Cosa ci circonda" not in content, path.name
+        assert "favicon.svg" not in content, path.name
+        for old_class in ("brand-disc", "brand-sun", "brand-wave"):
+            assert old_class not in content, (path.name, old_class)
 
 
 def test_brand_wordmark_css_and_mobile_two_line_lockup(css_text, responsive_text, html_text):
     assert ".brand-word-part" in css_text
     assert ".brand-word-accent" in css_text
     assert "font-size: 19.5px" in css_text
+    word_rule = re.search(r"\.brand-word\s*\{([^}]*)\}", css_text)
+    assert word_rule and "gap: 0" in word_rule.group(1)
     accent = re.search(r"\.brand-word-accent\s*\{([^}]*)\}", css_text)
     assert accent and "var(--accent-strong)" in accent.group(1)
+    assert ".brand-mark img" in css_text
+    mark_img = re.search(r"\.brand-mark img\s*\{([^}]*)\}", css_text)
+    assert mark_img and "object-fit: contain" in mark_img.group(1)
+    for old_class in (".brand-disc", ".brand-sun", ".brand-wave"):
+        assert old_class not in css_text
     assert "flex-direction: column" in responsive_text
     assert "@media (min-width: 431px) and (max-width: 560px)" in responsive_text
     block_430 = responsive_text[
@@ -1962,12 +2237,28 @@ def test_brand_wordmark_css_and_mobile_two_line_lockup(css_text, responsive_text
     assert 'class="brand-word-accent"' in html_text
 
 
+def test_share_card_css_scopes_preview_image_and_keeps_symbol_contain(css_text, html_text):
+    scoped = re.search(r"\.share-card-media\s*>\s*img\s*\{([^}]*)\}", css_text)
+    assert scoped, "scoped .share-card-media > img rule missing"
+    assert "width: 100%" in scoped.group(1)
+    assert "height: 100%" in scoped.group(1)
+    assert "object-fit: cover" in scoped.group(1)
+    assert not re.search(r"\.share-card-media\s+img\b", css_text), (
+        "unscoped .share-card-media img override must not exist"
+    )
+    brand_img = re.search(r"\.brand-mark\s+img\s*\{([^}]*)\}", css_text)
+    assert brand_img and "object-fit: contain" in brand_img.group(1)
+    assert ".brand-mark--share" in css_text
+    assert 'id="share-image"' in html_text
+    assert 'class="brand-mark brand-mark--share"' in html_text
+
+
 def test_manifest_is_local_valid_json_and_linked(html_text):
     manifest = _read(MANIFEST_PATH)
     assert not re.search(r"https?://", manifest)
     data = json.loads(manifest)
-    assert data["name"] == "Cosa ci circonda?"
-    assert data["short_name"] == "Cosa ci circonda?"
+    assert data["name"] == "CosaCiCirconda.it"
+    assert data["short_name"] == "CosaCiCirconda.it"
     assert data["description"] == (
         "Esplora l'ambiente italiano attraverso i dati. "
         "Cosa respiriamo. Cosa beviamo. Cosa mangiamo."
@@ -1979,26 +2270,49 @@ def test_manifest_is_local_valid_json_and_linked(html_text):
     assert data["display"] == "standalone"
     assert data["background_color"] == "#fbf8f2"
     assert data["theme_color"] == "#cfe2e4"
-    assert data["icons"] == [{
-        "src": "favicon.svg",
-        "sizes": "any",
-        "type": "image/svg+xml",
-        "purpose": "any",
-    }]
-    assert (WEB_DIR / data["icons"][0]["src"]).is_file()
+    assert data["icons"] == [
+        {
+            "src": "assets/icon-192.png",
+            "sizes": "192x192",
+            "type": "image/png",
+            "purpose": "any",
+        },
+        {
+            "src": "assets/icon-512.png",
+            "sizes": "512x512",
+            "type": "image/png",
+            "purpose": "any",
+        },
+        {
+            "src": "assets/icon-maskable-512.png",
+            "sizes": "512x512",
+            "type": "image/png",
+            "purpose": "maskable",
+        },
+    ]
+    for icon in data["icons"]:
+        assert (WEB_DIR / icon["src"]).is_file(), icon["src"]
     assert '<link rel="manifest" href="manifest.webmanifest">' in html_text
 
 
 def test_share_card_and_app_config_frontend_contract(js_text, share_card_text, html_text):
-    assert "Cosa ci circonda" in share_card_text
-    assert 'ctx.fillText("?",' in share_card_text
+    assert "CosaCiCirconda.it" in share_card_text
+    assert 'const BRAND_SYMBOL_SRC = "assets/cosacicirconda-symbol.png";' in share_card_text
+    assert "new Image()" in share_card_text
+    assert 'ctx.drawImage(' in share_card_text
+    assert 'ctx.fillText("CosaCiCirconda",' in share_card_text
+    assert 'ctx.fillText(".it",' in share_card_text
+    assert 'ctx.fillText("?"' not in share_card_text
+    assert "drawBrand(ctx" not in share_card_text
+    assert 'title: cleanText(src.title, "CosaCiCirconda.it")' in share_card_text
     assert 'ctx.fillText("Powered by Environmental Data Hub"' in share_card_text
     assert 'CARD_INK' in share_card_text and 'CARD_ACCENT' in share_card_text
     assert "cosacicirconda-anteprima.png" in share_card_text
     assert "cosacicirconda-anteprima.png" in js_text
-    assert 'BRAND_NAME = "Cosa ci circonda?"' in js_text
+    assert 'BRAND_NAME = "CosaCiCirconda.it"' in js_text
     assert 'BRAND_ATTRIBUTION = "Powered by Environmental Data Hub"' in js_text
-    assert '"Cosa ci circonda?"' in js_text
+    assert '"CosaCiCirconda.it"' in js_text
+    assert 'name: "CosaCiCirconda.it"' in js_text
     assert "/app-config.json" in js_text
     assert "fetchJson(DATA_PATHS.appConfig).catch(function () { return null; })" in js_text
     assert "function normalizePublicBaseUrl(raw)" in js_text
@@ -2020,6 +2334,39 @@ def test_share_card_and_app_config_frontend_contract(js_text, share_card_text, h
     assert "127.0.0.1" not in js_text
     assert not re.search(r"https?://", js_text)
     assert js_text.count("fetch(") == 1
+
+
+def test_share_card_symbol_readiness_wiring_in_citizen_js(js_text, share_card_text):
+    assert "whenSymbolReady: function ()" in share_card_text
+    assert "const BRAND_SYMBOL_READY_PROMISE" in share_card_text
+    assert "function symbolImageUsable(image)" in share_card_text
+    assert "symbolDrawn: symbolDrawn" in share_card_text
+    assert 'if (typeof Image === "undefined")' in share_card_text
+    render_fn = js_text[
+        js_text.index("function renderShareModal()"):
+        js_text.index("async function downloadShareCardImage()")
+    ]
+    assert "const renderSeq = ++shareRenderSeq;" in render_fn
+    assert "shareLib.whenSymbolReady()" in render_fn
+    assert 'if (activeModal !== "share") return;' in render_fn
+    assert "if (renderSeq !== shareRenderSeq) return;" in render_fn
+    assert "if (shareCardRendered && shareCardRendered.symbolDrawn) return;" in render_fn
+    assert "renderShareModal();" in render_fn
+    download_fn = js_text[
+        js_text.index("async function downloadShareCardImage()"):
+        js_text.index("async function copyShareUrl()")
+    ]
+    assert "await shareLib.whenSymbolReady()" in download_fn
+    assert "const cachedHasSymbol = !!(shareCardRendered && shareCardRendered.symbolDrawn);" in download_fn
+    assert "if (!shareCardRendered || !shareCardRendered.dataUrl || !cachedHasSymbol) {" in download_fn
+    assert "renderShareModal();" in download_fn
+    assert (
+        download_fn.index("await shareLib.whenSymbolReady()")
+        < download_fn.index("renderShareModal();")
+        < download_fn.index("shareLib.downloadDataUrl(")
+    )
+    handler_window = js_text[js_text.index("dom.shareDownload.addEventListener("):]
+    assert "downloadShareCardImage()" in handler_window[:400]
 
 
 def test_historical_acceptance_record_keeps_previous_milestone_name():

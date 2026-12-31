@@ -1,6 +1,6 @@
 "use strict";
 
-/* Cosa ci circonda? — multiscale local cartography.
+/* CosaCiCirconda.it — multiscale local cartography.
    Optional Protomaps PMTiles vector basemap served from the same local
    origin, with Natural Earth vectors/relief as fallback. No external
    requests, glyphs, sprites or remote tiles. */

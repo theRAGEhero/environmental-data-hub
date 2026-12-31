@@ -1,6 +1,6 @@
 {
-  "name": "Cosa ci circonda?",
-  "short_name": "Cosa ci circonda?",
+  "name": "CosaCiCirconda.it",
+  "short_name": "CosaCiCirconda.it",
   "description": "Esplora l'ambiente italiano attraverso i dati. Cosa respiriamo. Cosa beviamo. Cosa mangiamo.",
   "lang": "it",
   "dir": "ltr",
@@ -11,10 +11,22 @@
   "theme_color": "#cfe2e4",
   "icons": [
     {
-      "src": "favicon.svg",
-      "sizes": "any",
-      "type": "image/svg+xml",
+      "src": "assets/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
       "purpose": "any"
+    },
+    {
+      "src": "assets/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "assets/icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
     }
   ]
 }

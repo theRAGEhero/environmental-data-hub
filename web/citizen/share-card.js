@@ -1,6 +1,6 @@
 "use strict";
 
-/* Cosa ci circonda? — downloadable local share card.
+/* CosaCiCirconda.it — downloadable local share card.
    Draws a 1200×675 canvas preview with the map snapshot (or a neutral
    cartographic fallback), map attribution and geographic plate, the primary
    environmental observation, source and the methodological/uncertainty
@@ -20,6 +20,66 @@
   const CARD_LINE = "rgba(255, 255, 255, 0.16)";
   const DEFAULT_MAP_ATTRIBUTION = "© OpenStreetMap contributors · Protomaps · Natural Earth (pubblico dominio)";
   const DEFAULT_CAVEAT = "Dati dichiarati dalle fonti; nessuna valutazione di rischio.";
+  const BRAND_SYMBOL_SRC = "assets/cosacicirconda-symbol.png";
+
+  function symbolImageUsable(image) {
+    if (!image) return false;
+    const naturalWidth = Number(image.naturalWidth) || 0;
+    const naturalHeight = Number(image.naturalHeight) || 0;
+    if (naturalWidth <= 0 || naturalHeight <= 0) return false;
+    if (typeof image.complete === "boolean" && !image.complete) return false;
+    return true;
+  }
+
+  const BRAND_SYMBOL_STATE = (function () {
+    if (typeof Image === "undefined") {
+      return { image: null, promise: Promise.resolve(false) };
+    }
+    let image;
+    try {
+      image = new Image();
+    } catch (err) {
+      return { image: null, promise: Promise.resolve(false) };
+    }
+    let resolveReady = null;
+    const promise = new Promise(function (resolve) {
+      resolveReady = resolve;
+    });
+    let settled = false;
+    function finish(value) {
+      if (settled) return;
+      settled = true;
+      resolveReady(!!value);
+    }
+    function handleLoad() {
+      finish(symbolImageUsable(image));
+    }
+    function handleError() {
+      finish(false);
+    }
+    try {
+      if (typeof image.addEventListener === "function") {
+        image.addEventListener("load", handleLoad);
+        image.addEventListener("error", handleError);
+      }
+    } catch (err) {
+      // Fall back to onload/onerror handlers below.
+    }
+    image.onload = handleLoad;
+    image.onerror = handleError;
+    try {
+      image.src = BRAND_SYMBOL_SRC;
+    } catch (err) {
+      finish(false);
+    }
+    if (image.complete) {
+      handleLoad();
+    }
+    return { image: image, promise: promise };
+  })();
+
+  const BRAND_SYMBOL_IMAGE = BRAND_SYMBOL_STATE.image;
+  const BRAND_SYMBOL_READY_PROMISE = BRAND_SYMBOL_STATE.promise;
 
   const BODY_PROFILES = [
     {
@@ -89,7 +149,7 @@
     const value = cleanText(src.value, "") || cleanText(src.metric, "");
     const location = cleanText(src.location, "");
     const model = {
-      title: cleanText(src.title, "Cosa ci circonda?"),
+      title: cleanText(src.title, "CosaCiCirconda.it"),
       subtitle: cleanText(src.subtitle, ""),
       kicker: cleanText(src.kicker, ""),
       value: value,
@@ -350,29 +410,30 @@
     ctx.fill();
   }
 
-  function drawBrand(ctx, x, y) {
-    ctx.save();
-    ctx.fillStyle = CARD_BG_2;
-    ctx.beginPath();
-    ctx.arc(x + 18, y + 18, 18, 0, Math.PI * 2);
-    ctx.fill();
-    ctx.strokeStyle = CARD_INK;
-    ctx.lineWidth = 2;
-    ctx.beginPath();
-    ctx.arc(x + 18, y + 18, 18, 0, Math.PI * 2);
-    ctx.stroke();
-    ctx.fillStyle = CARD_ACCENT;
-    ctx.beginPath();
-    ctx.arc(x + 24, y + 12, 5, 0, Math.PI * 2);
-    ctx.fill();
-    ctx.strokeStyle = CARD_INK;
-    ctx.lineWidth = 2;
-    ctx.beginPath();
-    ctx.moveTo(x + 7, y + 23);
-    ctx.bezierCurveTo(x + 13, y + 17, x + 18, y + 17, x + 23, y + 21);
-    ctx.bezierCurveTo(x + 27, y + 24, x + 30, y + 22, x + 33, y + 19);
-    ctx.stroke();
-    ctx.restore();
+  function setCanvasSymbolDrawn(canvas, value) {
+    try {
+      canvas.__brandSymbolDrawn = !!value;
+    } catch (err) {
+      // Ignore non-extensible canvas objects.
+    }
+  }
+
+  function drawBrandSymbol(ctx, x, y, size) {
+    const image = BRAND_SYMBOL_IMAGE;
+    if (!symbolImageUsable(image)) return false;
+    const naturalWidth = Number(image.naturalWidth) || 0;
+    const naturalHeight = Number(image.naturalHeight) || 0;
+    const scale = Math.min(size / naturalWidth, size / naturalHeight);
+    const drawWidth = naturalWidth * scale;
+    const drawHeight = naturalHeight * scale;
+    const drawX = x + (size - drawWidth) / 2;
+    const drawY = y + (size - drawHeight) / 2;
+    try {
+      ctx.drawImage(image, drawX, drawY, drawWidth, drawHeight);
+      return true;
+    } catch (err) {
+      return false;
+    }
   }
 
   function sourceDisplayText(source) {
@@ -503,6 +564,7 @@
     const card = buildCardModel(model);
     canvas.width = CARD_W;
     canvas.height = CARD_H;
+    setCanvasSymbolDrawn(canvas, false);
     const ctx = canvas.getContext("2d");
     if (!ctx) return canvas;
     ctx.clearRect(0, 0, CARD_W, CARD_H);
@@ -524,13 +586,14 @@
     ctx.textAlign = "left";
 
     const topY = bodyY + 28;
-    drawBrand(ctx, padX, topY - 18);
+    const symbolDrawn = drawBrandSymbol(ctx, padX, topY - 18, 36);
+    setCanvasSymbolDrawn(canvas, symbolDrawn);
     ctx.fillStyle = CARD_INK;
     setFont(ctx, 600, 20, "display");
-    ctx.fillText("Cosa ci circonda", padX + 48, topY);
-    const brandWidth = ctx.measureText("Cosa ci circonda").width;
+    ctx.fillText("CosaCiCirconda", padX + 48, topY);
+    const brandWidth = ctx.measureText("CosaCiCirconda").width;
     ctx.fillStyle = CARD_ACCENT;
-    ctx.fillText("?", padX + 48 + brandWidth, topY);
+    ctx.fillText(".it", padX + 48 + brandWidth, topY);
     ctx.fillStyle = CARD_MUTED;
     setFont(ctx, 600, 10.5, "mono");
     ctx.textAlign = "right";
@@ -619,7 +682,8 @@
     } catch (err) {
       dataUrl = "";
     }
-    return { canvas: canvas, model: model, dataUrl: dataUrl };
+    const symbolDrawn = !!(canvas && canvas.__brandSymbolDrawn === true);
+    return { canvas: canvas, model: model, dataUrl: dataUrl, symbolDrawn: symbolDrawn };
   }
 
   function downloadDataUrl(dataUrl, filename) {
@@ -653,5 +717,6 @@
     renderShareCard: renderShareCard,
     downloadDataUrl: downloadDataUrl,
     downloadShareCard: downloadShareCard,
+    whenSymbolReady: function () { return BRAND_SYMBOL_READY_PROMISE; },
   };
 })();

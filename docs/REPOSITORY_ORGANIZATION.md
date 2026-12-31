@@ -20,7 +20,7 @@ environment directories and workspace wrappers stay outside Git.
 | `<workspace>/Inquinamento-ws2/` | Git worktree, `ws2/independent-audit` | Independent audit, environmental data atlas outputs, consultation dossiers, draft data-model schema, WS2 scripts and interoperability analysis |
 | `<workspace>/Inquinamento-ws3/` | Git worktree, `ws3/architecture-plan` | Proposed data architecture, products, consultation plan, backlog, review docs and extended methodology queue; no code |
 | `<workspace>/Inquinamento-integration/` | Git worktree, `integration/ws2-evidence` | WS3 technical platform: read-only APIs, query/build modules, sealed release bundles, technical explorers, docs and tests; local read-only services on `127.0.0.1:8865-8868` |
-| `<workspace>/Inquinamento-citizen/` | Git worktree, `citizen/immersive-experience` | Cosa ci circonda? (cosacicirconda.it) v3.1 citizen frontend prototype, formerly Terra Italia; read-only hardened local server on `127.0.0.1:8870`; 19 layers; `internal_only` / `withheld`; domain not live |
+| `<workspace>/Inquinamento-citizen/` | Git worktree, `citizen/immersive-experience` | CosaCiCirconda.it (cosacicirconda.it) v3.1 citizen frontend prototype, formerly Cosa ci circonda? / Terra Italia; read-only hardened local server on `127.0.0.1:8870`; 19 layers; `internal_only` / `withheld`; domain not live |
 | `<workspace>/environmental-data-storage/` | External local archive (ignored) | About 1.9 GiB: 166 raw files / about 2.02 GB, 83 snapshots, profiles, metadata, logs, quarantine and staging; raw archive intact |
 | `<workspace>/ws3-review/` | External local review/runtime workspace (ignored) | About 4.2 GiB: sealed bundles, acceptance evidence, platform/citizen runtime data (about 78 MB / 51 files), Natural Earth basemap source rasters/GeoJSON, GRINS/terms raw inputs, screenshots, scratch, logs and PIDs |
 | `<workspace>/consultation-export/` | External generated output (ignored) | Generated methodology export; regenerable from tracked consultation materials |
@@ -47,7 +47,7 @@ origin  https://github.com/theRAGEhero/environmental-data-hub.git
 | `ws2/independent-audit` | `<workspace>/Inquinamento-ws2/` | `main` at `98d84ed` | Independent audit, atlas outputs, consultation dossiers, draft schema, WS2 scripts, interoperability analysis; no production code change |
 | `ws3/architecture-plan` | `<workspace>/Inquinamento-ws3/` | `main` at `98d84ed` | Architecture plan, products, consultation plan, backlog, review docs; extended methodology queue (22 pending) |
 | `integration/ws2-evidence` | `<workspace>/Inquinamento-integration/` | `ws3/architecture-plan` at `56cef75` | Platform implementation, read-only APIs, query/build modules, sealed bundles, technical explorers, receipts and tests; no public deployment |
-| `citizen/immersive-experience` | `<workspace>/Inquinamento-citizen/` | `integration/ws2-evidence` at `1fd1740` | Cosa ci circonda? (cosacicirconda.it) citizen discovery prototype (v3.1, formerly Terra Italia); `internal_only` / `withheld`; no public release authorised; domain not live |
+| `citizen/immersive-experience` | `<workspace>/Inquinamento-citizen/` | `integration/ws2-evidence` at `1fd1740` | CosaCiCirconda.it (cosacicirconda.it) citizen discovery prototype (v3.1, formerly Cosa ci circonda? / Terra Italia); `internal_only` / `withheld`; no public release authorised; domain not live |
 
 All five branches share the `main` ancestor `98d84ed`; `integration` and
 `citizen` descend from `ws3/architecture-plan` and `integration/ws2-evidence`

@@ -26,8 +26,13 @@ STATIC_FILES = {
     "cartography.js": b'"use strict";\n',
     "share-card.js": b'"use strict";\n',
     "citizen.js": b'"use strict";\n',
-    "favicon.svg": b'<svg xmlns="http://www.w3.org/2000/svg"></svg>',
-    "manifest.webmanifest": b'{"name":"Cosa ci circonda?"}',
+    "assets/cosacicirconda-symbol.png": b"\x89PNG\r\n\x1a\nsymbol-fixture",
+    "assets/favicon-32.png": b"\x89PNG\r\n\x1a\nfavicon-32-fixture",
+    "assets/apple-touch-icon.png": b"\x89PNG\r\n\x1a\napple-touch-icon-fixture",
+    "assets/icon-192.png": b"\x89PNG\r\n\x1a\nicon-192-fixture",
+    "assets/icon-512.png": b"\x89PNG\r\n\x1a\nicon-512-fixture",
+    "assets/icon-maskable-512.png": b"\x89PNG\r\n\x1a\nicon-maskable-fixture",
+    "manifest.webmanifest": b'{"name":"CosaCiCirconda.it"}',
     "vendor/maplibre-gl.js": b"/* maplibre js fixture */",
     "vendor/maplibre-gl.css": b"/* maplibre css fixture */",
     "vendor/pmtiles.js": b"/* pmtiles js fixture */",
@@ -55,7 +60,36 @@ STATIC_ROUTES = (
         "application/javascript; charset=utf-8",
     ),
     ("/citizen.js", "citizen.js", "application/javascript; charset=utf-8"),
-    ("/favicon.svg", "favicon.svg", "image/svg+xml"),
+    (
+        "/assets/cosacicirconda-symbol.png",
+        "assets/cosacicirconda-symbol.png",
+        "image/png",
+    ),
+    (
+        "/assets/favicon-32.png",
+        "assets/favicon-32.png",
+        "image/png",
+    ),
+    (
+        "/assets/apple-touch-icon.png",
+        "assets/apple-touch-icon.png",
+        "image/png",
+    ),
+    (
+        "/assets/icon-192.png",
+        "assets/icon-192.png",
+        "image/png",
+    ),
+    (
+        "/assets/icon-512.png",
+        "assets/icon-512.png",
+        "image/png",
+    ),
+    (
+        "/assets/icon-maskable-512.png",
+        "assets/icon-maskable-512.png",
+        "image/png",
+    ),
     (
         "/manifest.webmanifest",
         "manifest.webmanifest",
@@ -318,6 +352,42 @@ def test_static_routes_mime_headers_and_head(api_server):
         _assert_security_headers(head_headers)
 
 
+def test_static_routes_exact_allowlist_and_png_content_type():
+    assert citizen_api.STATIC_ROUTES == {
+        "/": "index.html",
+        "/index.html": "index.html",
+        "/tokens.css": "tokens.css",
+        "/citizen.css": "citizen.css",
+        "/responsive.css": "responsive.css",
+        "/content.js": "content.js",
+        "/charts.js": "charts.js",
+        "/cartography.js": "cartography.js",
+        "/share-card.js": "share-card.js",
+        "/citizen.js": "citizen.js",
+        "/assets/cosacicirconda-symbol.png": (
+            "assets/cosacicirconda-symbol.png"
+        ),
+        "/assets/favicon-32.png": "assets/favicon-32.png",
+        "/assets/apple-touch-icon.png": "assets/apple-touch-icon.png",
+        "/assets/icon-192.png": "assets/icon-192.png",
+        "/assets/icon-512.png": "assets/icon-512.png",
+        "/assets/icon-maskable-512.png": "assets/icon-maskable-512.png",
+        "/manifest.webmanifest": "manifest.webmanifest",
+        "/vendor/maplibre-gl.js": "vendor/maplibre-gl.js",
+        "/vendor/maplibre-gl.css": "vendor/maplibre-gl.css",
+        "/vendor/pmtiles.js": "vendor/pmtiles.js",
+        "/vendor/pmtiles.LICENSE.txt": "vendor/pmtiles.LICENSE.txt",
+        "/fonts/manrope-latin-wght-normal.woff2": (
+            "fonts/manrope-latin-wght-normal.woff2"
+        ),
+        "/fonts/newsreader-latin-wght-normal.woff2": (
+            "fonts/newsreader-latin-wght-normal.woff2"
+        ),
+    }
+    assert "/favicon.svg" not in citizen_api.STATIC_ROUTES
+    assert citizen_api.CONTENT_TYPES[".png"] == "image/png"
+
+
 def test_data_routes_mime_headers_and_head(api_server):
     server = api_server
     for url, relative, content_type in DATA_ROUTES:
@@ -434,6 +504,7 @@ def test_data_routes_cover_exact_v2_contract_without_listing(api_server):
 def test_missing_vendor_and_data_files_return_404(tmp_path):
     data_root, static_root = _make_roots(tmp_path)
     (static_root / "vendor" / "maplibre-gl.js").unlink()
+    (static_root / "assets" / "favicon-32.png").unlink()
     (data_root / "stations.geojson").unlink()
     server = create_server(
         data_root, "127.0.0.1", 0, static_root=static_root
@@ -447,6 +518,7 @@ def test_missing_vendor_and_data_files_return_404(tmp_path):
     try:
         for path in (
             "/vendor/maplibre-gl.js",
+            "/assets/favicon-32.png",
             "/data/stations.geojson",
             "/data/unknown.json",
         ):
@@ -492,6 +564,10 @@ def test_traversal_unknown_and_malformed_requests(api_server):
         "/data/",
         "/data",
         "/vendor/",
+        "/assets/",
+        "/assets",
+        "/assets/other.png",
+        "/assets/favicon.svg",
         "/../etc/passwd",
         "/%2e%2e/etc/passwd",
         "/data/../meta.json",
@@ -584,6 +660,8 @@ def test_symlinked_files_and_directories_are_rejected(tmp_path):
         (static_root / "vendor" / "maplibre-gl.css").unlink()
         (static_root / "vendor").rmdir()
         os.symlink(external_dir, static_root / "vendor")
+        (static_root / "assets" / "favicon-32.png").unlink()
+        os.symlink(external_file, static_root / "assets" / "favicon-32.png")
     except (OSError, NotImplementedError):
         pytest.skip("symlinks are not available in this environment")
 
@@ -601,6 +679,7 @@ def test_symlinked_files_and_directories_are_rejected(tmp_path):
             "/citizen.js",
             "/data/meta.json",
             "/vendor/maplibre-gl.js",
+            "/assets/favicon-32.png",
         ):
             status, headers, body = _request(server, "GET", path)
             assert status == 404, path
@@ -634,10 +713,12 @@ def test_asset_size_bounds_are_enforced(tmp_path, monkeypatch):
             _assert_security_headers(headers)
             assert _json(body) == NOT_FOUND
         # A short asset under the same bounded limit remains served.
-        _write_file(static_root, "favicon.svg", b"<svg/>")
-        status, _headers, body = _request(server, "GET", "/favicon.svg")
+        _write_file(static_root, "assets/favicon-32.png", b"PNG!")
+        status, _headers, body = _request(
+            server, "GET", "/assets/favicon-32.png"
+        )
         assert status == 200
-        assert body == b"<svg/>"
+        assert body == b"PNG!"
     finally:
         server.shutdown()
         server.server_close()
@@ -925,7 +1006,7 @@ def _expected_app_config(public_base_url=None):
     return {
         "schema_version": 1,
         "brand": {
-            "display_name": "Cosa ci circonda?",
+            "display_name": "CosaCiCirconda.it",
             "domain": "cosacicirconda.it",
             "tagline": "Cosa respiriamo. Cosa beviamo. Cosa mangiamo.",
             "description": "Esplora l'ambiente italiano attraverso i dati.",
@@ -951,7 +1032,7 @@ def test_app_config_endpoint_default_identity_and_headers(
     assert body == (
         b'{"brand":{"attribution":"Powered by Environmental Data Hub",'
         b'"description":"Esplora l\'ambiente italiano attraverso i dati.",'
-        b'"display_name":"Cosa ci circonda?",'
+        b'"display_name":"CosaCiCirconda.it",'
         b'"domain":"cosacicirconda.it",'
         b'"tagline":"Cosa respiriamo. Cosa beviamo. Cosa mangiamo."},'
         b'"public_base_url":null,"publication_state":"withheld",'

@@ -6,9 +6,9 @@ Data Hub** (default branch `main`).
 - Repository: <https://github.com/theRAGEhero/environmental-data-hub>
   (public source repository; raw data and runtime artifacts remain external).
 - Latest citizen branch: `citizen/immersive-experience` (worktree
-  `Inquinamento-citizen/`), Cosa ci circonda? (cosacicirconda.it) v3.1,
-  formerly Terra Italia, `internal_only`, publication `withheld`, not deployed,
-  domain not live.
+  `Inquinamento-citizen/`), CosaCiCirconda.it (cosacicirconda.it) v3.1,
+  formerly Cosa ci circonda? / Terra Italia, `internal_only`, publication
+  `withheld`, not deployed, domain not live.
 - Latest platform branch: `integration/ws2-evidence` (worktree
   `Inquinamento-integration/`), read-only local services on
   `127.0.0.1:8865-8868`, not deployed.
@@ -28,7 +28,7 @@ Data Hub** (default branch `main`).
 | `ws2/independent-audit` | `Inquinamento-ws2/` | Independent audit, atlas outputs, consultation dossiers, draft data model, WS2 scripts and interoperability analysis | Report/data branch; no production code change; inherits 23-passing baseline |
 | `ws3/architecture-plan` | `Inquinamento-ws3/` | Architecture plan, products, consultation plan, backlog, review docs and extended methodology queue | Documentation branch; no code; extended queue has 22 pending decisions; inherits 23-passing baseline |
 | `integration/ws2-evidence` | `Inquinamento-integration/` | WS3 technical platform implementation: read-only APIs, query/build modules, sealed bundles, technical explorers, receipts and tests | Last verified in workspace: **288 passed, 10 skipped** (optional geo libraries absent) |
-| `citizen/immersive-experience` | `Inquinamento-citizen/` | Cosa ci circonda? (cosacicirconda.it) v3.1 citizen frontend (formerly Terra Italia): read-only local server, 19 layers, local basemap, citizen docs and tests | Primary suite: **504 passed, 17 skipped**; historical geo-environment run: **520 passed, 1 skipped** (pre-rebrand baseline; rebrand counts recorded in `docs/citizen/README.md`); `internal_only` / `withheld`; domain not live |
+| `citizen/immersive-experience` | `Inquinamento-citizen/` | CosaCiCirconda.it (cosacicirconda.it) v3.1 citizen frontend (formerly Cosa ci circonda? / Terra Italia): read-only local server, 19 layers, local basemap, citizen docs and tests | Primary suite: **504 passed, 17 skipped**; historical geo-environment run: **520 passed, 1 skipped** (pre-rebrand baseline; rebrand and visual-identity counts recorded in `docs/citizen/README.md` and `docs/citizen/visual-identity-receipt.json`); `internal_only` / `withheld`; domain not live |
 
 All worktrees share one Git object database. Branch bases: `ws2/independent-audit`
 and `ws3/architecture-plan` branch from `main` (`98d84ed`);

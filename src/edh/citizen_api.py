@@ -31,7 +31,7 @@ PUBLICATION_STATE = "withheld"
 PUBLIC_BASE_URL_ENV = "EDH_CITIZEN_PUBLIC_BASE_URL"
 APP_CONFIG_ROUTE = "/app-config.json"
 BRAND = {
-    "display_name": "Cosa ci circonda?",
+    "display_name": "CosaCiCirconda.it",
     "domain": "cosacicirconda.it",
     "tagline": "Cosa respiriamo. Cosa beviamo. Cosa mangiamo.",
     "description": "Esplora l'ambiente italiano attraverso i dati.",
@@ -58,7 +58,12 @@ STATIC_ROUTES = {
     "/cartography.js": "cartography.js",
     "/share-card.js": "share-card.js",
     "/citizen.js": "citizen.js",
-    "/favicon.svg": "favicon.svg",
+    "/assets/cosacicirconda-symbol.png": "assets/cosacicirconda-symbol.png",
+    "/assets/favicon-32.png": "assets/favicon-32.png",
+    "/assets/apple-touch-icon.png": "assets/apple-touch-icon.png",
+    "/assets/icon-192.png": "assets/icon-192.png",
+    "/assets/icon-512.png": "assets/icon-512.png",
+    "/assets/icon-maskable-512.png": "assets/icon-maskable-512.png",
     "/manifest.webmanifest": "manifest.webmanifest",
     "/vendor/maplibre-gl.js": "vendor/maplibre-gl.js",
     "/vendor/maplibre-gl.css": "vendor/maplibre-gl.css",
@@ -131,6 +136,7 @@ CONTENT_TYPES = {
     ".css": "text/css; charset=utf-8",
     ".js": "application/javascript; charset=utf-8",
     ".svg": "image/svg+xml",
+    ".png": "image/png",
     ".jpg": "image/jpeg",
     ".woff2": "font/woff2",
     ".json": "application/json; charset=utf-8",

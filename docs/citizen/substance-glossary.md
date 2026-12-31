@@ -1,8 +1,8 @@
-# Cosa ci circonda? — glossario delle sostanze e dei parametri ambientali
+# CosaCiCirconda.it — glossario delle sostanze e dei parametri ambientali
 
 This document records the plain-Italian environmental-literacy wording used by
 `web/citizen/content.js` (`SUBSTANCES`, `GLOSSARY_INTRO`,
-`GLOSSARY_SOURCES`) for the internal **Cosa ci circonda?** (cosacicirconda.it)
+`GLOSSARY_SOURCES`) for the internal **CosaCiCirconda.it** (cosacicirconda.it)
 citizen prototype, powered by Environmental Data Hub, together with the
 authoritative sources behind it.
 

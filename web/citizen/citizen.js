@@ -1,6 +1,6 @@
 "use strict";
 
-/* Cosa ci circonda? — citizen environmental discovery (v3.1)
+/* CosaCiCirconda.it — citizen environmental discovery (v3.1)
    All data and assets are loaded same-origin. No eval, no external requests.
    No aggregation, interpolation, thresholds or health-risk judgements.
    Tokens live in tokens.css/responsive.css; cartography in cartography.js,
@@ -91,7 +91,7 @@
   const NONE_LABEL = "Nessun record diretto";
   const NO_GEO_BANNER = "Questo indice non contiene dati geografici: i dati e le concentrazioni sono nei livelli dedicati";
 
-  const BRAND_NAME = "Cosa ci circonda?";
+  const BRAND_NAME = "CosaCiCirconda.it";
   const BRAND_ATTRIBUTION = "Powered by Environmental Data Hub";
   const INTERNAL_BADGE = "Dati interni di prova — non pubblicabili";
   const EEA_TIME_NOTE = "valori orari come riportati dalla fonte; nessuna media; sentinella -9999 esclusa; classe = visualizzazione, non soglia.";
@@ -538,6 +538,8 @@
   let neInstalled = false;
   let appStatusTimer = null;
   let shareCardRendered = null;
+  let shareRenderSeq = 0;
+  let shareSymbolReady = null;
   let activeThemePreference = "auto";
   let activeStylePreference = "atlas";
   const THEME_STORAGE_KEY = "terra.theme";
@@ -1770,6 +1772,8 @@
     pmtilesFailed = false;
     basemapLoadStarted = false;
     shareCardRendered = null;
+    shareRenderSeq += 1;
+    shareSymbolReady = null;
     if (dom.appStatus) {
       dom.appStatus.hidden = true;
       dom.appStatus.textContent = "";
@@ -2489,7 +2493,7 @@
     stationsMapMode = "thematic";
     return {
       version: 8,
-      name: "Cosa ci circonda?",
+      name: "CosaCiCirconda.it",
       sources: sources,
       layers: layers,
     };
@@ -9998,8 +10002,8 @@
     const layerLabel = layer ? (layer.short_label || layer.label || "—") : "—";
     const category = categoryLabelOf(state.category || (layer && layer.category) || "");
     const model = {
-      kicker: category || "Cosa ci circonda?",
-      title: layer ? (sanitizePrimaryCopy(layer.short_label || layer.label || "Cosa ci circonda?") || "Cosa ci circonda?") : "Cosa ci circonda?",
+      kicker: category || "CosaCiCirconda.it",
+      title: layer ? (sanitizePrimaryCopy(layer.short_label || layer.label || "CosaCiCirconda.it") || "CosaCiCirconda.it") : "CosaCiCirconda.it",
       value: "",
       location: coverageAreaLabel(layer) || "Italia",
       dateLine: period,
@@ -10288,7 +10292,7 @@
         parameter = "Procedimenti amministrativi · conteggi di record";
       }
       model.kicker = (sanitizePrimaryCopy(category) || "Italia") + " · " + (sanitizePrimaryCopy(layer.short_label || layer.label || "") || "Livello");
-      model.title = sanitizePrimaryCopy(layer.short_label || layer.label || "Cosa ci circonda?") || "Cosa ci circonda?";
+      model.title = sanitizePrimaryCopy(layer.short_label || layer.label || "CosaCiCirconda.it") || "CosaCiCirconda.it";
       model.value = countText ? (countText + " " + noun + " sulla mappa") : (parameter || period || coverageAreaLabel(layer) || "Italia");
       model.location = coverageAreaLabel(layer) || "Italia";
       model.dateLine = period;
@@ -10312,7 +10316,7 @@
       return finish();
     }
     if (isUnavailableLayer(layer)) {
-      model.kicker = sanitizePrimaryCopy(category) || "Cosa ci circonda?";
+      model.kicker = sanitizePrimaryCopy(category) || "CosaCiCirconda.it";
       model.title = sanitizePrimaryCopy(layer.label || layer.short_label || "Dati non disponibili") || "Dati non disponibili";
       model.value = "Dati non disponibili in questa versione";
       model.location = coverageAreaLabel(layer) || "Italia";
@@ -10324,13 +10328,14 @@
   }
 
   function renderShareModal() {
+    const renderSeq = ++shareRenderSeq;
     const layer = getDisplayLayer(state.layer);
     const runtime = layerRuntime.get(state.layer);
     const url = buildShareUrl();
     dom.shareUrl.value = url;
     syncShareLinkNote();
     const model = buildShareModel(layer, runtime);
-    const titleText = sanitizePrimaryCopy(model.title) || "Cosa ci circonda?";
+    const titleText = sanitizePrimaryCopy(model.title) || "CosaCiCirconda.it";
     const subtitleText = sanitizePrimaryCopy([model.kicker, model.location, model.dateLine].filter(Boolean).join(" · "));
     const selectorText = sanitizePrimaryCopy(model.parameter || buildSelectorSummary(layer));
     const metricText = sanitizePrimaryCopy(model.value || buildShareMetric(layer));
@@ -10400,6 +10405,60 @@
     const copyLabel = dom.shareCopy.querySelector("span");
     if (copyLabel) copyLabel.textContent = "Copia link";
     dom.shareNative.hidden = !(typeof navigator.share === "function");
+    const symbolDrawn = !!(shareCardRendered && shareCardRendered.symbolDrawn);
+    if (
+      !symbolDrawn &&
+      shareSymbolReady === null &&
+      shareLib &&
+      typeof shareLib.renderShareCard === "function" &&
+      typeof shareLib.whenSymbolReady === "function"
+    ) {
+      let readyPromise = null;
+      try {
+        readyPromise = shareLib.whenSymbolReady();
+      } catch (err) {
+        readyPromise = null;
+        shareSymbolReady = false;
+      }
+      if (readyPromise && typeof readyPromise.then === "function") {
+        Promise.resolve(readyPromise).then(function (ready) {
+          shareSymbolReady = !!ready;
+          if (!ready) return;
+          if (activeModal !== "share") return;
+          if (renderSeq !== shareRenderSeq) return;
+          if (shareCardRendered && shareCardRendered.symbolDrawn) return;
+          renderShareModal();
+        }).catch(function () {
+          shareSymbolReady = false;
+        });
+      }
+    }
+  }
+
+  async function downloadShareCardImage() {
+    const shareLib = window.TerraShareCard;
+    if (!shareLib || typeof shareLib.downloadDataUrl !== "function") {
+      showToast("Immagine non disponibile in questa vista");
+      return;
+    }
+    if (typeof shareLib.whenSymbolReady === "function") {
+      try {
+        const ready = await shareLib.whenSymbolReady();
+        shareSymbolReady = !!ready;
+      } catch (err) {
+        shareSymbolReady = false;
+      }
+    }
+    const cachedHasSymbol = !!(shareCardRendered && shareCardRendered.symbolDrawn);
+    if (!shareCardRendered || !shareCardRendered.dataUrl || !cachedHasSymbol) {
+      renderShareModal();
+    }
+    if (shareCardRendered && shareCardRendered.dataUrl) {
+      const ok = shareLib.downloadDataUrl(shareCardRendered.dataUrl, "cosacicirconda-anteprima.png");
+      showToast(ok ? "Immagine della vista scaricata" : "Download non riuscito: riprova");
+    } else {
+      showToast("Immagine non disponibile in questa vista");
+    }
   }
 
   async function copyShareUrl() {
@@ -11667,18 +11726,9 @@
     dom.shareNative.addEventListener("click", function () { nativeShare(); });
     if (dom.shareDownload) {
       dom.shareDownload.addEventListener("click", function () {
-        const shareLib = window.TerraShareCard;
-        if (!shareLib || typeof shareLib.downloadDataUrl !== "function") {
+        downloadShareCardImage().catch(function () {
           showToast("Immagine non disponibile in questa vista");
-          return;
-        }
-        if (!shareCardRendered || !shareCardRendered.dataUrl) renderShareModal();
-        if (shareCardRendered && shareCardRendered.dataUrl) {
-          const ok = shareLib.downloadDataUrl(shareCardRendered.dataUrl, "cosacicirconda-anteprima.png");
-          showToast(ok ? "Immagine della vista scaricata" : "Download non riuscito: riprova");
-        } else {
-          showToast("Immagine non disponibile in questa vista");
-        }
+        });
       });
     }
     dom.shareUrl.addEventListener("focus", function () { dom.shareUrl.select(); });
