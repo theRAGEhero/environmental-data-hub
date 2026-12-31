@@ -1,0 +1,3412 @@
+schema_version: 1
+package: "EDH consultation package — verified expert shortlist and question matrix"
+language: "it"
+status: "candidates_only_not_contacted"
+source_of_truth:
+  queue: "decisions/methodology.yaml"
+  evidence: "docs/consultation/methodology-evidence.yaml"
+  queue_records: 22
+  note: >-
+    ID delle domande, classificazioni controllate e percorso canonico del
+    dossier per ciascuna domanda sono allineati a
+    docs/consultation/methodology-evidence.yaml (letto in sola lettura). I
+    percorsi dei dossier sono quelli previsti dal pacchetto di consultazione.
+
+classification_vocabulary:
+  - "documentary_answer_available"
+  - "documentary_answer_partial"
+  - "dataset_publisher_clarification_required"
+  - "scientific_expert_required"
+  - "statistical_expert_required"
+  - "geospatial_expert_required"
+  - "legal_or_licensing_review_required"
+  - "technical_implementation_only"
+  - "insufficient_evidence"
+
+verification:
+  date: "2026-12-31"
+  official_sources_only: true
+  note: >-
+    Contatti e profili verificati su fonti ufficiali pubbliche il 2026-12-31,
+    salvo diversa indicazione nel pacchetto di verifica. Nessun contatto è stato
+    effettuato. La verifica è stata limitata da rate limit web e alcune pagine
+    sono state lette tramite contenuto ufficiale indicizzato. Ogni email/PEC
+    pubblica riportata è accompagnata da un URL ufficiale di verifica (profilo o
+    pagina/record del publisher) nel campo/colonna di verifica; nessuna email è
+    dedotta o indovinata. Per alcuni enti l'URL è una pagina istituzionale o di
+    progetto, non una pagina di contatto dedicata. I contatti non disponibili o
+    senza email pubblica verificata sono marcati come tali e non sono stati
+    dedotti.
+
+disclaimer:
+  contacted: false
+  willingness_or_endorsement: "none; candidates only, no contact and no endorsement"
+  compensation_or_contract: "none promised"
+  publisher_first: true
+  legal_advice: "not given by agents; legal/privacy decisions remain human"
+  public_contacts_only: true
+  no_guessed_emails: true
+  outreach_approval: >-
+    Ogni contatto deve essere approvato dal owner del progetto; gli agenti non
+    inviano contatti, email o PEC e non registrano approvazioni.
+
+tier_definitions:
+  tier_1: >-
+    Contatto prioritario: alta pertinenza, può risolvere una domanda importante
+    o chiarire più questioni strettamente correlate. Contattare per primo dopo
+    l'approvazione del owner.
+  tier_2: >-
+    Follow-up specialistico: chiarimento mirato dopo il primo riscontro del
+    produttore o contatto prioritario, oppure esperto di dominio per una domanda
+    circoscritta.
+  tier_3: >-
+    Collaborazione futura: esperto o ente pertinente per approfondimenti,
+    contesto o collaborazioni successive; non è il primo contatto per le domande
+    correnti.
+
+contact_target_policy:
+  office_first: >-
+    Per enti, autorità pubbliche, produttori di dataset e licenze usare prima
+    l'ufficio/organisational office competente; i nominativi sono alternativi
+    solo per domande circoscritte alla loro unità.
+  individual: >-
+    Per ricercatori e giuristi accademici il contatto individuale è pubblico e
+    verificato; la richiesta resta circoscritta alla loro competenza dichiarata.
+  publisher_first: >-
+    Dove versione, scope, campo o licenza possono essere documentati dal
+    produttore, chiedere prima chiarimento al produttore; l'interpretazione
+    scientifica o legale viene dopo.
+  privacy_and_legal: >-
+    Le decisioni su privacy, diritti e pubblicazione restano umane. I giuristi
+    sono candidati per chiarimenti di inquadramento e non sostituiscono il
+    parere legale del progetto né autorizzano la pubblicazione.
+
+dossiers:
+  - id: "01"
+    title: "Statistica ambientale e osservazioni censurate"
+    path: "dossiers/01-statistica-ambientale-e-osservazioni-censurate.md"
+  - id: "02"
+    title: "Monitoraggio atmosferico"
+    path: "dossiers/02-monitoraggio-atmosferico.md"
+  - id: "03"
+    title: "Acque, fiumi e classificazioni ecologiche"
+    path: "dossiers/03-acque-fiumi-e-classificazioni-ecologiche.md"
+  - id: "04"
+    title: "Chimica ambientale, PFAS e pesticidi"
+    path: "dossiers/04-chimica-ambientale-pfas-e-pesticidi.md"
+  - id: "05"
+    title: "Contaminanti alimentari ed EFSA"
+    path: "dossiers/05-contaminanti-alimentari-ed-efsa.md"
+  - id: "06"
+    title: "Geografia, identità e storia amministrativa"
+    path: "dossiers/06-geografia-identita-e-storia-amministrativa.md"
+  - id: "07"
+    title: "Siti contaminati e bonifica"
+    path: "dossiers/07-siti-contaminati-e-bonifica.md"
+  - id: "08"
+    title: "Licenze, privacy e pubblicazione"
+    path: "dossiers/08-licenze-privacy-e-pubblicazione.md"
+
+contacts:
+  - id: "C01"
+    tier: 1
+    category: "institutional_dataset_producer"
+    name: "EEA WISE Freshwater / EEA SDI"
+    organisation: "European Environment Agency (EEA)"
+    role: "Ufficio WISE Freshwater e SDI per metadati e dati WISE/WFD"
+    contact_target: "office"
+    public_emails:
+      - "wise@eea.europa.eu"
+      - "sdi@eea.europa.eu"
+    profile_urls:
+      - "https://water.europa.eu/freshwater/resources/metadata/wfd-dashboards/surface-waters-chemical-status"
+      - "https://sdi.eea.europa.eu/catalogue/srv/api/records/effd82dc-31cb-4bb6-8d8b-572322c124a2"
+    contact_source_urls:
+      - "https://water.europa.eu/freshwater/resources/metadata/wfd-dashboards/surface-waters-chemical-status"
+      - "https://sdi.eea.europa.eu/catalogue/srv/api/records/effd82dc-31cb-4bb6-8d8b-572322c124a2"
+    verification_note: >-
+      Fonti ufficiali verificate 2026-12-31:
+      https://water.europa.eu/freshwater/resources/metadata/wfd-dashboards/surface-waters-chemical-status
+      ;
+      https://sdi.eea.europa.eu/catalogue/srv/api/records/effd82dc-31cb-4bb6-8d8b-572322c124a2.
+      Fonti ufficiali verificate 2026-12-31:
+      https://water.europa.eu/freshwater/resources/metadata/wfd-dashboards/surface-waters-chemical-status
+      ;
+      https://sdi.eea.europa.eu/catalogue/srv/api/records/effd82dc-31cb-4bb6-8d8b-572322c124a2
+      . Fernanda Néry e Jorgen Olsen sono autori/updater di documenti EEA ma non hanno email
+      personale verificata: instradare via ufficio.
+    expertise:
+      - "WISE WFD 2022 derivazione campi/codici e without-uPBT"
+      - "versioni v1.7 vs v1.9"
+      - "hydrography/geopackage, monitoring sites e coverage"
+    relevant_questions:
+      - "water-regional-classification-comparability"
+      - "cross-domain-identifiers-and-comparisons"
+      - "ws3-source-term-identity-evidence"
+    why_contact: >-
+      Produttore/gestore europeo WISE; può documentare derivazioni, versioni,
+      codici, copertura e dipendenza WISE recuperata.
+    can_answer:
+      - "Significato di campi/codici WISE WFD 2022, derivazione senza uPBT e differenze v1.7/v1.9."
+      - "Copertura, hydrography/geopackage, monitoring sites e limiti di confronto regionale."
+    suggested_channel: "Email all'ufficio (wise@eea.europa.eu con copia a sdi@eea.europa.eu per metadati/SDI), previa approvazione owner."
+    caveats:
+      - "Nessuna email personale per i nominativi citati."
+
+  - id: "C02"
+    tier: 1
+    category: "institutional_dataset_producer"
+    name: "EEA Air Quality team / Eionet SDI"
+    organisation: "European Environment Agency (EEA) / Eionet"
+    role: "Ufficio Air Quality e Eionet SDI / service desk"
+    contact_target: "office"
+    public_emails:
+      - "sdi@eea.europa.eu"
+      - "ServiceDesk@eea.europa.eu"
+    profile_urls:
+      - "https://www.eea.europa.eu/en/datahub/datahubitem-view/778ef9f5-6293-4846-badd-56a29c70880d"
+      - "https://sdi.eea.europa.eu/catalogue/datahub/api/records/fe809728-9cec-41c0-a9be-3a8f04600974/formatters/xsl-view?approved=true&language=eng&output=pdf"
+      - "https://dd.eionet.europa.eu/vocabulary/aq/pollutant/view"
+    contact_source_urls:
+      - "https://www.eea.europa.eu/en/datahub/datahubitem-view/778ef9f5-6293-4846-badd-56a29c70880d"
+      - "https://sdi.eea.europa.eu/catalogue/datahub/api/records/fe809728-9cec-41c0-a9be-3a8f04600974/formatters/xsl-view?approved=true&language=eng&output=pdf"
+      - "https://dd.eionet.europa.eu/vocabulary/aq/pollutant/view"
+    verification_note: >-
+      Fonti ufficiali verificate 2026-12-31:
+      https://www.eea.europa.eu/en/datahub/datahubitem-view/778ef9f5-6293-4846-badd-56a29c70880d
+      ;
+      https://sdi.eea.europa.eu/catalogue/datahub/api/records/fe809728-9cec-41c0-a9be-3a8f04600974/formatters/xsl-view?approved=true&language=eng&output=pdf
+      ; https://dd.eionet.europa.eu/vocabulary/aq/pollutant/view. Fonti ufficiali verificate
+      2026-12-31:
+      https://www.eea.europa.eu/en/datahub/datahubitem-view/778ef9f5-6293-4846-badd-56a29c70880d
+      ;
+      https://sdi.eea.europa.eu/catalogue/datahub/api/records/fe809728-9cec-41c0-a9be-3a8f04600974/formatters/xsl-view?approved=true&language=eng&output=pdf
+      ; https://dd.eionet.europa.eu/vocabulary/aq/pollutant/view . Ragnhildur G
+      Finnbjörnsdóttir è referente metadati aria (PDF di riferimento) senza email personale
+      verificata: instradare via ufficio.
+    expertise:
+      - "EEA air quality e-Reporting download service"
+      - "E1a pollutant codes, unità, validity/verification flags e -9999"
+      - "summary/download API semantics e coverage"
+    relevant_questions:
+      - "air-eea-coverage"
+      - "air-national-eea-units-and-sentinels"
+      - "cross-domain-identifiers-and-comparisons"
+    why_contact: >-
+      Produttore e service desk della piattaforma EEA air; può chiarire filtri,
+      semantica di download/summary, codici inquinante, unità, flag e sentinelle.
+    can_answer:
+      - "Perché il summary riporta più file dell'export filtrato e quale denominatore di copertura usare."
+      - "Semantica di -9999 e altri negativi, codici inquinante, unità e combinazioni validity/verification."
+      - "Stato/ambito delle dipendenze sprint EEA air 2023 e relativa documentazione."
+    suggested_channel: "Email all'ufficio (sdi@eea.europa.eu e ServiceDesk@eea.europa.eu), previa approvazione owner."
+    caveats:
+      - "Nessuna email personale per il referente metadati."
+
+  - id: "C03"
+    tier: 1
+    category: "institutional_dataset_producer"
+    name: "EFSA Data Collection / IDATA"
+    organisation: "European Food Safety Authority (EFSA)"
+    role: "Ufficio Data Collection / Integrated Data Unit (IDATA)"
+    contact_target: "office"
+    public_emails:
+      - "data.collection@efsa.europa.eu"
+    profile_urls:
+      - "https://zenodo.org/records/20035740"
+      - "https://www.efsa.europa.eu/en/call/annual-call-continuous-collection-chemical-contaminants-occurrence-data-food-and-feed-2026"
+    contact_source_urls:
+      - "https://zenodo.org/records/20035740"
+      - "https://www.efsa.europa.eu/en/call/annual-call-continuous-collection-chemical-contaminants-occurrence-data-food-and-feed-2026"
+    verification_note: >-
+      Fonti ufficiali verificate 2026-12-31: https://zenodo.org/records/20035740 ;
+      https://www.efsa.europa.eu/en/call/annual-call-continuous-collection-chemical-contaminants-occurrence-data-food-and-feed-2026.
+      Fonti ufficiali verificate 2026-12-31: https://zenodo.org/records/20035740 ;
+      https://www.efsa.europa.eu/en/call/annual-call-continuous-collection-chemical-contaminants-occurrence-data-food-and-feed-2026
+      . I capi unità nominati (C04-C06) sono alternative pubblicate per domande
+      circoscritte.
+    expertise:
+      - "EFSA SSD2 reporting e data collection"
+      - "pesticide residue monitoring e occurrence datasets"
+      - "sampling frame, qualifiers e vocabolari EFSA"
+    relevant_questions:
+      - "food-pesticides-qualifiers"
+      - "food-pesticides-coverage"
+      - "cross-domain-identifiers-and-comparisons"
+      - "ws3-source-term-identity-evidence"
+    why_contact: >-
+      Produttore/gestore del flusso dati EFSA; può chiarire dizionario SSD2,
+      qualifier VAL/LOQ, copertura delle release e licenza del vocabolario MTX.
+    can_answer:
+      - "Relazione tra resVal, resValRec, resLOQ, resType e codici SSD2."
+      - "Copertura della distribuzione 2024 rispetto alla pagina 2011-2024 e metadati del sampling frame."
+      - "Autorità/edizione dei vocabolari EFSA e condizioni di riuso del MTX."
+    suggested_channel: "Email all'ufficio data.collection@efsa.europa.eu, previa approvazione owner."
+    caveats:
+      - "Non attribuire disponibilità o adesione ai nominativi alternativi."
+
+  - id: "C04"
+    tier: 2
+    category: "institutional_dataset_producer"
+    name: "Fabrizio Abbinante"
+    organisation: "EFSA"
+    role: "Head of Integrated Data Unit (IDATA)"
+    contact_target: "individual"
+    public_emails:
+      - "Fabrizio.Abbinante@efsa.europa.eu"
+    profile_urls:
+      - "https://www.efsa.europa.eu/en/people/operationalmanagement"
+    contact_source_urls:
+      - "https://www.efsa.europa.eu/en/people/operationalmanagement"
+    verification_note: >-
+      Fonti ufficiali verificate 2026-12-31:
+      https://www.efsa.europa.eu/en/people/operationalmanagement. Fonte ufficiale verificata
+      2026-12-31: https://www.efsa.europa.eu/en/people/operationalmanagement ; alternativa
+      nominativa all'ufficio C03 per domande circoscritte a IDATA.
+    expertise:
+      - "Integrated data management / IDATA"
+      - "EFSA data collection e standardizzazione"
+    relevant_questions:
+      - "food-pesticides-qualifiers"
+      - "food-pesticides-coverage"
+      - "cross-domain-identifiers-and-comparisons"
+      - "ws3-source-term-identity-evidence"
+    why_contact: >-
+      Alternativa nominativa per domande circoscritte alla gestione dati
+      integrata EFSA, solo dopo o in parallelo al contatto d'ufficio.
+    can_answer:
+      - "Orientamento sulle unità competenti e sulla documentazione EFSA applicabile."
+    suggested_channel: "Email personale pubblicata, solo per domanda scoped e previa approvazione owner."
+    caveats:
+      - "Preferire l'ufficio C03 per una richiesta formale."
+
+  - id: "C05"
+    tier: 2
+    category: "institutional_dataset_producer"
+    name: "Mary Gilsenan"
+    organisation: "EFSA"
+    role: "Head of Feed & Contaminants Unit"
+    contact_target: "individual"
+    public_emails:
+      - "Mary.Gilsenan@efsa.europa.eu"
+    profile_urls:
+      - "https://www.efsa.europa.eu/en/people/operationalmanagement"
+    contact_source_urls:
+      - "https://www.efsa.europa.eu/en/people/operationalmanagement"
+    verification_note: >-
+      Fonti ufficiali verificate 2026-12-31:
+      https://www.efsa.europa.eu/en/people/operationalmanagement. Fonte ufficiale verificata
+      2026-12-31: https://www.efsa.europa.eu/en/people/operationalmanagement ; alternativa
+      nominativa all'ufficio C03 per domande circoscritte.
+    expertise:
+      - "Contaminants in food and feed"
+      - "EFSA data collection e reporting"
+    relevant_questions:
+      - "food-pesticides-qualifiers"
+      - "food-pesticides-coverage"
+      - "ws3-source-term-identity-evidence"
+    why_contact: >-
+      Alternativa nominativa per domande circoscritte su contaminanti e dati
+      EFSA, solo dopo l'ufficio C03 o per invito dell'ufficio.
+    can_answer:
+      - "Orientamento su unità e documentazione EFSA pertinente."
+    suggested_channel: "Email personale pubblicata, solo per domanda scoped e previa approvazione owner."
+    caveats:
+      - "Preferire l'ufficio C03 per una richiesta formale."
+
+  - id: "C06"
+    tier: 2
+    category: "institutional_dataset_producer"
+    name: "Manuela Tiramani"
+    organisation: "EFSA"
+    role: "Head of Pesticides Peer Review Unit"
+    contact_target: "individual"
+    public_emails:
+      - "Manuela.Tiramani@efsa.europa.eu"
+    profile_urls:
+      - "https://www.efsa.europa.eu/en/people/operationalmanagement"
+    contact_source_urls:
+      - "https://www.efsa.europa.eu/en/people/operationalmanagement"
+    verification_note: >-
+      Fonti ufficiali verificate 2026-12-31:
+      https://www.efsa.europa.eu/en/people/operationalmanagement. Fonte ufficiale verificata
+      2026-12-31: https://www.efsa.europa.eu/en/people/operationalmanagement ; alternativa
+      nominativa all'ufficio C03 per domande circoscritte.
+    expertise:
+      - "Pesticides peer review"
+      - "Pesticide residue monitoring e SSD2"
+    relevant_questions:
+      - "food-pesticides-qualifiers"
+      - "food-pesticides-coverage"
+      - "ws3-source-term-identity-evidence"
+    why_contact: >-
+      Alternativa nominativa per domande circoscritte su pesticidi e dati EFSA,
+      solo dopo l'ufficio C03 o per invito dell'ufficio.
+    can_answer:
+      - "Orientamento sulla documentazione EFSA pertinente."
+    suggested_channel: "Email personale pubblicata, solo per domanda scoped e previa approvazione owner."
+    caveats:
+      - "Preferire l'ufficio C03 per una richiesta formale."
+
+  - id: "C07"
+    tier: 1
+    category: "institutional_dataset_producer"
+    name: "ISPRA Catasto Nazionale Rifiuti / Centro Nazionale dei rifiuti e dell'economia circolare"
+    organisation: "ISPRA"
+    role: "Ufficio competente sul Catasto Nazionale Rifiuti"
+    contact_target: "office"
+    public_emails:
+      - "catasto-rifiuti@isprambiente.it"
+    profile_urls:
+      - "https://www.catasto-rifiuti.isprambiente.it/index.php?a=1&advice=si&pg="
+      - "https://www.catasto-rifiuti.isprambiente.it/index.php?pg=metodoru"
+    contact_source_urls:
+      - "https://www.catasto-rifiuti.isprambiente.it/index.php?a=1&advice=si&pg="
+      - "https://www.catasto-rifiuti.isprambiente.it/index.php?pg=metodoru"
+    verification_note: >-
+      Fonti ufficiali verificate 2026-12-31:
+      https://www.catasto-rifiuti.isprambiente.it/index.php?a=1&advice=si&pg= ;
+      https://www.catasto-rifiuti.isprambiente.it/index.php?pg=metodoru. Fonti ufficiali
+      verificate 2026-12-31:
+      https://www.catasto-rifiuti.isprambiente.it/index.php?a=1&advice=si&pg= ;
+      https://www.catasto-rifiuti.isprambiente.it/index.php?pg=metodoru .
+    expertise:
+      - "Catasto Nazionale Rifiuti"
+      - "statistiche comunali su produzione e raccolta differenziata"
+      - "unità di reporting, referral e aggregazioni"
+    relevant_questions:
+      - "ws3-municipality-vintage-links"
+      - "ws3-municipal-waste-reporting-scope"
+      - "ws3-public-release-disclosure"
+    why_contact: >-
+      Produttore del CSV comunale 2024; può definire unità di reporting,
+      notazione referral, denominatori e vintage territoriali.
+    can_answer:
+      - "Significato di Comune, Vedi aggregazione, Aggregazione, token mancanti e denominatore percentuale."
+      - "Esempi diretti, referral e aggregati; vintage territoriale e rapporti supportati per split/merge."
+    suggested_channel: "Email all'ufficio catasto-rifiuti@isprambiente.it, previa approvazione owner."
+    caveats:
+      - "Non inviare righe o estratti non autorizzati."
+
+  - id: "C08"
+    tier: 1
+    category: "institutional_dataset_producer"
+    name: "ISPRA MOSAICO / Dipartimento per il Servizio Geologico d'Italia"
+    organisation: "ISPRA"
+    role: "Ufficio MOSAICO e contatto metadati del dataset"
+    contact_target: "office"
+    public_emails:
+      - "mosaico@isprambiente.it"
+    profile_urls:
+      - "https://isprambiente.gov.it/it/attivita/suolo-e-territorio/siti-contaminati/anagrafe-dei-siti-da-bonificare"
+      - "https://www.dati.gov.it/node/view-dataset/dataset?id=6cb01abf-ffd6-42c5-b8d2-493071bc9e90"
+    contact_source_urls:
+      - "https://isprambiente.gov.it/it/attivita/suolo-e-territorio/siti-contaminati/anagrafe-dei-siti-da-bonificare"
+      - "https://www.dati.gov.it/node/view-dataset/dataset?id=6cb01abf-ffd6-42c5-b8d2-493071bc9e90"
+    verification_note: >-
+      Fonti ufficiali verificate 2026-12-31:
+      https://isprambiente.gov.it/it/attivita/suolo-e-territorio/siti-contaminati/anagrafe-dei-siti-da-bonificare
+      ;
+      https://www.dati.gov.it/node/view-dataset/dataset?id=6cb01abf-ffd6-42c5-b8d2-493071bc9e90.
+      Fonti ufficiali verificate 2026-12-31:
+      https://isprambiente.gov.it/it/attivita/suolo-e-territorio/siti-contaminati/anagrafe-dei-siti-da-bonificare
+      ;
+      https://www.dati.gov.it/node/view-dataset/dataset?id=6cb01abf-ffd6-42c5-b8d2-493071bc9e90
+      .
+    expertise:
+      - "MOSAICO e procedimenti di bonifica"
+      - "classificazioni amministrative e copertura territoriale"
+      - "metadati WFS e licenza di layer"
+    relevant_questions:
+      - "soil-mosaico-status-and-coverage"
+      - "mosaic-and-piemonte-licence-scope"
+      - "ws3-public-release-disclosure"
+    why_contact: >-
+      Produttore del layer MOSAICO; può chiarire procedure, stati, copertura,
+      date di attivazione e applicabilità della licenza site-wide ai layer WFS.
+    can_answer:
+      - "Significato di classi, ruoli primario/secondario del comune, gap di copertura e date 1970-01-01."
+      - "Se il notice ISPRA si applica al WFS senza campo licenza specifico."
+    suggested_channel: "Email all'ufficio mosaico@isprambiente.it, previa approvazione owner."
+    caveats:
+      - "Per chiarimenti legali/formali sul notice coinvolgere anche C09; nessuna interpretazione legale automatica."
+
+  - id: "C09"
+    tier: 1
+    category: "institutional_dataset_producer"
+    name: "ISPRA URP / protocollo / affari legali"
+    organisation: "ISPRA"
+    role: "Canali istituzionali generali: URP, protocollo e affari legali"
+    contact_target: "office"
+    public_emails:
+      - "urp@isprambiente.it"
+      - "urp.ispra@ispra.legalmail.it"
+      - "protocollo.ispra@ispra.legalmail.it"
+      - "aff_legali.ispra@ispra.legalmail.it"
+    profile_urls:
+      - "https://www.isprambiente.gov.it/it/servizi-del-sito/urp"
+      - "https://www.isprambiente.gov.it/it/trasparenza-valutazione-e-merito/organizzazione/posta-elettronica-certificata-pec"
+    contact_source_urls:
+      - "https://www.isprambiente.gov.it/it/servizi-del-sito/urp"
+      - "https://www.isprambiente.gov.it/it/trasparenza-valutazione-e-merito/organizzazione/posta-elettronica-certificata-pec"
+    verification_note: >-
+      Fonti ufficiali verificate 2026-12-31:
+      https://www.isprambiente.gov.it/it/servizi-del-sito/urp ;
+      https://www.isprambiente.gov.it/it/trasparenza-valutazione-e-merito/organizzazione/posta-elettronica-certificata-pec.
+      Fonti ufficiali verificate 2026-12-31:
+      https://www.isprambiente.gov.it/it/servizi-del-sito/urp ;
+      https://www.isprambiente.gov.it/it/trasparenza-valutazione-e-merito/organizzazione/posta-elettronica-certificata-pec
+      . Usare il canale indicato dal owner; le PEC sono canali ufficiali pubblicati.
+    expertise:
+      - "Licenze e notice ISPRA"
+      - "privacy e pubblicazione di dati e geometrie"
+      - "coordinamento con uffici tecnici"
+    relevant_questions:
+      - "mosaic-and-piemonte-licence-scope"
+      - "ws3-municipality-vintage-links"
+      - "ws3-public-release-disclosure"
+    why_contact: >-
+      Canale istituzionale per chiarimenti formali su notice/licenza, accesso
+      agli atti e disclosure; può instradare agli uffici tecnici competenti.
+    can_answer:
+      - "Applicabilità del notice ISPRA e obblighi di attribuzione."
+      - "Orientamento sui vincoli di pubblicazione e sui referenti interni competenti."
+    suggested_channel: "Email/PEC ufficiale secondo indicazione del owner; previa approvazione."
+    caveats:
+      - "Gli agenti non forniscono parere legale e non usano la PEC senza approvazione umana."
+
+  - id: "C10"
+    tier: 2
+    category: "institutional_dataset_producer"
+    name: "ISPRA idrografia / RNDT"
+    organisation: "ISPRA"
+    role: "Contatto metadati INSPIRE per idrografia e servizio SINAnet"
+    contact_target: "office"
+    public_emails:
+      - "francesca.piva@isprambiente.it"
+      - "sinaservice@isprambiente.it"
+    profile_urls:
+      - "https://inspire-geoportal.ec.europa.eu/srv/api/records/ispra_rm:001Idrografia250N_SVD"
+    contact_source_urls:
+      - "https://inspire-geoportal.ec.europa.eu/srv/api/records/ispra_rm:001Idrografia250N_SVD"
+    verification_note: >-
+      Fonti ufficiali verificate 2026-12-31:
+      https://inspire-geoportal.ec.europa.eu/srv/api/records/ispra_rm:001Idrografia250N_SVD.
+      Fonte ufficiale verificata 2026-12-31:
+      https://inspire-geoportal.ec.europa.eu/srv/api/records/ispra_rm:001Idrografia250N_SVD
+      ; contatto metadati INSPIRE. Preferire instradamento d'ufficio.
+    expertise:
+      - "idrografia nazionale e metadati INSPIRE/RNDT"
+      - "licenza CC BY 4.0 per idrografia 1:250k (metadati)"
+      - "associazione hydrography/stazioni e dipendenza WISE"
+    relevant_questions:
+      - "water-regional-classification-comparability"
+      - "cross-domain-identifiers-and-comparisons"
+    why_contact: >-
+      Referente tecnico-metadati per idrografia nazionale, associazione con
+      stazioni e chiarezza su licenza/versione del dato idrografico.
+    can_answer:
+      - "Ambito e limiti dei metadati idrografici e della licenza CC BY 4.0 dichiarata."
+      - "Relazione tra reticolo idrografico, stazioni di monitoraggio e WISE."
+    suggested_channel: "Email all'ufficio/contatto INSPIRE, previa approvazione owner."
+    caveats:
+      - "I nominativi sono contatti metadata pubblicati; usare tono d'ufficio."
+
+  - id: "C11"
+    tier: 1
+    category: "institutional_dataset_producer"
+    name: "ARPA Veneto DRQA / U.O. Qualità delle Acque e tutela della Risorsa Idrica"
+    organisation: "ARPA Veneto (ARPAV)"
+    role: "Direzione Regionale Qualità dell'Ambiente / ufficio acque"
+    contact_target: "office"
+    public_emails:
+      - "orac@arpa.veneto.it"
+      - "drqa@arpa.veneto.it"
+    profile_urls:
+      - "https://www.arpa.veneto.it/dati-ambientali/open-data/idrosfera/concentrazione-di-sostanze-perfluoroalchiliche-pfas-nelle-acque-prelevate-da-arpav"
+      - "https://www.arpa.veneto.it/dati-ambientali/open-data/idrosfera/corsi-dacqua/fiumi-concentrazione-di-pesticidi"
+      - "https://www.arpa.veneto.it/arpav/contatti"
+    contact_source_urls:
+      - "https://www.arpa.veneto.it/dati-ambientali/open-data/idrosfera/concentrazione-di-sostanze-perfluoroalchiliche-pfas-nelle-acque-prelevate-da-arpav"
+      - "https://www.arpa.veneto.it/dati-ambientali/open-data/idrosfera/corsi-dacqua/fiumi-concentrazione-di-pesticidi"
+      - "https://www.arpa.veneto.it/arpav/contatti"
+    verification_note: >-
+      Fonti ufficiali verificate 2026-12-31:
+      https://www.arpa.veneto.it/dati-ambientali/open-data/idrosfera/concentrazione-di-sostanze-perfluoroalchiliche-pfas-nelle-acque-prelevate-da-arpav
+      ;
+      https://www.arpa.veneto.it/dati-ambientali/open-data/idrosfera/corsi-dacqua/fiumi-concentrazione-di-pesticidi
+      ; https://www.arpa.veneto.it/arpav/contatti. Fonti ufficiali verificate 2026-12-31:
+      https://www.arpa.veneto.it/dati-ambientali/open-data/idrosfera/concentrazione-di-sostanze-perfluoroalchiliche-pfas-nelle-acque-prelevate-da-arpav
+      ;
+      https://www.arpa.veneto.it/dati-ambientali/open-data/idrosfera/corsi-dacqua/fiumi-concentrazione-di-pesticidi
+      ; https://www.arpa.veneto.it/arpav/contatti .
+    expertise:
+      - "classificazioni acque regionali, LIMeco e acque sotterranee"
+      - "pesticidi e PFAS nelle acque: qualifier, unità, censoring"
+      - "registro depuratori e licenza CC BY 3.0"
+    relevant_questions:
+      - "water-regional-classification-comparability"
+      - "water-pesticides-and-pfas-qualifiers"
+      - "wastewater-register-scope-and-licence"
+      - "ws3-source-term-identity-evidence"
+    why_contact: >-
+      Produttore regionale dei dataset acque e depuratori; può chiarire
+      definizioni, qualifier, periodi, classificazioni e licenze.
+    can_answer:
+      - "Semantica di LIMeco, classi WFD, ND/provvisorie e periodi di valutazione."
+      - "Interpretazione di < LOQ, <10, (-), profondità, matrici e somme di composti."
+      - "Campi del registro depuratori, capacità/abitanti equivalenti e stato; licenza CC BY 3.0."
+    suggested_channel: "Email all'ufficio acque DRQA, previa approvazione owner."
+    caveats:
+      - "Per il registro depuratori C12 è un'alternativa di ufficio; per aspetti formali C13."
+
+  - id: "C12"
+    tier: 2
+    category: "institutional_dataset_producer"
+    name: "Monica Cestaro"
+    organisation: "ARPA Veneto (ARPAV)"
+    role: "Referente GeoPortale acque/reflue (SIRAV), contatto di ufficio alternativo"
+    contact_target: "individual"
+    public_emails:
+      - "monica.cestaro@arpa.veneto.it"
+    profile_urls:
+      - "https://gaia.arpa.veneto.it/layers/sirav:geonode:v_depuratori"
+      - "https://www.arpa.veneto.it/dati-ambientali/open-data/idrosfera/elenco-depuratori-pubblici"
+    contact_source_urls:
+      - "https://gaia.arpa.veneto.it/layers/sirav:geonode:v_depuratori"
+      - "https://www.arpa.veneto.it/dati-ambientali/open-data/idrosfera/elenco-depuratori-pubblici"
+    verification_note: >-
+      Fonti ufficiali verificate 2026-12-31:
+      https://gaia.arpa.veneto.it/layers/sirav:geonode:v_depuratori ;
+      https://www.arpa.veneto.it/dati-ambientali/open-data/idrosfera/elenco-depuratori-pubblici.
+      Fonti ufficiali verificate 2026-12-31:
+      https://gaia.arpa.veneto.it/layers/sirav:geonode:v_depuratori ;
+      https://www.arpa.veneto.it/dati-ambientali/open-data/idrosfera/elenco-depuratori-pubblici
+      ; referente GeoPortale acque/reflue, alternativa all'ufficio C11 per il registro
+      depuratori/SIRAV.
+    expertise:
+      - "SIRAV / GeoPortale acque e reflue"
+      - "registro depuratori"
+    relevant_questions:
+      - "wastewater-register-scope-and-licence"
+    why_contact: >-
+      Alternativa di ufficio per chiarimenti circoscritti su registro depuratori
+      e SIRAV.
+    can_answer:
+      - "Campi del registro, identificativi SIRAV e ambito del gennaio 2024."
+    suggested_channel: "Email pubblicata, previa approvazione owner; preferire C11 per richiesta formale."
+    caveats:
+      - "Contatto di ufficio alternativo, non un parere legale."
+
+  - id: "C13"
+    tier: 2
+    category: "institutional_dataset_producer"
+    name: "ARPA Veneto URP / PEC"
+    organisation: "ARPA Veneto (ARPAV)"
+    role: "URP e canali PEC istituzionali"
+    contact_target: "office"
+    public_emails:
+      - "urp@arpa.veneto.it"
+      - "urp@pec.arpav.it"
+      - "protocollo@pec.arpav.it"
+    profile_urls:
+      - "https://www.arpa.veneto.it/arpav/contatti"
+    contact_source_urls:
+      - "https://www.arpa.veneto.it/arpav/contatti"
+    verification_note: >-
+      Fonti ufficiali verificate 2026-12-31: https://www.arpa.veneto.it/arpav/contatti.
+      Fonte ufficiale verificata 2026-12-31: https://www.arpa.veneto.it/arpav/contatti ;
+      email e PEC pubblicate nelle pagine ARPAV.
+    relevant_questions:
+      - "water-regional-classification-comparability"
+      - "water-pesticides-and-pfas-qualifiers"
+      - "wastewater-register-scope-and-licence"
+    why_contact: >-
+      Canale istituzionale per richieste formali, protocollo o instradamento agli
+      uffici competenti.
+    can_answer:
+      - "Instradamento formale e conferma dei canali di richiesta."
+    suggested_channel: "Email/PEC ufficiale secondo indicazione del owner."
+    caveats:
+      - "Non usare la PEC senza approvazione umana."
+
+  - id: "C14"
+    tier: 1
+    category: "institutional_dataset_producer"
+    name: "ARPA Lombardia URP / PEC"
+    organisation: "ARPA Lombardia"
+    role: "URP, PEC e centralino istituzionale"
+    contact_target: "office"
+    public_emails:
+      - "urp@arpalombardia.it"
+      - "arpa@pec.regione.lombardia.it"
+    public_phone: "02696661"
+    profile_urls:
+      - "https://www.arpalombardia.it/contatti/contatti-e-sedi/"
+      - "https://www.dati.lombardia.it/Ambiente/Dato-analitico-puntuale-relativo-a-ciascun-punto-d/ixjj-e763"
+    contact_source_urls:
+      - "https://www.arpalombardia.it/contatti/contatti-e-sedi/"
+      - "https://www.dati.lombardia.it/Ambiente/Dato-analitico-puntuale-relativo-a-ciascun-punto-d/ixjj-e763"
+    verification_note: >-
+      Fonti ufficiali verificate 2026-12-31:
+      https://www.arpalombardia.it/contatti/contatti-e-sedi/ ;
+      https://www.dati.lombardia.it/Ambiente/Dato-analitico-puntuale-relativo-a-ciascun-punto-d/ixjj-e763.
+      Fonti ufficiali verificate 2026-12-31:
+      https://www.arpalombardia.it/contatti/contatti-e-sedi/ ;
+      https://www.dati.lombardia.it/Ambiente/Dato-analitico-puntuale-relativo-a-ciascun-punto-d/ixjj-e763
+      . Email, PEC e centralino pubblicati nelle pagine ufficiali. Nessun contatto dedicato
+      per le acque superficiali verificato: usare instradamento URP/PEC.
+    expertise:
+      - "dati ambientali ARPA Lombardia"
+      - "rete acque superficiali e sotterranee"
+      - "duplicati Socrata e dati analitici storici"
+    relevant_questions:
+      - "water-lombardia-qualifiers-units-and-limits"
+      - "regional-socrata-duplicates-and-long-format"
+    why_contact: >-
+      Canale d'ufficio per il produttore regionale; può instradare ai referenti
+      acque/aria e chiarire campi, duplicati e serie storiche.
+    can_answer:
+      - "Semantica di segno, normalizzazione, limiti e qualifier nel dataset 2016."
+      - "Origine dei duplicati Socrata e regole di aggregazione a lungo formato."
+      - "Instradamento al referente tematico competente."
+    suggested_channel: "Email URP o PEC secondo indicazione del owner, previa approvazione."
+    caveats:
+      - "Nessuna email dedicata per le acque superficiali verificata; C15 è referente aria senza email personale."
+
+  - id: "C15"
+    tier: 2
+    category: "institutional_dataset_producer"
+    name: "Guido Lanzani"
+    organisation: "ARPA Lombardia"
+    role: "Responsabile U.O.C. Aria e Supporto Political Decision Maker (organigramma ufficiale)"
+    contact_target: "office"
+    public_emails: []
+    profile_urls:
+      - "https://www.arpalombardia.it/chi-siamo/lagenzia/organigramma/"
+    contact_source_urls:
+      - "https://www.arpalombardia.it/chi-siamo/lagenzia/organigramma/"
+    verification_note: >-
+      Fonti ufficiali verificate 2026-12-31:
+      https://www.arpalombardia.it/chi-siamo/lagenzia/organigramma/. Fonte ufficiale
+      verificata 2026-12-31: https://www.arpalombardia.it/chi-siamo/lagenzia/organigramma/ ;
+      nominativo in organigramma ufficiale, nessuna email personale verificata: instradare
+      tramite URP/PEC C14.
+    expertise:
+      - "aria e supporto decisionale"
+      - "dati aria Lombardia e duplicati"
+    relevant_questions:
+      - "regional-socrata-duplicates-and-long-format"
+    why_contact: >-
+      Alternativa nominativa per contesto aria/duplicati Lombardia, da attivare
+      solo tramite l'ufficio C14.
+    can_answer:
+      - "Orientamento su dati aria regionali e unità competenti."
+    suggested_channel: "Tramite URP/PEC C14, previa approvazione owner."
+    caveats:
+      - "Nessun contatto diretto verificato."
+
+  - id: "C16"
+    tier: 1
+    category: "institutional_dataset_producer"
+    name: "ARPA FVG URP / PEC"
+    organisation: "ARPA Friuli Venezia Giulia (ARPA FVG)"
+    role: "URP e canale PEC istituzionale"
+    contact_target: "office"
+    public_emails:
+      - "urp@arpa.fvg.it"
+      - "arpa@certregione.fvg.it"
+    profile_urls:
+      - "https://arpa.fvg.it/contatti/sedi-e-contatti"
+    contact_source_urls:
+      - "https://arpa.fvg.it/contatti/sedi-e-contatti"
+    verification_note: >-
+      Fonti ufficiali verificate 2026-12-31: https://arpa.fvg.it/contatti/sedi-e-contatti.
+      Fonte ufficiale verificata 2026-12-31: https://arpa.fvg.it/contatti/sedi-e-contatti ;
+      email e PEC pubblicate nelle pagine ufficiali. Nessun contatto specifico aria
+      verificato: usare instradamento URP.
+    expertise:
+      - "dati ambientali regionali FVG"
+      - "acque di classificazione e dati a lungo formato"
+      - "duplicati Socrata"
+    relevant_questions:
+      - "regional-socrata-duplicates-and-long-format"
+    why_contact: >-
+      Canale d'ufficio del produttore regionale per chiarimenti su duplicati,
+      formato lungo e ambito dei dati.
+    can_answer:
+      - "Origine dei duplicati e struttura dei record a lungo formato."
+      - "Instradamento ai referenti acqua/aria competenti."
+    suggested_channel: "Email URP o PEC secondo indicazione del owner, previa approvazione."
+    caveats:
+      - "Contatto aria specifico non verificato; C17 è referente acque."
+
+  - id: "C17"
+    tier: 2
+    category: "institutional_dataset_producer"
+    name: "Antonella Zanello"
+    organisation: "ARPA Friuli Venezia Giulia (ARPA FVG)"
+    role: "Responsabile SOS Qualità acque interne"
+    contact_target: "individual"
+    public_emails:
+      - "antonella.zanello@arpa.fvg.it"
+    profile_urls:
+      - "https://arpa.fvg.it/temi/temi/acqua"
+    contact_source_urls:
+      - "https://arpa.fvg.it/temi/temi/acqua"
+    verification_note: >-
+      Fonti ufficiali verificate 2026-12-31: https://arpa.fvg.it/temi/temi/acqua. Fonte
+      ufficiale verificata 2026-12-31: https://arpa.fvg.it/temi/temi/acqua ; referente SOS
+      Qualità acque interne, alternativa all'ufficio C16 per domande circoscritte sulle
+      acque.
+    expertise:
+      - "qualità acque interne"
+      - "dati acque FVG a lungo formato"
+    relevant_questions:
+      - "regional-socrata-duplicates-and-long-format"
+    why_contact: >-
+      Referente tecnica per le acque interne FVG; utile per chiarire long-format,
+      parametri, unità e qualifier.
+    can_answer:
+      - "Semantica dei record analitici a lungo formato e dei campi matrice/unità."
+    suggested_channel: "Email pubblicata, previa approvazione owner; preferire C16 per richiesta formale."
+    caveats:
+      - "Nessuna email aria verificata."
+
+  - id: "C18"
+    tier: 2
+    category: "institutional_dataset_producer"
+    name: "Regione Friuli Venezia Giulia — risorse idriche / PEC"
+    organisation: "Regione Autonoma Friuli Venezia Giulia"
+    role: "Contatto regionale dati risorse idriche e PEC (data.europa.eu contact point)"
+    contact_target: "office"
+    public_emails:
+      - "risorseidriche@regione.fvg.it"
+      - "regione.friuliveneziagiulia@certregione.fvg.it"
+    profile_urls:
+      - "https://data.europa.eu/data/datasets/arpa_fvg-wthn-aebz"
+    contact_source_urls:
+      - "https://data.europa.eu/data/datasets/arpa_fvg-wthn-aebz"
+    verification_note: >-
+      Fonti ufficiali verificate 2026-12-31:
+      https://data.europa.eu/data/datasets/arpa_fvg-wthn-aebz. Fonte ufficiale verificata
+      2026-12-31: https://data.europa.eu/data/datasets/arpa_fvg-wthn-aebz ; email e PEC
+      pubblicate come contact point regionale (data.europa.eu).
+    expertise:
+      - "dati regionali risorse idriche"
+      - "titolarità/ambito regionale"
+    relevant_questions:
+      - "regional-socrata-duplicates-and-long-format"
+    why_contact: >-
+      Canale regionale per titolarità, ambito e chiarimenti sui dati idrici
+      pubblicati.
+    can_answer:
+      - "Titolarità e ambito regionale dei dataset; instradamento ai referenti."
+    suggested_channel: "Email/PEC ufficiale secondo indicazione del owner."
+    caveats:
+      - "Non usare la PEC senza approvazione umana."
+
+  - id: "C19"
+    tier: 1
+    category: "institutional_dataset_producer"
+    name: "ARPA Lazio — Dipartimento Stato dell'Ambiente / Servizio Qualità dell'Aria e Monitoraggio Agenti Fisici / Unità Centro Regionale Qualità Aria"
+    organisation: "ARPA Lazio"
+    role: "Ufficio aria e monitoraggio agenti fisici; contatti CKAN pubblicati (Giada Marchegiani, Giorgio Evangelisti)"
+    contact_target: "office"
+    public_emails:
+      - "giada.marchegiani@arpalazio.gov.it"
+      - "giorgio.evangelisti@arpalazio.gov.it"
+    profile_urls:
+      - "https://dati.lazio.it/dataset/rete-di-monitoraggio-della-qualita-dell-aria"
+      - "https://dati.lazio.it/dataset/radioattivita-acque-potabili"
+      - "https://www.arpalazio.it/ambiente/aria/sistema-di-monitoraggio"
+    contact_source_urls:
+      - "https://dati.lazio.it/dataset/rete-di-monitoraggio-della-qualita-dell-aria"
+      - "https://dati.lazio.it/dataset/radioattivita-acque-potabili"
+      - "https://www.arpalazio.it/ambiente/aria/sistema-di-monitoraggio"
+    verification_note: >-
+      Fonti ufficiali verificate 2026-12-31:
+      https://dati.lazio.it/dataset/rete-di-monitoraggio-della-qualita-dell-aria ;
+      https://dati.lazio.it/dataset/radioattivita-acque-potabili ;
+      https://www.arpalazio.it/ambiente/aria/sistema-di-monitoraggio. Fonti ufficiali
+      verificate 2026-12-31:
+      https://dati.lazio.it/dataset/rete-di-monitoraggio-della-qualita-dell-aria ;
+      https://dati.lazio.it/dataset/radioattivita-acque-potabili ;
+      https://www.arpalazio.it/ambiente/aria/sistema-di-monitoraggio . Email pubblicate come
+      manutentori CKAN nelle pagine ufficiali dei package; preferire instradamento
+      d'ufficio; lab radioattività Viterbo senza contatto separato verificato.
+    expertise:
+      - "rete monitoraggio aria Lazio"
+      - "radioattività acque potabili e contesto di campionamento"
+      - "privacy e pubblicazione di dati e geometrie"
+    relevant_questions:
+      - "water-regional-classification-comparability"
+      - "lazio-air-network-and-drinking-water-scope"
+      - "ws3-public-release-disclosure"
+    why_contact: >-
+      Produttore regionale dei dataset aria, acque e radioattività; può chiarire
+      registro stazioni, campi radioattività, qualifier/incertezza e ambito.
+    can_answer:
+      - "Significato del registro 54 stazioni e copertura attiva nel 2024."
+      - "Campi MAR, incertezza, disuguaglianze e contesto di campionamento della radioattività."
+      - "Limiti di pubblicazione e precisione geografica ammessa."
+    suggested_channel: "Email agli indirizzi pubblicati con tono d'ufficio, previa approvazione owner."
+    caveats:
+      - "Contatti CKAN nominativi; richiedere instradamento all'ufficio competente."
+
+  - id: "C20"
+    tier: 1
+    category: "institutional_dataset_producer"
+    name: "ARPA Puglia UOS Sistemi Informativi / Direzione Scientifica Centro Regionale Aria"
+    organisation: "ARPA Puglia"
+    role: "Ufficio sistemi informativi e Centro Regionale Aria; info generale"
+    contact_target: "office"
+    public_emails:
+      - "sistemi.informativi@arpa.puglia.it"
+      - "info@arpa.puglia.it"
+    public_phone: "080 5460355"
+    profile_urls:
+      - "https://dati.puglia.it/v2/dataset/dati-qualita-aria-2023"
+      - "https://dati.puglia.it/ckan/dataset/0d7d9f2a-2621-491d-a1b7-8019590f94d1/resource/ec0dec7c-3164-4d04-862d-002a1cdc806d/download/linea-guida-interoperabilita-arpap-api-qualitaaria-ita.pdf"
+      - "https://arpapuglia.portaleamministrazionetrasparente.it/pagina65_telefono-e-posta-elettronica.html"
+    contact_source_urls:
+      - "https://dati.puglia.it/ckan/dataset/0d7d9f2a-2621-491d-a1b7-8019590f94d1/resource/ec0dec7c-3164-4d04-862d-002a1cdc806d/download/linea-guida-interoperabilita-arpap-api-qualitaaria-ita.pdf"
+      - "https://arpapuglia.portaleamministrazionetrasparente.it/pagina65_telefono-e-posta-elettronica.html"
+    verification_note: >-
+      Fonti ufficiali verificate 2026-12-31:
+      https://dati.puglia.it/v2/dataset/dati-qualita-aria-2023 ;
+      https://dati.puglia.it/ckan/dataset/0d7d9f2a-2621-491d-a1b7-8019590f94d1/resource/ec0dec7c-3164-4d04-862d-002a1cdc806d/download/linea-guida-interoperabilita-arpap-api-qualitaaria-ita.pdf
+      ;
+      https://arpapuglia.portaleamministrazionetrasparente.it/pagina65_telefono-e-posta-elettronica.html.
+      Fonti ufficiali verificate 2026-12-31:
+      https://dati.puglia.it/v2/dataset/dati-qualita-aria-2023 ;
+      https://dati.puglia.it/ckan/dataset/0d7d9f2a-2621-491d-a1b7-8019590f94d1/resource/ec0dec7c-3164-4d04-862d-002a1cdc806d/download/linea-guida-interoperabilita-arpap-api-qualitaaria-ita.pdf
+      ;
+      https://arpapuglia.portaleamministrazionetrasparente.it/pagina65_telefono-e-posta-elettronica.html
+      . La guida API pubblica sistemi.informativi@arpa.puglia.it; la pagina di trasparenza
+      pubblica info@arpa.puglia.it.
+    expertise:
+      - "API qualità aria ARPA Puglia"
+      - "duplicati nelle esportazioni mensili 2023"
+      - "dati balneazione e sistemi informativi"
+    relevant_questions:
+      - "regional-socrata-duplicates-and-long-format"
+      - "puglia-air-duplicate-rows"
+      - "ws3-puglia-bathing-assessment-period"
+    why_contact: >-
+      Produttore/gestore tecnico delle esportazioni aria e dei sistemi
+      informativi; può spiegare duplicati, chiavi, unità e formato.
+    can_answer:
+      - "Se i duplicati mensili 2023 siano artefatti API, revisioni o repliche genuine; chiave stabile e unità/statistica temporale."
+      - "Instradamento al Centro Regionale Mare per la balneazione."
+    suggested_channel: "Email all'ufficio sistemi informativi (con eventuale copia a info), previa approvazione owner."
+    caveats:
+      - "Il contatto aria dedicato è l'ufficio sistemi informativi; nessun nominativo verificato."
+
+  - id: "C21"
+    tier: 1
+    category: "institutional_dataset_producer"
+    name: "ARPA Puglia Centro Regionale Mare"
+    organisation: "ARPA Puglia"
+    role: "Centro Regionale Mare"
+    contact_target: "office"
+    public_emails:
+      - "crm@arpa.puglia.it"
+    profile_urls:
+      - "https://dati.puglia.it/v2/dataset/aree-balneazione"
+      - "https://arpapuglia.portaleamministrazionetrasparente.it/pagina65_telefono-e-posta-elettronica.html"
+    contact_source_urls:
+      - "https://dati.puglia.it/v2/dataset/aree-balneazione"
+      - "https://arpapuglia.portaleamministrazionetrasparente.it/pagina65_telefono-e-posta-elettronica.html"
+    verification_note: >-
+      Fonti ufficiali verificate 2026-12-31:
+      https://dati.puglia.it/v2/dataset/aree-balneazione ;
+      https://arpapuglia.portaleamministrazionetrasparente.it/pagina65_telefono-e-posta-elettronica.html.
+      Fonti ufficiali verificate 2026-12-31:
+      https://dati.puglia.it/v2/dataset/aree-balneazione ;
+      https://arpapuglia.portaleamministrazionetrasparente.it/pagina65_telefono-e-posta-elettronica.html
+      ; email pubblicata nelle pagine ARPA Puglia.
+    expertise:
+      - "balneazione e acque marine/costiere"
+      - "classificazione stagionale e geometrie aree di balneazione"
+    relevant_questions:
+      - "ws3-puglia-bathing-assessment-period"
+    why_contact: >-
+      Ufficio competente per la classificazione balneazione; può chiarire stagione,
+      finestra di valutazione, data di pubblicazione e versione geometria.
+    can_answer:
+      - "Spiegazione del conflitto QUALITÀ 2025 vs slug 2024 e ID area non abbinato."
+      - "Finestra di campionamento, data di pubblicazione e versione delle aree."
+    suggested_channel: "Email all'ufficio crm@arpa.puglia.it, previa approvazione owner."
+    caveats:
+      - "Per aspetti di pubblicazione/piattaforma coinvolgere C22."
+
+  - id: "C22"
+    tier: 1
+    category: "institutional_dataset_producer"
+    name: "Regione Puglia — open data / acqua e salute"
+    organisation: "Regione Puglia"
+    role: "Ufficio open data e servizio acqua e salute"
+    contact_target: "office"
+    public_emails:
+      - "opendata@regione.puglia.it"
+      - "acquaesalute@regione.puglia.it"
+    profile_urls:
+      - "https://dati.puglia.it/v2/dataset/classificazione-delle-acque-di-balneazione-per-la-stagione-balneare-qualita-2024/risorsa/20b0381b-7356-4fd3-b369-e5a659dd56bb"
+      - "https://dati.puglia.it/v2/dataset/dati-controlli-qualita-acque-destinate-al-consumo-umano"
+    contact_source_urls:
+      - "https://dati.puglia.it/v2/dataset/classificazione-delle-acque-di-balneazione-per-la-stagione-balneare-qualita-2024/risorsa/20b0381b-7356-4fd3-b369-e5a659dd56bb"
+      - "https://dati.puglia.it/v2/dataset/dati-controlli-qualita-acque-destinate-al-consumo-umano"
+    verification_note: >-
+      Fonti ufficiali verificate 2026-12-31:
+      https://dati.puglia.it/v2/dataset/classificazione-delle-acque-di-balneazione-per-la-stagione-balneare-qualita-2024/risorsa/20b0381b-7356-4fd3-b369-e5a659dd56bb
+      ;
+      https://dati.puglia.it/v2/dataset/dati-controlli-qualita-acque-destinate-al-consumo-umano.
+      Fonti ufficiali verificate 2026-12-31:
+      https://dati.puglia.it/v2/dataset/classificazione-delle-acque-di-balneazione-per-la-stagione-balneare-qualita-2024/risorsa/20b0381b-7356-4fd3-b369-e5a659dd56bb
+      ;
+      https://dati.puglia.it/v2/dataset/dati-controlli-qualita-acque-destinate-al-consumo-umano
+      .
+    expertise:
+      - "portale open data regionale Puglia"
+      - "acqua e salute, balneazione, dati idrici"
+      - "privacy e pubblicazione"
+    relevant_questions:
+      - "ws3-puglia-bathing-assessment-period"
+      - "ws3-public-release-disclosure"
+    why_contact: >-
+      Titolare/gestore del portale open data e dei dati acqua/salute; può chiarire
+      pubblicazione, metadati, date e vincoli di disclosure.
+    can_answer:
+      - "Metadati, date e versione dei dataset pubblicati; ambito delle risorse."
+      - "Vincoli di pubblicazione/privacy per dati idrici e balneazione."
+    suggested_channel: "Email all'ufficio opendata/acquaesalute, previa approvazione owner."
+    caveats:
+      - "Per la classificazione tecnica balneazione preferire C21."
+
+  - id: "C23"
+    tier: 1
+    category: "institutional_dataset_producer"
+    name: "GRINS / Fondazione GRINS Spoke 0 WP0.2"
+    organisation: "Fondazione GRINS"
+    role: "Ufficio del progetto GRINS, Spoke 0 WP0.2 (AQCLIM)"
+    contact_target: "office"
+    public_emails:
+      - "info@grins.it"
+    profile_urls:
+      - "https://grins.it/spoke/spoke-0/wp-02"
+      - "https://zenodo.org/records/17605148"
+    contact_source_urls:
+      - "https://grins.it/spoke/spoke-0/wp-02"
+      - "https://zenodo.org/records/17605148"
+    verification_note: >-
+      Fonti ufficiali verificate 2026-12-31: https://grins.it/spoke/spoke-0/wp-02 ;
+      https://zenodo.org/records/17605148. Fonti ufficiali verificate 2026-12-31:
+      https://grins.it/spoke/spoke-0/wp-02 ; https://zenodo.org/records/17605148 ; email
+      pubblicata sul sito ufficiale GRINS.
+    expertise:
+      - "GRINS AQCLIM, metadati e registro stazioni"
+      - "variabili AQ/CL, unità, convenzioni temporali e incertezza"
+      - "LAU metadata e supporto territoriale"
+    relevant_questions:
+      - "ws3-grins-variable-support"
+      - "ws3-grins-station-territory-context"
+      - "ws3-public-release-disclosure"
+    why_contact: >-
+      Ufficio proprietario del prodotto GRINS AQCLIM; può chiarire metadati di
+      release, variabili, supporto e condizioni di incertezza.
+    can_answer:
+      - "Definizioni campo per campo, unità, statistiche giornaliere, token non-valore e flag di imputazione."
+      - "Data di riferimento, accuratezza coordinate, storia di ricollocazione e LAU."
+    suggested_channel: "Email all'ufficio info@grins.it, previa approvazione owner."
+    caveats:
+      - "Per domande tecniche circoscritte C24/C25 sono referenti scientifici; usare l'ufficio per la richiesta formale."
+
+  - id: "C24"
+    tier: 1
+    category: "scientific"
+    name: "Alessandro Fassò"
+    organisation: "Università degli Studi di Bergamo"
+    role: "Professore ordinario, Dipartimento di Economia; GRINS WP0.2/AQCLIM project manager"
+    contact_target: "individual"
+    public_emails:
+      - "alessandro.fasso@unibg.it"
+    profile_urls:
+      - "https://www.unibg.it/ugov/person/3901"
+      - "https://aisberg.unibg.it/cris/rp/rp00967"
+    contact_source_urls:
+      - "https://www.unibg.it/ugov/person/3901"
+      - "https://aisberg.unibg.it/cris/rp/rp00967"
+    verification_note: >-
+      Fonti ufficiali verificate 2026-12-31: https://www.unibg.it/ugov/person/3901 ;
+      https://aisberg.unibg.it/cris/rp/rp00967. Fonti ufficiali verificate 2026-12-31:
+      https://www.unibg.it/ugov/person/3901 ; https://aisberg.unibg.it/cris/rp/rp00967 ;
+      profilo ed email pubblicati sul sito ufficiale dell'Università di Bergamo.
+    expertise:
+      - "statistica spaziale e ambientale"
+      - "qualità dell'aria e GRINS AQCLIM"
+      - "statistica ambientale e dati censurati"
+    relevant_questions:
+      - "ws3-grins-variable-support"
+      - "ws3-grins-station-territory-context"
+      - "regional-socrata-duplicates-and-long-format"
+      - "food-pesticides-qualifiers"
+      - "water-lombardia-qualifiers-units-and-limits"
+      - "water-pesticides-and-pfas-qualifiers"
+      - "air-eea-coverage"
+    why_contact: >-
+      Referente scientifico GRINS e statistico ambientale; può orientare su
+      supporto variabili, incertezza, duplicati e trattamento statistico.
+    can_answer:
+      - "Metadati GRINS, convenzioni temporali, unità e flag di imputazione."
+      - "Impostazione statistica di denominatori, dati censurati e duplicati."
+    suggested_channel: "Email pubblicata, previa approvazione owner."
+    caveats:
+      - "Non attribuire disponibilità o adesione."
+
+  - id: "C25"
+    tier: 1
+    category: "scientific"
+    name: "Alessandro Fusta Moro"
+    organisation: "Università degli Studi di Bergamo"
+    role: "Dipartimento di Ingegneria e Scienze Applicate; primo autore e corresponding author del data descriptor GRINS AQCLIM (DOI 10.1038/s41597-026-07712-3); ruolo di data manager da confermare"
+    contact_target: "individual"
+    public_emails:
+      - "alessandro.fustamoro@unibg.it"
+    profile_urls:
+      - "https://www.nature.com/articles/s41597-026-07712-3"
+      - "https://grins.it/newsroom/workshop-grins-i-dati-ambientali-nellecosistema-digitale-amelia"
+    contact_source_urls:
+      - "https://www.nature.com/articles/s41597-026-07712-3"
+      - "https://grins.it/newsroom/workshop-grins-i-dati-ambientali-nellecosistema-digitale-amelia"
+    verification_note: >-
+      Fonti ufficiali verificate 2026-12-31:
+      https://www.nature.com/articles/s41597-026-07712-3 ;
+      https://grins.it/newsroom/workshop-grins-i-dati-ambientali-nellecosistema-digitale-amelia.
+      Fonti ufficiali verificate 2026-12-31:
+      https://www.nature.com/articles/s41597-026-07712-3 ;
+      https://grins.it/newsroom/workshop-grins-i-dati-ambientali-nellecosistema-digitale-amelia
+      ; DOI 10.1038/s41597-026-07712-3. Primo autore e corresponding author del data
+      descriptor GRINS AQCLIM; ruolo di data manager da confermare.
+    publications_or_evidence:
+      - "DOI 10.1038/s41597-026-07712-3"
+    expertise:
+      - "GRINS AQCLIM data management"
+      - "metadati, variabili e supporto del dataset"
+    relevant_questions:
+      - "ws3-grins-variable-support"
+      - "ws3-grins-station-territory-context"
+    why_contact: >-
+      Data manager GRINS AQCLIM; referente tecnico per metadati, struttura e
+      documentazione della release.
+    can_answer:
+      - "Dettagli operativi su campi, release, unità e documentazione GRINS."
+    suggested_channel: "Email pubblicata, previa approvazione owner; in parallelo a C23."
+    caveats:
+      - "Non attribuire disponibilità o adesione."
+
+  - id: "C26"
+    tier: 1
+    category: "institutional_dataset_producer"
+    name: "ISTAT SITUAS / contatto metadati geoportale"
+    organisation: "ISTAT"
+    role: "Ufficio SITUAS e contatto metadati RNDT per confini amministrativi"
+    contact_target: "office"
+    public_emails:
+      - "geoportal.note@istat.it"
+    profile_urls:
+      - "https://situas.istat.it/web/"
+      - "https://www.istat.it/classificazione/codici-dei-comuni-delle-province-e-delle-regioni/"
+      - "https://geodati.gov.it/geoportale/visualizzazione-metadati/scheda-metadati?metadataid=istat%3A000021%3A20230411%3A123418"
+    contact_source_urls:
+      - "https://situas.istat.it/web/"
+      - "https://www.istat.it/classificazione/codici-dei-comuni-delle-province-e-delle-regioni/"
+      - "https://geodati.gov.it/geoportale/visualizzazione-metadati/scheda-metadati?metadataid=istat%3A000021%3A20230411%3A123418"
+    verification_note: >-
+      Fonti ufficiali verificate 2026-12-31: https://situas.istat.it/web/ ;
+      https://www.istat.it/classificazione/codici-dei-comuni-delle-province-e-delle-regioni/
+      ;
+      https://geodati.gov.it/geoportale/visualizzazione-metadati/scheda-metadati?metadataid=istat%3A000021%3A20230411%3A123418.
+      Fonti ufficiali verificate 2026-12-31: https://situas.istat.it/web/ ;
+      https://www.istat.it/classificazione/codici-dei-comuni-delle-province-e-delle-regioni/
+      ;
+      https://geodati.gov.it/geoportale/visualizzazione-metadati/scheda-metadati?metadataid=istat%3A000021%3A20230411%3A123418
+      . Email pubblicata come contatto metadati RNDT per i confini ISTAT. Nessuna email
+      personale verificata per Tiziana Clary (candidata solo via ufficio Istat).
+    expertise:
+      - "geografia amministrativa e SITUAS"
+      - "vintage dei confini e variazioni comunali"
+      - "ricostruzione codici e API territoriali"
+    relevant_questions:
+      - "ws3-municipality-vintage-links"
+      - "ws3-grins-station-territory-context"
+      - "cross-domain-identifiers-and-comparisons"
+      - "ws3-municipal-waste-reporting-scope"
+    why_contact: >-
+      Autorità statistica per confini, codici e vintage territoriali; può chiarire
+      data di riferimento, split/merge e relazioni ammesse.
+    can_answer:
+      - "Vintage geografico applicabile, relazioni supportate per split/merge e casi positivi/bloccati."
+      - "Metadati SITUAS, ricostruzione codici e limiti dei crosswalk."
+    suggested_channel: "Email all'ufficio geoportal.note@istat.it, previa approvazione owner; consultare il portale SITUAS."
+    caveats:
+      - "Nessun contatto personale verificato per Tiziana Clary."
+
+  - id: "C27"
+    tier: 2
+    category: "institutional_dataset_producer"
+    name: "ANPR / Ministero dell'Interno — Direzione Centrale per i Servizi Demografici Ufficio III"
+    organisation: "Ministero dell'Interno"
+    role: "Ufficio III ANPR e supporto PA"
+    contact_target: "office"
+    public_emails:
+      - "segreteriaservizidemografici@interno.it"
+      - "assistenza.anpr.enti@sogei.it"
+    profile_urls:
+      - "https://www.anagrafenazionale.interno.it/area-tecnica/archivio-storico-dei-comuni/"
+      - "https://www.anagrafenazionale.interno.it/area-tecnica/accesso-ai-dati/"
+      - "https://dait.interno.gov.it/servizi-demografici/documentazione/assistenza-tecnica-anpr-e-aire"
+    contact_source_urls:
+      - "https://www.anagrafenazionale.interno.it/area-tecnica/archivio-storico-dei-comuni/"
+      - "https://www.anagrafenazionale.interno.it/area-tecnica/accesso-ai-dati/"
+      - "https://dait.interno.gov.it/servizi-demografici/documentazione/assistenza-tecnica-anpr-e-aire"
+    verification_note: >-
+      Fonti ufficiali verificate 2026-12-31:
+      https://www.anagrafenazionale.interno.it/area-tecnica/archivio-storico-dei-comuni/ ;
+      https://www.anagrafenazionale.interno.it/area-tecnica/accesso-ai-dati/ ;
+      https://dait.interno.gov.it/servizi-demografici/documentazione/assistenza-tecnica-anpr-e-aire.
+      Fonti ufficiali verificate 2026-12-31:
+      https://www.anagrafenazionale.interno.it/area-tecnica/archivio-storico-dei-comuni/ ;
+      https://www.anagrafenazionale.interno.it/area-tecnica/accesso-ai-dati/ ;
+      https://dait.interno.gov.it/servizi-demografici/documentazione/assistenza-tecnica-anpr-e-aire
+      . Email e supporto PA pubblicati nelle pagine ufficiali.
+    expertise:
+      - "ANPR e archivio anagrafico nazionale"
+      - "identificativi comunali storici e variazioni"
+    relevant_questions:
+      - "ws3-municipality-vintage-links"
+    why_contact: >-
+      Follow-up specialistico per chiarire archivio ANPR e identificativi
+      comunali storici dopo il primo chiarimento ISTAT/ISPRA.
+    can_answer:
+      - "Disponibilità e limiti dell'archivio ANPR per identificativi storici; instradamento competente."
+    suggested_channel: "Email all'ufficio, previa approvazione owner; dopo C26/C07."
+    caveats:
+      - "Non usare per richieste massive o dati personali."
+
+  - id: "C28"
+    tier: 2
+    category: "institutional_dataset_producer"
+    name: "ARPAT Toscana"
+    organisation: "ARPAT Toscana"
+    role: "PEC istituzionale e contatto web/CKAN"
+    contact_target: "office"
+    public_emails:
+      - "arpat.protocollo@postacert.toscana.it"
+      - "web@arpat.toscana.it"
+    profile_urls:
+      - "https://www.arpat.toscana.it/note-legali/"
+      - "https://www.arpat.toscana.it/datiemappe/qualita-dellaria-dati-orari/"
+    contact_source_urls:
+      - "https://www.arpat.toscana.it/note-legali/"
+      - "https://www.arpat.toscana.it/datiemappe/qualita-dellaria-dati-orari/"
+    verification_note: >-
+      Fonti ufficiali verificate 2026-12-31: https://www.arpat.toscana.it/note-legali/ ;
+      https://www.arpat.toscana.it/datiemappe/qualita-dellaria-dati-orari/. Fonti ufficiali
+      verificate 2026-12-31: https://www.arpat.toscana.it/note-legali/ ;
+      https://www.arpat.toscana.it/datiemappe/qualita-dellaria-dati-orari/ . PEC pubblicata
+      nelle note legali ufficiali e email web pubblicata come manutentore CKAN.
+    expertise:
+      - "qualità aria e serie validate ARPAT"
+      - "licenze e ambito delle pubblicazioni Toscana"
+    relevant_questions:
+      - "ws3-toscana-sensor-publication-scope"
+    why_contact: >-
+      Produttore regionale: chiarire che i sensori municipali non sono ARPAT e
+      distinguere le serie validate ARPAT; licenza per artefatto.
+    can_answer:
+      - "Ruolo ARPAT rispetto ai dati del Comune; licenza esatta delle pubblicazioni Toscana."
+    suggested_channel: "Email/PEC secondo indicazione del owner, previa approvazione."
+    caveats:
+      - "Il detentore dei dati comunali è il Comune C29; ARPAT è follow-up regionale."
+
+  - id: "C29"
+    tier: 2
+    category: "institutional_dataset_producer"
+    name: "Comune di Monsummano Terme"
+    organisation: "Comune di Monsummano Terme"
+    role: "Ufficio comunale / PEC e centralino"
+    contact_target: "office"
+    public_emails:
+      - "info@comune.monsummano-terme.pt.it"
+      - "comune.monsummano@postacert.toscana.it"
+    public_phone: "0572 9590"
+    profile_urls:
+      - "https://dati.toscana.it/organization/comune-di-monsummano-terme"
+      - "https://www.comune.monsummano-terme.pt.it/"
+    contact_source_urls:
+      - "https://dati.toscana.it/organization/comune-di-monsummano-terme"
+      - "https://www.comune.monsummano-terme.pt.it/"
+    verification_note: >-
+      Fonti ufficiali verificate 2026-12-31:
+      https://dati.toscana.it/organization/comune-di-monsummano-terme ;
+      https://www.comune.monsummano-terme.pt.it/. Fonti ufficiali verificate 2026-12-31:
+      https://dati.toscana.it/organization/comune-di-monsummano-terme ;
+      https://www.comune.monsummano-terme.pt.it/ ; email, PEC e telefono pubblicati sul
+      sito/PDF ufficiale. La pagina del singolo dataset dedicata non è verificata.
+    expertise:
+      - "pubblicazione e gestione risorse dati comunali"
+      - "sensori aria e cadenza 15 minuti"
+    relevant_questions:
+      - "ws3-toscana-sensor-publication-scope"
+    why_contact: >-
+      Editore/gestore delle risorse municipali: chiarire chi pubblica/opera i
+      sensori, statistiche, fusi orari e licenza esatta.
+    can_answer:
+      - "Proprietà e gestione delle cinque risorse, periodo previsto e giugno parziale, licenza esatta."
+      - "Statistica di misura, convenzione temporale e processo di validazione."
+    suggested_channel: "Email/PEC ufficiale, previa approvazione owner; in parallelo a C28."
+    caveats:
+      - "Nessuna pagina dedicata ai dataset verificata."
+
+  - id: "C30"
+    tier: 1
+    category: "institutional_dataset_producer"
+    name: "ARPA Piemonte"
+    organisation: "ARPA Piemonte"
+    role: "URP, PEC e Geoportale"
+    contact_target: "office"
+    public_emails:
+      - "urp@arpa.piemonte.it"
+      - "protocollo@pec.arpa.piemonte.it"
+      - "webgis@arpa.piemonte.it"
+    profile_urls:
+      - "https://www.arpa.piemonte.it/note-legali"
+      - "https://arpa.piemonte.gov.it/arpa-comunica"
+      - "https://webgis.arpa.piemonte.it/w-metadoc/_Licenze/licenzaCCBY4.0_Geoportale_Arpa_Piemonte.pdf"
+    contact_source_urls:
+      - "https://www.arpa.piemonte.it/note-legali"
+      - "https://arpa.piemonte.gov.it/arpa-comunica"
+      - "https://webgis.arpa.piemonte.it/w-metadoc/_Licenze/licenzaCCBY4.0_Geoportale_Arpa_Piemonte.pdf"
+    verification_note: >-
+      Fonti ufficiali verificate 2026-12-31: https://www.arpa.piemonte.it/note-legali ;
+      https://arpa.piemonte.gov.it/arpa-comunica ;
+      https://webgis.arpa.piemonte.it/w-metadoc/_Licenze/licenzaCCBY4.0_Geoportale_Arpa_Piemonte.pdf.
+      Email e PEC pubblicate nelle pagine/PDF ufficiali. Conflitto licenza: note legali www
+      indicano CC BY 4.0 di default, sottodominio bandi indica CC BY-SA 4.0; i metadati
+      layer non dichiarano licenza esplicita.
+    expertise:
+      - "classificazione ambientale dei corpi idrici (Po)"
+      - "servizi ArcGIS e metadati"
+      - "licenze e riuso"
+    relevant_questions:
+      - "water-regional-classification-comparability"
+      - "mosaic-and-piemonte-licence-scope"
+      - "ws3-public-release-disclosure"
+    why_contact: >-
+      Produttore dei servizi ArcGIS di classificazione acque; può chiarire
+      termini di riuso, licenza e metadati del layer.
+    can_answer:
+      - "Licenza applicabile ai servizi ArcGIS e al layer MapServer/2; conflitto CC BY 4.0 vs CC BY-SA 4.0."
+      - "Ambito, periodo e metadati della classificazione."
+    suggested_channel: "Email all'ufficio Geoportale/URP, previa approvazione owner; conferma scritta della licenza richiesta."
+    caveats:
+      - "Conflitto di licenza da chiarire prima di ogni riuso; nessuna interpretazione legale automatica."
+
+  - id: "C31"
+    tier: 1
+    category: "institutional_dataset_producer"
+    name: "Regione Piemonte — IGR/Geoportale"
+    organisation: "Regione Piemonte"
+    role: "Ufficio IGR/Geoportale e tutela acque"
+    contact_target: "office"
+    public_emails:
+      - "info-geoportale@regione.piemonte.it"
+      - "tutela.acque@regione.piemonte.it"
+      - "urp@regione.piemonte.it"
+    profile_urls:
+      - "https://igr.piemonte.it/copyright_crediti"
+    contact_source_urls:
+      - "https://igr.piemonte.it/copyright_crediti"
+    verification_note: >-
+      Fonti ufficiali verificate 2026-12-31: https://igr.piemonte.it/copyright_crediti.
+      Email pubblicate su IGR/RNDT ufficiali.
+    expertise:
+      - "geoportale regionale e metadati"
+      - "dataset di classificazione acque e titolarità"
+    relevant_questions:
+      - "water-regional-classification-comparability"
+      - "mosaic-and-piemonte-licence-scope"
+      - "ws3-public-release-disclosure"
+    why_contact: >-
+      Titolare regionale per metadati, proprietà e licenza del dataset di
+      classificazione acque piemontese.
+    can_answer:
+      - "Titolarità, metadati e licenza del dataset; raccordo con ARPA Piemonte."
+    suggested_channel: "Email all'ufficio IGR/Geoportale, previa approvazione owner."
+    caveats:
+      - "Coordinare con C30 per la licenza del servizio ArcGIS."
+
+  - id: "C32"
+    tier: 3
+    category: "institutional_dataset_producer"
+    name: "Regione Liguria"
+    organisation: "Regione Liguria"
+    role: "PEC istituzionale e Responsabile Protezione Dati (RPD)"
+    contact_target: "office"
+    public_emails:
+      - "protocollo@pec.regione.liguria.it"
+      - "rpd@regione.liguria.it"
+    profile_urls:
+      - "https://allertaliguria.regione.liguria.it/privacy.php"
+      - "https://dati.regione.liguria.it/dataset/?resource_license_it=Creative+Commons+Attribuzione+4.0+Internazionale+%28CC+BY+4.0%29"
+    contact_source_urls:
+      - "https://allertaliguria.regione.liguria.it/privacy.php"
+      - "https://dati.regione.liguria.it/dataset/?resource_license_it=Creative+Commons+Attribuzione+4.0+Internazionale+%28CC+BY+4.0%29"
+    verification_note: >-
+      Fonti ufficiali verificate 2026-12-31:
+      https://allertaliguria.regione.liguria.it/privacy.php ;
+      https://dati.regione.liguria.it/dataset/?resource_license_it=Creative+Commons+Attribuzione+4.0+Internazionale+%28CC+BY+4.0%29.
+      PEC e RPD da pagina privacy ufficiale di AllertaLiguria; note legali/licenza ufficiali
+      non verificate nel pacchetto.
+    expertise:
+      - "contesto regionale ligure"
+      - "privacy e protezione dati"
+    relevant_questions: []
+    why_contact: >-
+      Contatto futuro per contesto regionale ligure (amianto) e verifica licenze;
+      non è un contatto corrente del progetto.
+    can_answer:
+      - "Orientamento futuro su licenze, privacy e contesto regionale."
+    suggested_channel: "Solo in una fase successiva e previa approvazione owner."
+    caveats:
+      - "Note legali/licenza non verificate; non inserito tra i contatti correnti."
+
+  - id: "C33"
+    tier: 2
+    category: "institutional_dataset_producer"
+    name: "ISS CeNSIA — ufficio e canali istituzionali"
+    organisation: "Istituto Superiore di Sanità (ISS)"
+    role: "Centro Nazionale Sicurezza Alimentare, Nutrizione e Sanità Pubblica Veterinaria (CeNSIA); PEC e DPO"
+    contact_target: "office"
+    public_emails:
+      - "censia@iss.it"
+      - "protocollo.centrale@pec.iss.it"
+      - "responsabile.protezionedati@iss.it"
+    profile_urls:
+      - "https://www.iss.it/centro-nazionale-sicurezza-delle-acque-censia"
+      - "https://www.iss.it/acqua-contatti"
+      - "https://www.iss.it/contatti"
+    contact_source_urls:
+      - "https://www.iss.it/centro-nazionale-sicurezza-delle-acque-censia"
+      - "https://www.iss.it/acqua-contatti"
+      - "https://www.iss.it/contatti"
+    verification_note: >-
+      Fonti ufficiali verificate 2026-12-31:
+      https://www.iss.it/centro-nazionale-sicurezza-delle-acque-censia ;
+      https://www.iss.it/acqua-contatti ; https://www.iss.it/contatti. Email e PEC
+      pubblicate nelle pagine ufficiali ISS. Il DPO è il canale privacy istituzionale.
+    expertise:
+      - "acqua potabile, PFAS e D.Lgs 102/2025"
+      - "dati sanitari e disclosure"
+      - "privacy e protezione dati"
+    relevant_questions:
+      - "water-regional-classification-comparability"
+      - "water-pesticides-and-pfas-qualifiers"
+      - "ws3-public-release-disclosure"
+    why_contact: >-
+      Ufficio istituzionale ISS per definizioni normative su acqua potabile/PFAS
+      e per vincoli di disclosure/privacy dei dati sanitari.
+    can_answer:
+      - "Definizioni e ambito nazionale PFAS/acqua potabile; orientamento su disclosure e privacy."
+      - "Instradamento ai referenti scientifici ISS (C34/C35)."
+    suggested_channel: "Email/PEC ufficiale secondo indicazione del owner, previa approvazione."
+    caveats:
+      - "Gli agenti non forniscono parere legale; decisioni privacy restano umane."
+
+  - id: "C34"
+    tier: 2
+    category: "scientific"
+    name: "Luca Lucentini"
+    organisation: "Istituto Superiore di Sanità (ISS) — CeNSIA"
+    role: "Direttore CeNSIA"
+    contact_target: "individual"
+    public_emails:
+      - "luca.lucentini@iss.it"
+    profile_urls:
+      - "https://www.iss.it/centro-nazionale-sicurezza-delle-acque-censia"
+      - "https://www.iss.it/acqua-contatti"
+    contact_source_urls:
+      - "https://www.iss.it/centro-nazionale-sicurezza-delle-acque-censia"
+      - "https://www.iss.it/acqua-contatti"
+    verification_note: >-
+      Fonti ufficiali verificate 2026-12-31:
+      https://www.iss.it/centro-nazionale-sicurezza-delle-acque-censia ;
+      https://www.iss.it/acqua-contatti. Email pubblicata nelle pagine ufficiali ISS.
+    expertise:
+      - "acqua potabile e PFAS"
+      - "D.Lgs 102/2025 e gruppo nazionale PFAS"
+      - "qualità acque e sanità pubblica"
+    relevant_questions:
+      - "water-regional-classification-comparability"
+      - "water-pesticides-and-pfas-qualifiers"
+      - "ws3-public-release-disclosure"
+    why_contact: >-
+      Follow-up specialistico ISS per definizioni normative e sanitarie su acqua
+      potabile/PFAS, dopo ARPA/CNR-IRSA o su richiesta dell'ufficio C33.
+    can_answer:
+      - "Definizioni e ambito del D.Lgs 102/2025 e del gruppo PFAS; limiti di interpretazione."
+    suggested_channel: "Email pubblicata, previa approvazione owner; preferire C33 per richiesta formale."
+    caveats:
+      - "Non è un parere legale vincolante."
+
+  - id: "C35"
+    tier: 2
+    category: "scientific"
+    name: "Francesco Bochicchio"
+    organisation: "Istituto Superiore di Sanità (ISS)"
+    role: "Direttore Centro Nazionale Protezione Radiazioni e Fisica Computazionale; WHO CC"
+    contact_target: "individual"
+    public_emails:
+      - "francesco.bochicchio@iss.it"
+      - "prora.segreteria@iss.it"
+    profile_urls:
+      - "https://www.iss.it/web/iss-en/radiation-protection-and-computational-physics"
+      - "https://www.iss.it/centro-nazionale-per-la-protezione-dalle-radiazioni-e-fisica-computazionale"
+    contact_source_urls:
+      - "https://www.iss.it/web/iss-en/radiation-protection-and-computational-physics"
+      - "https://www.iss.it/centro-nazionale-per-la-protezione-dalle-radiazioni-e-fisica-computazionale"
+    verification_note: >-
+      Fonti ufficiali verificate 2026-12-31:
+      https://www.iss.it/web/iss-en/radiation-protection-and-computational-physics ;
+      https://www.iss.it/centro-nazionale-per-la-protezione-dalle-radiazioni-e-fisica-computazionale.
+      Email e segreteria pubblicate nelle pagine ufficiali ISS.
+    expertise:
+      - "radioprotezione, radon e acqua potabile"
+      - "qualità e incertezza delle misure radiologiche"
+    relevant_questions:
+      - "lazio-air-network-and-drinking-water-scope"
+    why_contact: >-
+      Follow-up specialistico per campi qualità/incertezza delle misure di
+      radioattività nell'acqua potabile.
+    can_answer:
+      - "Campi di incertezza, qualifier e contesto necessari prima di visualizzare la radioattività."
+    suggested_channel: "Email pubblicata o segreteria, previa approvazione owner."
+    caveats:
+      - "Non attribuire disponibilità o adesione."
+
+  - id: "C36"
+    tier: 2
+    category: "licensing"
+    name: "CAS — Chemical Abstracts Service"
+    organisation: "CAS"
+    role: "Supporto licenze e visualizzazione pubblica CAS RN"
+    contact_target: "office"
+    public_emails:
+      - "help@cas.org"
+    profile_urls:
+      - "https://www.cas.org/training/documentation/chemical-substances/cas-rn-verified-partner-program"
+      - "https://web.cas.org/marketing/legal/Info-Use-Policy-7.12.2024.pdf"
+    contact_source_urls:
+      - "https://www.cas.org/training/documentation/chemical-substances/cas-rn-verified-partner-program"
+      - "https://web.cas.org/marketing/legal/Info-Use-Policy-7.12.2024.pdf"
+    verification_note: >-
+      Fonti ufficiali verificate 2026-12-31:
+      https://www.cas.org/training/documentation/chemical-substances/cas-rn-verified-partner-program
+      ; https://web.cas.org/marketing/legal/Info-Use-Policy-7.12.2024.pdf. Email pubblicata
+      sulla pagina ufficiale CAS.
+    expertise:
+      - "CAS Registry Number"
+      - "licenze di visualizzazione/ricerca pubblica"
+    relevant_questions:
+      - "ws3-source-term-identity-evidence"
+    why_contact: >-
+      Chiarimento su licenza di visualizzazione/ricerca pubblica dei CAS RN; non
+      è un'autorità di identità chimica per il progetto.
+    can_answer:
+      - "Termini di visualizzazione/ricerca pubblica dei CAS RN; condizioni di licenza."
+    suggested_channel: "Email all'ufficio help@cas.org, previa approvazione owner."
+    caveats:
+      - "Contatto licensing, non parere scientifico."
+
+  - id: "C37"
+    tier: 2
+    category: "institutional_dataset_producer"
+    name: "ISPRA aria — uffici VAL-CLO/VAL-ATM / emissioni"
+    organisation: "ISPRA"
+    role: "Uffici organizzativi VAL-CLO e VAL-ATM; contatto emissioni"
+    contact_target: "office"
+    public_emails:
+      - "emissioni@isprambiente.it"
+    profile_urls:
+      - "https://www.isprambiente.gov.it/it/amministrazione-trasparente/organizzazione/articolazione-degli-uffici/articolazione-dipartimenti/dipartimento-per-la-valutazione-i-controlli-e-la-sostenibilita-ambientale"
+      - "https://emissioni.sina.isprambiente.it/contatti/"
+    contact_source_urls:
+      - "https://www.isprambiente.gov.it/it/amministrazione-trasparente/organizzazione/articolazione-degli-uffici/articolazione-dipartimenti/dipartimento-per-la-valutazione-i-controlli-e-la-sostenibilita-ambientale"
+      - "https://emissioni.sina.isprambiente.it/contatti/"
+    verification_note: >-
+      Fonti ufficiali verificate 2026-12-31:
+      https://www.isprambiente.gov.it/it/amministrazione-trasparente/organizzazione/articolazione-degli-uffici/articolazione-dipartimenti/dipartimento-per-la-valutazione-i-controlli-e-la-sostenibilita-ambientale
+      ; https://emissioni.sina.isprambiente.it/contatti/. Contatto generale/pagina contatti
+      ISPRA ed email emissioni pubblicata; nessuna email personale verificata. Silvia Brini
+      (VAL-CLO) e Daniela Romano (VAL-ATM) sono nominativi in organigramma; instradare via
+      ufficio.
+    expertise:
+      - "reporting nazionale aria e qualità dell'aria"
+      - "inventari emissioni e distinzione impianti/emissioni"
+    relevant_questions:
+      - "air-eea-coverage"
+      - "air-national-eea-units-and-sentinels"
+    why_contact: >-
+      Follow-up nazionale per contesto di reporting aria e distinzione tra
+      qualità aria, impianti ed emissioni.
+    can_answer:
+      - "Contesto nazionale di reporting e confini tra dataset aria ed emissioni."
+    suggested_channel: "Email all'ufficio/pagina contatti, previa approvazione owner."
+    caveats:
+      - "Nessun nominativo con email personale verificato."
+
+  - id: "C38"
+    tier: 1
+    category: "scientific"
+    name: "Stefano Polesello"
+    organisation: "CNR-IRSA Brugherio"
+    role: "Ricercatore senior, chimica analitica"
+    contact_target: "individual"
+    public_emails:
+      - "polesello@irsa.cnr.it"
+    profile_urls:
+      - "https://www.cnr.it/en/research-projects/project/26281/life-phoenix-dta-ad-301"
+      - "http://www-old.irsa.cnr.it/ShPerso_en.php?id=57"
+      - "https://www.irsa.cnr.it/2024/11/05/stefano-polesello-protagonista-della-serie-podcast-ehi-erica-parliamo-di-pfas/"
+    contact_source_urls:
+      - "https://www.cnr.it/en/research-projects/project/26281/life-phoenix-dta-ad-301"
+      - "http://www-old.irsa.cnr.it/ShPerso_en.php?id=57"
+      - "https://www.irsa.cnr.it/2024/11/05/stefano-polesello-protagonista-della-serie-podcast-ehi-erica-parliamo-di-pfas/"
+    verification_note: >-
+      Fonti ufficiali verificate 2026-12-31:
+      https://www.cnr.it/en/research-projects/project/26281/life-phoenix-dta-ad-301 ;
+      http://www-old.irsa.cnr.it/ShPerso_en.php?id=57 ;
+      https://www.irsa.cnr.it/2024/11/05/stefano-polesello-protagonista-della-serie-podcast-ehi-erica-parliamo-di-pfas/.
+      Email pubblicata su pagine ufficiali di progetto/profilo CNR.
+    expertise:
+      - "PFAS, pesticidi e EQS"
+      - "LC-MS/MS e chimica analitica ambientale"
+      - "qualifier, limiti di quantificazione e comparabilità"
+    relevant_questions:
+      - "water-pesticides-and-pfas-qualifiers"
+      - "water-lombardia-qualifiers-units-and-limits"
+      - "water-regional-classification-comparability"
+      - "cross-domain-identifiers-and-comparisons"
+      - "ws3-source-term-identity-evidence"
+    why_contact: >-
+      Specialista di chimica analitica per PFAS/pesticidi, EQS, LC-MS/MS e
+      qualifier; può chiarire interpretazione e comparabilità.
+    can_answer:
+      - "Significato statistico di < LOQ, <10, (-) e altri qualifier; unità e somme comparabili."
+      - "Campi segno/normalizzazione/limiti e identità di sostanza versus comparabilità."
+    suggested_channel: "Email pubblicata, previa approvazione owner; con C39 per domande PFAS."
+    caveats:
+      - "Non attribuire disponibilità o adesione."
+
+  - id: "C39"
+    tier: 1
+    category: "scientific"
+    name: "Sara M. Valsecchi"
+    organisation: "CNR-IRSA Brugherio"
+    role: "Ricercatrice senior"
+    contact_target: "individual"
+    public_emails:
+      - "valsecchi@irsa.cnr.it"
+    profile_urls:
+      - "http://www-old.irsa.cnr.it/index.php/ita/component/k2/item/99-personale-sede-di-brugherio"
+    contact_source_urls:
+      - "http://www-old.irsa.cnr.it/index.php/ita/component/k2/item/99-personale-sede-di-brugherio"
+    verification_note: >-
+      Fonti ufficiali verificate 2026-12-31:
+      http://www-old.irsa.cnr.it/index.php/ita/component/k2/item/99-personale-sede-di-brugherio.
+      Email pubblicata su pagine ufficiali CNR.
+    expertise:
+      - "PFAS: analisi, occorrenza e EQS"
+      - "chimica analitica e qualifier"
+    relevant_questions:
+      - "water-pesticides-and-pfas-qualifiers"
+      - "water-lombardia-qualifiers-units-and-limits"
+      - "ws3-source-term-identity-evidence"
+    why_contact: >-
+      Specialista PFAS; contatto scientifico Tier 1 in coppia con C38 per
+      qualifier, unità, censoring e identità.
+    can_answer:
+      - "Interpretazione analitica di qualifier PFAS, unità, matrici e comparabilità."
+    suggested_channel: "Email pubblicata, previa approvazione owner; in coppia con C38."
+    caveats:
+      - "Non attribuire disponibilità o adesione."
+
+  - id: "C40"
+    tier: 2
+    category: "scientific"
+    name: "Sebastian Birk"
+    organisation: "University of Duisburg-Essen"
+    role: "PD Dr, scientist, Faculty of Biology — Aquatic Ecology"
+    contact_target: "individual"
+    public_emails:
+      - "sebastian.birk@uni-due.de"
+    profile_urls:
+      - "https://uni-due.de/aquatic_ecology/staff/sebastian.birk.php"
+      - "https://doi.org/10.1038/s41559-020-1216-4"
+    contact_source_urls:
+      - "https://uni-due.de/aquatic_ecology/staff/sebastian.birk.php"
+      - "https://doi.org/10.1038/s41559-020-1216-4"
+    verification_note: >-
+      Fonti ufficiali verificate 2026-12-31:
+      https://uni-due.de/aquatic_ecology/staff/sebastian.birk.php ;
+      https://doi.org/10.1038/s41559-020-1216-4. Profilo ed email pubblicati sul sito
+      ufficiale dell'Università di Duisburg-Essen.
+    publications_or_evidence:
+      - "DOI 10.1038/s41559-020-1216-4"
+    expertise:
+      - "WFD intercalibration, ecological status/potential"
+      - "multiple stressors e ecologia acquatica"
+    relevant_questions:
+      - "water-regional-classification-comparability"
+      - "cross-domain-identifiers-and-comparisons"
+    why_contact: >-
+      Primo follow-up scientifico per comparabilità ecologica WFD dopo i
+      chiarimenti documentali EEA/regionali.
+    can_answer:
+      - "Condizioni di equivalenza semantica tra classi WFD, stato/potenziale e gestione di ND/provvisorio."
+    suggested_channel: "Email pubblicata, previa approvazione owner; dopo C01/C11/C19."
+    caveats:
+      - "Non attribuire disponibilità o adesione."
+
+  - id: "C41"
+    tier: 2
+    category: "scientific"
+    name: "Gianluca Botter"
+    organisation: "Università degli Studi di Padova"
+    role: "Professore ordinario ICAR/02 Idrologia"
+    contact_target: "individual"
+    public_emails:
+      - "gianluca.botter@unipd.it"
+    profile_urls:
+      - "http://dicea.unipd.it/en/gianluca-botter"
+      - "https://unipd.it/erc-botter-dynet"
+    contact_source_urls:
+      - "http://dicea.unipd.it/en/gianluca-botter"
+      - "https://unipd.it/erc-botter-dynet"
+    verification_note: >-
+      Fonti ufficiali verificate 2026-12-31: http://dicea.unipd.it/en/gianluca-botter ;
+      https://unipd.it/erc-botter-dynet. Profilo ed email pubblicati sul sito ufficiale
+      dell'Università di Padova.
+    expertise:
+      - "idrologia, idrometria e topologia di rete fluviale"
+      - "ERC DyNET"
+    relevant_questions:
+      - "water-regional-classification-comparability"
+      - "cross-domain-identifiers-and-comparisons"
+    why_contact: >-
+      Follow-up idrologico per associazione idrografia/stazioni WISE e priorità
+      acqua.
+    can_answer:
+      - "Relazioni tra reticolo idrografico, stazioni e bacini; limiti di confronto spaziale."
+    suggested_channel: "Email pubblicata, previa approvazione owner."
+    caveats:
+      - "Non attribuire disponibilità o adesione."
+
+  - id: "C42"
+    tier: 2
+    category: "scientific"
+    name: "Marco Petitta"
+    organisation: "Sapienza Università di Roma"
+    role: "Professore ordinario di Idrogeologia"
+    contact_target: "individual"
+    public_emails: []
+    profile_urls:
+      - "https://corsidilaurea.uniroma1.it/docente/69f80b2392199d8d8201cfb9603f8b3a3e7ad41f74316d3151e72d2f6"
+      - "https://orcid.org/0000-0003-1137-6137"
+    contact_source_urls:
+      - "https://corsidilaurea.uniroma1.it/docente/69f80b2392199d8d8201cfb9603f8b3a3e7ad41f74316d3151e72d2f6"
+      - "https://orcid.org/0000-0003-1137-6137"
+    verification_note: >-
+      Fonti ufficiali verificate 2026-12-31:
+      https://corsidilaurea.uniroma1.it/docente/69f80b2392199d8d8201cfb9603f8b3a3e7ad41f74316d3151e72d2f6
+      ; https://orcid.org/0000-0003-1137-6137. Nessuna email ufficiale trovata nel pacchetto
+      verificato. Contattare tramite ufficio/ateneo da verificare, previa approvazione
+      owner.
+    expertise:
+      - "monitoraggio delle acque sotterranee"
+      - "idrogeochimica e trasporto di contaminanti"
+    relevant_questions:
+      - "water-regional-classification-comparability"
+      - "water-pesticides-and-pfas-qualifiers"
+    why_contact: >-
+      Follow-up specialistico per acque sotterranee e contesto contaminanti.
+    can_answer:
+      - "Limiti di comparabilità delle classificazioni delle acque sotterranee e contesto idrogeologico."
+    suggested_channel: "Canale non disponibile: verificare ufficio/ateneo prima di qualsiasi contatto."
+    caveats:
+      - "Contatto non disponibile nel pacchetto verificato."
+
+  - id: "C43"
+    tier: 2
+    category: "scientific"
+    name: "Angela Boggero"
+    organisation: "CNR-IRSA Verbania Pallanza"
+    role: "Ricercatrice permanente"
+    contact_target: "individual"
+    public_emails: []
+    profile_urls:
+      - "http://vb.irsa.cnr.it/people/researcher/boggero"
+    contact_source_urls:
+      - "http://vb.irsa.cnr.it/people/researcher/boggero"
+    verification_note: >-
+      Fonti ufficiali verificate 2026-12-31:
+      http://vb.irsa.cnr.it/people/researcher/boggero. nessuna email ufficiale trovata nel
+      pacchetto verificato. Contattare tramite ufficio CNR-IRSA da verificare.
+    expertise:
+      - "limnologia lacustre e classificazione WFD laghi"
+      - "macroinvertebrati lacustri, rappresentante nazionale"
+    relevant_questions:
+      - "water-regional-classification-comparability"
+    why_contact: >-
+      Follow-up scientifico per laghi, classificazione WFD lacustre e contesto
+      ISS.
+    can_answer:
+      - "Classi ecologiche lacustri, ND/provvisorio e comparabilità con altre matrici."
+    suggested_channel: "Canale non disponibile: verificare ufficio CNR-IRSA prima di qualsiasi contatto."
+    caveats:
+      - "Email ufficiale non trovata."
+
+  - id: "C44"
+    tier: 2
+    category: "scientific"
+    name: "Raffaella Balestrini"
+    organisation: "CNR-IRSA Brugherio"
+    role: "Primo Ricercatore"
+    contact_target: "individual"
+    public_emails:
+      - "balestrini@irsa.cnr.it"
+    profile_urls:
+      - "https://www-test.ba.irsa.cnr.it/user/raffaella.balestrini"
+      - "https://cnr.it/en/research-projects/project/28489"
+    contact_source_urls:
+      - "https://www-test.ba.irsa.cnr.it/user/raffaella.balestrini"
+      - "https://cnr.it/en/research-projects/project/28489"
+    verification_note: >-
+      Fonti ufficiali verificate 2026-12-31:
+      https://www-test.ba.irsa.cnr.it/user/raffaella.balestrini ;
+      https://cnr.it/en/research-projects/project/28489. Email pubblicata su pagine
+      ufficiali CNR.
+    expertise:
+      - "idrochimica, nutrienti e condizioni di riferimento WFD"
+    relevant_questions:
+      - "water-regional-classification-comparability"
+      - "water-lombardia-qualifiers-units-and-limits"
+    why_contact: >-
+      Follow-up scientifico per idrochimica, nutrienti e condizioni di
+      riferimento WFD.
+    can_answer:
+      - "Interpretazione di indicatori nutrienti/ossigeno e condizioni di riferimento."
+    suggested_channel: "Email pubblicata, previa approvazione owner."
+    caveats:
+      - "Non attribuire disponibilità o adesione."
+
+  - id: "C45"
+    tier: 2
+    category: "scientific"
+    name: "Maria Cristina Collivignarelli"
+    organisation: "Università di Pavia"
+    role: "Professoressa associata, DICAr"
+    contact_target: "individual"
+    public_emails: []
+    profile_urls:
+      - "https://demse.unipv.it/persone/maria-cristina-collivignarelli"
+      - "https://dicar.dip.unipv.it/en/node/261"
+      - "https://unipv.unifind.cineca.it/v1/dataservice/files/ugovcv/COLLIVIGNARELLI_MARIA%20CRISTINA_it_83386.pdf"
+    contact_source_urls:
+      - "https://demse.unipv.it/persone/maria-cristina-collivignarelli"
+      - "https://dicar.dip.unipv.it/en/node/261"
+      - "https://unipv.unifind.cineca.it/v1/dataservice/files/ugovcv/COLLIVIGNARELLI_MARIA%20CRISTINA_it_83386.pdf"
+    verification_note: >-
+      Fonti ufficiali verificate 2026-12-31:
+      https://demse.unipv.it/persone/maria-cristina-collivignarelli ;
+      https://dicar.dip.unipv.it/en/node/261 ;
+      https://unipv.unifind.cineca.it/v1/dataservice/files/ugovcv/COLLIVIGNARELLI_MARIA%20CRISTINA_it_83386.pdf.
+      Nessuna email ufficiale trovata nel pacchetto verificato. Contattare tramite
+      ufficio/ateneo da verificare.
+    expertise:
+      - "trattamento acque reflue e contaminanti emergenti"
+      - "fanghi e acqua potabile"
+    relevant_questions:
+      - "wastewater-register-scope-and-licence"
+    why_contact: >-
+      Follow-up scientifico per ambito e limiti del registro depuratori e
+      trattamento acque reflue.
+    can_answer:
+      - "Campi del registro che possono o non possono supportare visualizzazioni di copertura/prestazione."
+    suggested_channel: "Canale non disponibile: verificare ufficio/ateneo prima di qualsiasi contatto."
+    caveats:
+      - "Email ufficiale non trovata."
+
+  - id: "C46"
+    tier: 2
+    category: "scientific"
+    name: "Maria Antonia Brovelli"
+    organisation: "Politecnico di Milano"
+    role: "Professoressa ordinaria GIS/Earth Observation, GIS-GEOLab"
+    contact_target: "individual"
+    public_emails: []
+    profile_urls:
+      - "https://gisgeolab.polimi.it/pages/team.html"
+      - "https://onlineservices.polimi.it/manifesti/manifesti/controller/ricerche/Cv.do?evn_downloadcv=evento&id_cv=494297&jaf_currentWFID=main"
+    contact_source_urls:
+      - "https://gisgeolab.polimi.it/pages/team.html"
+      - "https://onlineservices.polimi.it/manifesti/manifesti/controller/ricerche/Cv.do?evn_downloadcv=evento&id_cv=494297&jaf_currentWFID=main"
+    verification_note: >-
+      Fonti ufficiali verificate 2026-12-31: https://gisgeolab.polimi.it/pages/team.html ;
+      https://onlineservices.polimi.it/manifesti/manifesti/controller/ricerche/Cv.do?evn_downloadcv=evento&id_cv=494297&jaf_currentWFID=main.
+      Nessuna email ufficiale trovata nel pacchetto verificato. Contattare tramite
+      ufficio/ateneo da verificare.
+    expertise:
+      - "GIScience, geodesia, cartografia"
+      - "GIS open source e Earth observation"
+    relevant_questions:
+      - "cross-domain-identifiers-and-comparisons"
+      - "ws3-grins-station-territory-context"
+    why_contact: >-
+      Follow-up GIS per idrografia, associazione stazioni e contesto territoriale.
+    can_answer:
+      - "Identificativi geografici, CRS, precisione e limiti di overlay tra fonti."
+    suggested_channel: "Canale non disponibile: verificare ufficio/ateneo prima di qualsiasi contatto."
+    caveats:
+      - "Email ufficiale non trovata."
+
+  - id: "C47"
+    tier: 2
+    category: "scientific"
+    name: "Giovanni Lonati"
+    organisation: "Politecnico di Milano"
+    role: "Professore associato, DICA"
+    contact_target: "individual"
+    public_emails:
+      - "giovanni.lonati@polimi.it"
+    profile_urls:
+      - "https://onlineservices.polimi.it/manifesti/manifesti/controller/ricerche/RicercaPerDocentiPublic.do?evn_PRODOTTI=evento&k_doc=92488&lang=IT"
+      - "https://www.dica.polimi.it/it/il-dipartimento/persone/"
+    contact_source_urls:
+      - "https://onlineservices.polimi.it/manifesti/manifesti/controller/ricerche/RicercaPerDocentiPublic.do?evn_PRODOTTI=evento&k_doc=92488&lang=IT"
+      - "https://www.dica.polimi.it/it/il-dipartimento/persone/"
+    verification_note: >-
+      Fonti ufficiali verificate 2026-12-31:
+      https://onlineservices.polimi.it/manifesti/manifesti/controller/ricerche/RicercaPerDocentiPublic.do?evn_PRODOTTI=evento&k_doc=92488&lang=IT
+      ; https://www.dica.polimi.it/it/il-dipartimento/persone/. Email pubblicata su pagina
+      ufficiale.
+    expertise:
+      - "monitoraggio e modellistica qualità dell'aria"
+      - "PM10 in Pianura Padana e zone a emissioni zero"
+    relevant_questions:
+      - "air-eea-coverage"
+      - "air-national-eea-units-and-sentinels"
+      - "ws3-toscana-sensor-publication-scope"
+    why_contact: >-
+      Follow-up scientifico aria per copertura, flag, sentinelle e sensori
+      municipali.
+    can_answer:
+      - "Intervalli fisici, semantica flag/sentinelle e limiti di visualizzazione dei dati aria."
+    suggested_channel: "Email pubblicata, previa approvazione owner."
+    caveats:
+      - "Non attribuire disponibilità o adesione."
+
+  - id: "C48"
+    tier: 2
+    category: "scientific"
+    name: "Luca Ferrero"
+    organisation: "Università di Milano-Bicocca (DISAT)"
+    role: "Professore associato"
+    contact_target: "individual"
+    public_emails:
+      - "luca.ferrero@unimib.it"
+    profile_urls:
+      - "https://www.unimib.it/luca-ferrero"
+      - "https://www.disat.unimib.it/it/dipartimento/staff"
+    contact_source_urls:
+      - "https://www.unimib.it/luca-ferrero"
+      - "https://www.disat.unimib.it/it/dipartimento/staff"
+    verification_note: >-
+      Fonti ufficiali verificate 2026-12-31: https://www.unimib.it/luca-ferrero ;
+      https://www.disat.unimib.it/it/dipartimento/staff. Email pubblicata su pagina
+      ufficiale.
+    expertise:
+      - "chimica dell'atmosfera, aerosol e PM"
+      - "sensori Low-cost"
+    relevant_questions:
+      - "ws3-toscana-sensor-publication-scope"
+      - "air-national-eea-units-and-sentinels"
+    why_contact: >-
+      Follow-up scientifico per sensori a basso costo, statistiche di misura e
+      validazione.
+    can_answer:
+      - "Convenzioni temporali, statistiche e limiti di validazione dei sensori."
+    suggested_channel: "Email pubblicata, previa approvazione owner."
+    caveats:
+      - "Non attribuire disponibilità o adesione."
+
+  - id: "C49"
+    tier: 2
+    category: "scientific"
+    name: "Manuela Antonelli"
+    organisation: "Politecnico di Milano"
+    role: "Professoressa associata, DICA"
+    contact_target: "individual"
+    public_emails:
+      - "manuela.antonelli@polimi.it"
+    profile_urls:
+      - "https://onlineservices.polimi.it/manifesti/manifesti/controller/ricerche/RicercaPerDocentiPublic.do?evn_PRODOTTI=evento&k_doc=257506&lang=EN"
+      - "https://www.dica.polimi.it/en/progetto-ricerca/life22-env-it-life-cascade/"
+    contact_source_urls:
+      - "https://onlineservices.polimi.it/manifesti/manifesti/controller/ricerche/RicercaPerDocentiPublic.do?evn_PRODOTTI=evento&k_doc=257506&lang=EN"
+      - "https://www.dica.polimi.it/en/progetto-ricerca/life22-env-it-life-cascade/"
+    verification_note: >-
+      Fonti ufficiali verificate 2026-12-31:
+      https://onlineservices.polimi.it/manifesti/manifesti/controller/ricerche/RicercaPerDocentiPublic.do?evn_PRODOTTI=evento&k_doc=257506&lang=EN
+      ; https://www.dica.polimi.it/en/progetto-ricerca/life22-env-it-life-cascade/. Email
+      pubblicata su pagina ufficiale.
+    expertise:
+      - "trattamento acque, adsorbimento PFAS e microinquinanti"
+      - "statistica di dati censurati in acqua"
+    relevant_questions:
+      - "water-pesticides-and-pfas-qualifiers"
+      - "water-lombardia-qualifiers-units-and-limits"
+    why_contact: >-
+      Follow-up scientifico per PFAS, microinquinanti e trattamento statistico di
+      valori censurati.
+    can_answer:
+      - "Trattamento di valori sotto limite e comparabilità tra matrici/unità."
+    suggested_channel: "Email pubblicata, previa approvazione owner."
+    caveats:
+      - "Non attribuire disponibilità o adesione."
+
+  - id: "C50"
+    tier: 2
+    category: "scientific"
+    name: "Andrea Speltini"
+    organisation: "Università di Pavia"
+    role: "Professore associato, Chimica Analitica"
+    contact_target: "individual"
+    public_emails:
+      - "andrea.speltini@unipv.it"
+    profile_urls:
+      - "https://traces.unipv.it/persone/andrea-speltini/"
+      - "https://farmacia.cdl.unipv.it/sites/cdl13/files/2024-06/CV%20Speltini.pdf"
+    contact_source_urls:
+      - "https://traces.unipv.it/persone/andrea-speltini/"
+      - "https://farmacia.cdl.unipv.it/sites/cdl13/files/2024-06/CV%20Speltini.pdf"
+    verification_note: >-
+      Fonti ufficiali verificate 2026-12-31:
+      https://traces.unipv.it/persone/andrea-speltini/ ;
+      https://farmacia.cdl.unipv.it/sites/cdl13/files/2024-06/CV%20Speltini.pdf. Email
+      pubblicata su pagina ufficiale.
+    expertise:
+      - "validazione di metodi analitici"
+      - "PFAS, contaminanti emergenti, alimenti/ambiente, neonicotinoidi"
+    relevant_questions:
+      - "food-pesticides-qualifiers"
+      - "water-pesticides-and-pfas-qualifiers"
+      - "ws3-source-term-identity-evidence"
+    why_contact: >-
+      Follow-up scientifico per validazione analitica, qualifier e identità di
+      sostanza in food/acqua.
+    can_answer:
+      - "Relazione tra qualifier, LOQ e concentrazioni; limiti di comparabilità."
+    suggested_channel: "Email pubblicata, previa approvazione owner."
+    caveats:
+      - "Non attribuire disponibilità o adesione."
+
+  - id: "C51"
+    tier: 3
+    category: "scientific"
+    name: "Antonio Di Guardo"
+    organisation: "Università dell'Insubria (Como)"
+    role: "Professore ordinario, Ecologia"
+    contact_target: "individual"
+    public_emails:
+      - "antonio.diguardo@uninsubria.it"
+    profile_urls:
+      - "https://disat.uninsubria.it/~antonio.diguardo/data/group.html"
+      - "https://www.uninsubria.it/sites/default/files/2026-05/03_Facility_EMGgroup_Terzaghi.pdf"
+    contact_source_urls:
+      - "https://disat.uninsubria.it/~antonio.diguardo/data/group.html"
+      - "https://www.uninsubria.it/sites/default/files/2026-05/03_Facility_EMGgroup_Terzaghi.pdf"
+    verification_note: >-
+      Fonti ufficiali verificate 2026-12-31:
+      https://disat.uninsubria.it/~antonio.diguardo/data/group.html ;
+      https://www.uninsubria.it/sites/default/files/2026-05/03_Facility_EMGgroup_Terzaghi.pdf.
+      Email pubblicata su pagina ufficiale.
+    expertise:
+      - "destino ambientale e contaminanti organici"
+      - "PFAS LC-HRMS e campionamento passivo"
+    relevant_questions:
+      - "water-pesticides-and-pfas-qualifiers"
+      - "water-lombardia-qualifiers-units-and-limits"
+    why_contact: >-
+      Collaborazione futura per destino ambientale e contesto PFAS/contaminanti.
+    can_answer:
+      - "Contesto scientifico su destino ambientale e metodi passivi."
+    suggested_channel: "Solo in fase successiva e previa approvazione owner."
+    caveats:
+      - "Non primo contatto."
+
+  - id: "C52"
+    tier: 3
+    category: "scientific"
+    name: "Roberta Bettinetti"
+    organisation: "Università dell'Insubria (Como) — DISUIT"
+    role: "Professoressa (ruolo da confermare)"
+    contact_target: "individual"
+    public_emails:
+      - "roberta.bettinetti@uninsubria.it"
+    profile_urls:
+      - "https://irinsubria.uninsubria.it/cris/rp/rp02531"
+      - "https://cipais.org/web/wp-content/uploads/2026/11/S2-RM-CIPAIS_Rapporto_2025_sostanze_pericolose_Maggiore.pdf"
+    contact_source_urls:
+      - "https://irinsubria.uninsubria.it/cris/rp/rp02531"
+      - "https://cipais.org/web/wp-content/uploads/2026/11/S2-RM-CIPAIS_Rapporto_2025_sostanze_pericolose_Maggiore.pdf"
+    verification_note: >-
+      Fonti ufficiali verificate 2026-12-31:
+      https://irinsubria.uninsubria.it/cris/rp/rp02531 ;
+      https://cipais.org/web/wp-content/uploads/2026/11/S2-RM-CIPAIS_Rapporto_2025_sostanze_pericolose_Maggiore.pdf.
+      Email presente in documenti ufficiali Insubria/CIPAIS; ruolo attuale non
+      completamente verificato. Confermare prima di qualsiasi contatto.
+    expertise:
+      - "ecologia lacustre ed ecotossicologia"
+      - "PFAS e contaminanti"
+    relevant_questions:
+      - "water-regional-classification-comparability"
+      - "water-pesticides-and-pfas-qualifiers"
+      - "water-lombardia-qualifiers-units-and-limits"
+    why_contact: >-
+      Collaborazione futura per ecologia lacustre, PFAS e contaminanti.
+    can_answer:
+      - "Contesto scientifico su laghi e contaminanti."
+    suggested_channel: "Solo in fase successiva; confermare ruolo e canale prima di qualsiasi contatto."
+    caveats:
+      - "Ruolo da confermare."
+
+  - id: "C53"
+    tier: 3
+    category: "scientific"
+    name: "Sara Villa"
+    organisation: "Università di Milano-Bicocca (DISAT)"
+    role: "Professoressa associata"
+    contact_target: "individual"
+    public_emails:
+      - "sara.villa@unimib.it"
+    profile_urls:
+      - "https://en.unimib.it/sara-villa"
+      - "https://boa.unimib.it/cris/rp/rp02709"
+    contact_source_urls:
+      - "https://en.unimib.it/sara-villa"
+      - "https://boa.unimib.it/cris/rp/rp02709"
+    verification_note: >-
+      Fonti ufficiali verificate 2026-12-31: https://en.unimib.it/sara-villa ;
+      https://boa.unimib.it/cris/rp/rp02709. Email pubblicata su pagina ufficiale.
+    expertise:
+      - "ecotossicologia, PFAS e pesticidi"
+      - "LIFE CAPTURE"
+    relevant_questions:
+      - "water-pesticides-and-pfas-qualifiers"
+      - "water-lombardia-qualifiers-units-and-limits"
+    why_contact: >-
+      Collaborazione futura per ecotossicologia e contesto PFAS/pesticidi.
+    can_answer:
+      - "Contesto scientifico su ecotossicologia e contaminanti."
+    suggested_channel: "Solo in fase successiva e previa approvazione owner."
+    caveats:
+      - "Non primo contatto."
+
+  - id: "C54"
+    tier: 3
+    category: "scientific"
+    name: "Andrea Binelli"
+    organisation: "Università degli Studi di Milano"
+    role: "Professore ordinario, Ecologia"
+    contact_target: "individual"
+    public_emails:
+      - "andrea.binelli@unimi.it"
+    profile_urls:
+      - "https://ecotox-lab-binelli.unimi.it/profilo/andrea-binelli"
+      - "https://www.unimi.it/it/ugov/person/andrea-binelli"
+    contact_source_urls:
+      - "https://ecotox-lab-binelli.unimi.it/profilo/andrea-binelli"
+      - "https://www.unimi.it/it/ugov/person/andrea-binelli"
+    verification_note: >-
+      Fonti ufficiali verificate 2026-12-31:
+      https://ecotox-lab-binelli.unimi.it/profilo/andrea-binelli ;
+      https://www.unimi.it/it/ugov/person/andrea-binelli. Email pubblicata su pagina
+      ufficiale.
+    expertise:
+      - "ecotossicologia e bioindicatori d'acqua dolce"
+      - "inquinanti persistenti e Lago Maggiore"
+    relevant_questions:
+      - "water-lombardia-qualifiers-units-and-limits"
+      - "water-pesticides-and-pfas-qualifiers"
+    why_contact: >-
+      Collaborazione futura per bioindicatori e contesto contaminanti.
+    can_answer:
+      - "Contesto scientifico su bioindicatori e inquinanti persistenti."
+    suggested_channel: "Solo in fase successiva e previa approvazione owner."
+    caveats:
+      - "Non primo contatto."
+
+  - id: "C55"
+    tier: 3
+    category: "scientific"
+    name: "Patrizia Restani"
+    organisation: "Università degli Studi di Milano"
+    role: "Professore a contratto A.A. 2026/27 (ruolo storico da confermare)"
+    contact_target: "individual"
+    public_emails:
+      - "patrizia.restani@unimi.it"
+    profile_urls:
+      - "https://www.unimi.it/it/ugov/person/patrizia-restani"
+    contact_source_urls:
+      - "https://www.unimi.it/it/ugov/person/patrizia-restani"
+    verification_note: >-
+      Fonti ufficiali verificate 2026-12-31:
+      https://www.unimi.it/it/ugov/person/patrizia-restani. Pagina ufficiale elenca
+      Professore a contratto A.A. 2026/27; ruolo storico di professoressa ordinaria non
+      attuale. Email pubblicata.
+    expertise:
+      - "contaminanti e residui alimentari"
+      - "chimica degli alimenti"
+    relevant_questions:
+      - "food-pesticides-qualifiers"
+      - "food-pesticides-coverage"
+      - "ws3-source-term-identity-evidence"
+    why_contact: >-
+      Collaborazione futura per contaminanti/residui alimentari, con cautela sul
+      ruolo accademico attuale.
+    can_answer:
+      - "Contesto scientifico su residui e contaminanti alimentari."
+    suggested_channel: "Solo in fase successiva; verificare ruolo attuale prima di qualsiasi contatto."
+    caveats:
+      - "Ruolo attuale da confermare."
+
+  - id: "C56"
+    tier: 2
+    category: "legal"
+    name: "Roberto Caso"
+    organisation: "Università di Trento"
+    role: "Professore ordinario di Diritto privato comparato; Trento LawTech/Open Science Committee"
+    contact_target: "individual"
+    public_emails:
+      - "roberto.caso@unitn.it"
+    profile_urls:
+      - "https://webapps.unitn.it/du/it/Persona/PER0000633/Curriculum"
+    contact_source_urls:
+      - "https://webapps.unitn.it/du/it/Persona/PER0000633/Curriculum"
+    verification_note: >-
+      Fonti ufficiali verificate 2026-12-31:
+      https://webapps.unitn.it/du/it/Persona/PER0000633/Curriculum. Profilo ed email
+      pubblicati sul sito ufficiale dell'Università di Trento.
+    expertise:
+      - "proprietà intellettuale e diritti su database"
+      - "open access, privacy e licenze"
+    relevant_questions:
+      - "mosaic-and-piemonte-licence-scope"
+      - "wastewater-register-scope-and-licence"
+      - "ws3-public-release-disclosure"
+      - "ws3-source-term-identity-evidence"
+    why_contact: >-
+      Follow-up legale per diritti su database, licenze, open access e privacy;
+      non è titolare dei dataset né fornisce parere legale vincolante al progetto.
+    can_answer:
+      - "Inquadramento di licenze, notice site-wide, riuso e limiti di pubblicazione."
+    suggested_channel: "Email pubblicata, previa approvazione owner."
+    caveats:
+      - "I giuristi sono candidati per orientamento; nessun parere legale vincolante né autorizzazione alla pubblicazione."
+
+  - id: "C57"
+    tier: 2
+    category: "legal"
+    name: "Giusella Finocchiaro"
+    organisation: "Università di Bologna"
+    role: "Professoressa ordinaria di Diritto privato"
+    contact_target: "individual"
+    public_emails:
+      - "giusella.finocchiaro@unibo.it"
+    profile_urls:
+      - "https://unibo.it/sitoweb/giusella.finocchiaro"
+    contact_source_urls:
+      - "https://unibo.it/sitoweb/giusella.finocchiaro"
+    verification_note: >-
+      Fonti ufficiali verificate 2026-12-31: https://unibo.it/sitoweb/giusella.finocchiaro.
+      Profilo ed email pubblicati sul sito ufficiale dell'Università di Bologna.
+    expertise:
+      - "privacy, GDPR, AI e proprietà intellettuale"
+      - "diritti della personalità"
+    relevant_questions:
+      - "ws3-public-release-disclosure"
+      - "cross-domain-identifiers-and-comparisons"
+      - "lazio-air-network-and-drinking-water-scope"
+      - "mosaic-and-piemonte-licence-scope"
+      - "ws3-source-term-identity-evidence"
+    why_contact: >-
+      Follow-up legale per privacy, GDPR, dati personali e diritti; non è
+      titolare dei dataset.
+    can_answer:
+      - "Inquadramento privacy/disclosure, dati personali, small cells e riuso."
+    suggested_channel: "Email pubblicata, previa approvazione owner."
+    caveats:
+      - "Non fornisce parere legale vincolante al progetto né autorizza pubblicazioni."
+
+  - id: "C58"
+    tier: 2
+    category: "legal"
+    name: "Simone Calzolaio"
+    organisation: "Università di Macerata"
+    role: "Professore associato di Diritto costituzionale"
+    contact_target: "individual"
+    public_emails:
+      - "simone.calzolaio@unimc.it"
+    profile_urls:
+      - "https://docenti.unimc.it/simone.calzolaio"
+    contact_source_urls:
+      - "https://docenti.unimc.it/simone.calzolaio"
+    verification_note: >-
+      Fonti ufficiali verificate 2026-12-31: https://docenti.unimc.it/simone.calzolaio.
+      Profilo ed email pubblicati sul sito ufficiale dell'Università di Macerata.
+    expertise:
+      - "trasparenza, privacy, open data"
+      - "dati sanitari e dati da sensori"
+    relevant_questions:
+      - "ws3-toscana-sensor-publication-scope"
+      - "ws3-public-release-disclosure"
+      - "cross-domain-identifiers-and-comparisons"
+    why_contact: >-
+      Follow-up legale per trasparenza/open data, sensori e dati sanitari.
+    can_answer:
+      - "Inquadramento di disclosure, trasparenza e dati da sensori."
+    suggested_channel: "Email pubblicata, previa approvazione owner."
+    caveats:
+      - "Non fornisce parere legale vincolante al progetto né autorizza pubblicazioni."
+
+  - id: "C59"
+    tier: 2
+    category: "legal"
+    name: "Nicola Brutti"
+    organisation: "Università degli Studi di Padova"
+    role: "Professore associato di Diritto privato comparato"
+    contact_target: "individual"
+    public_emails:
+      - "nicola.brutti@unipd.it"
+    profile_urls:
+      - "https://unipd.it/en/contatti/nicola.brutti"
+    contact_source_urls:
+      - "https://unipd.it/en/contatti/nicola.brutti"
+    verification_note: >-
+      Fonti ufficiali verificate 2026-12-31: https://unipd.it/en/contatti/nicola.brutti.
+      Profilo ed email pubblicati sul sito ufficiale dell'Università di Padova.
+    expertise:
+      - "informazione ambientale e D.Lgs 195/2005"
+      - "Convenzione di Aarhus"
+    relevant_questions:
+      - "ws3-public-release-disclosure"
+      - "wastewater-register-scope-and-licence"
+    why_contact: >-
+      Follow-up legale specifico su informazione ambientale, D.Lgs 195/2005 e
+      Aarhus.
+    can_answer:
+      - "Inquadramento dei diritti di accesso all'informazione ambientale e dei limiti."
+    suggested_channel: "Email pubblicata, previa approvazione owner."
+    caveats:
+      - "Non fornisce parere legale vincolante al progetto né autorizza pubblicazioni."
+
+  - id: "C60"
+    tier: 2
+    category: "legal"
+    name: "Alessandro Mantelero"
+    organisation: "Politecnico di Torino"
+    role: "Professore associato di Diritto privato; Jean Monnet Chair; EDPB Support Pool of Experts"
+    contact_target: "individual"
+    public_emails:
+      - "alessandro.mantelero@polito.it"
+    profile_urls:
+      - "https://polito.it/en/staff?p=011814"
+    contact_source_urls:
+      - "https://polito.it/en/staff?p=011814"
+    verification_note: >-
+      Fonti ufficiali verificate 2026-12-31: https://polito.it/en/staff?p=011814. Profilo ed
+      email pubblicati sul sito ufficiale del Politecnico di Torino.
+    expertise:
+      - "privacy e data protection"
+      - "big data, re-identificazione e impact assessment"
+    relevant_questions:
+      - "ws3-public-release-disclosure"
+      - "cross-domain-identifiers-and-comparisons"
+    why_contact: >-
+      Follow-up legale per re-identificazione, dati aggregati, rischi di
+      combinazione e DPIA.
+    can_answer:
+      - "Rischi di re-identificazione e limiti di pubblicazione di aggregati e small cells."
+    suggested_channel: "Email pubblicata, previa approvazione owner."
+    caveats:
+      - "Non fornisce parere legale vincolante al progetto né autorizza pubblicazioni."
+
+  - id: "C61"
+    tier: 3
+    category: "legal"
+    name: "Monica Palmirani"
+    organisation: "Università di Bologna — CIRSFID"
+    role: "Professoressa ordinaria di Informatica giuridica"
+    contact_target: "individual"
+    public_emails:
+      - "monica.palmirani@unibo.it"
+    profile_urls:
+      - "https://unibo.it/sitoweb/monica.palmirani/cv"
+    contact_source_urls:
+      - "https://unibo.it/sitoweb/monica.palmirani/cv"
+    verification_note: >-
+      Fonti ufficiali verificate 2026-12-31: https://unibo.it/sitoweb/monica.palmirani/cv.
+      Profilo ed email pubblicati sul sito ufficiale dell'Università di Bologna.
+    expertise:
+      - "open government data, PSI, informatica giuridica"
+      - "GDPR e documentazione normativa"
+    relevant_questions:
+      - "mosaic-and-piemonte-licence-scope"
+      - "wastewater-register-scope-and-licence"
+      - "ws3-toscana-sensor-publication-scope"
+      - "ws3-source-term-identity-evidence"
+    why_contact: >-
+      Collaborazione futura per open government data, PSI e informatica giuridica.
+    can_answer:
+      - "Contesto su riuso di dati pubblici, PSI e documentazione."
+    suggested_channel: "Solo in fase successiva e previa approvazione owner."
+    caveats:
+      - "Non primo contatto; nessun parere legale vincolante."
+
+  - id: "C62"
+    tier: 3
+    category: "legal"
+    name: "Oreste Pollicino"
+    organisation: "Università Bocconi"
+    role: "Professore ordinario di Diritto costituzionale e AI Regulation; Data Governance and AI Compliance Committee"
+    contact_target: "individual"
+    public_emails:
+      - "oreste.pollicino@unibocconi.it"
+    profile_urls:
+      - "https://unibocconi.it/en/faculty/oreste-pollicino"
+    contact_source_urls:
+      - "https://unibocconi.it/en/faculty/oreste-pollicino"
+    verification_note: >-
+      Fonti ufficiali verificate 2026-12-31:
+      https://unibocconi.it/en/faculty/oreste-pollicino. Profilo ed email pubblicati sul
+      sito ufficiale dell'Università Bocconi.
+    expertise:
+      - "privacy, diritti digitali e data governance"
+      - "AI regulation"
+    relevant_questions:
+      - "ws3-public-release-disclosure"
+      - "cross-domain-identifiers-and-comparisons"
+    why_contact: >-
+      Collaborazione futura per data governance, privacy e diritti digitali.
+    can_answer:
+      - "Contesto su governance dei dati e diritti digitali."
+    suggested_channel: "Solo in fase successiva e previa approvazione owner."
+    caveats:
+      - "Non primo contatto; nessun parere legale vincolante."
+
+  - id: "C63"
+    tier: 3
+    category: "legal"
+    name: "Massimo Monteduro"
+    organisation: "Università del Salento"
+    role: "Professore ordinario di Diritto amministrativo"
+    contact_target: "individual"
+    public_emails:
+      - "massimo.monteduro@unisalento.it"
+    profile_urls:
+      - "https://scienzegiuridiche.unisalento.it/people/massimo.monteduro"
+    contact_source_urls:
+      - "https://scienzegiuridiche.unisalento.it/people/massimo.monteduro"
+    verification_note: >-
+      Fonti ufficiali verificate 2026-12-31:
+      https://scienzegiuridiche.unisalento.it/people/massimo.monteduro. Profilo ed email
+      pubblicati sul sito ufficiale dell'Università del Salento.
+    expertise:
+      - "diritto ambientale e informazione ambientale"
+    relevant_questions:
+      - "ws3-public-release-disclosure"
+      - "wastewater-register-scope-and-licence"
+    why_contact: >-
+      Collaborazione futura per diritto ambientale e informazione ambientale.
+    can_answer:
+      - "Contesto su diritto ambientale e accesso all'informazione."
+    suggested_channel: "Solo in fase successiva e previa approvazione owner."
+    caveats:
+      - "Non primo contatto; nessun parere legale vincolante."
+
+questions:
+  - id: "food-pesticides-qualifiers"
+    number: 1
+    dossier: "dossiers/05-contaminanti-alimentari-ed-efsa.md"
+    classifications:
+      - "documentary_answer_partial"
+      - "dataset_publisher_clarification_required"
+      - "scientific_expert_required"
+      - "statistical_expert_required"
+    affected_datasets:
+      - "efsa-pesticides-it"
+    evidence:
+      - "https://zenodo.org/records/20035740"
+      - "https://doi.org/10.2903/sp.efsa.2019.EN-1544"
+    preferred: ["C03", "C38", "C39"]
+    alternatives: ["C50", "C24", "C04", "C05", "C06"]
+    tiers:
+      preferred: [1]
+      alternatives: [1, 2]
+    exact_questions:
+      - "How should EFSA result types (e.g., VAL vs LOQ) be represented statistically and visually?"
+      - "What denominator and treatment of non-detects should be used for residue summaries?"
+    outreach_draft_id: "OD-01"
+
+  - id: "food-pesticides-coverage"
+    number: 2
+    dossier: "dossiers/05-contaminanti-alimentari-ed-efsa.md"
+    classifications:
+      - "documentary_answer_partial"
+      - "dataset_publisher_clarification_required"
+      - "statistical_expert_required"
+    affected_datasets:
+      - "efsa-pesticides-it"
+    evidence:
+      - "https://zenodo.org/records/20035740"
+      - "Profile of snapshot 10c8192587a868daaf0b03a8283a3ca6cf88fe2c2433e36b5b4dfeeea870244f"
+    preferred: ["C03", "C24"]
+    alternatives: ["C04", "C05", "C06", "C55"]
+    tiers:
+      preferred: [1]
+      alternatives: [2, 3]
+    exact_questions:
+      - "What sampling-frame metadata should accompany EFSA occurrence datasets to make coverage claims valid?"
+    outreach_draft_id: "OD-02"
+
+  - id: "air-eea-coverage"
+    number: 3
+    dossier: "dossiers/02-monitoraggio-atmosferico.md"
+    classifications:
+      - "documentary_answer_partial"
+      - "dataset_publisher_clarification_required"
+      - "statistical_expert_required"
+    affected_datasets:
+      - "eea-air-quality"
+    evidence:
+      - "https://eeadmz1-downloads-webapp.azurewebsites.net/content/documentation/How_To_Downloads.pdf"
+      - "Profile of snapshot a8e653eacd0533f56f17ccf2a869c0d62f6565331a6652f7af134d85252ef599"
+    preferred: ["C02"]
+    alternatives: ["C47", "C37", "C24"]
+    tiers:
+      preferred: [1]
+      alternatives: [1, 2]
+    exact_questions:
+      - "What minimum station and period metadata are required before visualising EEA air extracts as monitoring coverage?"
+    outreach_draft_id: "OD-03"
+
+  - id: "soil-mosaico-status-and-coverage"
+    number: 4
+    dossier: "dossiers/07-siti-contaminati-e-bonifica.md"
+    classifications:
+      - "documentary_answer_partial"
+      - "dataset_publisher_clarification_required"
+      - "scientific_expert_required"
+      - "geospatial_expert_required"
+      - "legal_or_licensing_review_required"
+    affected_datasets:
+      - "ispra-mosaico"
+    evidence:
+      - "https://mosaicositicontaminati.isprambiente.it/docs/MOSAICO-Dataset2024-per-visualizzatore-pubblico1.0.pdf"
+      - "https://www.isprambiente.gov.it/it/copyright"
+      - "Profile of snapshot 6608932d8d618d880a04084341a4b18d587f34ada465ca496896ce4deca52272"
+    preferred: ["C08"]
+    alternatives: ["C09"]
+    tiers:
+      preferred: [1]
+      alternatives: [1]
+    exact_questions:
+      - "How should Italian remediation-procedure statuses be presented without implying confirmed contamination?"
+      - "What territorial coverage assessment is needed before comparing regions?"
+    outreach_draft_id: "OD-04"
+
+  - id: "water-regional-classification-comparability"
+    number: 5
+    dossier: "dossiers/03-acque-fiumi-e-classificazioni-ecologiche.md"
+    classifications:
+      - "documentary_answer_partial"
+      - "dataset_publisher_clarification_required"
+      - "scientific_expert_required"
+    affected_datasets:
+      - "arpa-veneto-limeco"
+      - "arpa-lazio-fiumi-2021-2023"
+      - "arpa-piemonte-classificazione-acqua"
+      - "arpa-lazio-laghi-2021-2023"
+      - "arpa-lazio-marino-costieri-2021-2023"
+      - "arpa-lazio-acque-transizione-2021-2023"
+      - "arpa-veneto-acque-sotterranee-qualita-chimica-2025"
+      - "arpa-lazio-acque-sotterranee-2021-2023"
+    evidence:
+      - "https://www.arpa.veneto.it/dati-ambientali/open-data/idrosfera/corsi-dacqua/limeco-livello-di-inquinamento-espresso-dai-macrodescrittori-per-lo-stato-ecologico-dei-corsi-dacqua"
+      - "https://dati.lazio.it/dataset/stato-ecologico-e-stato-chimico-dei-corpi-idrici-di-acque-fluviali"
+      - "https://webgis.arpa.piemonte.it/ags/rest/services/acqua/Classificazione_ambientale_CI_PdGPO/MapServer/2"
+    preferred: ["C01", "C11", "C19"]
+    alternatives: ["C10", "C40", "C44", "C43", "C42", "C41", "C30", "C31", "C34", "C13"]
+    tiers:
+      preferred: [1]
+      alternatives: [1, 2]
+    exact_questions:
+      - "Which regional status labels are semantically equivalent to WFD classes, and under what conditions?"
+      - "How should provisional and missing (ND) classifications be visualised?"
+    outreach_draft_id: "OD-05"
+
+  - id: "water-lombardia-qualifiers-units-and-limits"
+    number: 6
+    dossier: "dossiers/03-acque-fiumi-e-classificazioni-ecologiche.md"
+    classifications:
+      - "documentary_answer_partial"
+      - "dataset_publisher_clarification_required"
+      - "scientific_expert_required"
+      - "statistical_expert_required"
+    affected_datasets:
+      - "arpa-lombardia-acque-superficiali"
+    evidence:
+      - "https://www.dati.lombardia.it/api/views/ixjj-e763.json"
+      - "Profile of snapshot 11169a8a6299f9aa9e4dd9ca6300bc37724ff4a06cc661d27b809459527d9d73"
+    preferred: ["C14", "C38", "C39"]
+    alternatives: ["C50", "C49", "C24", "C44"]
+    tiers:
+      preferred: [1]
+      alternatives: [1, 2]
+    exact_questions:
+      - "What do Lombardia sign, normalization and limit fields mean for censored or qualified results?"
+    outreach_draft_id: "OD-06"
+
+  - id: "air-national-eea-units-and-sentinels"
+    number: 7
+    dossier: "dossiers/02-monitoraggio-atmosferico.md"
+    classifications:
+      - "documentary_answer_partial"
+      - "dataset_publisher_clarification_required"
+      - "scientific_expert_required"
+      - "statistical_expert_required"
+    affected_datasets:
+      - "eea-air-quality"
+      - "eea-air-quality-it-2024-01"
+    evidence:
+      - "https://eeadmz1-downloads-webapp.azurewebsites.net/content/documentation/How_To_Downloads.pdf"
+      - "Profile of snapshot 64715d53d565486f03775e5fb72dccf41419b719203937697f2d91c39f9ff866"
+    preferred: ["C02"]
+    alternatives: ["C47", "C48", "C37", "C24"]
+    tiers:
+      preferred: [1]
+      alternatives: [1, 2]
+    exact_questions:
+      - "What are the valid physical ranges and sentinel/validity-code semantics for EEA E1a pollutants and units?"
+      - "Which validity and verification flag combinations are suitable for maps and trend visuals?"
+    outreach_draft_id: "OD-07"
+
+  - id: "mosaic-and-piemonte-licence-scope"
+    number: 8
+    dossier: "dossiers/08-licenze-privacy-e-pubblicazione.md"
+    classifications:
+      - "legal_or_licensing_review_required"
+      - "documentary_answer_partial"
+      - "dataset_publisher_clarification_required"
+    affected_datasets:
+      - "ispra-mosaico"
+      - "arpa-piemonte-classificazione-acqua"
+    evidence:
+      - "https://www.isprambiente.gov.it/it/copyright"
+      - "https://webgis.arpa.piemonte.it/ags/rest/services/acqua/Classificazione_ambientale_CI_PdGPO/MapServer"
+    preferred: ["C08", "C09", "C30", "C31"]
+    alternatives: ["C56", "C57"]
+    tiers:
+      preferred: [1]
+      alternatives: [2]
+    exact_questions:
+      - "Does the ISPRA site notice apply to individual WFS layers without a layer-specific licence field?"
+      - "What reuse terms apply to ARPA Piemonte ArcGIS services without explicit licence metadata?"
+    outreach_draft_id: "OD-08"
+
+  - id: "cross-domain-identifiers-and-comparisons"
+    number: 9
+    dossier: "dossiers/06-geografia-identita-e-storia-amministrativa.md"
+    classifications:
+      - "scientific_expert_required"
+      - "geospatial_expert_required"
+      - "statistical_expert_required"
+      - "documentary_answer_partial"
+    affected_datasets:
+      - "efsa-pesticides-it"
+      - "eea-air-quality-it-2024-01"
+      - "arpa-veneto-limeco"
+      - "arpa-lazio-fiumi-2021-2023"
+      - "arpa-lombardia-acque-superficiali"
+      - "ispra-mosaico"
+    evidence:
+      - "reports/interoperability.md"
+      - "catalog/registries/source-inventory.yaml"
+    preferred: ["C01", "C03", "C26", "C60", "C57"]
+    alternatives: ["C38", "C40", "C46", "C24", "C10", "C02"]
+    tiers:
+      preferred: [1, 2]
+      alternatives: [1, 2]
+    exact_questions:
+      - "Which authoritative vocabularies and geographic identifiers should be used for cross-domain joins?"
+      - "What provenance and uncertainty metadata must accompany any proposed crosswalk?"
+    outreach_draft_id: "OD-09"
+
+  - id: "water-pesticides-and-pfas-qualifiers"
+    number: 10
+    dossier: "dossiers/04-chimica-ambientale-pfas-e-pesticidi.md"
+    classifications:
+      - "documentary_answer_partial"
+      - "dataset_publisher_clarification_required"
+      - "scientific_expert_required"
+      - "statistical_expert_required"
+    affected_datasets:
+      - "arpa-veneto-fiumi-pesticidi"
+      - "arpa-veneto-laghi-pesticidi"
+      - "arpa-veneto-pfas-acque-prelevate"
+    evidence:
+      - "https://www.arpa.veneto.it/dati-ambientali/open-data/idrosfera/corsi-dacqua/fiumi-concentrazione-di-pesticidi"
+      - "https://www.arpa.veneto.it/dati-ambientali/open-data/idrosfera/laghi/laghi-concentrazione-di-pesticidi"
+      - "https://www.arpa.veneto.it/dati-ambientali/open-data/idrosfera/concentrazione-di-sostanze-perfluoroalchiliche-pfas-nelle-acque-prelevate-da-arpav"
+      - "Profile of snapshot 37e5362edfc4497bd293628bea07ef45c82b10e69ef42e17f455525ac8d6320e"
+      - "Profile of snapshot da580843c6daea1a2344c97e73d58713be585c41b957dd80bc24ab83c8b1dbfa"
+    preferred: ["C11", "C38", "C39"]
+    alternatives: ["C34", "C50", "C49", "C24", "C33"]
+    tiers:
+      preferred: [1]
+      alternatives: [1, 2]
+    exact_questions:
+      - "How should ARPA Veneto pesticide and PFAS censoring qualifiers and `<` values be interpreted statistically?"
+      - "What units and compound sums are comparable across water matrices and sampling periods?"
+    outreach_draft_id: "OD-10"
+
+  - id: "lazio-air-network-and-drinking-water-scope"
+    number: 11
+    dossier: "dossiers/02-monitoraggio-atmosferico.md"
+    classifications:
+      - "documentary_answer_partial"
+      - "dataset_publisher_clarification_required"
+      - "scientific_expert_required"
+      - "statistical_expert_required"
+      - "geospatial_expert_required"
+    affected_datasets:
+      - "arpa-lazio-rete-monitoraggio-aria-2024"
+      - "arpa-lazio-radioattivita-acque-potabili-2024"
+    evidence:
+      - "https://dati.lazio.it/dataset/rete-di-monitoraggio-della-qualita-dell-aria"
+      - "https://dati.lazio.it/dataset/radioattivita-acque-potabili"
+      - "Profile of snapshot 5fef7686035799d1dd7384def70f5b5852183c7b430d38f07435613845c38d65"
+      - "Profile of snapshot 6aed486378a9b082dc44cea511770979a9aee9d266251d4f05f78f095f2eca1a"
+    preferred: ["C19"]
+    alternatives: ["C35", "C34", "C57", "C60", "C47"]
+    tiers:
+      preferred: [1]
+      alternatives: [2]
+    exact_questions:
+      - "What quality and uncertainty fields are required before visualising drinking-water radioactivity results?"
+      - "What does the Lazio air station registry imply about active network coverage in 2024?"
+    outreach_draft_id: "OD-11"
+
+  - id: "wastewater-register-scope-and-licence"
+    number: 12
+    dossier: "dossiers/03-acque-fiumi-e-classificazioni-ecologiche.md"
+    classifications:
+      - "documentary_answer_partial"
+      - "dataset_publisher_clarification_required"
+      - "legal_or_licensing_review_required"
+      - "scientific_expert_required"
+    affected_datasets:
+      - "arpa-veneto-depuratori-acque-reflue-urbane"
+    evidence:
+      - "https://www.arpa.veneto.it/dati-ambientali/open-data/idrosfera/elenco-depuratori-pubblici"
+      - "Profile of snapshot f73a4d84d2ad42d96a4debea529101d425cc686f68607fe933003ff8cbf24d8b"
+    preferred: ["C11", "C12"]
+    alternatives: ["C45", "C56", "C57", "C13"]
+    tiers:
+      preferred: [1, 2]
+      alternatives: [2]
+    exact_questions:
+      - "Which register fields can legitimately support service-coverage or treatment-performance visualisations?"
+    outreach_draft_id: "OD-12"
+
+  - id: "regional-socrata-duplicates-and-long-format"
+    number: 13
+    dossier: "dossiers/04-chimica-ambientale-pfas-e-pesticidi.md"
+    classifications:
+      - "documentary_answer_partial"
+      - "dataset_publisher_clarification_required"
+      - "statistical_expert_required"
+      - "scientific_expert_required"
+    affected_datasets:
+      - "arpa-fvg-aria-no2"
+      - "arpa-lombardia-acque-sotterranee-qualita-2013"
+      - "arpa-lombardia-acque-sotterranee-analitico"
+      - "arpa-fvg-acque-sotterranee"
+      - "arpa-fvg-acque-superficiali-interne"
+      - "arpa-fvg-acque-marino-costiere-transizione"
+      - "arpa-fvg-acque-sedimenti"
+    evidence:
+      - "https://www.dati.friuliveneziagiulia.it/d/ke9b-p6z2"
+      - "https://www.dati.lombardia.it/d/48pe-a97y"
+      - "https://www.dati.lombardia.it/d/4fvy-q2d2"
+      - "https://www.dati.friuliveneziagiulia.it/d/wthn-aebz"
+    preferred: ["C14", "C16", "C20"]
+    alternatives: ["C17", "C18", "C15", "C24", "C38", "C39"]
+    tiers:
+      preferred: [1]
+      alternatives: [1, 2]
+    exact_questions:
+      - "Are repeated Socrata rows genuine repeated observations or publication artifacts, and what evidence distinguishes them?"
+      - "What preprocessing and aggregation rules are valid for FVG/Lombardia long-format chemistry?"
+    outreach_draft_id: "OD-13"
+
+  - id: "puglia-air-duplicate-rows"
+    number: 14
+    dossier: "dossiers/02-monitoraggio-atmosferico.md"
+    classifications:
+      - "documentary_answer_partial"
+      - "dataset_publisher_clarification_required"
+      - "statistical_expert_required"
+    affected_datasets:
+      - "arpa-puglia-qualita-aria-2023-01"
+      - "arpa-puglia-qualita-aria-2023-02"
+      - "arpa-puglia-qualita-aria-2023-03"
+      - "arpa-puglia-qualita-aria-2023-04"
+      - "arpa-puglia-qualita-aria-2023-05"
+      - "arpa-puglia-qualita-aria-2023-06"
+      - "arpa-puglia-qualita-aria-2023-07"
+      - "arpa-puglia-qualita-aria-2023-08"
+      - "arpa-puglia-qualita-aria-2023-09"
+      - "arpa-puglia-qualita-aria-2023-10"
+      - "arpa-puglia-qualita-aria-2023-11"
+      - "arpa-puglia-qualita-aria-2023-12"
+    evidence:
+      - "https://dati.puglia.it/v2/dataset/dati-qualita-aria-2023"
+      - "Profile of snapshot f838897d1c1f649a8dbe1bfdce64512277808f4d193fd5b70a6aad3e565fbf67"
+    preferred: ["C20"]
+    alternatives: ["C24", "C47"]
+    tiers:
+      preferred: [1]
+      alternatives: [1, 2]
+    exact_questions:
+      - "Are repeated rows in the Puglia monthly air-quality endpoint genuine repeated records or an API export artifact?"
+    outreach_draft_id: "OD-14"
+
+  - id: "ws3-municipality-vintage-links"
+    number: 15
+    dossier: "dossiers/06-geografia-identita-e-storia-amministrativa.md"
+    classifications:
+      - "documentary_answer_partial"
+      - "geospatial_expert_required"
+      - "dataset_publisher_clarification_required"
+    affected_datasets:
+      - "istat-limiti-amministrativi-2026-generalizzati"
+      - "ispra-consumo-suolo-2026-dati-principali"
+      - "ispra-catasto-rifiuti-urbani-comunale-2024"
+    evidence:
+      - "https://situas.istat.it/"
+      - "docs/ws3/products.md#1-municipality-profile"
+    preferred: ["C26", "C07", "C09", "C27"]
+    alternatives: ["C46"]
+    tiers:
+      preferred: [1, 2]
+      alternatives: [2]
+    exact_questions:
+      - "Which geographic vintage applies to each ISPRA product and period, and what supported relation should be used for a split or merger?"
+      - "Provide one positive and one blocked link with authority evidence and valid dates."
+    outreach_draft_id: "OD-15"
+
+  - id: "ws3-municipal-waste-reporting-scope"
+    number: 16
+    dossier: "dossiers/01-statistica-ambientale-e-osservazioni-censurate.md"
+    classifications:
+      - "documentary_answer_partial"
+      - "dataset_publisher_clarification_required"
+      - "statistical_expert_required"
+    affected_datasets:
+      - "ispra-catasto-rifiuti-urbani-comunale-2024"
+    evidence:
+      - "https://www.catasto-rifiuti.isprambiente.it/get/getDettaglioComunale.csv.php?aa=2024"
+      - "docs/ws3/review.md"
+    preferred: ["C07"]
+    alternatives: ["C24", "C26"]
+    tiers:
+      preferred: [1]
+      alternatives: [1]
+    exact_questions:
+      - "Define the reporting unit, referral target notation, percent denominator, and missing tokens for the 2024 file."
+      - "Supply example direct, referral and aggregate cases, including what should be visible when a current territory code does not match."
+    outreach_draft_id: "OD-16"
+
+  - id: "ws3-grins-variable-support"
+    number: 17
+    dossier: "dossiers/02-monitoraggio-atmosferico.md"
+    classifications:
+      - "documentary_answer_partial"
+      - "dataset_publisher_clarification_required"
+      - "scientific_expert_required"
+      - "statistical_expert_required"
+    affected_datasets:
+      - "grins-aqclim-2013-2014"
+      - "grins-aqclim-2015-2016"
+      - "grins-aqclim-2017-2018"
+      - "grins-aqclim-2019-2020"
+      - "grins-aqclim-2021-2022"
+      - "grins-aqclim-2023"
+    evidence:
+      - "https://zenodo.org/records/17605148"
+      - "https://doi.org/10.1038/s41597-026-07712-3"
+      - "docs/ws3/products.md#2-monitoring-station-profile"
+    preferred: ["C23", "C24", "C25"]
+    alternatives: ["C47", "C48"]
+    tiers:
+      preferred: [1]
+      alternatives: [2]
+    exact_questions:
+      - "For a named AQ or CL field, what are units, daily statistic/time convention, non-value lexemes, and flags for modelled or imputed values?"
+      - "For one literal NA and one populated day, what evidence separates availability from eligibility and what uncertainty is mandatory?"
+    outreach_draft_id: "OD-17"
+
+  - id: "ws3-grins-station-territory-context"
+    number: 18
+    dossier: "dossiers/06-geografia-identita-e-storia-amministrativa.md"
+    classifications:
+      - "documentary_answer_partial"
+      - "geospatial_expert_required"
+      - "dataset_publisher_clarification_required"
+    affected_datasets:
+      - "grins-aqclim-station-registry"
+      - "grins-aqclim-lau-metadata"
+      - "istat-limiti-amministrativi-2026-generalizzati"
+    evidence:
+      - "https://zenodo.org/records/17605148"
+      - "https://situas.istat.it/"
+      - "docs/ws3/review.md"
+    preferred: ["C23", "C26"]
+    alternatives: ["C46", "C24", "C25", "C41"]
+    tiers:
+      preferred: [1]
+      alternatives: [1, 2]
+    exact_questions:
+      - "Which reference date, coordinate accuracy and relocation history apply to the station registry and LAU file?"
+      - "What evidence justifies displaying a municipality link for a boundary point or an unresolved code/geometry discrepancy?"
+    outreach_draft_id: "OD-18"
+
+  - id: "ws3-toscana-sensor-publication-scope"
+    number: 19
+    dossier: "dossiers/02-monitoraggio-atmosferico.md"
+    classifications:
+      - "documentary_answer_partial"
+      - "dataset_publisher_clarification_required"
+      - "scientific_expert_required"
+      - "legal_or_licensing_review_required"
+    affected_datasets:
+      - "arpa-toscana-qualita-aria-2025-02"
+      - "arpa-toscana-qualita-aria-2025-03"
+      - "arpa-toscana-qualita-aria-2025-04"
+      - "arpa-toscana-qualita-aria-2025-05"
+      - "arpa-toscana-qualita-aria-2025-06"
+    evidence:
+      - "https://dati.toscana.it/dataset/df8d334b-1a5d-4daf-b9b9-cb7036087a34"
+      - "docs/ws3/review.md"
+    preferred: ["C29", "C28"]
+    alternatives: ["C47", "C48", "C58", "C57"]
+    tiers:
+      preferred: [2]
+      alternatives: [2]
+    exact_questions:
+      - "Who published and operated each resource and what measurement statistic, time convention and validation process apply?"
+      - "Which periods were expected, why is June partial, and which documentation states the exact resource licence?"
+    outreach_draft_id: "OD-19"
+
+  - id: "ws3-puglia-bathing-assessment-period"
+    number: 20
+    dossier: "dossiers/03-acque-fiumi-e-classificazioni-ecologiche.md"
+    classifications:
+      - "documentary_answer_partial"
+      - "dataset_publisher_clarification_required"
+      - "scientific_expert_required"
+      - "geospatial_expert_required"
+    affected_datasets:
+      - "arpa-puglia-balneazione-classificazione-2024"
+      - "arpa-puglia-aree-balneazione"
+    evidence:
+      - "https://dati.puglia.it/v2/dataset/classificazione-delle-acque-di-balneazione-per-la-stagione-balneare-qualita-2024/risorsa/20b0381b-7356-4fd3-b369-e5a659dd56bb"
+      - "docs/ws3/review.md"
+    preferred: ["C21", "C22"]
+    alternatives: ["C20"]
+    tiers:
+      preferred: [1]
+      alternatives: [1]
+    exact_questions:
+      - "What season, evaluation window, publication date and geometry version apply to this distribution?"
+      - "For one unmatched class ID, is there an authoritative replacement, omission or scope explanation?"
+    outreach_draft_id: "OD-20"
+
+  - id: "ws3-public-release-disclosure"
+    number: 21
+    dossier: "dossiers/08-licenze-privacy-e-pubblicazione.md"
+    classifications:
+      - "legal_or_licensing_review_required"
+      - "documentary_answer_partial"
+      - "dataset_publisher_clarification_required"
+    affected_datasets:
+      - "istat-limiti-amministrativi-2026-generalizzati"
+      - "ispra-consumo-suolo-2026-dati-principali"
+      - "ispra-catasto-rifiuti-urbani-comunale-2024"
+      - "grins-aqclim-station-registry"
+      - "arpa-lazio-radioattivita-acque-potabili-2024"
+      - "arpa-puglia-radon"
+    evidence:
+      - "docs/ws3/integration.md#p0-correction-contracts"
+      - "docs/ws3/architecture.md"
+    preferred: ["C09", "C57", "C60", "C59", "C56"]
+    alternatives: ["C19", "C33", "C22", "C08", "C30", "C31", "C07", "C23"]
+    tiers:
+      preferred: [1, 2]
+      alternatives: [1, 2]
+    exact_questions:
+      - "Which fields, geometries, summaries and downloadable artifacts can be displayed under exact release terms and conditions?"
+      - "For samples, addresses or small cells, what retention and public disclosure constraints apply, including effects of search and combined exports?"
+    outreach_draft_id: "OD-21"
+
+  - id: "ws3-source-term-identity-evidence"
+    number: 22
+    dossier: "dossiers/04-chimica-ambientale-pfas-e-pesticidi.md"
+    classifications:
+      - "documentary_answer_partial"
+      - "scientific_expert_required"
+    affected_datasets:
+      - "efsa-pesticides-it"
+      - "eea-air-quality-it-2024-01"
+      - "arpa-fvg-acque-sotterranee"
+      - "arpa-veneto-fiumi-pesticidi"
+    evidence:
+      - "https://www.efsa.europa.eu/en/data/data-standardisation"
+      - "https://dd.eionet.europa.eu/"
+      - "docs/ws3/products.md#4-substance-and-parameter-discovery"
+    preferred: ["C03", "C38", "C39", "C01"]
+    alternatives: ["C36", "C56", "C50", "C24", "C04", "C05"]
+    tiers:
+      preferred: [1]
+      alternatives: [1, 2]
+    exact_questions:
+      - "Which authority code and edition can substantiate one specific source-term mapping given matrix, fraction and residue/group definition?"
+      - "Provide a false-positive example involving a same-name or same-CAS candidate, and distinguish identity from result comparability."
+    outreach_draft_id: "OD-22"
+
+outreach_drafts:
+  - id: "OD-01"
+    question_id: "food-pesticides-qualifiers"
+    language: "English"
+    draft_file: "outreach/03-efsa-data-collection.md"
+    draft_files:
+      - "outreach/03-efsa-data-collection.md"
+    recipient_contact_ids: ["C03"]
+    dossier: "dossiers/05-contaminanti-alimentari-ed-efsa.md"
+    status: "draft_not_sent_owner_review_required"
+  - id: "OD-02"
+    question_id: "food-pesticides-coverage"
+    language: "English"
+    draft_file: "outreach/03-efsa-data-collection.md"
+    draft_files:
+      - "outreach/03-efsa-data-collection.md"
+    recipient_contact_ids: ["C03"]
+    dossier: "dossiers/05-contaminanti-alimentari-ed-efsa.md"
+    status: "draft_not_sent_owner_review_required"
+  - id: "OD-03"
+    question_id: "air-eea-coverage"
+    language: "English"
+    draft_file: "outreach/02-eea-air-quality.md"
+    draft_files:
+      - "outreach/02-eea-air-quality.md"
+    recipient_contact_ids: ["C02"]
+    dossier: "dossiers/02-monitoraggio-atmosferico.md"
+    status: "draft_not_sent_owner_review_required"
+  - id: "OD-04"
+    question_id: "soil-mosaico-status-and-coverage"
+    language: "Italian"
+    draft_file: "outreach/13-ispra-mosaico.md"
+    draft_files:
+      - "outreach/13-ispra-mosaico.md"
+    recipient_contact_ids: ["C08"]
+    dossier: "dossiers/07-siti-contaminati-e-bonifica.md"
+    status: "draft_not_sent_owner_review_required"
+  - id: "OD-05"
+    question_id: "water-regional-classification-comparability"
+    language: "English"
+    draft_file: "outreach/01-eea-wise-wfd.md"
+    draft_files:
+      - "outreach/01-eea-wise-wfd.md"
+      - "outreach/04-cnr-irsa-polesello-valsecchi.md"
+      - "outreach/05-arpa-veneto-acque.md"
+      - "outreach/09-arpa-lazio.md"
+      - "outreach/16-arpa-piemonte-regione-piemonte-licenza.md"
+      - "outreach/18-iss-censia-pfas.md"
+    recipient_contact_ids: ["C01", "C38", "C39", "C11", "C19", "C30", "C31", "C33", "C34"]
+    dossier: "dossiers/03-acque-fiumi-e-classificazioni-ecologiche.md"
+    status: "draft_not_sent_owner_review_required"
+  - id: "OD-06"
+    question_id: "water-lombardia-qualifiers-units-and-limits"
+    language: "Italian"
+    draft_file: "outreach/04-cnr-irsa-polesello-valsecchi.md"
+    draft_files:
+      - "outreach/04-cnr-irsa-polesello-valsecchi.md"
+      - "outreach/07-arpa-lombardia.md"
+    recipient_contact_ids: ["C38", "C39", "C14"]
+    dossier: "dossiers/03-acque-fiumi-e-classificazioni-ecologiche.md"
+    status: "draft_not_sent_owner_review_required"
+  - id: "OD-07"
+    question_id: "air-national-eea-units-and-sentinels"
+    language: "English"
+    draft_file: "outreach/02-eea-air-quality.md"
+    draft_files:
+      - "outreach/02-eea-air-quality.md"
+    recipient_contact_ids: ["C02"]
+    dossier: "dossiers/02-monitoraggio-atmosferico.md"
+    status: "draft_not_sent_owner_review_required"
+  - id: "OD-08"
+    question_id: "mosaic-and-piemonte-licence-scope"
+    language: "Italian"
+    draft_file: "outreach/13-ispra-mosaico.md"
+    draft_files:
+      - "outreach/13-ispra-mosaico.md"
+      - "outreach/16-arpa-piemonte-regione-piemonte-licenza.md"
+      - "outreach/19-roberto-caso-licensing.md"
+    recipient_contact_ids: ["C08", "C30", "C31", "C56"]
+    dossier: "dossiers/08-licenze-privacy-e-pubblicazione.md"
+    status: "draft_not_sent_owner_review_required"
+  - id: "OD-09"
+    question_id: "cross-domain-identifiers-and-comparisons"
+    language: "English"
+    draft_file: "outreach/01-eea-wise-wfd.md"
+    draft_files:
+      - "outreach/01-eea-wise-wfd.md"
+      - "outreach/02-eea-air-quality.md"
+      - "outreach/14-istat-situas.md"
+      - "outreach/20-giusella-finocchiaro-privacy.md"
+    recipient_contact_ids: ["C01", "C02", "C26", "C57"]
+    dossier: "dossiers/06-geografia-identita-e-storia-amministrativa.md"
+    status: "draft_not_sent_owner_review_required"
+  - id: "OD-10"
+    question_id: "water-pesticides-and-pfas-qualifiers"
+    language: "Italian"
+    draft_file: "outreach/04-cnr-irsa-polesello-valsecchi.md"
+    draft_files:
+      - "outreach/04-cnr-irsa-polesello-valsecchi.md"
+      - "outreach/05-arpa-veneto-acque.md"
+      - "outreach/18-iss-censia-pfas.md"
+    recipient_contact_ids: ["C38", "C39", "C11", "C33", "C34"]
+    dossier: "dossiers/04-chimica-ambientale-pfas-e-pesticidi.md"
+    status: "draft_not_sent_owner_review_required"
+  - id: "OD-11"
+    question_id: "lazio-air-network-and-drinking-water-scope"
+    language: "Italian"
+    draft_file: "outreach/09-arpa-lazio.md"
+    draft_files:
+      - "outreach/09-arpa-lazio.md"
+      - "outreach/20-giusella-finocchiaro-privacy.md"
+    recipient_contact_ids: ["C19", "C57"]
+    dossier: "dossiers/02-monitoraggio-atmosferico.md"
+    status: "draft_not_sent_owner_review_required"
+  - id: "OD-12"
+    question_id: "wastewater-register-scope-and-licence"
+    language: "Italian"
+    draft_file: "outreach/06-arpa-veneto-depuratori.md"
+    draft_files:
+      - "outreach/06-arpa-veneto-depuratori.md"
+      - "outreach/19-roberto-caso-licensing.md"
+    recipient_contact_ids: ["C12", "C56"]
+    dossier: "dossiers/03-acque-fiumi-e-classificazioni-ecologiche.md"
+    status: "draft_not_sent_owner_review_required"
+  - id: "OD-13"
+    question_id: "regional-socrata-duplicates-and-long-format"
+    language: "Italian"
+    draft_file: "outreach/07-arpa-lombardia.md"
+    draft_files:
+      - "outreach/07-arpa-lombardia.md"
+      - "outreach/08-arpa-fvg.md"
+      - "outreach/10-arpa-puglia-sistemi.md"
+      - "outreach/15-grins-fasso-fustamoro.md"
+    recipient_contact_ids: ["C14", "C16", "C17", "C20", "C24", "C25"]
+    dossier: "dossiers/04-chimica-ambientale-pfas-e-pesticidi.md"
+    status: "draft_not_sent_owner_review_required"
+  - id: "OD-14"
+    question_id: "puglia-air-duplicate-rows"
+    language: "Italian"
+    draft_file: "outreach/10-arpa-puglia-sistemi.md"
+    draft_files:
+      - "outreach/10-arpa-puglia-sistemi.md"
+    recipient_contact_ids: ["C20"]
+    dossier: "dossiers/02-monitoraggio-atmosferico.md"
+    status: "draft_not_sent_owner_review_required"
+  - id: "OD-15"
+    question_id: "ws3-municipality-vintage-links"
+    language: "Italian"
+    draft_file: "outreach/12-ispra-catasto-rifiuti.md"
+    draft_files:
+      - "outreach/12-ispra-catasto-rifiuti.md"
+      - "outreach/14-istat-situas.md"
+    recipient_contact_ids: ["C07", "C26"]
+    dossier: "dossiers/06-geografia-identita-e-storia-amministrativa.md"
+    status: "draft_not_sent_owner_review_required"
+  - id: "OD-16"
+    question_id: "ws3-municipal-waste-reporting-scope"
+    language: "Italian"
+    draft_file: "outreach/12-ispra-catasto-rifiuti.md"
+    draft_files:
+      - "outreach/12-ispra-catasto-rifiuti.md"
+      - "outreach/14-istat-situas.md"
+    recipient_contact_ids: ["C07", "C26"]
+    dossier: "dossiers/01-statistica-ambientale-e-osservazioni-censurate.md"
+    status: "draft_not_sent_owner_review_required"
+  - id: "OD-17"
+    question_id: "ws3-grins-variable-support"
+    language: "Italian"
+    draft_file: "outreach/15-grins-fasso-fustamoro.md"
+    draft_files:
+      - "outreach/15-grins-fasso-fustamoro.md"
+    recipient_contact_ids: ["C24", "C25"]
+    dossier: "dossiers/02-monitoraggio-atmosferico.md"
+    status: "draft_not_sent_owner_review_required"
+  - id: "OD-18"
+    question_id: "ws3-grins-station-territory-context"
+    language: "Italian"
+    draft_file: "outreach/14-istat-situas.md"
+    draft_files:
+      - "outreach/14-istat-situas.md"
+      - "outreach/15-grins-fasso-fustamoro.md"
+    recipient_contact_ids: ["C26", "C24", "C25"]
+    dossier: "dossiers/06-geografia-identita-e-storia-amministrativa.md"
+    status: "draft_not_sent_owner_review_required"
+  - id: "OD-19"
+    question_id: "ws3-toscana-sensor-publication-scope"
+    language: "Italian"
+    draft_file: "outreach/17-comune-monsummano-terme.md"
+    draft_files:
+      - "outreach/17-comune-monsummano-terme.md"
+    recipient_contact_ids: ["C29"]
+    dossier: "dossiers/02-monitoraggio-atmosferico.md"
+    status: "draft_not_sent_owner_review_required"
+  - id: "OD-20"
+    question_id: "ws3-puglia-bathing-assessment-period"
+    language: "Italian"
+    draft_file: "outreach/11-arpa-puglia-balneazione.md"
+    draft_files:
+      - "outreach/11-arpa-puglia-balneazione.md"
+    recipient_contact_ids: ["C21", "C22"]
+    dossier: "dossiers/03-acque-fiumi-e-classificazioni-ecologiche.md"
+    status: "draft_not_sent_owner_review_required"
+  - id: "OD-21"
+    question_id: "ws3-public-release-disclosure"
+    language: "Italian"
+    draft_file: "outreach/09-arpa-lazio.md"
+    draft_files:
+      - "outreach/09-arpa-lazio.md"
+      - "outreach/13-ispra-mosaico.md"
+      - "outreach/18-iss-censia-pfas.md"
+      - "outreach/19-roberto-caso-licensing.md"
+      - "outreach/20-giusella-finocchiaro-privacy.md"
+    recipient_contact_ids: ["C19", "C08", "C33", "C34", "C56", "C57"]
+    dossier: "dossiers/08-licenze-privacy-e-pubblicazione.md"
+    status: "draft_not_sent_owner_review_required"
+  - id: "OD-22"
+    question_id: "ws3-source-term-identity-evidence"
+    language: "English"
+    draft_file: "outreach/01-eea-wise-wfd.md"
+    draft_files:
+      - "outreach/01-eea-wise-wfd.md"
+      - "outreach/03-efsa-data-collection.md"
+      - "outreach/04-cnr-irsa-polesello-valsecchi.md"
+      - "outreach/05-arpa-veneto-acque.md"
+      - "outreach/19-roberto-caso-licensing.md"
+      - "outreach/21-cas-licensing.md"
+    recipient_contact_ids: ["C01", "C03", "C38", "C39", "C11", "C56", "C36"]
+    dossier: "dossiers/04-chimica-ambientale-pfas-e-pesticidi.md"
+    status: "draft_not_sent_owner_review_required"
+
+sprint_dependencies:
+  wise:
+    label: "WISE WFD 2022 e dipendenza WISE recuperata"
+    evidence_dependency_ids:
+      - "eea-wise-wfd-2022-it-status-recovered"
+      - "wise-source-code-interpretation-and-acquepulite-transformation"
+    contact_ids: ["C01", "C10", "C41", "C40", "C11", "C19"]
+    question_ids:
+      - "water-regional-classification-comparability"
+      - "cross-domain-identifiers-and-comparisons"
+      - "ws3-source-term-identity-evidence"
+    details: >-
+      Chiarire con EEA WISE/SDI campi/codici WISE WFD 2022, derivazione
+      without-uPBT, differenze tra versioni v1.7 e v1.9, hydrography/geopackage,
+      monitoring sites e coverage. ISPRA RNDT è riferimento per idrografia
+      nazionale e licenza CC BY 4.0 dei metadati 1:250k; C41/C40 sono follow-up
+      idrologico/ecologico. La dipendenza WISE recuperata va trattata come
+      evidenza da verificare, non come copertura completa.
+    status: "publisher_clarification_first"
+  historical:
+    label: "Identificativi storici, vintage territoriali e archivio ANPR"
+    evidence_dependency_ids:
+      - "historical-municipal-identifiers-and-territorial-changes"
+    contact_ids: ["C26", "C07", "C09", "C27", "C46", "C24"]
+    question_ids:
+      - "ws3-municipality-vintage-links"
+      - "ws3-municipal-waste-reporting-scope"
+      - "ws3-grins-station-territory-context"
+      - "water-lombardia-qualifiers-units-and-limits"
+      - "regional-socrata-duplicates-and-long-format"
+    details: >-
+      Partire da ISTAT SITUAS e ISPRA Catasto Rifiuti/URP per vintage e
+      relazioni supportate; ANPR come follow-up per archivio identificativi
+      storici; Brovelli per verifica GIS; Fassò per impostazione statistica.
+      Le serie storiche regionali (Lombardia 2016/2013 e Socrata FVG/Lombardia)
+      richiedono chiarimento del produttore prima di qualsiasi confronto.
+    status: "publisher_clarification_first"
+  eea_air_2023:
+    label: "EEA air 2023 (dipendenza sprint) e reporting aria"
+    evidence_dependency_ids:
+      - "eea-air-quality-2023-01-codes-and-datacapture"
+    contact_ids: ["C02", "C47", "C48", "C37", "C24", "C01"]
+    question_ids:
+      - "air-eea-coverage"
+      - "air-national-eea-units-and-sentinels"
+      - "cross-domain-identifiers-and-comparisons"
+    details: >-
+      Verificare con EEA Air Quality/Eionet SDI disponibilità, filtri, metadati,
+      codici, unità e flag della dipendenza sprint EEA air 2023 e la relazione
+      con l'estratto gennaio 2024. Lonati/Ferrero per interpretazione
+      atmosferica; ISPRA aria per contesto nazionale; Fassò per statistica.
+    status: "publisher_clarification_first"
+  licensing:
+    label: "Licenze, notice, vocabolari e disclosure"
+    evidence_dependency_ids:
+      - "dataset-licensing-uncertainties"
+    contact_ids: ["C08", "C09", "C30", "C31", "C03", "C56", "C57", "C61", "C33"]
+    question_ids:
+      - "mosaic-and-piemonte-licence-scope"
+      - "water-pesticides-and-pfas-qualifiers"
+      - "wastewater-register-scope-and-licence"
+      - "ws3-public-release-disclosure"
+      - "ws3-source-term-identity-evidence"
+    details: >-
+      Chiarire prima con i produttori: notice ISPRA per MOSAICO WFS, licenza
+      ARPA Piemonte (conflitto CC BY 4.0 vs CC BY-SA 4.0), CC BY 3.0 del registro
+      depuratori ARPAV, licenza EFSA MTX 12.0, notice ISS e licenza Toscana.
+      Caso/Finocchiaro/Palmirani sono follow-up legali di inquadramento, non
+      titolari dei dati né parere legale vincolante. Decisioni privacy e
+      pubblicazione restano umane.
+    status: "publisher_clarification_first"
+
+institutional_licensing_map:
+  - issue: "WISE WFD 2022 campi/codici, without-uPBT, v1.7 vs v1.9, hydrography, monitoring sites"
+    contact_ids: ["C01", "C10"]
+    question_ids: ["water-regional-classification-comparability", "cross-domain-identifiers-and-comparisons", "ws3-source-term-identity-evidence"]
+  - issue: "EEA air E1a filtri summary/download, copertura, -9999, flag e dipendenza EEA air 2023"
+    contact_ids: ["C02", "C37"]
+    question_ids: ["air-eea-coverage", "air-national-eea-units-and-sentinels"]
+  - issue: "EFSA pesticide/occurrence, qualifier SSD2, copertura e licenza MTX"
+    contact_ids: ["C03", "C04", "C05", "C06"]
+    question_ids: ["food-pesticides-qualifiers", "food-pesticides-coverage", "ws3-source-term-identity-evidence"]
+  - issue: "ISPRA Catasto Rifiuti: unità di reporting, referral, aggregati e vintage"
+    contact_ids: ["C07", "C09"]
+    question_ids: ["ws3-municipal-waste-reporting-scope", "ws3-municipality-vintage-links"]
+  - issue: "ISPRA MOSAICO: stati, copertura, date e licenza WFS"
+    contact_ids: ["C08", "C09"]
+    question_ids: ["soil-mosaico-status-and-coverage", "mosaic-and-piemonte-licence-scope"]
+  - issue: "ARPA Veneto acque: LIMeco, pesticide/PFAS qualifier, depuratori CC BY 3.0"
+    contact_ids: ["C11", "C12", "C13"]
+    question_ids: ["water-regional-classification-comparability", "water-pesticides-and-pfas-qualifiers", "wastewater-register-scope-and-licence"]
+  - issue: "ARPA Lombardia: campi analitici storici e duplicati Socrata"
+    contact_ids: ["C14", "C15"]
+    question_ids: ["water-lombardia-qualifiers-units-and-limits", "regional-socrata-duplicates-and-long-format"]
+  - issue: "ARPA FVG / Regione FVG: duplicati Socrata, long-format e titolarità"
+    contact_ids: ["C16", "C17", "C18"]
+    question_ids: ["regional-socrata-duplicates-and-long-format"]
+  - issue: "ARPA Lazio: rete aria, radioattività, privacy e geometrie"
+    contact_ids: ["C19"]
+    question_ids: ["water-regional-classification-comparability", "lazio-air-network-and-drinking-water-scope", "ws3-public-release-disclosure"]
+  - issue: "ARPA Puglia / Regione Puglia: duplicati aria, balneazione, privacy"
+    contact_ids: ["C20", "C21", "C22"]
+    question_ids: ["puglia-air-duplicate-rows", "ws3-puglia-bathing-assessment-period", "ws3-public-release-disclosure"]
+  - issue: "GRINS AQCLIM: metadati release, variabili, LAU e stazioni"
+    contact_ids: ["C23", "C24", "C25"]
+    question_ids: ["ws3-grins-variable-support", "ws3-grins-station-territory-context"]
+  - issue: "ISTAT SITUAS: confini, vintage, codici e variazioni"
+    contact_ids: ["C26"]
+    question_ids: ["ws3-municipality-vintage-links", "ws3-grins-station-territory-context", "cross-domain-identifiers-and-comparisons"]
+  - issue: "ANPR: archivio identificativi comunali storici"
+    contact_ids: ["C27"]
+    question_ids: ["ws3-municipality-vintage-links"]
+  - issue: "Toscana: sensori municipali e serie validate ARPAT, licenza per artefatto"
+    contact_ids: ["C28", "C29"]
+    question_ids: ["ws3-toscana-sensor-publication-scope"]
+  - issue: "ARPA Piemonte / Regione Piemonte: licenza ArcGIS e metadati classificazione"
+    contact_ids: ["C30", "C31"]
+    question_ids: ["water-regional-classification-comparability", "mosaic-and-piemonte-licence-scope"]
+  - issue: "ISS: acqua potabile/PFAS, radioattività, disclosure e privacy"
+    contact_ids: ["C33", "C34", "C35"]
+    question_ids: ["water-regional-classification-comparability", "water-pesticides-and-pfas-qualifiers", "lazio-air-network-and-drinking-water-scope", "ws3-public-release-disclosure"]
+  - issue: "CAS RN: visualizzazione/ricerca pubblica e licenza"
+    contact_ids: ["C36"]
+    question_ids: ["ws3-source-term-identity-evidence"]
+  - issue: "Regione Liguria: contesto futuro e licenze/privacy"
+    contact_ids: ["C32"]
+    question_ids: []
+
+unverified_or_excluded_leads:
+  - name: "Riccardo Fornaroli"
+    reason: "Ruolo attuale non verificato; non incluso nella shortlist."
+  - name: "Pierluigi Viaroli"
+    reason: "Non più in servizio; non incluso."
+  - name: "Marco Bartoli"
+    reason: "Lead only: pagina ufficiale di ateneo indicata ma nessuna email verificata; escluso dalla shortlist, da rivalutare come lead."
+  - name: "Andrea Castelletti"
+    reason: "Fit limitato alla gestione delle risorse idriche; ruolo attuale da confermare; omesso per selettività."
+  - name: "Tiziana Clary"
+    reason: "Nessuna email personale verificata; candidata solo via ufficio ISTAT C26."
+  - name: "Silvia Brini"
+    reason: "Nominativo in organigramma ISPRA VAL-CLO; nessuna email personale verificata; instradare via ufficio C37."
+  - name: "Daniela Romano"
+    reason: "Nominativo in organigramma ISPRA VAL-ATM; nessuna email personale verificata; instradare via ufficio C37."
+  - name: "Ragnhildur G Finnbjörnsdóttir"
+    reason: "Referente metadati aria senza email personale verificata; instradare via ufficio EEA C02."
+  - name: "Fernanda Néry"
+    reason: "Autrice/updater di documenti EEA senza email personale verificata; instradare via ufficio C01."
+  - name: "Jorgen Olsen"
+    reason: "Autore/updater di documenti EEA senza email personale verificata; instradare via ufficio C01."
+  - name: "Garante Privacy / AgID / EDPB"
+    reason: "Riferimento istituzionale soltanto: nessun contatto verificato e nessuna email indovinata; non sono consulenti legali diretti del progetto."
+  - name: "ARPA Lombardia contatto acque dedicato"
+    reason: "Non verificato; instradare via URP/PEC C14. Guido Lanzani C15 è referente aria senza email personale."
+  - name: "ARPA FVG contatto aria dedicato"
+    reason: "Non verificato; instradare via URP C16."
+  - name: "Comune di Monsummano Terme pagina dedicata ai dataset"
+    reason: "Non verificata; usare i contatti ufficiali C29."
+  - name: "ARPA Lazio laboratorio radioattività Viterbo"
+    reason: "Nessun contatto separato verificato; instradare via C19."
+  - name: "ISPRA idrografia ufficio dedicato"
+    reason: "Nessuna pagina di ufficio dedicata verificata (rate limit); usare contatti INSPIRE C10."
+
+limitations:
+  - "Nessuno è stato contattato; nessuna disponibilità, adesione o endorsement è implicita."
+  - "Nessun compenso, contratto o rimborso è stato promesso o concordato."
+  - "I contatti sono solo pubblici e verificati; nessuna email/PEC è stata dedotta."
+  - "La verifica del 2026-12-31 è limitata da rate limit web e, in alcuni casi, da lettura di contenuto ufficiale indicizzato; ogni email/PEC pubblica ha un URL ufficiale di verifica nei campi dedicati, ma per alcuni enti l'URL è una pagina istituzionale o di progetto e non una pagina di contatto dedicata."
+  - "ARPA Piemonte presenta conflitto di licenza (note legali www CC BY 4.0 di default vs sottodominio bandi CC BY-SA 4.0), metadati layer senza licenza esplicita: conferma legale necessaria."
+  - "Roberta Bettinetti: ruolo attuale non completamente verificato; confermare prima di qualsiasi contatto."
+  - "Patrizia Restani: pagina ufficiale elenca Professore a contratto A.A. 2026/27; ruolo storico da non presentare come attuale."
+  - "I giuristi sono candidati per orientamento e non sono titolari dei dataset; le loro risposte non autorizzano pubblicazione, riuso o interpretazioni."
+  - "Gli agenti non forniscono parere legale; decisioni su privacy, licenze, pubblicazione e metodo restano umane."
+  - "Alcune domande richiedono chiarimento del produttore prima di qualunque interpretazione scientifica o legale successiva."
